@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-TM7R
 - **Từ**: phiên khôi phục máy (Claude Code, WSL `Ubuntu-24.04`, `C:\Users\tsumind\restore`), ghi theo chỉ đạo trực tiếp của chủ dự án ngày 30/11/2026 - **Đến**: phiên điều phối `tsudev-standards` (lane B `TM-B-phieu-repo`)
 - **Thời điểm**: 01:30 30/11/2026
-- **Trạng thái**: HOÀN THÀNH (02:50 30/11/2026, phiên `tsudev-standards-f0`)
+- **Trạng thái**: HOÀN THÀNH (02:15 30/11/2026, phiên `tsudev-standards-f0`)
 - **Nhánh git**: `docs/tm7-phieu-doi-ten`
 
 ## 1. Yêu cầu của chủ dự án (nguyên ý)
@@ -74,7 +74,7 @@ hệ sinh thái, không chỉ danh sách sản phẩm.
 
 ## 7. Kết quả xử lý (phiên `tsudev-standards-f0`, 30/11/2026)
 
-- **Hỏi chủ dự án một lần** (02:10): dự án riêng/khách hàng (`ubnd*`, `quansu-xanuicam`, `mieubathuong`, `b4djl1h-cmdb`,
+- **Hỏi chủ dự án một lần** (02:08): dự án riêng/khách hàng (`ubnd*`, `quansu-xanuicam`, `mieubathuong`, `b4djl1h-cmdb`,
   `wedding-sumy`) **không đổi**; TsuGameLabs **đổi** phần TsuDEV trong mã/hiển thị (giữ thương hiệu TsuGameLabs, tên repo để TM8).
 - **Kiểm kê**: 38 thư mục git dưới `~/projects` (3 là symlink: `ban-do-3d`, `tsugamelabs/tsudev-ban-do-3d` → `tsudev-nuicam3d`;
   `tsudev-lotus` → `lotus-share`). Không phát phiếu: repo này, `tsumind-infra` (0 khớp), `tsusync` (đã ngừng 25/11), nhóm riêng.

@@ -4,9 +4,9 @@
 > Mẫu phiếu: [`docs/templates/TM7_PHIEU_REPO.md`](../docs/templates/TM7_PHIEU_REPO.md). Phiếu nằm ở
 > `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` **của từng repo** (chưa commit ở repo đó - phiên repo đó commit).
 > Repo này chỉ cập nhật bảng khi đo lại, không sửa hộ. Đo: `NAMING_LEGACY=full .standards/scripts/check-naming.sh | tail -2`
-> trong repo (sau khi repo đồng bộ `v10.4.0`). Cột "Đầu" = số dòng khớp `tsu ?dev` ngoài `.standards/` lúc phát phiếu.
+> trong repo (sau khi repo đồng bộ `v10.5.0`). Cột "Đầu" = số dòng khớp `tsu ?dev` ngoài `.standards/` lúc phát phiếu.
 
-Phát phiếu: 02:40 30/11/2026 (26 repo). Quyết định chủ dự án 30/11/2026: dự án riêng/khách hàng **không đổi**; TsuGameLabs
+Phát phiếu: bản 1 lúc 02:14, **bản 2 lúc 02:28 30/11/2026** (26 repo; D-15..D-17: thêm đổi tên miền, định danh app/gói, cầu nối gói, chuyển repo sang `tsumind-org`). Repo `tsudev` nhận thêm phiếu `20261130-TM56` (TM5/TM6/TM10 web). Quyết định chủ dự án 30/11/2026: dự án riêng/khách hàng **không đổi**; TsuGameLabs
 **đổi** phần TsuDEV trong mã/hiển thị (giữ thương hiệu TsuGameLabs, tên repo để TM8).
 
 ## Thứ tự gợi ý
@@ -18,31 +18,31 @@ Phát phiếu: 02:40 30/11/2026 (26 repo). Quyết định chủ dự án 30/11/
 
 | Repo | Nhóm | Đầu | Trạng thái | PR | Còn lại | Ngoại lệ chính |
 | --- | --- | ---: | --- | --- | ---: | --- |
-| `tsudev` | website gốc + `id.`/`console.` | 4425 | MỞ - đã phát phiếu | - | - | `com.tsudev.*`, `@tsudev/*` nếu đã phát hành, env production |
-| `tsulink` | thư viện | 96 | MỞ - đã phát phiếu | - | - | `com.tsudev.tsulink` nếu đã dùng |
+| `tsudev` | website gốc + `id.`/`console.` | 4425 | MỞ - đã phát phiếu | - | - | env production chứa secret, Worker/D1 giữ tên |
+| `tsulink` | thư viện | 96 | MỞ - đã phát phiếu | - | - | nhận cả hai ID khi cầu nối |
 | `tsudev-ui-flutter` | thư viện giao diện Flutter dùng chung | 383 | MỞ - đã phát phiếu | - | - | bản `tsudev_ui` re-export |
-| `tsucwico` | sản phẩm | 1070 | MỞ - đã phát phiếu | - | - | winget `tsudev.cwico`, updater |
-| `tsuswico` | sản phẩm | 1443 | MỞ - đã phát phiếu | - | - | winget `tsudev.SWICO`, updater |
-| `tsucontact` | sản phẩm | 527 | MỞ - đã phát phiếu | - | - | winget `tsudev.TsuContact`, Scoop |
-| `tsutramon` | sản phẩm | 1189 | MỞ - đã phát phiếu | - | - | winget `tsudev.TrafficMonitor`, updater, upstream |
-| `tsudisk` | sản phẩm | 842 | MỞ - đã phát phiếu | - | - | winget `tsudev.TsuDisk*` |
+| `tsucwico` | sản phẩm | 1070 | MỞ - đã phát phiếu | - | - | khoá updater (giữ) |
+| `tsuswico` | sản phẩm | 1443 | MỞ - đã phát phiếu | - | - | khoá updater (giữ) |
+| `tsucontact` | sản phẩm | 527 | MỞ - đã phát phiếu | - | - | manifest Scoop cũ (cầu nối) |
+| `tsutramon` | sản phẩm | 1189 | MỞ - đã phát phiếu | - | - | khoá ký `version_signed.xml`, upstream |
+| `tsudisk` | sản phẩm | 842 | MỞ - đã phát phiếu | - | - | winget cũ (cầu nối) |
 | `tsufiles` | sản phẩm | 1108 | MỞ - đã phát phiếu | - | - | `TSUDEV_FILES_UPDATE_KEY`, Velopack, upstream |
-| `tsuscan` | sản phẩm | 132 | MỞ - đã phát phiếu | - | - | `com.tsudev.tsuscan` (hỏi chủ dự án) |
+| `tsuscan` | sản phẩm | 132 | MỞ - đã phát phiếu | - | - | - (`com.tsumind.tsuscan` đã chốt) |
 | `tsuguard` | sản phẩm | 84 | MỞ - đã phát phiếu | - | - | `TSUDEV_STANDARDS_REF` |
-| `lotus-share` | sản phẩm | 806 | MỞ - đã phát phiếu | - | - | `com.tsudev.lotus*`, upstream |
-| `sound-db` | sản phẩm | 937 | MỞ - đã phát phiếu | - | - | `com.tsudev.sounddb*` |
-| `qulythuchi` | sản phẩm | 1172 | MỞ - đã phát phiếu | - | - | `com.tsudev.qulythuchi*` |
-| `app-la-ban` | sản phẩm | 881 | MỞ - đã phát phiếu | - | - | `com.tsudev.laban*` |
-| `linux-packages` | kho gói APT/RPM | 333 | MỞ - đã phát phiếu | - | - | `tsudev.gpg/list/repo`, tên gói |
-| `scoop-bucket` | kho gói Scoop | 163 | MỞ - đã phát phiếu | - | - | tên manifest, URL tải |
-| `homebrew-tap` | kho gói Homebrew | 108 | MỞ - đã phát phiếu | - | - | tên formula, launchd label |
+| `lotus-share` | sản phẩm | 806 | MỞ - đã phát phiếu | - | - | upstream |
+| `sound-db` | sản phẩm | 937 | MỞ - đã phát phiếu | - | - | winget cũ (cầu nối) |
+| `qulythuchi` | sản phẩm | 1172 | MỞ - đã phát phiếu | - | - | winget cũ (cầu nối) |
+| `app-la-ban` | sản phẩm | 881 | MỞ - đã phát phiếu | - | - | - |
+| `linux-packages` | kho gói APT/RPM | 333 | MỞ - đã phát phiếu | - | - | gói chuyển tiếp, khoá GPG (giữ) |
+| `scoop-bucket` | kho gói Scoop | 163 | MỞ - đã phát phiếu | - | - | manifest cũ (cầu nối) |
+| `homebrew-tap` | kho gói Homebrew | 108 | MỞ - đã phát phiếu | - | - | `*_renames.json` |
 | `tsudev-org-dotgithub` | hồ sơ tổ chức GitHub | 42 | MỞ - đã phát phiếu | - | - | tên org |
 | `tsugamelabs/tsudev-game-kit` | trò chơi TsuGameLabs | 348 | MỞ - đã phát phiếu | - | - | `TSUDEV_STANDARDS_REF` |
 | `tsugamelabs/tsudev-chu-chim-vo-canh` | trò chơi TsuGameLabs | 133 | MỞ - đã phát phiếu | - | - | `TSUDEV_STANDARDS_REF` |
 | `tsugamelabs/tsudev-lat-manh-ghep` | trò chơi TsuGameLabs | 134 | MỞ - đã phát phiếu | - | - | `TSUDEV_STANDARDS_REF` |
 | `tsugamelabs/tsudev-noi-hinh-giong-nhau` | trò chơi TsuGameLabs | 133 | MỞ - đã phát phiếu | - | - | `TSUDEV_STANDARDS_REF` |
 | `tsugamelabs/tsudev-xin-chao-nui-cam` | trò chơi TsuGameLabs | 135 | MỞ - đã phát phiếu | - | - | `TSUDEV_STANDARDS_REF` |
-| `tsugamelabs/tsudev-luyen-go-phim` | trò chơi TsuGameLabs | 241 | MỞ - đã phát phiếu | - | - | `com.tsudev.luyengophim` |
+| `tsugamelabs/tsudev-luyen-go-phim` | trò chơi TsuGameLabs | 241 | MỞ - đã phát phiếu | - | - | winget cũ (cầu nối) |
 | `tsugamelabs/tsudev-nuicam3d` | trò chơi TsuGameLabs | 433 | MỞ - đã phát phiếu | - | - | `tsudev.cloudflareaccess.com` |
 
 ## Không phát phiếu

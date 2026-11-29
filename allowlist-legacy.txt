@@ -1,0 +1,4 @@
+# Nơi được phép còn tên cũ (scripts/check-naming.sh, NAMING_LEGACY). Mỗi dòng: biểu thức đầu dòng "<tệp>:".
+# Lịch sử bàn giao và mục phát hành cũ giữ nguyên văn (NAMING_CONVENTION.md mục 13 ý 3).
+^logs/
+^CHANGELOG.md:

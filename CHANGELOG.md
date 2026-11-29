@@ -8,18 +8,25 @@ Mới nhất trên cùng.
 
 ---
 
-## 10.4.0 - 30/11/2026
+## 10.5.0 - 30/11/2026
 
-Phase TM7 (phát phiếu): chủ dự án yêu cầu đổi tên TsuDEV → TsuMIND trên mọi repo của hệ sinh thái (phiếu `20261130-TM7R`).
+Chủ dự án 30/11/2026: đổi tên TsuDEV → TsuMIND trên **mọi repo** (phiếu `20261130-TM7R`), đổi **toàn bộ tên miền** và **định
+danh app/gói đã phát hành**, ủy quyền toàn phần cho phiên điều phối. (Gộp bản 10.4.0 chưa phát hành.)
 
-- `scripts/check-naming.sh`: chế độ `NAMING_LEGACY=full` quét mọi dạng tên cũ không phân biệt hoa/thường (`tsudev`, `TsuDEV`,
-  `TSUDEV_`, `tsu_dev`...); luôn bỏ qua bản sao `.standards/` (trước đây repo con bị báo nhầm từ chính tài liệu quy ước);
-  `allowlist-legacy.txt` nhận dòng có hoặc không có `^`; sửa lỗi script dừng không in tổng khi có trên 50 dòng (SIGPIPE + `pipefail`).
-- `docs/templates/TM7_PHIEU_REPO.md` MỚI: mẫu phiếu TM7 (bảng ánh xạ theo ngữ cảnh, danh sách KHÔNG ĐỔI, làm ngay/chờ theo
-  TM4-TM10, tiêu chí nghiệm thu).
-- `logs/TM7_TRACKER.md` MỚI: 26 repo nhận phiếu; dự án riêng/khách hàng không đổi; TsuGameLabs đổi phần TsuDEV (giữ thương hiệu riêng).
-- `docs/PLAN.md`: Phase TM7 cập nhật; ghi quyết định D-11..D-13 (28/11/2026).
-- Hướng dẫn nâng cấp: `./scripts/sync-standards.sh --ref v10.4.0`, rồi làm theo phiếu `logs/handover/20261130-TM7_*` của repo.
+- `docs/TSUMIND_MIGRATION.md` mục 0.4 MỚI: quyết định D-14 (ủy quyền toàn phần), D-15 (`*.tsudev.com` → `*.tsumind.com`, cũ chỉ
+  còn 301 vĩnh viễn), D-16 (`com.tsudev.<x>` → `com.tsumind.<x>`, winget `tsumind.<TênChuẩn>`, gói theo slug; khoá ký/updater
+  KHÔNG đổi), D-17 (chuyển repo sang `tsumind-org`, giữ `tsudev-org` vĩnh viễn, không đổi tên org). Mục 0.5 MỚI: cách chuyển
+  định danh theo từng nền tảng (Android, iOS, Windows, winget, Scoop, Homebrew, APT/RPM, web). D-11 phần định danh bị thay.
+- `docs/NAMING_CONVENTION.md`: mục 3.4 cột định danh cũ → mới, mục 9/17 theo D-16. `AGENTS.md` mục 2 theo D-15..D-17.
+- `scripts/check-naming.sh`: `NAMING_LEGACY=full` quét mọi dạng tên cũ không phân biệt hoa/thường; luôn bỏ qua `.standards/`
+  (trước đây repo con bị báo nhầm từ chính tài liệu quy ước); `allowlist-legacy.txt` nhận dòng có hoặc không có `^`; sửa lỗi
+  dừng không in tổng khi có trên 50 dòng (SIGPIPE + `pipefail`).
+- `docs/templates/TM7_PHIEU_REPO.md` MỚI (bản 2): bước B0-B13 gồm định danh app, tên miền một chỗ cấu hình, updater cầu nối,
+  chuyển repo; danh sách không đổi; làm ngay/chờ; nghiệm thu.
+- `logs/TM7_TRACKER.md` MỚI: 26 repo nhận phiếu TM7 bản 2; repo `tsudev` nhận thêm phiếu `TM56` (TM5/TM6/TM10 phần web).
+  Dự án riêng/khách hàng không đổi; TsuGameLabs đổi phần TsuDEV.
+- `docs/PLAN.md`: D-11..D-17, TM4 chặn ở [OWNER] cấp token Cloudflare mới, TM7/TM8 cập nhật.
+- Hướng dẫn nâng cấp: `./scripts/sync-standards.sh --ref v10.5.0`, rồi làm theo phiếu `logs/handover/20261130-TM7_*` của repo.
 
 ---
 
