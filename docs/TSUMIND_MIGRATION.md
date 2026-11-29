@@ -92,7 +92,7 @@ chỉ thêm việc chuyển đổi: `AGENTS.md`, `SECURITY_BASELINE.md` (Zero Se
 | D-08 | Thời điểm: chuyển đổi **làm ngay** theo Phase, không đợi 2027. Lý do: mọi sản phẩm hiện chỉ do chủ dự án dùng, chưa có người dùng ngoài, nên chi phí gián đoạn thấp nhất là bây giờ |
 | D-09 | Tên sản phẩm có `Tsu` viết liền (`TsuCwico`). D-02 sửa lại: tên không tiền tố giữ nguyên, tên có tiền tố bỏ dấu cách (`NAMING_CONVENTION.md` mục 3.4) |
 | D-10 | Thời gian chạy song song ở Phase TM11 rút còn **tối thiểu 30 ngày** sau khi cắt chuyển (thay 6-12 tháng) vì chưa có người dùng ngoài. Riêng `tsudev.com`, chuyển hướng 301 và email forwarding vẫn giữ **vĩnh viễn** (P11-T04) |
-| D-11 | Định danh đã phát hành (`com.tsudev.lotus`, winget `tsudev.*`, khoá ký Ed25519, khoá cập nhật Velopack/updater) `MUST NOT` đổi. Thêm định danh mới song song, bản cầu nối trỏ sang kênh mới (P4-T06, P8) |
+| D-11 | (**Phần định danh thay bằng D-16, 30/11/2026**; phần khoá giữ nguyên) Định danh đã phát hành (`com.tsudev.lotus`, winget `tsudev.*`, khoá ký Ed25519, khoá cập nhật Velopack/updater) `MUST NOT` đổi. Thêm định danh mới song song, bản cầu nối trỏ sang kênh mới (P4-T06, P8) |
 | D-12 | Bộ logo TsuMIND: nguồn duy nhất ở `assets/brand/tsumind/` của repo bộ quy ước, sinh bằng `build.mjs` (`BRAND_ASSETS.md` mục 16) |
 
 **Đối chiếu hạ tầng thật (thay cho giả định ở mục 1.1, Phase TM4 đo lại bằng API):**
@@ -121,6 +121,31 @@ chỉ thêm việc chuyển đổi: `AGENTS.md`, `SECURITY_BASELINE.md` (Zero Se
 | TM9 | Khoá ký liên tục + phân phối gói | P7, P8 |
 | TM10 | Chuyển hướng, SEO, email, thông báo | P9 |
 | TM11 | Nghiệm thu + ngừng dần | P10, P11 |
+
+---
+
+### 0.4. Quyết định chủ dự án 30/11/2026 (D-14 đến D-17) - THẮNG mục 0.3 khi mâu thuẫn
+
+| Mã | Quyết định |
+|---|---|
+| D-14 | **Ủy quyền toàn phần.** Phiên điều phối tự chọn phương án chuyên nghiệp nhất, không dừng hỏi lại, làm liên tục tới khi xong TM4-TM11. Vẫn dừng ở HARD STOP bảo mật (`SECURITY_BASELINE.md` mục 12) và việc [OWNER] (ghi lại, làm việc khác). Việc thuộc repo nào thì phiếu sang agent của repo đó, không sửa hộ |
+| D-15 | **Đổi toàn bộ tên miền.** `tsudev.com` và mọi `*.tsudev.com` chuyển sang `tsumind.com` / `*.tsumind.com` (cùng nhãn subdomain, sản phẩm theo cột Website ở `NAMING_CONVENTION.md` mục 3.4). Tên miền cũ chỉ còn chuyển hướng 301 giữ nguyên đường dẫn + chuyển tiếp email, giữ **vĩnh viễn** (D-10). Mã nguồn đổi URL ngay khi đích mới trả `200` (cổng `curl` của TM6), không chờ thêm |
+| D-16 | **Đổi định danh app/gói đã phát hành** (thay phần định danh ở D-11). Reverse-DNS chỉ thay đoạn `tsudev` bằng `tsumind`, giữ phần sau: `com.tsudev.tsuscan` → `com.tsumind.tsuscan`, `com.tsudev.cwico` → `com.tsumind.cwico`. Winget `tsudev.<X>` → `tsumind.<TênChuẩn>` (`tsumind.TsuCwico`, `tsumind.TsuTramon`); Scoop/APT/RPM/Homebrew `tsudev-*` → slug sản phẩm (`tsucontact`, `tsutramon`); npm `@tsudev/*` → `@tsumind/*`; Dart `tsudev_ui` → `tsumind_ui`; thư mục dữ liệu, registry, mutex, URL scheme, launchd label `TsuDEV`/`tsudev` → `TsuMIND`/`tsumind`. Cách chuyển ở mục 0.5. **Khoá không đổi**: keystore Android, khoá ký mã, khoá Ed25519 updater, khoá GPG kho gói giữ nguyên (khoá không mang tên thương hiệu; agent không bao giờ tự xoay khoá ký phát hành) |
+| D-17 | **GitHub: chuyển repo, không đổi tên org.** Đổi tên org giải phóng tên `tsudev-org` cho người ngoài chiếm và làm gãy mọi URL cũ. Phương án: [OWNER] tạo org `tsumind-org`; từng repo được **chuyển** (transfer) sang `tsumind-org` kèm đổi tên theo `NAMING_CONVENTION.md` (`tsudev` → `tsumind`, `tsudev-ui-flutter` → `tsumind-ui-flutter`, `tsudev-standards` → `tsumind-standards`, `TsuGameLabs/tsudev-<x>` → `TsuGameLabs/tsumind-<x>`); org `tsudev-org` **giữ vĩnh viễn, để trống** - chỉ thành viên tạo được repo trong đó nên tên repo cũ không bị chiếm và chuyển hướng của GitHub còn sống. Tên cũ vào danh sách bất khả xâm phạm. Thứ tự: chỉ chuyển một repo **sau khi** updater của nó đã đọc kênh trên `tsumind.com` (TM9) |
+
+### 0.5. Cách chuyển định danh theo nền tảng (D-16)
+
+| Nền tảng | Cách làm | Người dùng cũ |
+|---|---|---|
+| Android | `applicationId` mới `com.tsumind.<x>`, cùng keystore. Đã có trên cửa hàng: lập listing mới, gỡ listing cũ sau TM11 | Cài app mới; bản cuối ID cũ hiện thông báo một lần trỏ sang app mới (không quảng cáo: chỉ khi mở app) |
+| iOS/macOS | Bundle ID mới, App ID mới trên Apple Developer (`APPLE_CICD.md`) | Như Android |
+| Windows (MSIX/Velopack/Inno) | Tên gói, AppUserModelID, thư mục `%AppData%\TsuMIND\<Sp>`, registry `HKCU\Software\TsuMIND\<Sp>` mới. Lần chạy đầu: chép dữ liệu từ thư mục/registry cũ nếu chỗ mới trống, ghi dấu đã chuyển, không xoá chỗ cũ tới TM11 | Bản cầu nối cuối của kênh cũ cài bản ID mới |
+| winget | Nộp ID mới `tsumind.<TênChuẩn>`; ID cũ giữ bản cầu nối cuối, sau TM11 mở PR gỡ | `winget upgrade` ID cũ ra bản cầu nối |
+| Scoop | Manifest mới theo slug; manifest cũ giữ, trỏ cùng bản và ghi `notes` đổi tên | |
+| Homebrew | `formula_renames.json` / `cask_renames.json` + `tap_migrations.json` | `brew upgrade` tự theo |
+| APT/RPM | Gói mới theo slug; gói cũ thành gói chuyển tiếp (transitional, `Depends`/`Obsoletes` gói mới). Tệp nguồn `tsumind.list`/`tsumind.repo`, khoá `tsumind.gpg` (cùng khoá); giữ tệp cũ tới TM11 | `apt upgrade` tự theo |
+| npm/Dart nội bộ | Đổi tên gói; gói cũ chưa từng công khai thì đổi thẳng | - |
+| Web (localStorage, cookie) | Khoá `tsumind.*`; đọc khoá `tsudev.*` nếu khoá mới trống rồi ghi khoá mới. Cookie `__Host-` theo tên miền mới (TM5) | Đăng nhập lại một lần ở tên miền mới |
 
 ---
 
@@ -184,7 +209,7 @@ Hoàn thành Phase 0 khi chủ sở hữu xác nhận bản kiểm kê (cổng p
 | Mã | Quyết định |
 |---|---|
 | D-01 | Thương hiệu tổng thể đổi từ **TsuDEV** sang **TsuMIND** |
-| D-02 | Tên sản phẩm có tiền tố "Tsu" (Tsu Tramon, Tsu Cwico, TsuDisk, TsuFiles…) và các tên không có tiền tố (Lotus Share, Sound Db, La bàn…) **giữ nguyên** |
+| D-02 | Tên sản phẩm có tiền tố "Tsu" (Tsu Tramon, Tsu Cwico, TsuDisk, TsuFiles…) và các tên không có tiền tố (Lotus Share, Sound Db, La bàn…) **giữ nguyên** (đã thay bằng D-09; TMNC-EXCEPTION: trích quyết định cũ) |
 | D-03 | Tên subdomain của từng sản phẩm **giữ nguyên**, chỉ đổi domain: `abc.tsudev.com` → `abc.tsumind.com` |
 | D-04 | Tên miền chính: `tsumind.com`. Tên miền `tsudev.com` giữ lại để redirect lâu dài |
 | D-05 | Chỉ dùng subdomain **một cấp** (để Universal SSL miễn phí bao phủ) |

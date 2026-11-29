@@ -112,30 +112,31 @@ product:
 
 Chủ dự án chốt 27/11/2026: tên sản phẩm có tiền tố `Tsu` **viết liền** (`TsuCwico`, không `Tsu Cwico`). Áp dụng ngay cho
 mọi văn bản mới; văn bản cũ đổi theo Phase chuyển đổi của từng repo ([`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) Phase
-TM7). Tên không có tiền tố `Tsu` giữ nguyên. Cột "Bất biến" là định danh đã phát hành `MUST NOT` đổi (Mục 9, Mục 13 ý 2).
+TM7). Tên không có tiền tố `Tsu` giữ nguyên. Cột cuối là định danh cũ: từ 30/11/2026 (D-16, `TSUMIND_MIGRATION.md` mục 0.4-0.5) **đổi sang dạng TsuMIND** theo quy trình chuyển, giữ bản cầu nối tới TM11. Khoá ký/updater không đổi.
 
-| Sản phẩm | Hiển thị cũ | Hiển thị chuẩn | Slug / repo | Website | Tiền tố env | Bất biến giữ nguyên |
+| Sản phẩm | Hiển thị cũ | Hiển thị chuẩn | Slug / repo | Website | Tiền tố env | Định danh cũ → mới (D-16) |
 |---|---|---|---|---|---|---|
-| Hệ sinh thái | TsuDEV | **TsuMIND** | `tsumind` (repo hiện `tsudev`) | `tsumind.com` | `TSUMIND_` | `com.tsudev.*` đã phát hành |
-| Cwico | Tsu Cwico | **TsuCwico** | `tsucwico` | `cwico.tsumind.com` | `TSUCWICO_` | winget `tsudev.cwico` (cầu nối) |
-| Swico | Tsu Swico | **TsuSwico** | `tsuswico` | `swico.tsumind.com` | `TSUSWICO_` | winget `tsudev.SWICO` (cầu nối) |
-| Contact | Tsu Contact | **TsuContact** | `tsucontact` | `contact.tsumind.com` | `TSUCONTACT_` | Scoop `tsudev-contact` (cầu nối) |
-| Tramon | Tsu Tramon | **TsuTramon** | `tsutramon` | `tramon.tsumind.com` | `TSUTRAMON_` | winget `tsudev.TrafficMonitor` (cầu nối) |
-| Disk | TsuDisk | **TsuDisk** | `tsudisk` | `disk.tsumind.com` | `TSUDISK_` | - |
-| Files | TsuFiles | **TsuFiles** | `tsufiles` | `files.tsumind.com` | `TSUFILES_` | khoá cập nhật Velopack hiện tại |
-| Scan | Tsu Scan | **TsuScan** | `tsuscan` | `scan.tsumind.com` | `TSUSCAN_` | - |
+| Hệ sinh thái | TsuDEV | **TsuMIND** | `tsumind` (repo hiện `tsudev`) | `tsumind.com` | `TSUMIND_` | `com.tsudev.*` → `com.tsumind.*` |
+| Cwico | Tsu Cwico | **TsuCwico** | `tsucwico` | `cwico.tsumind.com` | `TSUCWICO_` | winget `tsudev.cwico` → `tsumind.TsuCwico`; `com.tsudev.cwico` → `com.tsumind.cwico` |
+| Swico | Tsu Swico | **TsuSwico** | `tsuswico` | `swico.tsumind.com` | `TSUSWICO_` | winget `tsudev.SWICO` → `tsumind.TsuSwico` |
+| Contact | Tsu Contact | **TsuContact** | `tsucontact` | `contact.tsumind.com` | `TSUCONTACT_` | Scoop `tsudev-contact` → `tsucontact`; winget `tsudev.TsuContact` → `tsumind.TsuContact` |
+| Tramon | Tsu Tramon | **TsuTramon** | `tsutramon` | `tramon.tsumind.com` | `TSUTRAMON_` | winget `tsudev.TrafficMonitor` → `tsumind.TsuTramon`; Scoop `tsudev-trafficmonitor` → `tsutramon` |
+| Disk | TsuDisk | **TsuDisk** | `tsudisk` | `disk.tsumind.com` | `TSUDISK_` | winget `tsudev.TsuDisk` → `tsumind.TsuDisk` |
+| Files | TsuFiles | **TsuFiles** | `tsufiles` | `files.tsumind.com` | `TSUFILES_` | `com.tsudev.tsufiles` → `com.tsumind.tsufiles`; winget → `tsumind.TsuFiles`; khoá Velopack GIỮ |
+| Scan | Tsu Scan | **TsuScan** | `tsuscan` | `scan.tsumind.com` | `TSUSCAN_` | `com.tsudev.tsuscan` → `com.tsumind.tsuscan` |
 | Guard | TsuGuard | **TsuGuard** | `tsuguard` | `guard.tsumind.com` | `TSUGUARD_` | - |
-| Link (thư viện) | Tsu Link | **TsuLink** | `tsulink` | - | `TSULINK_` | - |
-| Lotus Share | Lotus Share | Lotus Share | `lotus-share` | `lotus.tsumind.com` | `LOTUS_SHARE_` | `com.tsudev.lotus` |
-| Sound Db | Sound Db | Sound Db | `sound-db` | `sound.tsumind.com` | `SOUND_DB_` | - |
-| Quly Thu Chi | Quly Thu Chi | Quly Thu Chi | `qulythuchi` | `qulythuchi.tsumind.com` | `QULYTHUCHI_` | - |
-| La bàn | La bàn | La bàn | `app-la-ban` | `compass.tsumind.com` | `COMPASS_` | - |
-| Giao diện Flutter dùng chung | `tsudev_ui` | `tsumind_ui` | `tsudev-ui-flutter` → `tsumind-ui-flutter` | - | - | gói cũ giữ bản cuối trỏ sang gói mới |
+| Link (thư viện) | Tsu Link | **TsuLink** | `tsulink` | - | `TSULINK_` | `com.tsudev.tsulink` → `com.tsumind.tsulink` |
+| Lotus Share | Lotus Share | Lotus Share | `lotus-share` | `lotus.tsumind.com` | `LOTUS_SHARE_` | `com.tsudev.lotus*` → `com.tsumind.lotus*` |
+| Sound Db | Sound Db | Sound Db | `sound-db` | `sound.tsumind.com` | `SOUND_DB_` | `com.tsudev.sounddb` → `com.tsumind.sounddb` |
+| Quly Thu Chi | Quly Thu Chi | Quly Thu Chi | `qulythuchi` | `qulythuchi.tsumind.com` | `QULYTHUCHI_` | `com.tsudev.qulythuchi` → `com.tsumind.qulythuchi` |
+| La bàn | La bàn | La bàn | `app-la-ban` | `compass.tsumind.com` | `COMPASS_` | `com.tsudev.laban` → `com.tsumind.laban` |
+| Giao diện Flutter dùng chung | `tsudev_ui` | `tsumind_ui` | `tsudev-ui-flutter` → `tsumind-ui-flutter` | - | - | `tsudev_ui` → `tsumind_ui`; gói cũ giữ bản cuối re-export |
 
-- Định danh **mới** (sản phẩm chưa phát hành, gói mới): `com.tsumind.<sanpham>`, winget `tsumind.<sanpham>`, Scoop/APT
-  `tsumind-<sanpham>` hoặc slug sản phẩm.
-- Định danh **đã phát hành** (`com.tsudev.lotus`, `tsudev.cwico`...): giữ nguyên, thêm định danh mới song song theo
-  [`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) Phase TM9. Gắn `TMNC-EXCEPTION` tại chỗ khai báo.
+- Reverse-DNS (D-16): **chỉ thay đoạn `tsudev` bằng `tsumind`**, giữ phần sau (`com.tsudev.tsuscan` → `com.tsumind.tsuscan`,
+  `com.tsudev.lotus` → `com.tsumind.lotus`). Sản phẩm mới: `com.tsumind.<slug>`.
+- Winget `tsumind.<TênChuẩn>` (`tsumind.TsuCwico`); Scoop/APT/RPM/Homebrew theo slug sản phẩm (`tsucontact`).
+- Định danh **đã phát hành** đổi theo [`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) mục 0.5 (bản cầu nối, chuyển dữ liệu).
+  Tới TM11, chỗ còn giữ tên cũ cho cầu nối gắn `TMNC-EXCEPTION`.
 - Mảng trò chơi `TsuGameLabs` là thương hiệu riêng, không thuộc bảng này.
 
 ---
@@ -326,7 +327,7 @@ Ví dụ PowerShell cho cmdlet công khai: `Get-TsuCwicoLeftover`, `Invoke-TsuCw
 | URL scheme / deep link | `tsucwico://` | |
 | Tên miền/đường dẫn web | slug chữ thường | `tsumind.<tên-miền>/cwico` |
 
-> Định danh công khai (bundle ID, Application ID, URL scheme, tên service) là **bất biến** sau phát hành. Đổi chúng cần phê duyệt riêng của chủ dự án vì ảnh hưởng cập nhật, dữ liệu người dùng và chữ ký.
+> Định danh công khai (bundle ID, Application ID, URL scheme, tên service) chỉ đổi khi chủ dự án phê duyệt vì ảnh hưởng cập nhật, dữ liệu người dùng và chữ ký. Đợt TsuDEV → TsuMIND đã được duyệt (D-16, 30/11/2026), làm theo `TSUMIND_MIGRATION.md` mục 0.5.
 
 ---
 
@@ -532,8 +533,8 @@ Nên tách việc đổi tên thành **PR riêng**, không trộn với thay đ�
 |---|---|---|
 | 1 | Dạng viết tên sản phẩm | `Tsu` + từ viết hoa chữ đầu, viết liền: `TsuCwico`, `TsuSwico`, `TsuTramon` |
 | 2 | Mẫu tên repo sản phẩm | `tsu<sanpham>` (đúng mẫu đang chạy: `tsucwico`, `tsuswico`, `tsufiles`); repo phụ trợ `<slug>-<vaitro>` |
-| 3 | Namespace | `TsuMind.<SanPham>` (C#: `TsuMind.Cwico`); repo đã phát hành giữ namespace cũ tới đợt tái cấu trúc của chính repo đó |
-| 4 | Reverse-DNS | `com.tsumind.<sanpham>` cho định danh MỚI; định danh đã phát hành giữ nguyên (Mục 3.4) |
+| 3 | Namespace | `TsuMind.<SanPham>` (C#: `TsuMind.Cwico`); đổi trong phiếu TM7 của repo (30/11/2026) |
+| 4 | Reverse-DNS | `com.tsumind.<...>`: định danh cũ chỉ thay đoạn `tsudev` (D-16, 30/11/2026, thay bản 27/11) |
 | 5 | Tên đầy đủ và tagline | Mỗi repo tự điền mẫu Mục 3.3 vào tài liệu brand của mình, chủ dự án duyệt trong PR |
 | 6 | Tên miền và URL | `tsumind.com`; sản phẩm ở subdomain một cấp `<sanpham>.tsumind.com` (không dùng `tsumind.com/<sanpham>`); `tsudev.com` chuyển hướng 301 vĩnh viễn |
 

@@ -1,4 +1,4 @@
-# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.3.0)
+# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.5.0)
 
 > **ĐÂY LÀ NGUỒN CHÂN LÝ.** Bộ quy ước được biên tập tại repo
 > `tsudev-org/tsudev-standards`. Repo con mang một BẢN SAO CHỈ-ĐỌC tại
@@ -91,9 +91,11 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 
 - **Hệ sinh thái đổi tên thành TsuMIND** (từ `v10.0.0`, chủ dự án 27/11/2026): tên miền chính `tsumind.com`, mọi tên
   mới `MUST` theo [`docs/NAMING_CONVENTION.md`](docs/NAMING_CONVENTION.md) (hiển thị `TsuMIND`, sản phẩm viết liền
-  `TsuCwico`; định danh code `TsuMind`/`tsuMind`/`tsu_mind`/`TSUMIND_`). Định danh đã phát hành (package Android, ID
-  winget, khoá ký, khoá updater) `MUST NOT` đổi. Repo con làm phần của mình khi nhận phiếu `TM7`, không tự đổi tên
-  repo/org/tên miền ngoài kế hoạch [`docs/PLAN.md`](docs/PLAN.md).
+  `TsuCwico`; định danh code `TsuMind`/`tsuMind`/`tsu_mind`/`TSUMIND_`). Từ `v10.5.0` (D-15..D-17, 30/11/2026):
+  mọi `*.tsudev.com` → `*.tsumind.com` (cũ chỉ còn 301 vĩnh viễn); định danh app/gói đổi `com.tsudev.*` → `com.tsumind.*`
+  theo quy trình cầu nối (`TSUMIND_MIGRATION.md` mục 0.4-0.5); khoá ký và khoá updater `MUST NOT` đổi; repo chuyển sang
+  `tsumind-org`, `tsudev-org` giữ vĩnh viễn. Repo con làm phần của mình theo phiếu `TM7`, không tự đổi tên repo/org/tên
+  miền ngoài kế hoạch [`docs/PLAN.md`](docs/PLAN.md).
 
 ## 3. Đội ngũ agent và chống giẫm chân
 
