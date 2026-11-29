@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **30/11/2026 (02:44)**: `v10.6.0` - D-18: mọi tên `tsudev` → `tsumind`, kể cả **đổi tên org** `tsudev-org` → `tsumind-org`
+> (quy trình `TSUMIND_MIGRATION.md` mục 0.6, token ở `~/.config/tsumind/` mục 0.7). Phiếu TM7 bản 3 đã phát lại 26 repo.
+> **Chờ [OWNER]**: `~/.config/tsumind/cloudflare.env` + `github.env`; tạo org tạm `tsumind-org` rồi đổi tên org. Có token thì
+> phiên điều phối làm ngay TM4 rồi TM8 bước 3-4.
+
 > **30/11/2026**: `v10.5.0` - chủ dự án ủy quyền toàn phần (D-14) + đổi toàn bộ tên miền (D-15) + đổi định danh app/gói (D-16)
 > + chuyển repo sang `tsumind-org` (D-17), `TSUMIND_MIGRATION.md` mục 0.4-0.5. Phiếu [`TM7R`](handover/20261130-TM7R_chu-du-an-yeu-cau-doi-ten-tsudev-tsumind-toan-he.md)
 > xong: phiếu TM7 bản 2 ở `logs/handover/` của 26 repo + phiếu `TM56` cho `tsudev`; theo dõi [`TM7_TRACKER.md`](TM7_TRACKER.md).

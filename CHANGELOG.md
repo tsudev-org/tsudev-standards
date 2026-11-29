@@ -8,6 +8,21 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.6.0 - 30/11/2026
+
+Chủ dự án 30/11/2026: **mọi tên `tsudev` đổi thành `tsumind`, kể cả org `tsudev-org` → `tsumind-org`** (D-18, thay D-17).
+
+- `docs/TSUMIND_MIGRATION.md`: D-18; mục 0.6 MỚI quy trình 6 bước đổi tên org/repo an toàn (giữ tên đích bằng org tạm, đổi tên
+  org, cùng ngày đổi repo + mọi URL, bật lại bảo mật, chiếm lại tên cũ bằng org trống để chặn kẻ chiếm tên); mục 0.7 MỚI token
+  chủ dự án cấp ở `~/.config/tsumind/` (tệp, khoá, quyền tối thiểu).
+- `scripts/sync-standards.sh`: tìm thư mục tarball theo `*-standards-*` (không gãy khi repo đổi tên `tsumind-standards`);
+  **đồng bộ cả `check-naming.sh`** (bản trước không chép xuống repo con dù phiếu TM7 dùng nó).
+- `AGENTS.md` mục 2 và 4, `docs/PLAN.md` TM8, `templates/env.example` (`TSUMIND_STANDARDS_REF`), `docs/SYNC.md`.
+- Mẫu phiếu TM7 bản 3 (B11: repo con không tự đổi tên org/repo, đổi URL GitHub khi điều phối báo); phát lại cho 26 repo.
+- Hướng dẫn nâng cấp: `./scripts/sync-standards.sh --ref v10.6.0` hai lượt, rồi `cp .standards/scripts/sync-standards.sh scripts/`.
+
+---
+
 ## 10.5.0 - 30/11/2026
 
 Chủ dự án 30/11/2026: đổi tên TsuDEV → TsuMIND trên **mọi repo** (phiếu `20261130-TM7R`), đổi **toàn bộ tên miền** và **định

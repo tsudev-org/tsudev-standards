@@ -89,3 +89,4 @@ hệ sinh thái, không chỉ danh sách sản phẩm.
   định danh đã phát hành, `TSUDEV_STANDARDS_REF`, biến chứa secret, tên hạ tầng giữ nguyên (ghi ngoại lệ).
 - **Bộ quy ước `v10.4.0`**: `check-naming.sh` `NAMING_LEGACY=full`, bỏ `.standards/`, sửa lỗi dừng sớm; mẫu
   `docs/templates/TM7_PHIEU_REPO.md`; `logs/TM7_TRACKER.md`; PLAN TM7. Nhãn `v10.3.0` còn thiếu trên remote - chủ dự án/lane A gắn.
+- **Bổ sung 02:44** (chủ dự án): D-18 thay D-17 - đổi tên cả org `tsudev-org` → `tsumind-org`; phiếu TM7 bản 3 phát lại; `v10.6.0`.
