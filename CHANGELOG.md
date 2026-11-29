@@ -8,6 +8,14 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.6.1 - 30/11/2026
+
+- `docs/PLAN.md` TM4/TM8: ghi tiến độ - repo `tsumind-infra` dựng xong (IaC zone `tsumind.com`, chuyển hướng `tsudev.com`,
+  công cụ đổi tên org D-18), bước 1 của quy trình đổi tên org đã làm; IaC chọn JSON + script (ADR-0001 của `tsumind-infra`).
+- `docs/TSUMIND_MIGRATION.md` mục 0.7: token Cloudflare thêm quyền tuỳ chọn Bot Management.
+
+---
+
 ## 10.6.0 - 30/11/2026
 
 Chủ dự án 30/11/2026: **mọi tên `tsudev` đổi thành `tsumind`, kể cả org `tsudev-org` → `tsumind-org`** (D-18, thay D-17).
