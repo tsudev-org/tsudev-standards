@@ -8,6 +8,21 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.4.0 - 30/11/2026
+
+Phase TM7 (phát phiếu): chủ dự án yêu cầu đổi tên TsuDEV → TsuMIND trên mọi repo của hệ sinh thái (phiếu `20261130-TM7R`).
+
+- `scripts/check-naming.sh`: chế độ `NAMING_LEGACY=full` quét mọi dạng tên cũ không phân biệt hoa/thường (`tsudev`, `TsuDEV`,
+  `TSUDEV_`, `tsu_dev`...); luôn bỏ qua bản sao `.standards/` (trước đây repo con bị báo nhầm từ chính tài liệu quy ước);
+  `allowlist-legacy.txt` nhận dòng có hoặc không có `^`; sửa lỗi script dừng không in tổng khi có trên 50 dòng (SIGPIPE + `pipefail`).
+- `docs/templates/TM7_PHIEU_REPO.md` MỚI: mẫu phiếu TM7 (bảng ánh xạ theo ngữ cảnh, danh sách KHÔNG ĐỔI, làm ngay/chờ theo
+  TM4-TM10, tiêu chí nghiệm thu).
+- `logs/TM7_TRACKER.md` MỚI: 26 repo nhận phiếu; dự án riêng/khách hàng không đổi; TsuGameLabs đổi phần TsuDEV (giữ thương hiệu riêng).
+- `docs/PLAN.md`: Phase TM7 cập nhật; ghi quyết định D-11..D-13 (28/11/2026).
+- Hướng dẫn nâng cấp: `./scripts/sync-standards.sh --ref v10.4.0`, rồi làm theo phiếu `logs/handover/20261130-TM7_*` của repo.
+
+---
+
 ## 10.3.0 - 28/11/2026
 
 Phase TM3: hồ sơ pháp lý hệ sinh thái TsuMIND.

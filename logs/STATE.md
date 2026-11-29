@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **30/11/2026**: `v10.4.0` (chờ merge + nhãn) - phiếu [`TM7R`](handover/20261130-TM7R_chu-du-an-yeu-cau-doi-ten-tsudev-tsumind-toan-he.md)
+> xong: chủ dự án yêu cầu đổi TsuDEV → TsuMIND mọi repo; đã phát phiếu TM7 vào `logs/handover/` của 26 repo (chưa commit ở
+> repo đó), theo dõi ở [`TM7_TRACKER.md`](TM7_TRACKER.md); `check-naming.sh` có `NAMING_LEGACY=full`. Dự án riêng/khách hàng
+> không đổi; TsuGameLabs có đổi. **Bước tiếp**: chủ dự án merge PR + gắn nhãn `v10.3.0` (còn thiếu) và `v10.4.0`; mở phiên ở
+> từng repo theo thứ tự tracker; Phase TM4 (lane A) vẫn mở.
+
 > **28/11/2026 (đêm)**: `v10.3.0` - Phase TM3 xong: `docs/LEGAL_COMPLIANCE.md` + `templates/legal/` (11 tệp), phiếu
 > [`TM3b`](handover/20261128-TM3b_tsudev-khung-phap-ly.md) sang repo `tsudev`. Chủ sở hữu là **cá nhân không đăng ký kinh
 > doanh**, có gói Pro (chủ dự án xác nhận). Văn bản đọc toàn văn qua trang thứ cấp (bản chính thức chưa trích máy được): mục

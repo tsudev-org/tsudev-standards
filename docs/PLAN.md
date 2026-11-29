@@ -71,6 +71,29 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 
 **Nghiệm thu:** danh mục cuối Phần A đạt (trừ HSTS preload - G4); chi phí 0 đồng.
 
+## Quyết định chủ dự án 28/11/2026 (D-11, D-12, D-13)
+
+- **D-11 Đổi tên repo bộ quy ước.** Làm phẳng thư mục máy (bỏ lớp `~/projects/tsudev-standards/` trùng tên, thư mục dự án
+  `MUST` trùng slug repo - `NAMING_CONVENTION.md` mục 6.2) là việc riêng **Phase TM-L**, chỉ làm khi cả ba phiên đã dừng
+  (đổi đường dẫn làm mất thư mục memory/lịch sử phiên gắn theo đường dẫn). Đổi tên repo GitHub
+  `tsudev-standards` → `tsumind-standards` **gộp vào quyết định TM8** (một ADR chung với org), KHÔNG đổi lẻ trước đó: đổi lẻ rồi
+  đổi org là hai tầng chuyển hướng. Khi đổi, `tsudev-standards` vào danh sách tên bất khả xâm phạm (`AGENTS.md` mục 4,
+  `~/.claude/CLAUDE.md`).
+- **D-12 Mọi agent bám kế hoạch TM.** Ba kênh: (1) cổng kiểm đặt tên chặn tên `tsudev` mới (`check-naming.sh`, phiên B);
+  (2) phiếu `TM7` có checklist + tiêu chí nghiệm thu gửi từng repo (phiên B); (3) bảng theo dõi `logs/TM7_TRACKER.md`
+  đo định kỳ. Repo nào đang có phiên Claude khác thì `SendMessage`, không sửa hộ.
+- **D-13 Ba phiên song song, tự chủ đến 00:00 ngày 29/11/2026 (giờ VN).** Chủ dự án ủy quyền cả ba phiên tự chọn phương án
+  chuyên nghiệp/hiện đại/tối ưu và KHÔNG dừng hỏi lại; chỉ dừng ở HARD STOP bảo mật (`~/.claude/CLAUDE.md`), việc [OWNER]
+  (ghi lại, làm việc khác), hoặc đúng giờ chốt. **Ngoại lệ có thời hạn** cho "xong Phase thì DỪNG chờ /clear"
+  (`AGENT_PROTOCOL.md` mục 4.2): trong cửa sổ này xong Phase thì chốt tệp rồi tự sang mục kế, ngữ cảnh nặng thì tự nén
+  (`/compact` tự động ở 300K) và đọc lại tệp làn của mình. Phân công + chống giẫm chân: [`logs/lanes/README.md`](../logs/lanes/README.md).
+
+| Phiên | Tên | Làn (Phase) | Prompt |
+| --- | --- | --- | --- |
+| A | `TM-A-ha-tang` | TM4 (zone, `tsumind-infra`, IaC), sở hữu PLAN/STATE/VERSION/CHANGELOG/MIGRATION, phát hành | `logs/lanes/A_ha-tang.md` |
+| B | `TM-B-phieu-repo` | TM5/TM6/TM7: phiếu sang repo sản phẩm, `check-naming.sh`, `TM7_TRACKER.md` | `logs/lanes/B_phieu-repo.md` |
+| C | `TM-C-to-chuc-phan-phoi` | TM8/TM9/TM10: ADR org + đổi tên repo, cầu nối gói, redirect/SEO/email, phiếu gói | `logs/lanes/C_to-chuc-phan-phoi.md` |
+
 ## Phase TM5 - Danh tính `id.tsumind.com`
 
 - [ ] P3-T01..T12: đa issuer, chung kho người dùng, cookie `__Host-`, OAuth Google/GitHub/Apple thêm redirect URI mới
@@ -85,16 +108,23 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 
 ## Phase TM7 - Từng repo sản phẩm
 
-- [ ] Phiếu `TM7` sang mỗi repo (tsucwico, tsuswico, tsucontact, tsutramon, tsudisk, tsufiles, tsuscan, tsuguard,
-      tsulink, lotus-share, sound-db, qulythuchi, app-la-ban, tsudev-ui-flutter, linux-packages, scoop-bucket,
-      homebrew-tap): rebrand hiển thị, website `*.tsumind.com`, updater cầu nối, `check-naming.sh` → `NAMING_STRICT=1`
-- [ ] Bảng theo dõi tiến độ ở `logs/STATE.md`
+- [x] Phiếu `TM7` sang mỗi repo - phát 30/11/2026 (phiếu gốc `20261130-TM7R`, chủ dự án yêu cầu đẩy nhanh, áp mọi repo hệ):
+      26 repo nhận `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (17 repo sản phẩm/thư viện/gói/org + 7 repo
+      TsuGameLabs; mẫu `docs/templates/TM7_PHIEU_REPO.md`). Dự án riêng/khách hàng: không đổi (chủ dự án 30/11/2026)
+- [x] `check-naming.sh`: `NAMING_LEGACY=full` quét mọi dạng tên cũ, bỏ qua `.standards/`, sửa lỗi dừng sớm khi > 50 dòng (`v10.4.0`)
+- [x] Bảng theo dõi: [`logs/TM7_TRACKER.md`](../logs/TM7_TRACKER.md)
+- [ ] Mỗi repo: PR TM7 merge, `NAMING_LEGACY=full NAMING_STRICT=1` xanh trong CI (đo lại vào tracker)
+- [ ] Phần chờ của mỗi repo (URL `tsumind.com`, `id.`, updater cầu nối, gói) mở khoá theo TM4/TM5/TM6/TM9
+
+**Nghiệm thu TM7:** mọi dòng tracker `XONG`; phần chờ đã ghi `Phase TM7b` trong `docs/PLAN.md` của từng repo.
 
 ## Phase TM8 - Tổ chức GitHub + CI/CD
 
 - [ ] [OWNER] Tạo org `tsumind-org` giữ tên (miễn phí) ngay - chống chiếm tên
 - [ ] ADR chọn: đổi tên `tsudev-org` → `tsumind-org` hay chuyển từng repo; đối chiếu quy tắc tên cũ bất khả xâm phạm
       (`AGENTS.md` mục 4); bật lại secret scanning/push protection/CodeQL sau chuyển; ruleset, 2FA bắt buộc
+- [ ] ADR gộp D-11: đổi tên repo `tsudev-standards` → `tsumind-standards` cùng org (kế hoạch nâng tag script đồng bộ,
+      giữ chuyển hướng, thêm tên cũ vào danh sách bất khả xâm phạm). Làm ở phiên C; thực thi sau khi chủ dự án chốt org
 
 ## Phase TM9 - Khoá ký liên tục + phân phối gói
 
@@ -110,3 +140,11 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 
 - [ ] P10-T01..T08; sau tối thiểu 30 ngày (D-10) gỡ tài nguyên thay thế; GIỮ VĨNH VIỄN `tsudev.com` + redirect + khoá
       công khai cũ
+
+## Phase TM-L - Làm phẳng thư mục bộ quy ước (D-11)
+
+- [ ] CHỈ làm khi cả ba phiên A/B/C đã dừng và không còn nhánh/worktree mở. Kiểm kê đường dẫn cứng (`grep` `~/projects/tsudev-standards`
+      trong `~/.claude`, `~/agent-kb`, script cục bộ, repo con, hook, slug `akb`)
+- [ ] Chuyển tệp lạc ở thư mục vỏ (`.claude`, logo, zip, spec AKB) vào `~/projects/_archive/tsudev-standards-vo/`, đưa repo
+      lên `~/projects/tsumind-standards/` (hoặc tên theo ADR TM8), cập nhật mọi đường dẫn cứng, `akb` slug, memory phiên
+- [ ] Nghiệm thu: `check-standards.sh` + `sync-standards.sh --check` ở một repo con chạy đạt từ đường dẫn mới
