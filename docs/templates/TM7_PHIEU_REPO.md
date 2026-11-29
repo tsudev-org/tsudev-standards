@@ -7,7 +7,7 @@
 - **Từ**: phiên điều phối `tsudev-standards` (lane B `TM-B-phieu-repo`, phiếu gốc `20261130-TM7R`) - **Đến**: phiên agent của repo `{{REPO}}`
 - **Thời điểm**: {{GIO}}
 - **Trạng thái**: MỞ
-- **Phiên bản phiếu**: 2 (30/11/2026, theo D-14..D-17; thay bản 1 cùng ngày)
+- **Phiên bản phiếu**: 3 (30/11/2026, theo D-14..D-18; thay bản 1-2 cùng ngày)
 - **Nhánh git**: tự tạo `chore/tm7-doi-ten-tsumind` từ `main` (một PR riêng, không trộn tính năng)
 
 ## 0. Vì sao
@@ -20,15 +20,16 @@ thắng**, ghi lý do vào PR.
 
 Bản 2 (chủ dự án 30/11/2026, `TSUMIND_MIGRATION.md` mục 0.4-0.5): **đổi cả tên miền** (`*.tsudev.com` → `*.tsumind.com`,
 cũ chỉ còn 301), **đổi cả định danh app/gói đã phát hành** (`com.tsudev.<x>` → `com.tsumind.<x>`, winget/Scoop/APT/Homebrew
-theo cầu nối), repo sẽ **chuyển sang `tsumind-org`** kèm đổi tên. Khoá ký, khoá updater, keystore: KHÔNG đổi. Agent repo
+theo cầu nối), **mọi tên `tsudev` thành `tsumind`** kể cả org `tsudev-org` → `tsumind-org` (D-18, đổi tên org do phiên điều phối
++ [OWNER] làm một lần cho cả hệ). Khoá ký, khoá updater, keystore: KHÔNG đổi. Agent repo
 được ủy quyền tự chọn phương án chuyên nghiệp, không dừng hỏi lại (D-14), trừ HARD STOP bảo mật và việc [OWNER].
 
 Phân loại repo: **{{NHOM}}**.
 
 ## 1. Việc cần làm
 
-- [ ] **B0. Đồng bộ quy ước** lên bản có cổng kiểm tên đầy đủ: `./scripts/sync-standards.sh --ref v10.5.0` (chạy hai lượt;
-      chưa có nhãn `v10.5.0` thì dùng `--ref main` và ghi lại để nâng nhãn sau). PR riêng nếu repo quen tách đồng bộ.
+- [ ] **B0. Đồng bộ quy ước** lên bản có cổng kiểm tên đầy đủ: `./scripts/sync-standards.sh --ref v10.6.0` (chạy hai lượt;
+      chưa có nhãn `v10.6.0` thì dùng `--ref main` và ghi lại để nâng nhãn sau). PR riêng nếu repo quen tách đồng bộ.
 - [ ] **B1. Kiểm kê** (dán số vào PR):
       `NAMING_LEGACY=full .standards/scripts/check-naming.sh | tail -3` và theo nhóm:
       `git grep -I -i -c -E 'tsu ?dev' -- . ':!.standards/' | awk -F: '{print $1}' | sed -E 's|/.*||' | sort | uniq -c | sort -rn`.
@@ -57,10 +58,11 @@ Phân loại repo: **{{NHOM}}**.
       `@tsumind.com` khi TM10 báo xong. CSP/CORS/OAuth redirect: thêm tên mới, **giữ tên cũ** tới TM11.
 - [ ] **B10. Updater + gói** (TM9): kênh cập nhật mới trên `*.tsumind.com`; **bản cầu nối** cuối của kênh/ID cũ cài bản ID mới;
       manifest gói mới theo mục 0.5 (winget ID mới, Scoop/Homebrew rename, APT/RPM gói chuyển tiếp).
-- [ ] **B11. Chuyển repo sang `tsumind-org`** (D-17): CHỈ sau B10 (updater không còn phụ thuộc URL `github.com/tsudev-org/...`)
-      và khi [OWNER] đã tạo org. Trước khi chuyển: kiểm GitHub Pages, webhook, secret môi trường, ruleset, Cloudflare Pages
-      binding; sau khi chuyển: bật lại secret scanning + push protection + CodeQL, đối chiếu trước/sau, `git remote set-url`.
-      **TUYỆT ĐỐI không tạo lại repo tên cũ** trong `tsudev-org`.
+- [ ] **B11. Org/repo GitHub** (D-18, `TSUMIND_MIGRATION.md` mục 0.6): repo này **không tự đổi tên org/repo** - phiên điều
+      phối đổi tên org `tsudev-org` → `tsumind-org` (và repo `tsudev*` → `tsumind*`) một lần cho cả hệ rồi nhắn/ghi phiếu. Ngay khi
+      có thông báo đó: `git remote set-url origin https://github.com/tsumind-org/<repo>.git`, thay mọi `github.com/tsudev-org`
+      trong workflow, manifest, updater, README, badge; kiểm Pages/webhook/OIDC subject (`repo:tsumind-org/...`). Trước thông báo:
+      chỉ gom các URL GitHub về một chỗ cấu hình để đổi một dòng. **TUYỆT ĐỐI không tạo lại repo tên cũ.**
 - [ ] **B12. Phần chờ**: mục nào trong B8-B11 chưa mở khoá (mục 5) thì ghi vào `docs/PLAN.md` của repo dưới
       `## Phase TM7b - ...` kèm điều kiện mở khoá; làm ngay khi điều kiện đạt, không chờ phiếu mới.
 - [ ] **B13. Báo về**: ghi mục 7 phiếu này (PR, số dòng trước/sau, ngoại lệ, phần chờ); có phiên `tsudev-standards` đang chạy
@@ -90,7 +92,7 @@ Phân loại repo: **{{NHOM}}**.
 - **Giữ song song tới TM11** (gắn `TMNC-EXCEPTION`): bản cầu nối ở ID/kênh cũ, tên miền cũ trong CORS/CSP/OAuth redirect, tệp
   nguồn gói cũ, đọc khoá dữ liệu cũ.
 - **Tên repo bất khả xâm phạm**: không tạo/fork/đổi tên repo nào thành tên cũ (`tsudev-*`, `swico`...) ở `tsudev-org`,
-  `tsudev-tsudev`, `tsumind-org`. Org `tsudev-org` giữ vĩnh viễn.
+  `tsudev-tsudev`, `tsumind-org`.
 - **Hạ tầng đang chạy**: tên Worker/D1/KV/R2/Durable Object, Cloudflare Access team domain, tên DB - giữ (D-07); chỉ thêm custom
   domain/route mới. Biến môi trường production **chứa secret**: chỉ đổi tên khi có cơ chế đọc-cả-hai, ghi tên mới, phối hợp đợt
   xoay `~/xoay-secret`.
@@ -110,7 +112,7 @@ Phân loại repo: **{{NHOM}}**.
 | B9 bật URL `*.tsumind.com` | để sẵn cấu hình ngay; bật khi đích `200` | TM4 (zone, chờ [OWNER] cấp token Cloudflare mới) + TM6 (repo `tsudev`) |
 | Đăng nhập `id.tsumind.com`, OAuth, issuer | chờ | TM5 (repo `tsudev`) |
 | B10 updater, gói, cầu nối | làm sau B8 + B9 | kênh `*.tsumind.com` phục vụ được |
-| B11 chuyển repo | chờ | B10 xong + [OWNER] tạo org `tsumind-org` |
+| B11 đổi URL GitHub sang `tsumind-org` | chờ | phiên điều phối báo đã đổi tên org (D-18 bước 2-3) |
 | Email `@tsumind.com` | chờ | TM10 |
 {{PHU_THUOC}}
 ## 6. Tiêu chí nghiệm thu

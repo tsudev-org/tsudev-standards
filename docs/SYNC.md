@@ -234,7 +234,7 @@ Repo phục vụ người dùng thật `SHOULD` ghim theo nhãn phát hành thay
 ./scripts/sync-standards.sh --ref v3.1.0
 ```
 
-Ghi lựa chọn này vào `.env.example` qua biến `TSUDEV_STANDARDS_REF` để người sau
+Ghi lựa chọn này vào `.env.example` qua biến `TSUMIND_STANDARDS_REF` (tên cũ `TSUDEV_STANDARDS_REF` đọc tương đương tới TM11) để người sau
 biết repo cố ý đứng ở bản nào, chứ không phải quên nâng.
 
 Ghim chỉ thật sự có tác dụng nhờ hành vi mặc định của `--check` mô tả ở mục 5:

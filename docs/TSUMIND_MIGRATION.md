@@ -131,7 +131,8 @@ chỉ thêm việc chuyển đổi: `AGENTS.md`, `SECURITY_BASELINE.md` (Zero Se
 | D-14 | **Ủy quyền toàn phần.** Phiên điều phối tự chọn phương án chuyên nghiệp nhất, không dừng hỏi lại, làm liên tục tới khi xong TM4-TM11. Vẫn dừng ở HARD STOP bảo mật (`SECURITY_BASELINE.md` mục 12) và việc [OWNER] (ghi lại, làm việc khác). Việc thuộc repo nào thì phiếu sang agent của repo đó, không sửa hộ |
 | D-15 | **Đổi toàn bộ tên miền.** `tsudev.com` và mọi `*.tsudev.com` chuyển sang `tsumind.com` / `*.tsumind.com` (cùng nhãn subdomain, sản phẩm theo cột Website ở `NAMING_CONVENTION.md` mục 3.4). Tên miền cũ chỉ còn chuyển hướng 301 giữ nguyên đường dẫn + chuyển tiếp email, giữ **vĩnh viễn** (D-10). Mã nguồn đổi URL ngay khi đích mới trả `200` (cổng `curl` của TM6), không chờ thêm |
 | D-16 | **Đổi định danh app/gói đã phát hành** (thay phần định danh ở D-11). Reverse-DNS chỉ thay đoạn `tsudev` bằng `tsumind`, giữ phần sau: `com.tsudev.tsuscan` → `com.tsumind.tsuscan`, `com.tsudev.cwico` → `com.tsumind.cwico`. Winget `tsudev.<X>` → `tsumind.<TênChuẩn>` (`tsumind.TsuCwico`, `tsumind.TsuTramon`); Scoop/APT/RPM/Homebrew `tsudev-*` → slug sản phẩm (`tsucontact`, `tsutramon`); npm `@tsudev/*` → `@tsumind/*`; Dart `tsudev_ui` → `tsumind_ui`; thư mục dữ liệu, registry, mutex, URL scheme, launchd label `TsuDEV`/`tsudev` → `TsuMIND`/`tsumind`. Cách chuyển ở mục 0.5. **Khoá không đổi**: keystore Android, khoá ký mã, khoá Ed25519 updater, khoá GPG kho gói giữ nguyên (khoá không mang tên thương hiệu; agent không bao giờ tự xoay khoá ký phát hành) |
-| D-17 | **GitHub: chuyển repo, không đổi tên org.** Đổi tên org giải phóng tên `tsudev-org` cho người ngoài chiếm và làm gãy mọi URL cũ. Phương án: [OWNER] tạo org `tsumind-org`; từng repo được **chuyển** (transfer) sang `tsumind-org` kèm đổi tên theo `NAMING_CONVENTION.md` (`tsudev` → `tsumind`, `tsudev-ui-flutter` → `tsumind-ui-flutter`, `tsudev-standards` → `tsumind-standards`, `TsuGameLabs/tsudev-<x>` → `TsuGameLabs/tsumind-<x>`); org `tsudev-org` **giữ vĩnh viễn, để trống** - chỉ thành viên tạo được repo trong đó nên tên repo cũ không bị chiếm và chuyển hướng của GitHub còn sống. Tên cũ vào danh sách bất khả xâm phạm. Thứ tự: chỉ chuyển một repo **sau khi** updater của nó đã đọc kênh trên `tsumind.com` (TM9) |
+| D-17 | (**Thay bằng D-18**, cùng ngày) GitHub: chuyển từng repo, giữ `tsudev-org` |
+| D-18 | **Mọi tên `tsudev` đổi thành `tsumind`, kể cả org GitHub.** Org `tsudev-org` **đổi tên** thành `tsumind-org` (giữ nguyên repo, thành viên, secret, ruleset, lịch sử - tốt hơn chuyển từng repo vì chuyển làm mất cấu hình bảo mật). Repo đổi tên: `tsudev` → `tsumind`, `tsudev-standards` → `tsumind-standards`, `tsudev-ui-flutter` → `tsumind-ui-flutter`, `TsuGameLabs/tsudev-<x>` → `TsuGameLabs/tsumind-<x>`; repo dưới tài khoản cá nhân `tsudev-tsudev` thuộc hệ (`app-la-ban`) chuyển vào `tsumind-org`. Thư mục máy `~/projects/*`, `~/.config/tsudev` → `~/.config/tsumind`, slug AKB, hook: đổi theo (TM-L). Quy trình an toàn ở mục 0.6 |
 
 ### 0.5. Cách chuyển định danh theo nền tảng (D-16)
 
@@ -146,6 +147,34 @@ chỉ thêm việc chuyển đổi: `AGENTS.md`, `SECURITY_BASELINE.md` (Zero Se
 | APT/RPM | Gói mới theo slug; gói cũ thành gói chuyển tiếp (transitional, `Depends`/`Obsoletes` gói mới). Tệp nguồn `tsumind.list`/`tsumind.repo`, khoá `tsumind.gpg` (cùng khoá); giữ tệp cũ tới TM11 | `apt upgrade` tự theo |
 | npm/Dart nội bộ | Đổi tên gói; gói cũ chưa từng công khai thì đổi thẳng | - |
 | Web (localStorage, cookie) | Khoá `tsumind.*`; đọc khoá `tsudev.*` nếu khoá mới trống rồi ghi khoá mới. Cookie `__Host-` theo tên miền mới (TM5) | Đăng nhập lại một lần ở tên miền mới |
+
+### 0.6. Quy trình đổi tên org và repo GitHub (D-18)
+
+Rủi ro chính: sau khi đổi tên, tên cũ `tsudev-org` **trống** - GitHub chỉ chuyển hướng URL cũ khi tên cũ chưa ai chiếm; kẻ khác
+chiếm được thì mọi URL cũ (updater, `sync-standards.sh`, winget, `git remote`) trỏ sang repo của họ. Giảm thiểu bằng thứ tự sau:
+
+| Bước | Việc | Ai |
+|---|---|---|
+| 0 | Giữ tên đích: tạo org tạm `tsumind-org` ngay (tên đang trống, đo 30/11/2026). Tới bước 2 thì đổi org tạm sang tên khác (`tsumind-org-giu`) rồi xoá, giải phóng `tsumind-org` trong vài giây | [OWNER] |
+| 1 | Chuẩn bị: mọi app ký số bản cập nhật (đã có: Ed25519/Velopack/winget SHA256) nên kẻ chiếm tên cũ không phát được bản giả; `sync-standards.sh` đã chịu được đổi tên tarball (`v10.6.0`); kiểm kê URL `github.com/tsudev-org` ở `~/projects` | điều phối |
+| 2 | Đổi tên org `tsudev-org` → `tsumind-org` (Settings › Rename organization; API không hỗ trợ) | [OWNER] |
+| 3 | Cùng ngày: đổi tên repo `tsudev`, `tsudev-standards`, `tsudev-ui-flutter` và repo TsuGameLabs; phát bộ quy ước bản mặc định `tsumind-org/tsumind-standards`; mọi repo `git remote set-url`, sửa URL trong workflow, manifest, updater, tài liệu (phiếu TM7 bước B11) | điều phối + agent từng repo |
+| 4 | Bật lại và đối chiếu: secret scanning, push protection, CodeQL, ruleset, 2FA bắt buộc, Pages, webhook, OIDC subject của Cloudflare/khác có chứa tên org (`repo:tsudev-org/...` phải thêm `repo:tsumind-org/...`) | điều phối |
+| 5 | Khi `grep -r 'github.com/tsudev-org' ~/projects` (trừ log lịch sử) = 0 và CI mọi repo xanh: **tạo lại org trống `tsudev-org`** để chặn kẻ chiếm tên (chấp nhận chuyển hướng cũ ngừng - D-08: chưa có người dùng ngoài; bản app cũ của chủ dự án cài lại bản mới) | [OWNER] |
+
+Tên repo cũ trong `tsumind-org` (`tsudev-files`, `tsudev-contact`, `tsudev-swico`, `tsudev-cwico`, `tsudev-trafficmonitor` và mọi
+tên `tsudev*` vừa đổi) **vẫn không bao giờ được tạo lại** - chuyển hướng cấp repo vẫn sống trong org mới.
+
+### 0.7. Token chủ dự án cấp cho phiên điều phối
+
+Đặt trong `~/.config/tsumind/` (thư mục `700`, tệp `600`, ổ Linux, dạng `KEY=VALUE`). Agent chỉ nạp bằng `set -a; . <tệp>; set +a`,
+không bao giờ in giá trị (`SECURITY_BASELINE.md` mục 12). Hết việc: thu hồi.
+
+| Tệp | Khoá | Quyền tối thiểu | Dùng cho |
+|---|---|---|---|
+| `cloudflare.env` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Zone `tsumind.com` + `tsudev.com`: Zone Settings, DNS, SSL and Certificates, Firewall Services, Single Redirect (Dynamic Redirect), Config Rules, Email Routing Rules = Edit; Zone Read. Account: Email Routing Addresses Edit, Workers Scripts Edit, Workers Routes Edit, Account Settings Read. Hạn 30 ngày | TM4, TM6, TM10 |
+| `github.env` | `GH_TOKEN` | Fine-grained, chủ sở hữu org: tất cả repo của org; Administration, Contents, Workflows, Pages = Read/Write; Metadata Read. Quyền org: Administration Read/Write. Hạn 30 ngày | TM8 bước 3-4 (đổi tên repo, bật lại bảo mật) |
+| `resend.env` | `RESEND_API_KEY` | Sending + Domains cho `tsumind.com` | TM10 email |
 
 ---
 

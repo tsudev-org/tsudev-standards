@@ -61,9 +61,9 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [x] [OWNER] Tạo API token Cloudflare có hạn, lưu `~/.config/tsudev/cloudflare-tsumind.env` (`KEY=VALUE`, 600, khoá
       `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TSUMIND_CF_ZONE_ID`) - kiểm 28/11/2026: `active`, hết hạn
       27/12/2026, đọc được zone `tsumind.com` (active, đúng account, 0 bản ghi DNS). Đầu TM4 dò quyền ghi thật
-- [ ] [OWNER] **Cấp token Cloudflare mới** cho `~/.config/tsudev/cloudflare-tsumind.env` (token 28/11 đã bị thu hồi trong đợt
-      xoay 29/11 - kiểm 30/11: `Invalid API Token`). Quyền: Zone DNS/Settings/SSL/Firewall/Page Rules Edit cho `tsumind.com` +
-      `tsudev.com`, Email Routing Edit, Workers Routes Edit; TTL ngắn. **Chặn mọi việc Cloudflare của TM4/TM6/TM10**
+- [ ] [OWNER] **Cấp token Cloudflare mới** ở `~/.config/tsumind/cloudflare.env`, quyền theo `TSUMIND_MIGRATION.md` mục 0.7
+      (tệp cũ `~/.config/tsudev/cloudflare-tsumind.env` bị thu hồi trong đợt xoay 29/11, kiểm 30/11: `Invalid API Token`).
+      **Chặn mọi việc Cloudflare của TM4/TM6/TM10**
 - [ ] [OWNER] 2FA passkey; auto-renew + transfer lock; xác minh email ICANN
 - [ ] Repo `tsudev-org/tsumind-infra` (private): `inventory/` P0-T02..T06 sinh bằng API, `adr/`, `runbooks/`, `iac/`
 - [ ] Phần A: DNSSEC, Full (strict), TLS 1.2+/1.3, Always HTTPS, CT monitoring, WAF free + custom rules (Log trước),
@@ -97,13 +97,14 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 | B | `TM-B-phieu-repo` | TM5/TM6/TM7: phiếu sang repo sản phẩm, `check-naming.sh`, `TM7_TRACKER.md` | `logs/lanes/B_phieu-repo.md` |
 | C | `TM-C-to-chuc-phan-phoi` | TM8/TM9/TM10: ADR org + đổi tên repo, cầu nối gói, redirect/SEO/email, phiếu gói | `logs/lanes/C_to-chuc-phan-phoi.md` |
 
-## Quyết định chủ dự án 30/11/2026 (D-14..D-17) - chi tiết `TSUMIND_MIGRATION.md` mục 0.4-0.5
+## Quyết định chủ dự án 30/11/2026 (D-14..D-18) - chi tiết `TSUMIND_MIGRATION.md` mục 0.4-0.7
 
 - **D-14** ủy quyền toàn phần, phiên điều phối làm liên tục TM4-TM11 không dừng hỏi (trừ HARD STOP bảo mật, [OWNER]); ngoại lệ
   "xong Phase thì DỪNG" của D-13 kéo dài tới hết TM11. Việc của repo nào thì phiếu sang repo đó.
 - **D-15** đổi toàn bộ `*.tsudev.com` → `*.tsumind.com`; cũ chỉ còn 301 vĩnh viễn.
 - **D-16** đổi định danh app/gói đã phát hành (`com.tsudev.<x>` → `com.tsumind.<x>`, winget/Scoop/APT/Homebrew theo cầu nối); khoá giữ.
-- **D-17** GitHub: chuyển repo sang `tsumind-org` (kèm đổi tên), `tsudev-org` giữ vĩnh viễn để trống; không đổi tên org.
+- ~~D-17~~ thay bằng **D-18**: mọi tên `tsudev` → `tsumind`, kể cả **đổi tên org** `tsudev-org` → `tsumind-org` và repo `tsudev*`
+  → `tsumind*` (quy trình an toàn mục 0.6); token chủ dự án cấp đặt ở `~/.config/tsumind/` (mục 0.7).
 
 ## Phase TM5 - Danh tính `id.tsumind.com`
 
@@ -119,7 +120,7 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 
 ## Phase TM7 - Từng repo sản phẩm
 
-- [x] Phiếu `TM7` **bản 2** (D-15..D-17: thêm tên miền, định danh app/gói, cầu nối gói, chuyển repo) ghi đè bản 1 - phát 30/11/2026 (phiếu gốc `20261130-TM7R`, chủ dự án yêu cầu đẩy nhanh, áp mọi repo hệ):
+- [x] Phiếu `TM7` **bản 3** (D-15..D-18: thêm tên miền, định danh app/gói, cầu nối gói, URL GitHub sau đổi tên org) ghi đè bản 1-2 - phát 30/11/2026 (phiếu gốc `20261130-TM7R`, chủ dự án yêu cầu đẩy nhanh, áp mọi repo hệ):
       26 repo nhận `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (17 repo sản phẩm/thư viện/gói/org + 7 repo
       TsuGameLabs; mẫu `docs/templates/TM7_PHIEU_REPO.md`). Dự án riêng/khách hàng: không đổi (chủ dự án 30/11/2026)
 - [x] `check-naming.sh`: `NAMING_LEGACY=full` quét mọi dạng tên cũ, bỏ qua `.standards/`, sửa lỗi dừng sớm khi > 50 dòng (`v10.5.0`)
@@ -131,9 +132,14 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 
 ## Phase TM8 - Tổ chức GitHub + CI/CD
 
-- [ ] [OWNER] Tạo org `tsumind-org` giữ tên (miễn phí) ngay - chống chiếm tên (API không tạo được org)
-- [x] Chọn phương án: **chuyển từng repo**, `tsudev-org` giữ vĩnh viễn (D-17); mỗi repo tự chuyển ở bước B11 phiếu TM7 sau
-      khi updater độc lập URL GitHub; bật lại secret scanning/push protection/CodeQL, ruleset, 2FA bắt buộc ở org mới
+- [x] Chọn phương án: **đổi tên org** `tsudev-org` → `tsumind-org` (D-18), quy trình 6 bước `TSUMIND_MIGRATION.md` mục 0.6
+- [x] `sync-standards.sh` chịu được đổi tên repo (tarball `*-standards-*`) + đồng bộ `check-naming.sh` (`v10.6.0`)
+- [ ] [OWNER] Bước 0: tạo org tạm `tsumind-org` giữ tên (đang trống, đo 30/11/2026)
+- [ ] [OWNER] Cấp `~/.config/tsumind/github.env` (mục 0.7); tài khoản `gh` hiện là thành viên thường, không đổi tên được repo/org
+- [ ] [OWNER] Bước 2: đổi tên org (Settings › Rename organization) - sau khi giải phóng tên tạm
+- [ ] Bước 3-4 (điều phối): đổi tên repo `tsudev*`, phát bộ quy ước mặc định `tsumind-org/tsumind-standards`, nhắn mọi repo B11,
+      bật lại + đối chiếu secret scanning/push protection/CodeQL/ruleset/2FA/OIDC subject
+- [ ] [OWNER] Bước 5: khi `grep github.com/tsudev-org` = 0 và CI xanh - tạo lại org trống `tsudev-org` chặn chiếm tên
 - [ ] ADR gộp D-11: đổi tên repo `tsudev-standards` → `tsumind-standards` cùng org (kế hoạch nâng tag script đồng bộ,
       giữ chuyển hướng, thêm tên cũ vào danh sách bất khả xâm phạm). Làm ở phiên C; thực thi sau khi chủ dự án chốt org
 

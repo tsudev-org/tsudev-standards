@@ -1,4 +1,4 @@
-# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.5.0)
+# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.6.0)
 
 > **ĐÂY LÀ NGUỒN CHÂN LÝ.** Bộ quy ước được biên tập tại repo
 > `tsudev-org/tsudev-standards`. Repo con mang một BẢN SAO CHỈ-ĐỌC tại
@@ -93,8 +93,8 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
   mới `MUST` theo [`docs/NAMING_CONVENTION.md`](docs/NAMING_CONVENTION.md) (hiển thị `TsuMIND`, sản phẩm viết liền
   `TsuCwico`; định danh code `TsuMind`/`tsuMind`/`tsu_mind`/`TSUMIND_`). Từ `v10.5.0` (D-15..D-17, 30/11/2026):
   mọi `*.tsudev.com` → `*.tsumind.com` (cũ chỉ còn 301 vĩnh viễn); định danh app/gói đổi `com.tsudev.*` → `com.tsumind.*`
-  theo quy trình cầu nối (`TSUMIND_MIGRATION.md` mục 0.4-0.5); khoá ký và khoá updater `MUST NOT` đổi; repo chuyển sang
-  `tsumind-org`, `tsudev-org` giữ vĩnh viễn. Repo con làm phần của mình theo phiếu `TM7`, không tự đổi tên repo/org/tên
+  theo quy trình cầu nối (`TSUMIND_MIGRATION.md` mục 0.4-0.5); khoá ký và khoá updater `MUST NOT` đổi. Từ `v10.6.0`
+  (D-18): **mọi tên `tsudev` thành `tsumind`**, kể cả org `tsudev-org` → `tsumind-org` (đổi tên org, quy trình mục 0.6). Repo con làm phần của mình theo phiếu `TM7`, không tự đổi tên repo/org/tên
   miền ngoài kế hoạch [`docs/PLAN.md`](docs/PLAN.md).
 
 ## 3. Đội ngũ agent và chống giẫm chân
@@ -143,8 +143,9 @@ Chi tiết: [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md).
 - **Bí mật lúc lưu trữ + xoay khoá** (từ `v8.3.0`): tệp bí mật `600`, thư mục `700`, không bản rõ trên ổ
   Windows/đám mây, sao lưu mã hoá `age`; thấy nguy cơ lộ -> báo ngay chủ dự án + phiếu `XK` (hook nhắc mọi phiên
   tới khi xoay); mọi task giữ hoặc nâng tư thế bảo mật. Chi tiết: `SECURITY_BASELINE.md` mục 12.2-12.4.
-- **Tên repo GitHub cũ là bất khả xâm phạm.** Repo hệ tsudev nằm trong Organization
-  `tsudev-org` (chuyển từ tài khoản `tsudev-tsudev` ngày 09/11/2026). `MUST NOT` tạo,
+- **Tên repo GitHub cũ là bất khả xâm phạm.** Repo hệ sinh thái nằm trong Organization
+  `tsudev-org`, đổi tên thành `tsumind-org` theo D-18 (`TSUMIND_MIGRATION.md` mục 0.6); quy tắc dưới đây áp cho cả org mới,
+  và mọi tên repo `tsudev*` vừa đổi đi cũng thành tên bất khả xâm phạm (chuyển từ tài khoản `tsudev-tsudev` ngày 09/11/2026). `MUST NOT` tạo,
   fork hay đổi tên một repo thành tên repo cũ dưới `tsudev-tsudev` - GitHub bỏ chuyển
   hướng ngay khi tên cũ bị chiếm lại, và mọi URL cũ (updater của bản app đã cài,
   winget, `git remote`, URL đồng bộ bộ quy ước) gãy không báo lỗi. Repo mới tạo trong

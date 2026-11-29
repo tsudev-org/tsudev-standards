@@ -4,9 +4,9 @@
 > Mẫu phiếu: [`docs/templates/TM7_PHIEU_REPO.md`](../docs/templates/TM7_PHIEU_REPO.md). Phiếu nằm ở
 > `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` **của từng repo** (chưa commit ở repo đó - phiên repo đó commit).
 > Repo này chỉ cập nhật bảng khi đo lại, không sửa hộ. Đo: `NAMING_LEGACY=full .standards/scripts/check-naming.sh | tail -2`
-> trong repo (sau khi repo đồng bộ `v10.5.0`). Cột "Đầu" = số dòng khớp `tsu ?dev` ngoài `.standards/` lúc phát phiếu.
+> trong repo (sau khi repo đồng bộ `v10.6.0`). Cột "Đầu" = số dòng khớp `tsu ?dev` ngoài `.standards/` lúc phát phiếu.
 
-Phát phiếu: bản 1 lúc 02:14, **bản 2 lúc 02:28 30/11/2026** (26 repo; D-15..D-17: thêm đổi tên miền, định danh app/gói, cầu nối gói, chuyển repo sang `tsumind-org`). Repo `tsudev` nhận thêm phiếu `20261130-TM56` (TM5/TM6/TM10 web). Quyết định chủ dự án 30/11/2026: dự án riêng/khách hàng **không đổi**; TsuGameLabs
+Phát phiếu: bản 1 lúc 02:14, bản 2 lúc 02:28, **bản 3 lúc 02:41 30/11/2026** (26 repo; D-15..D-18: thêm đổi tên miền, định danh app/gói, cầu nối gói, URL GitHub sau khi org đổi tên `tsumind-org`). Repo `tsudev` nhận thêm phiếu `20261130-TM56` (TM5/TM6/TM10 web). Quyết định chủ dự án 30/11/2026: dự án riêng/khách hàng **không đổi**; TsuGameLabs
 **đổi** phần TsuDEV trong mã/hiển thị (giữ thương hiệu TsuGameLabs, tên repo để TM8).
 
 ## Thứ tự gợi ý
