@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **30/11/2026 (03:05)**: `v10.6.1` - `tsumind-infra` dựng xong trên máy (commit `ada13dd`, chưa đẩy: tài khoản `gh` bị 403 ở repo
+> private này): IaC zone, script kế hoạch/áp, kiểm kê, đổi tên GitHub, test API giả, runbook. `verify-public.sh tsumind.com`:
+> NS đạt; DNSSEC/MX/SPF/DMARC/CAA chưa có. **Chờ [OWNER]**: quyền ghi `tsumind-infra`, `~/.config/tsumind/cloudflare.env`,
+> `github.env`, org tạm `tsumind-org`. Có token: `runbooks/zone-tsumind.md` rồi `runbooks/org-rename.md`.
+
 > **30/11/2026 (02:44)**: `v10.6.0` - D-18: mọi tên `tsudev` → `tsumind`, kể cả **đổi tên org** `tsudev-org` → `tsumind-org`
 > (quy trình `TSUMIND_MIGRATION.md` mục 0.6, token ở `~/.config/tsumind/` mục 0.7). Phiếu TM7 bản 3 đã phát lại 26 repo.
 > **Chờ [OWNER]**: `~/.config/tsumind/cloudflare.env` + `github.env`; tạo org tạm `tsumind-org` rồi đổi tên org. Có token thì

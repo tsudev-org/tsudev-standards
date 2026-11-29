@@ -65,11 +65,17 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
       (tệp cũ `~/.config/tsudev/cloudflare-tsumind.env` bị thu hồi trong đợt xoay 29/11, kiểm 30/11: `Invalid API Token`).
       **Chặn mọi việc Cloudflare của TM4/TM6/TM10**
 - [ ] [OWNER] 2FA passkey; auto-renew + transfer lock; xác minh email ICANN
-- [ ] Repo `tsudev-org/tsumind-infra` (private): `inventory/` P0-T02..T06 sinh bằng API, `adr/`, `runbooks/`, `iac/`
+- [x] Repo `tsumind-infra` dựng xong trên máy (commit `ada13dd`, 30/11/2026): `iac/zone-tsumind`, `iac/zone-tsudev`,
+      `scripts/` (apply-zone kế hoạch/áp, inventory che IP gốc, verify-public, gh-snapshot/url-audit/rename-repos), test API
+      giả, CI, runbook `zone-tsumind`/`org-rename`, ADR-0001 (IaC JSON + script, không xoá, gộp rule theo `ref`)
+- [ ] [OWNER] Cấp quyền ghi repo `tsumind-infra` cho tài khoản `gh` của máy (đang 403) hoặc tự `git push` từ `~/projects/tsumind-infra`
+- [ ] `inventory/` P0-T02..T06 sinh bằng API (`scripts/inventory.sh`) - chờ token
 - [ ] Phần A: DNSSEC, Full (strict), TLS 1.2+/1.3, Always HTTPS, CT monitoring, WAF free + custom rules (Log trước),
-      rate limit `id.`, Bot Fight, header bảo mật, `security.txt`, Email Routing + SPF/DMARC `p=none`, Resend gửi đi,
+      rate limit `id.`, Bot Fight, header bảo mật, `security.txt`, Email Routing + SPF/DMARC (`p=reject` ngay vì chưa có nguồn
+      gửi - giống `tsudev.com`; khai ở `iac/zone-tsumind/zone.json`), Resend gửi đi,
       `v=spf1 -all` cho subdomain không gửi thư, Web Analytics, Notifications, CAA sau khi đối chiếu CA
-- [ ] IaC (OpenTofu + provider Cloudflare, ADR 0001), workflow plan/apply có phê duyệt, drift + backup DNS + audit tuần
+- [x] IaC: chọn JSON khai báo + script đối chiếu thay OpenTofu (ADR-0001 của `tsumind-infra`: không state, không phụ thuộc mới)
+- [ ] Workflow lệch định kỳ (`apply-zone.sh` mã thoát 2) + sao lưu DNS tuần - sau khi có secret `CLOUDFLARE_API_TOKEN` chỉ-đọc ở repo
 - [ ] Trang giữ chỗ `tsumind.com` (Worker tĩnh, header bảo mật đủ) cho tới TM6
 
 **Nghiệm thu:** danh mục cuối Phần A đạt (trừ HSTS preload - G4); chi phí 0 đồng.
@@ -137,6 +143,8 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [ ] [OWNER] Bước 0: tạo org tạm `tsumind-org` giữ tên (đang trống, đo 30/11/2026)
 - [ ] [OWNER] Cấp `~/.config/tsumind/github.env` (mục 0.7); tài khoản `gh` hiện là thành viên thường, không đổi tên được repo/org
 - [ ] [OWNER] Bước 2: đổi tên org (Settings › Rename organization) - sau khi giải phóng tên tạm
+- [x] Bước 1 (điều phối, 30/11/2026): chụp ruleset GitHub trước đổi tên + kiểm kê URL `github.com/tsudev-org` (1717 dòng / 31 repo)
+      ở `tsumind-infra/inventory/github/`; công cụ bước 3-5 sẵn: `gh-rename-repos.sh`, `gh-snapshot.sh --diff`, `gh-url-audit.sh`
 - [ ] Bước 3-4 (điều phối): đổi tên repo `tsudev*`, phát bộ quy ước mặc định `tsumind-org/tsumind-standards`, nhắn mọi repo B11,
       bật lại + đối chiếu secret scanning/push protection/CodeQL/ruleset/2FA/OIDC subject
 - [ ] [OWNER] Bước 5: khi `grep github.com/tsudev-org` = 0 và CI xanh - tạo lại org trống `tsudev-org` chặn chiếm tên
