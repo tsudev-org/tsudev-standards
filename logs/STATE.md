@@ -9,6 +9,9 @@
 > **⚠️ [OWNER] KHẨN**: tài khoản `tsudev-tsudev` đã bị đổi tên thành `tsumind-tsudev` (14:09 UTC), tên cũ đang TRỐNG - đề nghị đổi
 > ngược ngay (AKB ISS-20261130-2201-5fe0). Đổi URL trong NOTICE/`scripts/bao-ve-ban-quyen.mjs` đã tách khỏi PR B11 (cần [OWNER] duyệt PR riêng).
 > Bước tiếp: merge 6 PR khi xanh, rồi B0-B10 từng repo (phiên repo).
+> **Phiếu [`ACC1`](handover/20261130-ACC1_tai-khoan-ca-nhan-tsudev-tsudev-lo-trinh-doi-ten.md)** (chủ dự án giao, MỞ): D-19 lộ trình
+> tài khoản cá nhân `tsudev-tsudev` (đổi ngược ngay -> gỡ phụ thuộc tên người -> chờ bản cũ -> đổi tên + org giữ tên), nguyên tắc
+> CODEOWNERS chỉ team org, cổng kiểm `codeowners/errors`, TM-L đổi thư mục máy. Làm ở PR riêng v10.8.0 SAU khi #111 merge.
 
 > **30/11/2026 (16:30)**: `v10.7.0` - D-18 bước 2-4 XONG: chủ dự án đổi tên org `tsudev-org` → `tsumind-org` trên web; phiên điều phối đổi tên
 > 11 repo (`tsumind`, `tsumind-standards`, `tsumind-ui-flutter`, 8 `TsuGameLabs/tsumind-*`), đổi remote 28 repo trên máy + `agent-kb`, bảo mật
