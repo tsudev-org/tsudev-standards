@@ -64,8 +64,9 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [x] [OWNER] Token Cloudflare mới `~/.config/tsumind/cloudflare.env` (30/11/2026, 600, hạn 30 ngày); bổ sung Zone WAF, Transform Rules,
       Notifications Edit, Registrar Domains, SSL Edit `tsudev.com` (mục 0.7 `v10.7.1`). Nhập ẩn bằng `tsumind-infra/scripts/nhap-cloudflare-token.sh`
 - [x] Registrar `tsumind.com` (Cloudflare): auto-renew, transfer lock, privacy đều bật, hết hạn 27/11/2027 (kiểm API 30/11/2026).
-      `tsudev.com` ở Spaceship: `clientTransferProhibited`, hết hạn 15/08/2027 - [OWNER] bật auto-renew ở Spaceship (giữ tới TM11)
-- [ ] [OWNER] 2FA passkey tài khoản Cloudflare; xác minh email ICANN
+      `tsudev.com` ở Spaceship: `clientTransferProhibited`, hết hạn 15/08/2027 - chủ dự án CHỌN không auto-renew (30/11/2026); nhắc gia hạn tay trước 15/07/2027 nếu TM11 còn cần 301
+- [x] [OWNER] 2FA tài khoản Cloudflare (30/11/2026)
+- [ ] [OWNER] Xác minh email ICANN `tsumind.com` (nếu Registrar yêu cầu)
 - [x] Repo `tsumind-infra` dựng xong trên máy (commit `ada13dd`, 30/11/2026): `iac/zone-tsumind`, `iac/zone-tsudev`,
       `scripts/` (apply-zone kế hoạch/áp, inventory che IP gốc, verify-public, gh-snapshot/url-audit/rename-repos), test API
       giả, CI, runbook `zone-tsumind`/`org-rename`, ADR-0001 (IaC JSON + script, không xoá, gộp rule theo `ref`)
@@ -75,8 +76,8 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [x] Phần A đã áp (30/11/2026, `apply-zone.sh` chạy lại 0 thay đổi): Full (strict), TLS 1.2+/1.3, Always HTTPS, DNSSEC (Cloudflare
       ký; DS chờ Registrar đẩy lên `.com`), CT monitoring (cả `tsudev.com`), WAF custom rule dò quét (managed_challenge), Bot Fight
       (gói Free cần `enable_js`), 4 header bảo mật, Email Routing 7 địa chỉ + SPF + DMARC `p=reject`, 11 CAA, Notifications
-      (SSL, DDoS L7, Security Insights, sự cố Cloudflare - `iac/account/notifications.json`)
-- [ ] Phần A còn lại: DS lên vùng cha (kiểm `verify-public.sh`); [OWNER] DMARC Management (không có API) rồi điền `rua=`;
+      (SSL, DDoS L7, Security Insights, sự cố Cloudflare - `iac/account/notifications.json`), DMARC Management + `rua=` trong `zone.json`
+- [ ] Phần A còn lại: DS lên vùng cha (kiểm `verify-public.sh`); 
       rate limit `id.` + `security.txt` + Web Analytics (khi có trang/Worker - TM6); Resend gửi đi (TM10); `v=spf1 -all` subdomain
 - [x] IaC: chọn JSON khai báo + script đối chiếu thay OpenTofu (ADR-0001 của `tsumind-infra`: không state, không phụ thuộc mới)
 - [ ] Workflow lệch định kỳ (`apply-zone.sh` mã thoát 2) + sao lưu DNS tuần - sau khi có secret `CLOUDFLARE_API_TOKEN` chỉ-đọc ở repo
