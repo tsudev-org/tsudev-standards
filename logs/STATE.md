@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **01/12/2026 (01:20)**: `v10.9.0` (PR riêng, xếp trên PR #113 v10.8.0) - Phase DUY1 xong phần điều phối: ADR-0001 (bác bỏ agent tự
+> Approve; cổng bản quyền miễn trừ tất định theo bảng `doi_ten_duoc_phep`), `templates/ban-quyen/` (25 test), `scripts/hang-doi-phe-duyet.mjs`,
+> `check-standards.sh` 5d, `SECURITY_BASELINE.md` 12.5, `AGENT_PROTOCOL.md` 6.2. Phiếu DUY1R ở tsumind, homebrew-tap, scoop-bucket, linux-packages.
+> `nguyentrangtinhsu` đã không còn trong `gh` máy. **[OWNER]**: Revoke OAuth "GitHub CLI" của `nguyentrangtinhsu`; duyệt #113 rồi PR v10.9.0;
+> hàng đợi hiện 6 PR (`node scripts/hang-doi-phe-duyet.mjs`). Bước tiếp: phát hành tag sau khi merge; TM-L khi hết worktree `.wt-b11`.
+
 > **01/12/2026 (00:30)**: `v10.8.0` (PR riêng) - Phase ACC1/D-19 xong phần điều phối: `TSUMIND_MIGRATION.md` 0.6.2, `GIT_WORKFLOW.md` mục 7,
 > cổng `check-standards.sh` 5c (CODEOWNERS tên người + `codeowners/errors`), `scripts/b11/gh-url-audit.sh --owner` (đo `tsudev-tsudev`: 95 dòng/10 repo),
 > `make-manifest.sh` bỏ `__pycache__`. Phiếu ACC1R ở 7 repo (tsuswico đã làm 2/3, PR tsuswico#99). B11 điều phối XONG: 6 PR cuối đã merge

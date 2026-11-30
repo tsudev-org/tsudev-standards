@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.9.0 - 01/12/2026
+
+- **ADR-0001** (`docs/adr/`, phiếu DUY1): cổng "Bảo vệ bản quyền" miễn trừ TẤT ĐỊNH thay chuỗi theo bảng `doi_ten_duoc_phep`
+  (cặp cố định, một chiều, không regexp; dòng thêm = dòng xoá đã áp bảng, đúng thứ tự ở tệp bảo vệ). Không bao giờ miễn:
+  LICENSE/NOTICE/COPYING/TRADEMARKS, chính cổng, cấu hình, workflow cổng, tệp thêm/xoá/đổi tên/không patch. Bác bỏ agent tự Approve.
+- `templates/ban-quyen/`: bản cổng chuẩn (`bao-ve-ban-quyen.mjs` + 25 test, 2 workflow, `ban-quyen.example.json`, README). Vá lỗ cũ:
+  xoá dòng `-- Copyright` (SQL/Lua) bị coi là tiêu đề diff; quá 3000 tệp ⇒ lỗi thay vì kết luận đạt.
+- `scripts/hang-doi-phe-duyet.mjs`: hàng đợi phê duyệt toàn hệ (chỉ đọc) - PR có cổng đỏ / chờ team chủ sở hữu / thiếu review, kèm tệp cần duyệt.
+- `check-standards.sh` mục 5d: cảnh báo cổng bản quyền ở repo con lệch bản chuẩn hoặc thiếu `doi_ten_duoc_phep`.
+- `SECURITY_BASELINE.md` mục 12.5 (tài khoản duyệt tách khỏi máy agent), `AGENT_PROTOCOL.md` mục 6.2 (hàng đợi, không tự duyệt).
+
 ## 10.8.0 - 01/12/2026
 
 - **D-19** (phiếu ACC1): `TSUMIND_MIGRATION.md` mục 0.4 + mục 0.6.2 - tài khoản chủ dự án nay `tsumind-tsudev`, tên `tsudev-tsudev`

@@ -183,6 +183,22 @@ Phiếu [`20261130-ACC1`](../logs/handover/20261130-ACC1_tai-khoan-ca-nhan-tsude
 
 Nghiệm thu: `check-standards.sh` + `test-check-codeowners.sh` đạt; MANIFEST khớp; PR `v10.8.0` merge.
 
+## Phase DUY1 - Cổng bản quyền: miễn trừ đổi tên + hàng đợi phê duyệt (`v10.9.0`)
+
+Phiếu [`20261130-DUY1`](../logs/handover/20261130-DUY1_cong-ban-quyen-tu-nhan-doi-ten-va-hang-doi-phe-duyet.md); quyết định ADR-0001.
+
+- [x] ADR-0001 `docs/adr/0001-cong-ban-quyen-mien-tru-doi-ten.md` (bác bỏ agent tự Approve; chọn miễn trừ tất định trong CI)
+- [x] `templates/ban-quyen/`: cổng chuẩn + `doi_ten_duoc_phep` + 25 test (dương/âm theo phiếu, vá lỗ `-- Copyright`), workflow, cấu hình mẫu
+- [x] Đo trên PR thật: `tsumind#431`, `tsumind-standards#112` (CODEOWNERS) tự đạt với bảng mẫu; PR B11 vẫn đạt
+- [x] `scripts/hang-doi-phe-duyet.mjs` (chỉ đọc) - lần chạy đầu 01/12/2026: 6 PR
+- [x] `check-standards.sh` 5d; `SECURITY_BASELINE.md` 12.5; `AGENT_PROTOCOL.md` 6.2; CI chạy test cổng chuẩn
+- [x] Phiếu DUY1R: tsumind, homebrew-tap, scoop-bucket, linux-packages
+- [x] Kiểm `gh auth status`: `nguyentrangtinhsu` không còn đăng nhập trên máy (01/12/2026)
+- [ ] [OWNER] Revoke "GitHub CLI" ở Authorized OAuth Apps của `nguyentrangtinhsu` (logout chỉ xoá token ở máy)
+- [ ] [OWNER] Duyệt PR `v10.9.0`, rồi 4 PR nâng cổng (DUY1R) - mỗi repo MỘT lần
+
+Nghiệm thu: `node --test templates/ban-quyen/bao-ve-ban-quyen.test.mjs` 25/25; `check-standards.sh` đạt; MANIFEST khớp.
+
 ## Phase TM9 - Khoá ký liên tục + phân phối gói
 
 - [ ] Tuyên bố liên tục khoá ký bằng khoá hiện tại; KHÔNG xoay khoá (D-06)
