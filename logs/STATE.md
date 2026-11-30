@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **30/11/2026 (16:30)**: `v10.7.0` - D-18 bước 2-4 XONG: chủ dự án đổi tên org `tsudev-org` → `tsumind-org` trên web; phiên điều phối đổi tên
+> 11 repo (`tsumind`, `tsumind-standards`, `tsumind-ui-flutter`, 8 `TsuGameLabs/tsumind-*`), đổi remote 28 repo trên máy + `agent-kb`, bảo mật
+> trước/sau không lệch, ghi "THÔNG BÁO B11" vào phiếu TM7 26 repo (86 dòng gãy thật ở 13 repo). Zone `tsumind.com` đã áp (TLS strict, min 1.2,
+> DNSSEC chờ DS từ Cloudflare Registrar, Email Routing 7 địa chỉ, SPF/DMARC reject/CAA 12, Bot Fight). Còn: token thêm Zone WAF + Transform
+> Rules để áp 2 ruleset; bước 5 khi mọi repo về 0 dòng. Bước tiếp: theo dõi repo con làm B11 (`gh-url-audit.sh`), kiểm DS.
+
 > **30/11/2026 (03:05)**: `v10.6.1` - `tsumind-infra` dựng xong trên máy (commit `ada13dd`, chưa đẩy: tài khoản `gh` bị 403 ở repo
 > private này): IaC zone, script kế hoạch/áp, kiểm kê, đổi tên GitHub, test API giả, runbook. `verify-public.sh tsumind.com`:
 > NS đạt; DNSSEC/MX/SPF/DMARC/CAA chưa có. **Chờ [OWNER]**: quyền ghi `tsumind-infra`, `~/.config/tsumind/cloudflare.env`,

@@ -141,15 +141,19 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 
 - [x] Chọn phương án: **đổi tên org** `tsudev-org` → `tsumind-org` (D-18), quy trình 6 bước `TSUMIND_MIGRATION.md` mục 0.6
 - [x] `sync-standards.sh` chịu được đổi tên repo (tarball `*-standards-*`) + đồng bộ `check-naming.sh` (`v10.6.0`)
-- [ ] [OWNER] Bước 0: tạo org tạm `tsumind-org` giữ tên (đang trống, đo 30/11/2026)
+- [x] Bước 0 bỏ qua theo đường ngắn (`tsumind-infra/runbooks/org-rename.md`): tên `tsumind-org` còn trống, đổi tên thẳng chiếm tên tức thì
 - [x] Quyền GitHub: dùng tài khoản admin org `tsudev-tsudev` đã đăng nhập `gh` (`GH_TOKEN=$(gh auth token --user tsudev-tsudev)`), không cần `github.env`;
   ảnh chụp đầy đủ trước đổi tên (20 repo `tsudev-org`, TsuGameLabs) đã commit `tsumind-infra` 1d7e3b1
-- [ ] [OWNER] Bước 0 và 2 chỉ làm được trên web (GitHub không có API tạo hay đổi tên org trên github.com)
-- [ ] [OWNER] Bước 2: đổi tên org (Settings › Rename organization) - sau khi giải phóng tên tạm
+- [x] [OWNER] Bước 2: chủ dự án đổi tên org trên web `tsudev-org` → `tsumind-org` (30/11/2026, giữ id 354357974, 2FA bắt buộc giữ nguyên)
 - [x] Bước 1 (điều phối, 30/11/2026): chụp ruleset GitHub trước đổi tên + kiểm kê URL `github.com/tsudev-org` (1717 dòng / 31 repo)
       ở `tsumind-infra/inventory/github/`; công cụ bước 3-5 sẵn: `gh-rename-repos.sh`, `gh-snapshot.sh --diff`, `gh-url-audit.sh`
-- [ ] Bước 3-4 (điều phối): đổi tên repo `tsudev*`, phát bộ quy ước mặc định `tsumind-org/tsumind-standards`, nhắn mọi repo B11,
-      bật lại + đối chiếu secret scanning/push protection/CodeQL/ruleset/2FA/OIDC subject
+- [x] Bước 3a (điều phối, 30/11/2026): đổi tên 11 repo (`tsudev`, `tsudev-standards`, `tsudev-ui-flutter`, 8 repo `TsuGameLabs/tsudev-*`),
+      chạy lại 0 thay đổi; URL cũ (trang, codeload, raw, Releases, `releases/latest` của updater) kiểm còn chuyển hướng
+- [x] Bước 3b: bộ quy ước `v10.7.0` mặc định `tsumind-org/tsumind-standards` (`sync-standards.sh`, README, SYNC, schema token)
+- [x] Bước 3d: đổi `git remote` trên máy cho 28 repo trong `~/projects` + `~/agent-kb`, `ls-remote` từng repo đạt
+- [x] Bước 3c: ghi mục 8 "THÔNG BÁO B11" vào phiếu TM7 của 26 repo (số dòng + dòng GÃY thật: 86 dòng `certificate-identity-regexp`, `uses: tsudev-org/.github`, `--repo` ở 13 repo); không có phiên repo con đang chạy
+- [x] Bước 4: `gh-snapshot.sh --diff` trước/sau: tsumind-org (20 repo) và TsuGameLabs đều "Không lệch"; không thấy OIDC subject ghi cứng tên org
+- [ ] [OWNER] Render: mở dịch vụ › Settings kiểm repo nối đúng, deploy thử (tích hợp gắn theo ID cài đặt nên dự kiến chạy tiếp)
 - [ ] [OWNER] Bước 5: khi `grep github.com/tsudev-org` = 0 và CI xanh - tạo lại org trống `tsudev-org` chặn chiếm tên
 - [ ] ADR gộp D-11: đổi tên repo `tsudev-standards` → `tsumind-standards` cùng org (kế hoạch nâng tag script đồng bộ,
       giữ chuyển hướng, thêm tên cũ vào danh sách bất khả xâm phạm). Làm ở phiên C; thực thi sau khi chủ dự án chốt org

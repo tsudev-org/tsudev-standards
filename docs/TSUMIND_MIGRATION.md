@@ -9,7 +9,7 @@
 | Đối tượng đọc | Lập trình viên và mọi agent (AI/tự động) tham gia dự án |
 | Ràng buộc chi phí | **0 đồng** ngoài phí tên miền đã trả. Mọi hạng mục phải dùng gói miễn phí |
 | Trạng thái | Đã đăng ký `tsumind.com` tại Cloudflare Registrar (NS `ned`/`ziggy.ns.cloudflare.com`, zone trống, chưa DNSSEC - đo 27/11/2026). Bộ logo + quy ước đặt tên: Phase TM1 |
-| Vị trí chuẩn | `tsudev-org/tsudev-standards` `docs/TSUMIND_MIGRATION.md`; tiến độ theo Phase ở `docs/PLAN.md` |
+| Vị trí chuẩn | `tsumind-org/tsumind-standards` `docs/TSUMIND_MIGRATION.md`; tiến độ theo Phase ở `docs/PLAN.md` |
 
 > **Cách dùng tài liệu này:** đọc hết Phần 0-3 trước khi làm bất cứ việc gì. Sau đó thực hiện Phần 4 (cấu hình tên miền) và Phần 5 (kế hoạch chuyển đổi) theo đúng thứ tự phụ thuộc. Mỗi task có mã (ví dụ `P1-T03`) để báo cáo và theo dõi.
 
@@ -172,7 +172,7 @@ không bao giờ in giá trị (`SECURITY_BASELINE.md` mục 12). Hết việc: 
 
 | Tệp | Khoá | Quyền tối thiểu | Dùng cho |
 |---|---|---|---|
-| `cloudflare.env` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Zone `tsumind.com` + `tsudev.com`: Zone Settings, DNS, SSL and Certificates, Firewall Services, Single Redirect (Dynamic Redirect), Config Rules, Email Routing Rules = Edit; Bot Management = Edit (tuỳ chọn); Zone Read. Account: Email Routing Addresses Edit, Workers Scripts Edit, Workers Routes Edit, Account Settings Read. Hạn 30 ngày | TM4, TM6, TM10 |
+| `cloudflare.env` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Zone `tsumind.com` + `tsudev.com`: Zone Settings, DNS, SSL and Certificates, Firewall Services, Zone WAF, Transform Rules, Single Redirect (Dynamic Redirect), Config Rules, Email Routing Rules = Edit; Bot Management = Edit (tuỳ chọn); Zone Read. Account: Email Routing Addresses Edit, Workers Scripts Edit, Workers Routes Edit, Account Settings Read. Hạn 30 ngày | TM4, TM6, TM10 |
 | `github.env` | `GH_TOKEN` | Fine-grained, chủ sở hữu org: tất cả repo của org; Administration, Contents, Workflows, Pages = Read/Write; Metadata Read. Quyền org: Administration Read/Write. Hạn 30 ngày | TM8 bước 3-4 (đổi tên repo, bật lại bảo mật) |
 | `resend.env` | `RESEND_API_KEY` | Sending + Domains cho `tsumind.com` | TM10 email |
 

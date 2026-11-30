@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.7.0 - 30/11/2026
+
+- **D-18 thực thi:** org `tsudev-org` đã đổi tên thành `tsumind-org`; repo `tsudev-standards` → `tsumind-standards`,
+  `tsudev` → `tsumind`, `tsudev-ui-flutter` → `tsumind-ui-flutter`, `TsuGameLabs/tsudev-*` → `tsumind-*`.
+- `sync-standards.sh` mặc định `REPO=tsumind-org/tsumind-standards`. Repo con `MUST` nâng lên `>= v10.7.0` trước bước 5
+  (`TSUMIND_MIGRATION.md` mục 0.6) - sau bước 5 URL cũ không còn chuyển hướng.
+- Đổi địa chỉ đang dùng sang tên mới: README, `docs/SYNC.md`, `AGENTS.md`, `$id` schema token, mẫu issue, PACKAGING, KNOWLEDGE_BASE.
+- Mục 0.7: token Cloudflare cần thêm Zone WAF Edit, Transform Rules Edit (header bảo mật, rule chặn dò quét); Bot Fight Mode
+  gói Free phải bật kèm `enable_js`.
+
 ## 10.6.1 - 30/11/2026
 
 - `docs/PLAN.md` TM4/TM8: ghi tiến độ - repo `tsumind-infra` dựng xong (IaC zone `tsumind.com`, chuyển hướng `tsudev.com`,

@@ -8,7 +8,7 @@
 | Phạm vi | Mọi dự án, repo, website, ứng dụng, thư viện, script, pipeline thuộc hệ sinh thái TsuMIND |
 | Đối tượng | Lập trình viên, kỹ sư DevOps, người viết tài liệu, **và mọi AI agent/coding agent** |
 | Ngôn ngữ tài liệu | Tiếng Việt (thuật ngữ kỹ thuật giữ nguyên tiếng Anh) |
-| Vị trí chuẩn | `tsudev-org/tsudev-standards` `docs/NAMING_CONVENTION.md`; repo con đọc bản chỉ-đọc ở `.standards/docs/` |
+| Vị trí chuẩn | `tsumind-org/tsumind-standards` `docs/NAMING_CONVENTION.md`; repo con đọc bản chỉ-đọc ở `.standards/docs/` |
 | Đi cùng | [`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) (kế hoạch chuyển TsuDEV → TsuMIND), [`BRAND_ASSETS.md`](BRAND_ASSETS.md) mục 16 (bộ logo TsuMIND) |
 
 > **Từ khóa bắt buộc.** Các từ **PHẢI / KHÔNG ĐƯỢC** là yêu cầu bắt buộc; **NÊN / KHÔNG NÊN** là khuyến nghị mạnh, chỉ bỏ qua khi có lý do được ghi lại trong PR; **CÓ THỂ** là tùy chọn.

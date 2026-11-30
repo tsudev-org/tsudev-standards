@@ -34,9 +34,9 @@
 # gọi ra ngoài.
 set -euo pipefail
 
-# D-18: sau khi org/repo đổi tên, GitHub chuyển hướng URL cũ; bản phát hành ngay sau đó đổi mặc định sang
-# tsumind-org/tsumind-standards. KHÔNG thử trước tên mới khi tên đó chưa thuộc về mình (rủi ro chuỗi cung ứng).
-REPO="tsudev-org/tsudev-standards"
+# D-18 (v10.7.0, 30/11/2026): org/repo đã đổi tên, mặc định là tên mới. URL cũ tsudev-org/tsudev-standards chỉ còn
+# chuyển hướng tới bước 5 (TSUMIND_MIGRATION.md mục 0.6) - repo con MUST nâng lên >= v10.7.0 trước bước đó.
+REPO="tsumind-org/tsumind-standards"
 REF="main"
 REF_EXPLICIT=0
 DEST=".standards"
