@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **30/11/2026 (22:25)**: B11 - 22 PR đã merge, 6 PR chờ CI (lotus-share #117, scoop-bucket #38, homebrew-tap #16, linux-packages #35,
+> tsumind #430, app-la-ban #127); tsuguard commit ở nhánh máy; tsufiles/qulythuchi do phiên repo. Bảng: phiếu [`B11P`](handover/20261130-B11P_tien-do-b11-toan-he.md).
+> v10.7.2: `TSUMIND_MIGRATION.md` mục 0.6.1 (bẫy B11 + danh mục trước bước 5) + `scripts/b11/`.
+> **⚠️ [OWNER] KHẨN**: tài khoản `tsudev-tsudev` đã bị đổi tên thành `tsumind-tsudev` (14:09 UTC), tên cũ đang TRỐNG - đề nghị đổi
+> ngược ngay (AKB ISS-20261130-2201-5fe0). Đổi URL trong NOTICE/`scripts/bao-ve-ban-quyen.mjs` đã tách khỏi PR B11 (cần [OWNER] duyệt PR riêng).
+> Bước tiếp: merge 6 PR khi xanh, rồi B0-B10 từng repo (phiên repo).
+
 > **30/11/2026 (16:30)**: `v10.7.0` - D-18 bước 2-4 XONG: chủ dự án đổi tên org `tsudev-org` → `tsumind-org` trên web; phiên điều phối đổi tên
 > 11 repo (`tsumind`, `tsumind-standards`, `tsumind-ui-flutter`, 8 `TsuGameLabs/tsumind-*`), đổi remote 28 repo trên máy + `agent-kb`, bảo mật
 > trước/sau không lệch, ghi "THÔNG BÁO B11" vào phiếu TM7 26 repo (86 dòng gãy thật ở 13 repo). Zone `tsumind.com` đã áp (TLS strict, min 1.2,

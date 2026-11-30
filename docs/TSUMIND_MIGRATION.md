@@ -165,6 +165,30 @@ chiếm được thì mọi URL cũ (updater, `sync-standards.sh`, winget, `git 
 Tên repo cũ trong `tsumind-org` (`tsudev-files`, `tsudev-contact`, `tsudev-swico`, `tsudev-cwico`, `tsudev-trafficmonitor` và mọi
 tên `tsudev*` vừa đổi) **vẫn không bao giờ được tạo lại** - chuyển hướng cấp repo vẫn sống trong org mới.
 
+#### 0.6.1. B11 thực tế (đo 30/11/2026, 15 repo)
+
+Công cụ: `scripts/b11/` (`b11-prep.sh <repo>` tạo worktree `~/projects/.wt-b11/<repo>` từ `origin/main`, thay URL, mồi
+`sync-standards.sh`; `b11att.py <repo>` xử lý dòng xác minh chữ ký; `b11-pr.sh`, `b11-ci.sh`). Sau script **luôn soát `git diff`
+từng dòng mã/test**. Bẫy đã gặp:
+
+1. `sync-standards.sh` trước `v10.6.0` tìm thư mục `tsudev-standards-*` nên **gãy** sau đổi tên repo: chép bản mới
+   (`git show v10.7.0:scripts/sync-standards.sh`) rồi mới chạy.
+2. B11 chỉ đổi URL: **giữ `--ref` đang ghim**. Repo ghim major cũ (v4-v9) nhảy lên `v10.7.0` kéo PRODUCT_POLICY 7.5/7.6 mới
+   (Pro chỉ còn huy hiệu/giao diện), token màu mới, tệp sinh lệch - đó là việc B0 của phiên repo, có thể cần quyết định sản phẩm.
+3. Thay chuỗi bỏ sót dạng regex `tsudev-org\/`, `${REPO:-tsudev-org/...}`; hằng kiểm owner trong mã/test
+   (`RELEASE_REPO_RE`, `pathSegments.first == 'tsudev-org'`) phải đổi cùng.
+4. Không đổi URL git dependency (`pubspec.yaml`, `package.json`) khi lock chưa đổi cùng.
+5. Danh tính ký: workflow chỉ tên mới; tài liệu thêm đoạn bản cũ dùng tên cũ, neo thẻ, **không** regexp gộp hai org (LES
+   qulythuchi 380e). Đã kiểm: bản ký trước đổi tên chỉ đạt với `--repo tsudev-org/<repo>`; cách không cần API tên cũ:
+   `gh attestation download <tệp> -R tsumind-org/<repo>` rồi `gh attestation verify <tệp> --bundle sha256:<d>.jsonl -R tsudev-org/<repo>`.
+6. Updater có danh sách tiền tố tin cậy (tsutramon `ForkConfig.h`): kiểm manifest ký đang ghi tiền tố nào trước khi đổi, thêm test âm.
+7. `NOTICE`/`LICENSE` và chính `scripts/bao-ve-ban-quyen.mjs` bị cổng bảo vệ bản quyền chặn (cần [OWNER] duyệt): `b11.py` bỏ qua, tách PR riêng.
+
+**Danh mục trước bước 5** (tạo org trống `tsudev-org` cắt MỌI chuyển hướng `tsudev-org/*`): (a) [OWNER] cài lại bản mới mọi
+app trên máy mình - updater bản cũ gọi tên cũ (tsucwico `tsudev-org/tsudev-cwico/.../latest.json`, tsutramon
+`.../version_signed.xml`, AppImage lotus-share `gh-releases-zsync|tsudev-org|...`); (b) manifest Scoop/winget/Homebrew đang
+phát hành không còn URL `tsudev-org`; (c) tài liệu kiểm bản cũ dùng cách `--bundle` ở điểm 5.
+
 ### 0.7. Token chủ dự án cấp cho phiên điều phối
 
 Đặt trong `~/.config/tsumind/` (thư mục `700`, tệp `600`, ổ Linux, dạng `KEY=VALUE`). Agent chỉ nạp bằng `set -a; . <tệp>; set +a`,
