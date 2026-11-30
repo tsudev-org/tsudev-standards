@@ -8,6 +8,11 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.7.2 - 30/11/2026
+
+- `TSUMIND_MIGRATION.md` mục 0.6.1: B11 thực tế (7 bẫy đo ở 15 repo), danh mục bắt buộc trước bước 5.
+- `scripts/b11/`: công cụ đổi URL org hàng loạt (worktree, thay URL, mồi `sync-standards.sh` giữ ref đang ghim, xác minh chữ ký, PR, CI).
+
 ## 10.7.1 - 30/11/2026
 
 - Mục 0.7: token Cloudflare thêm Notifications Edit, Registrar Domains Edit; thêm `render.env`.
