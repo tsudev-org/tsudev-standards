@@ -255,6 +255,8 @@ Phần lớn mã chạy trong sản phẩm là mã của người khác. Đối 
 - `MUST` mặc định từ chối: endpoint mới không khai quyền thì không ai vào được.
 - `SHOULD` bật xác thực hai lớp (2FA/TOTP) cho tài khoản quản trị. Với GitHub,
   `MUST` bật 2FA cho mọi thành viên có quyền ghi.
+- `MUST` giao quyền duyệt/bỏ qua trên GitHub (`CODEOWNERS`, ruleset bypass) cho **team của org**, không cho tên người; tài khoản
+  chỉ dùng để giữ tên cũ `MUST NOT` có quyền ghi (D-19, `GIT_WORKFLOW.md` mục 7).
 
 ---
 

@@ -4,7 +4,7 @@
 - **Từ**: phiên `projects` (Claude Code, ghi theo chỉ đạo trực tiếp của chủ dự án 30/11/2026 ~22:40) - **Đến**: phiên điều phối
   `tsudev-standards` (hiện `projects-40`, đang giữ PR #111 nhánh `docs/b11-huong-dan-thuc-te`)
 - **Thời điểm**: 22:45 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG phần điều phối (`v10.8.0`, 01/12/2026); việc [OWNER]/repo con theo dõi ở `docs/PLAN.md` Phase ACC1
 - **Ưu tiên**: CAO (tên cũ đang trống - rủi ro chiếm tên)
 
 ## 1. Yêu cầu của chủ dự án (nguyên ý)
@@ -64,3 +64,10 @@ giữ tên bằng org trống ⇒ cắt chuyển hướng) và ưu tiên bước
 - KHÔNG tạo repo/org/fork mang tên cũ nào (`tsudev-tsudev`, `swico`, `tsudev-*`) ngoài bước 4 mục 3.
 - KHÔNG sửa cổng "Bảo vệ bản quyền"; thay đổi dòng bản quyền/`CODEOWNERS` cần chủ dự án duyệt.
 - Không in token; tài khoản `gh` chọn theo lệnh (`GH_TOKEN=$(gh auth token --user tsudev-tsudev) ...`).
+
+## 6. Kết quả (01/12/2026, phiên điều phối projects-40)
+
+Chủ dự án KHÔNG đổi ngược (giữ tên bằng tài khoản thứ hai, 22:55) ⇒ lộ trình viết lại ở `TSUMIND_MIGRATION.md` mục 0.6.2.
+Đã làm: D-19, nguyên tắc (a)-(c) ở `GIT_WORKFLOW.md` mục 7 / `AGENTS.md` / `SECURITY_BASELINE.md` 6.3, cổng 5c + test, `gh-url-audit.sh --owner`,
+phiếu ACC1R ở tsuswico, tsutramon, tsufiles, lotus-share, app-la-ban, tsucwico, tsumind. Còn: việc [OWNER] (PLAN Phase ACC1), TM-L (Phase riêng),
+nội dung đề xuất cho `~/.claude/CLAUDE.md` (chờ chủ dự án duyệt, agent không tự sửa).

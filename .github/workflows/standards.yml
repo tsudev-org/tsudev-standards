@@ -39,6 +39,12 @@ jobs:
 
       - name: Cổng kiểm quy ước
         run: ./scripts/check-standards.sh
+        env:
+          # Chỉ để mục 5c gọi GET codeowners/errors (đọc); quyền vẫn là contents: read
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Cổng CODEOWNERS bắt đúng tên người (GIT_WORKFLOW 7)
+        run: ./scripts/test-check-codeowners.sh
 
       - name: Ngoại lệ upstream của mục 7.1 hoạt động đúng
         run: ./scripts/test-upstream-exempt.sh

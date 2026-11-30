@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **01/12/2026 (00:30)**: `v10.8.0` (PR riêng) - Phase ACC1/D-19 xong phần điều phối: `TSUMIND_MIGRATION.md` 0.6.2, `GIT_WORKFLOW.md` mục 7,
+> cổng `check-standards.sh` 5c (CODEOWNERS tên người + `codeowners/errors`), `scripts/b11/gh-url-audit.sh --owner` (đo `tsudev-tsudev`: 95 dòng/10 repo),
+> `make-manifest.sh` bỏ `__pycache__`. Phiếu ACC1R ở 7 repo (tsuswico đã làm 2/3, PR tsuswico#99). B11 điều phối XONG: 6 PR cuối đã merge
+> (lotus-share #117 gộp #118, tsumind #430, homebrew-tap #16, linux-packages #35, scoop-bucket #38, app-la-ban #127); đã gỡ worktree
+> `.wt-b11/{tsudev,homebrew-tap,co-tsutramon}`, còn 3 worktree chờ PR CODEOWNERS (tsumind#431, lotus-share#119, tsumind-standards#112).
+> **[OWNER]**: duyệt 3 PR CODEOWNERS + PR v10.8.0 (chạm `scripts/`, workflow); gỡ quyền ghi tài khoản giữ tên `tsudev-tsudev`; chuyển
+> `app-la-ban` vào org; duyệt cập nhật `~/.claude/CLAUDE.md` (tên cũ cấp tài khoản). **Bước tiếp: Phase DUY1** → `v10.9.0`.
+
 > **30/11/2026 (22:25)**: B11 - 22 PR đã merge, 6 PR chờ CI (lotus-share #117, scoop-bucket #38, homebrew-tap #16, linux-packages #35,
 > tsumind #430, app-la-ban #127); tsuguard commit ở nhánh máy; tsufiles/qulythuchi do phiên repo. Bảng: phiếu [`B11P`](handover/20261130-B11P_tien-do-b11-toan-he.md).
 > v10.7.2: `TSUMIND_MIGRATION.md` mục 0.6.1 (bẫy B11 + danh mục trước bước 5) + `scripts/b11/`.

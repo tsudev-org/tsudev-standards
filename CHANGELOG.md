@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.8.0 - 01/12/2026
+
+- **D-19** (phiếu ACC1): `TSUMIND_MIGRATION.md` mục 0.4 + mục 0.6.2 - tài khoản chủ dự án nay `tsumind-tsudev`, tên `tsudev-tsudev`
+  giữ bằng tài khoản thứ hai (bất khả xâm phạm cấp tài khoản); điểm (a)-(d): chuyển hướng repo cũ còn 301, `b4djl1h` trống,
+  nhãn `gh` lệch tên thật, `CODEOWNERS @tsudev-tsudev` trỏ sai chủ thể; lộ trình 4 bước.
+- `GIT_WORKFLOW.md` mục 7 (mới): không đổi tên tài khoản/org khi còn URL phụ thuộc; giữ tên cũ cùng lúc; `CODEOWNERS`/ruleset/updater
+  chỉ team/org. `AGENTS.md` mục 4, `SECURITY_BASELINE.md` mục 6.3 bổ sung tương ứng.
+- `check-standards.sh` mục 5c: cảnh báo `CODEOWNERS` dùng tên người/email/team org cũ + `GET codeowners/errors` (khi có `gh`);
+  test `test-check-codeowners.sh`; CI truyền `GH_TOKEN` (chỉ đọc).
+- `scripts/b11/gh-url-audit.sh --owner <tên>`: đo URL còn trỏ org/tài khoản cũ (thay bản chỉ đo `tsudev-org` ở `tsumind-infra`).
+- `make-manifest.sh`: bỏ `__pycache__`, `*.pyc`, `.DS_Store` khỏi MANIFEST.
+
 ## 10.7.2 - 30/11/2026
 
 - `TSUMIND_MIGRATION.md` mục 0.6.1: B11 thực tế (7 bẫy đo ở 15 repo), danh mục bắt buộc trước bước 5.
