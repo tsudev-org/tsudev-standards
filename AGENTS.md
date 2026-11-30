@@ -1,7 +1,7 @@
-# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.6.0)
+# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.7.0)
 
 > **ĐÂY LÀ NGUỒN CHÂN LÝ.** Bộ quy ước được biên tập tại repo
-> `tsudev-org/tsudev-standards`. Repo con mang một BẢN SAO CHỈ-ĐỌC tại
+> `tsumind-org/tsumind-standards`. Repo con mang một BẢN SAO CHỈ-ĐỌC tại
 > `.standards/` và đồng bộ xuống từ đây. Sửa quy ước thì sửa ở đây rồi mới đồng
 > bộ xuống, **KHÔNG sửa ngược**. Cơ chế: [`docs/SYNC.md`](docs/SYNC.md).
 >
@@ -144,12 +144,12 @@ Chi tiết: [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md).
   Windows/đám mây, sao lưu mã hoá `age`; thấy nguy cơ lộ -> báo ngay chủ dự án + phiếu `XK` (hook nhắc mọi phiên
   tới khi xoay); mọi task giữ hoặc nâng tư thế bảo mật. Chi tiết: `SECURITY_BASELINE.md` mục 12.2-12.4.
 - **Tên repo GitHub cũ là bất khả xâm phạm.** Repo hệ sinh thái nằm trong Organization
-  `tsudev-org`, đổi tên thành `tsumind-org` theo D-18 (`TSUMIND_MIGRATION.md` mục 0.6); quy tắc dưới đây áp cho cả org mới,
+  `tsumind-org` (đổi tên từ `tsudev-org` ngày 30/11/2026, D-18, `TSUMIND_MIGRATION.md` mục 0.6); quy tắc dưới đây áp cho cả org mới,
   và mọi tên repo `tsudev*` vừa đổi đi cũng thành tên bất khả xâm phạm (chuyển từ tài khoản `tsudev-tsudev` ngày 09/11/2026). `MUST NOT` tạo,
   fork hay đổi tên một repo thành tên repo cũ dưới `tsudev-tsudev` - GitHub bỏ chuyển
   hướng ngay khi tên cũ bị chiếm lại, và mọi URL cũ (updater của bản app đã cài,
   winget, `git remote`, URL đồng bộ bộ quy ước) gãy không báo lỗi. Repo mới tạo trong
-  `tsudev-org`. Chuyển repo vào org tắt secret scanning, push protection và CodeQL
+  `tsumind-org`. Chuyển repo vào org tắt secret scanning, push protection và CodeQL
   default setup - `MUST` bật lại ngay và đối chiếu trước/sau.
   Cùng luật cho tên đã đổi **trong** `tsudev-org` (từ `v4.5.0`): `tsudev-swico` (nay
   `tsuswico`), `tsudev-cwico` (nay `tsucwico`), `tsudev-contact` (nay `tsucontact`),
