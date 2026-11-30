@@ -61,20 +61,23 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [x] [OWNER] Tạo API token Cloudflare có hạn, lưu `~/.config/tsudev/cloudflare-tsumind.env` (`KEY=VALUE`, 600, khoá
       `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TSUMIND_CF_ZONE_ID`) - kiểm 28/11/2026: `active`, hết hạn
       27/12/2026, đọc được zone `tsumind.com` (active, đúng account, 0 bản ghi DNS). Đầu TM4 dò quyền ghi thật
-- [ ] [OWNER] **Cấp token Cloudflare mới** ở `~/.config/tsumind/cloudflare.env`, quyền theo `TSUMIND_MIGRATION.md` mục 0.7
-      (tệp cũ `~/.config/tsudev/cloudflare-tsumind.env` bị thu hồi trong đợt xoay 29/11, kiểm 30/11: `Invalid API Token`).
-      **Chặn mọi việc Cloudflare của TM4/TM6/TM10**
-- [ ] [OWNER] 2FA passkey; auto-renew + transfer lock; xác minh email ICANN
+- [x] [OWNER] Token Cloudflare mới `~/.config/tsumind/cloudflare.env` (30/11/2026, 600, hạn 30 ngày); bổ sung Zone WAF, Transform Rules,
+      Notifications Edit, Registrar Domains, SSL Edit `tsudev.com` (mục 0.7 `v10.7.1`). Nhập ẩn bằng `tsumind-infra/scripts/nhap-cloudflare-token.sh`
+- [x] Registrar `tsumind.com` (Cloudflare): auto-renew, transfer lock, privacy đều bật, hết hạn 27/11/2027 (kiểm API 30/11/2026).
+      `tsudev.com` ở Spaceship: `clientTransferProhibited`, hết hạn 15/08/2027 - [OWNER] bật auto-renew ở Spaceship (giữ tới TM11)
+- [ ] [OWNER] 2FA passkey tài khoản Cloudflare; xác minh email ICANN
 - [x] Repo `tsumind-infra` dựng xong trên máy (commit `ada13dd`, 30/11/2026): `iac/zone-tsumind`, `iac/zone-tsudev`,
       `scripts/` (apply-zone kế hoạch/áp, inventory che IP gốc, verify-public, gh-snapshot/url-audit/rename-repos), test API
       giả, CI, runbook `zone-tsumind`/`org-rename`, ADR-0001 (IaC JSON + script, không xoá, gộp rule theo `ref`)
 - [x] Đẩy `tsumind-infra` lên GitHub bằng tài khoản admin org `tsudev-tsudev` đã đăng nhập trên máy (30/11/2026, CI xanh, PR #1 ảnh chụp admin).
   Repo private gói Free không tạo được ruleset (403 "Upgrade to GitHub Pro") - giống `agent-kb`; chấp nhận, chỉ admin org ghi được
-- [ ] `inventory/` P0-T02..T06 sinh bằng API (`scripts/inventory.sh`) - chờ token
-- [ ] Phần A: DNSSEC, Full (strict), TLS 1.2+/1.3, Always HTTPS, CT monitoring, WAF free + custom rules (Log trước),
-      rate limit `id.`, Bot Fight, header bảo mật, `security.txt`, Email Routing + SPF/DMARC (`p=reject` ngay vì chưa có nguồn
-      gửi - giống `tsudev.com`; khai ở `iac/zone-tsumind/zone.json`), Resend gửi đi,
-      `v=spf1 -all` cho subdomain không gửi thư, Web Analytics, Notifications, CAA sau khi đối chiếu CA
+- [x] `inventory/` P0-T02..T06 sinh bằng API trước và sau khi áp (`tsumind-infra` PR #5)
+- [x] Phần A đã áp (30/11/2026, `apply-zone.sh` chạy lại 0 thay đổi): Full (strict), TLS 1.2+/1.3, Always HTTPS, DNSSEC (Cloudflare
+      ký; DS chờ Registrar đẩy lên `.com`), CT monitoring (cả `tsudev.com`), WAF custom rule dò quét (managed_challenge), Bot Fight
+      (gói Free cần `enable_js`), 4 header bảo mật, Email Routing 7 địa chỉ + SPF + DMARC `p=reject`, 11 CAA, Notifications
+      (SSL, DDoS L7, Security Insights, sự cố Cloudflare - `iac/account/notifications.json`)
+- [ ] Phần A còn lại: DS lên vùng cha (kiểm `verify-public.sh`); [OWNER] DMARC Management (không có API) rồi điền `rua=`;
+      rate limit `id.` + `security.txt` + Web Analytics (khi có trang/Worker - TM6); Resend gửi đi (TM10); `v=spf1 -all` subdomain
 - [x] IaC: chọn JSON khai báo + script đối chiếu thay OpenTofu (ADR-0001 của `tsumind-infra`: không state, không phụ thuộc mới)
 - [ ] Workflow lệch định kỳ (`apply-zone.sh` mã thoát 2) + sao lưu DNS tuần - sau khi có secret `CLOUDFLARE_API_TOKEN` chỉ-đọc ở repo
 - [ ] Trang giữ chỗ `tsumind.com` (Worker tĩnh, header bảo mật đủ) cho tới TM6

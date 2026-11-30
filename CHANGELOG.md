@@ -8,6 +8,12 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.7.1 - 30/11/2026
+
+- Mục 0.7: token Cloudflare thêm Notifications Edit, Registrar Domains Edit; thêm `render.env`.
+- PLAN TM4: Phần A đã áp trên `tsumind.com` (TLS, DNSSEC, CT, WAF, Bot Fight, header, Email Routing, DMARC reject, CAA, Notifications);
+  Registrar kiểm xong. TM8: Render kiểm sau đổi tên đạt.
+
 ## 10.7.0 - 30/11/2026
 
 - **D-18 thực thi:** org `tsudev-org` đã đổi tên thành `tsumind-org`; repo `tsudev-standards` → `tsumind-standards`,
