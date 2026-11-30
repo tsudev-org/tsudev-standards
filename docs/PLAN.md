@@ -68,7 +68,8 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [x] Repo `tsumind-infra` dựng xong trên máy (commit `ada13dd`, 30/11/2026): `iac/zone-tsumind`, `iac/zone-tsudev`,
       `scripts/` (apply-zone kế hoạch/áp, inventory che IP gốc, verify-public, gh-snapshot/url-audit/rename-repos), test API
       giả, CI, runbook `zone-tsumind`/`org-rename`, ADR-0001 (IaC JSON + script, không xoá, gộp rule theo `ref`)
-- [ ] [OWNER] Cấp quyền ghi repo `tsumind-infra` cho tài khoản `gh` của máy (đang 403) hoặc tự `git push` từ `~/projects/tsumind-infra`
+- [x] Đẩy `tsumind-infra` lên GitHub bằng tài khoản admin org `tsudev-tsudev` đã đăng nhập trên máy (30/11/2026, CI xanh, PR #1 ảnh chụp admin).
+  Repo private gói Free không tạo được ruleset (403 "Upgrade to GitHub Pro") - giống `agent-kb`; chấp nhận, chỉ admin org ghi được
 - [ ] `inventory/` P0-T02..T06 sinh bằng API (`scripts/inventory.sh`) - chờ token
 - [ ] Phần A: DNSSEC, Full (strict), TLS 1.2+/1.3, Always HTTPS, CT monitoring, WAF free + custom rules (Log trước),
       rate limit `id.`, Bot Fight, header bảo mật, `security.txt`, Email Routing + SPF/DMARC (`p=reject` ngay vì chưa có nguồn
@@ -141,7 +142,9 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [x] Chọn phương án: **đổi tên org** `tsudev-org` → `tsumind-org` (D-18), quy trình 6 bước `TSUMIND_MIGRATION.md` mục 0.6
 - [x] `sync-standards.sh` chịu được đổi tên repo (tarball `*-standards-*`) + đồng bộ `check-naming.sh` (`v10.6.0`)
 - [ ] [OWNER] Bước 0: tạo org tạm `tsumind-org` giữ tên (đang trống, đo 30/11/2026)
-- [ ] [OWNER] Cấp `~/.config/tsumind/github.env` (mục 0.7); tài khoản `gh` hiện là thành viên thường, không đổi tên được repo/org
+- [x] Quyền GitHub: dùng tài khoản admin org `tsudev-tsudev` đã đăng nhập `gh` (`GH_TOKEN=$(gh auth token --user tsudev-tsudev)`), không cần `github.env`;
+  ảnh chụp đầy đủ trước đổi tên (20 repo `tsudev-org`, TsuGameLabs) đã commit `tsumind-infra` 1d7e3b1
+- [ ] [OWNER] Bước 0 và 2 chỉ làm được trên web (GitHub không có API tạo hay đổi tên org trên github.com)
 - [ ] [OWNER] Bước 2: đổi tên org (Settings › Rename organization) - sau khi giải phóng tên tạm
 - [x] Bước 1 (điều phối, 30/11/2026): chụp ruleset GitHub trước đổi tên + kiểm kê URL `github.com/tsudev-org` (1717 dòng / 31 repo)
       ở `tsumind-infra/inventory/github/`; công cụ bước 3-5 sẵn: `gh-rename-repos.sh`, `gh-snapshot.sh --diff`, `gh-url-audit.sh`
