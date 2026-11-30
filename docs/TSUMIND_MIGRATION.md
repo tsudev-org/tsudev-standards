@@ -172,8 +172,9 @@ không bao giờ in giá trị (`SECURITY_BASELINE.md` mục 12). Hết việc: 
 
 | Tệp | Khoá | Quyền tối thiểu | Dùng cho |
 |---|---|---|---|
-| `cloudflare.env` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Zone `tsumind.com` + `tsudev.com`: Zone Settings, DNS, SSL and Certificates, Firewall Services, Zone WAF, Transform Rules, Single Redirect (Dynamic Redirect), Config Rules, Email Routing Rules = Edit; Bot Management = Edit (tuỳ chọn); Zone Read. Account: Email Routing Addresses Edit, Workers Scripts Edit, Workers Routes Edit, Account Settings Read. Hạn 30 ngày | TM4, TM6, TM10 |
+| `cloudflare.env` | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Zone `tsumind.com` + `tsudev.com`: Zone Settings, DNS, SSL and Certificates, Firewall Services, Zone WAF, Transform Rules, Single Redirect (Dynamic Redirect), Config Rules, Email Routing Rules = Edit; Bot Management = Edit (tuỳ chọn); Zone Read. Account: Email Routing Addresses Edit, Workers Scripts Edit, Workers Routes Edit, Account Settings Read, Notifications Edit, Registrar Domains Edit. Hạn 30 ngày | TM4, TM6, TM10 |
 | `github.env` | `GH_TOKEN` | Fine-grained, chủ sở hữu org: tất cả repo của org; Administration, Contents, Workflows, Pages = Read/Write; Metadata Read. Quyền org: Administration Read/Write. Hạn 30 ngày | TM8 bước 3-4 (đổi tên repo, bật lại bảo mật) |
+| `render.env` | `RENDER_API_KEY` | API key Render (chưa có phạm vi hẹp - thu hồi khi xong việc) | TM8 kiểm deploy sau đổi tên |
 | `resend.env` | `RESEND_API_KEY` | Sending + Domains cho `tsumind.com` | TM10 email |
 
 ---
