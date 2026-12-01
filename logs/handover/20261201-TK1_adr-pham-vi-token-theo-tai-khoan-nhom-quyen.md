@@ -123,3 +123,20 @@ nhiều dự án. Quay lại phương án A cho đúng nền tảng/nhóm đó t
 ## 6. Trạng thái cổng kiểm
 
 Chỉ tài liệu; chưa sửa tệp nào ngoài phiếu này.
+
+## 8. ĐỀ XUẤT CHỐT các điểm mở (phiên game-kit, 01/12/2026) - trạng thái ĐỀ XUẤT
+
+Chủ dự án giao phiên game-kit chọn phương án chuyên nghiệp, an toàn nhất. Các điểm dưới là lựa chọn ĐỀ XUẤT để đưa vào ADR-0003;
+ADR chỉ thành ĐÃ CHẤP NHẬN khi **chủ dự án tự duyệt/merge PR ADR-0003 trên GitHub** (mục 12.5: tác giả và người duyệt tách nhau).
+Khối "🔑 Token" trong `~/.claude/CLAUDE.md` chỉ đổi sau bước đó.
+
+1. Token sở hữu bởi account (Cloudflare Account API tokens) bắt buộc nơi nền tảng hỗ trợ; token người dùng chỉ khi không có.
+2. Hạn: nhóm ghi production <= 30 ngày; chỉ đọc <= 90 ngày; token tạm thu hồi ngay khi xong; không token vô hạn.
+3. Token CI TÁCH khỏi token máy agent (cùng nhóm quyền, khác token): Environment secret `production` của TỪNG repo (chỉ nhánh
+   `main`; repo có dữ liệu cá nhân production thêm required reviewer là chủ dự án); action ghim SHA; không org secret dùng chung cho token ghi.
+4. Tầng 0 triển khai trước ở repo có dữ liệu cá nhân production (qulythuchi, repo sync/Pro), rồi web tĩnh/Pages.
+5. Tầng 2 giữ cho dự án khách/tài khoản khác (`ubnd*`, `wedding-sumy`...) và tài nguyên cô lập được (R2 bucket, zone, repo GitHub,
+   domain Resend, khoá dự án Supabase/Neon).
+6. Khoá ký phát hành (updater, keystore, code signing, GPG kho gói) ngoài ADR này: không gộp, không xoay.
+7. Giữ nguyên: Zero Secret Exposure 12.1-12.3, ghim `account_id`, `--kiem` chỉ đọc trước khi ghi, không login chung.
+8. Ô "(đo lại)" ở bảng 4.2 là sự thật phải đo: chưa đo ⇒ coi như không cô lập được theo dự án (tầng 1) nhưng vẫn tách nhóm quyền.
