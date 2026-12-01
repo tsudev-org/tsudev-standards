@@ -121,6 +121,17 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **TMD1 còn mở (01/12/2026 tối)** - phiếu chủ `logs/handover/20261201-TMD1_*` mục 7:
+  1. **Deploy lại website tsufiles** khi `tsumind-org/tsufiles#160` (B9) gộp: worktree sạch từ `origin/main`, `npm ci` trong `website/`,
+     `TSUFILES_CF_ENV=~/.config/tsumind/cloudflare.env tools/deploy-website.sh --kiem` rồi chạy lại không `--kiem`; kiểm
+     `tsumind-infra/scripts/check-hosts.sh files` + `/phien-ban.json` 200 ở cả hai host.
+  2. **DS `tsumind.com`**: sau 16:08 02/12 chạy `tsumind-infra/scripts/verify-public.sh tsumind.com`; vẫn trượt ⇒ điều tra Registrar (không tắt/bật DNSSEC).
+  3. Host Worker do repo tự gắn (cwico, swico, contact, disk, lotus, sound, qulythuchi, compass-api(-stg), phong-nuicam3d, id/TM5) - đo + ghi tracker khi repo báo.
+  4. `pkg.tsumind.com`: gắn R2 domain bucket `pkg-tsudev` khi linux-packages sẵn sàng thêm route.
+  5. Workflow lệch định kỳ + sao lưu DNS tuần ở tsumind-infra (cần token chỉ-đọc trong GitHub Secrets - Phụ lục A).
+  6. Rà updater tắt tự theo chuyển hướng (tsutramon, tsuswico, tsucwico, tsucontact) để bổ sung `exempt_host_paths` trước TM10.
+  7. Tệp bí mật còn chờ chủ dự án quyết: bảng ngay dưới (render, resend cũ, winget, neon, cloudflare cũ còn script trỏ).
+
 - [ ] **UIF1/UIF2 (từ tsumind-ui-flutter, 01/12/2026)** - điều kiện còn lại của TM7b thư viện; phiếu đã đặt (chưa commit) ở repo đích,
   CHƯA có phiên nào ở 3 repo này (ListAgents 01/12) ⇒ chủ dự án mở phiên khi cần, gõ "tiếp UIF1"/"tiếp UIF2":
   `tsudev/logs/handover/20261201-UIF1_*` (repo tsumind, đi cùng TM5: issuer + scope `tsumind.*`),
