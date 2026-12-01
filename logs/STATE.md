@@ -121,7 +121,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **DL1 - bẫy thư mục dữ liệu khi đổi định danh** (01/12, từ qulythuchi #100/#111; phiếu `logs/handover/20261201-DL1_*`). Đưa bảng + quy tắc
+- [x] **DL1 - bẫy thư mục dữ liệu khi đổi định danh** ĐÃ VÀO `TSUMIND_MIGRATION.md` v1.2 mục 0.5.1 (v10.11.0, 02/12; phiếu con
+  thêm tsufiles, tsutramon) (01/12, từ qulythuchi #100/#111; phiếu `logs/handover/20261201-DL1_*`). Đưa bảng + quy tắc
   vào `TSUMIND_MIGRATION.md` mục 0.5 ở bản bộ quy ước kế tiếp (sau PR ADR-0003 TK1 để tránh đụng phiên bản). Phiếu con: lotus-share, sound-db, tsuscan
   (qulythuchi đặt) + tsucwico, tsuswico (ĐÓNG #112 - có bước chép + test), tsucontact, tsudisk (điều phối đặt). ⚠ tsucwico `identifier` còn `com.tsudev.cwico` - đổi là mất `appDataDir`.
 - [ ] **B10S scoop-bucket** đổi URL `tsudev-org` → `tsumind-org` cả bucket (P8-T04; phiếu `scoop-bucket/logs/handover/20261201-B10S_*`). Không gấp
@@ -164,15 +165,11 @@
   thư viện + job CI dựng app Flutter Linux thật, #17). sound-db #88 đã ghim `f245a3b` (= v0.7.0; phiên sound-db tự đổi chữ ghim + xử lý GitGuardian). qulythuchi: phiếu thông
   tin `logs/handover/20261202-TL2_tsulink-v0.7.0-tsubak-cho-dart.md` (02/12).
 
-- [ ] **TK1 - ADR-0003 phạm vi token theo tài khoản × nhóm quyền, deploy production qua CI** (chủ dự án chốt hướng 01/12/2026,
-  phiếu `logs/handover/20261201-TK1_adr-pham-vi-token-theo-tai-khoan-nhom-quyen.md`, từ phiên game-kit). Việc: (1) viết
-  `docs/adr/0003` + sửa `SECURITY_BASELINE` 12.2/12.6 theo bản nháp mục 4 (bảo mật ⇒ Opus, ngữ cảnh riêng, gõ "tiếp TK1");
-  (2) CHỈ SAU KHI chủ dự án chấp nhận ADR: chủ dự án duyệt thay khối "🔑 Token triển khai theo DỰ ÁN" trong `~/.claude/CLAUDE.md`
-  bằng tóm tắt mục 4.5; (3) kiểm kê token (chỉ `noleak-inspect`) + lộ trình gộp, KHÔNG thu hồi trước khi chuyển xong.
-  Phiếu điều phối kèm checklist: `~/projects/logs/handover/20261201-TK1_pham-vi-token-tai-khoan-nhom-quyen-toan-he.md`; phiếu con
-  (chờ ADR) đã có ở qulythuchi, tsutramon, tsu2015; game-kit tự lo 5 game ⇒ báo các phiên đó khi ADR chấp nhận + token tầng 1 sẵn.
-  Token tầng 1 Pages `~/.config/tsumind/cloudflare-tsumind-pages.env` ĐÃ CÓ: Account API token chỉ Pages Edit, kiểm bằng
-  `accounts/<id>/tokens/verify`, active, hết hạn 31/12/2026 (tạo 01/12; token người dùng cũ chủ dự án đã xoá). Chưa chuyển repo nào - chờ ADR.
+- [x] **TK1 - ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026** (chủ dự án tự merge PR #134). Bộ quy ước `v10.11.0` (ADR trạng thái, `SECURITY_BASELINE`
+  v3.4.0 12.6, CHANGELOG). `~/.claude/CLAUDE.md` đã áp khối "🔑 Token nền tảng theo (tài khoản × nhóm quyền)" (+ dòng sổ hạn HT1).
+  Phiếu con TK1+HT1 ĐÃ PHÁT 02/12 (13 repo, `logs/handover/20261202-TK1-ADR3_*`, chưa commit ở repo con); phiếu cũ qulythuchi, tsutramon,
+  tsu2015 đổi trạng thái "làm được ngay". Token tầng 1 Pages `cloudflare-tsumind-pages.env` sẵn (hết 31/12, gia hạn <= 30 ngày 17/12).
+- [ ] **TK1 theo dõi**: repo con báo token cũ hết chỗ dùng ⇒ 👤 thu hồi; ghi sổ hạn token mới (`so-han.py`). ⏰ tsu2015 trước 16/12.
   Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`, `sumy-media-upload` (dự án khách, chỉ ghi nhận),
   `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.

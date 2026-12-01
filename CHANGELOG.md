@@ -8,6 +8,25 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.11.0 - 02/12/2026
+
+Phiếu `20261201-TK1` (từ phiên game-kit) + `HT1`; chủ dự án tự merge ADR-0003 (PR #134).
+
+- **ADR-0003 ĐÃ CHẤP NHẬN** (02/12/2026): token nền tảng phân tầng theo (tài khoản × nhóm quyền) thay quy tắc "mỗi dự án một token"
+  (30/11/2026). Tầng 0: deploy production qua CI (Environment `production`, secret môi trường, action ghim SHA); tầng 1: token dùng chung
+  `~/.config/tsumind/<nen-tang>-<tai-khoan>-<nhom-quyen>.env`; tầng 2: token riêng dự án chỉ khi nền tảng cô lập được tài nguyên, tài
+  khoản khác/khách hoặc dữ liệu cá nhân production; hạn: ghi production <= 30 ngày, còn lại <= 90 ngày, không token vô hạn.
+  `SECURITY_BASELINE.md` v3.4.0 mục 12.2 (hàng "Phạm vi") + **12.6** (mới, kể cả điểm 4: sổ hạn token của máy).
+  `templates/AGENTS.downstream.md`: dòng khai tầng token. **Repo con**: làm phiếu con TK1/HT1 do phiên điều phối phát.
+- **Sổ hạn token của máy (HT1)**: `scripts/agent-hooks/so-han.py` (`kiem`/`ics`/`them`; CHỈ siêu dữ liệu, từ chối chuỗi giống bí mật;
+  cột `ten_hien_thi` + `trang_quan_ly` để tìm token trên dashboard); `phase-context.py` nhắc đầu mọi phiên khi token còn <= 14 ngày, đã
+  hết hoặc không hạn. Test `test-so-han.py` (23 ca) chạy trong CI. Cài lại hook: chép `scripts/agent-hooks/*` vào `~/.claude/hooks/`.
+- **`TSUMIND_MIGRATION.md` v1.2 mục 0.5.1** (phiếu DL1 từ qulythuchi): bảng định danh ngầm quyết định thư mục dữ liệu (Flutter
+  Windows `Runner.rc`, Linux `APPLICATION_ID`, macOS Bundle ID, Android, Tauri `identifier`, .NET); PR đổi định danh `MUST` có test
+  nâng cấp/bước chép, `MUST NOT` gộp vào PR đổi chữ thương hiệu. **Repo app**: kiểm theo bảng trước TM7/D-16.
+- **Sửa `noleak-inspect.py`** (sự cố MH1 01/12): dòng bí mật thô có `=` đệm (base64) hoặc `:` khớp mẫu KEY=VALUE/YAML bị in nhầm như tên
+  khoá ⇒ tên khả nghi nay coi là dòng thô (`RAW_TOKEN`, HARD STOP), lớp in cuối chỉ hiện độ dài; thêm 5 ca kiểm thử giá trị giả.
+
 ## 10.10.0 - 01/12/2026
 
 Phiếu `20261201-TM7X` (đề xuất từ `tsumind-ui-flutter`, bổ sung từ `tsumind`) + quyết định chủ dự án ADR-0002.

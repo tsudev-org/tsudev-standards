@@ -3,7 +3,8 @@
 - **Mã phiếu**: 20261201-TK1-CLAUDEMD
 - **Từ**: phiên `tsudev-standards` (TK1) - **Đến**: phiên điều phối (`projects-*`)
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: MỞ - **CHỈ ÁP khi ADR-0003 ĐÃ CHẤP NHẬN** (chủ dự án merge PR #134 `tsumind-org/tsumind-standards`)
+- **Trạng thái**: ĐÓNG - ĐÃ ÁP 02/12/2026 sau khi chủ dự án merge PR #134 (ngày = 02/12/2026, bộ quy ước v10.11.0; thêm một gạch
+  đầu dòng sổ hạn HT1 theo 12.6 điểm 4). Bản trước khi áp: scratchpad phiên điều phối `CLAUDE.md.truoc-adr3`
 - **Nhánh git**: không (tệp điều phối)
 
 ## 1. Cách áp

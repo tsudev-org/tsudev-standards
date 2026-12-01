@@ -1,4 +1,4 @@
-# CHUẨN BẢO MẬT BẮT BUỘC - mọi project/tool/phần mềm tsudev (v3.3.0)
+# CHUẨN BẢO MẬT BẮT BUỘC - mọi project/tool/phần mềm tsudev (v3.4.0)
 
 > **Bất khả xâm phạm.** File này là chuẩn tối thiểu, không phải danh sách gợi ý.
 >
@@ -551,9 +551,9 @@ thời - `MUST` dừng, viết ADR nêu rủi ro và chờ chủ dự án duyệ
   ADR-0002 (`AGENT_PROTOCOL.md` mục 6.3). Đó không phải "Approve thay": không tài khoản nào đóng vai người duyệt.
 
 
-### 12.6. Phân tầng thông tin xác thực nền tảng (MUST - ADR-0003 ĐỀ XUẤT, 01/12/2026)
+### 12.6. Phân tầng thông tin xác thực nền tảng (MUST - ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026)
 
-> Hiệu lực khi [ADR-0003](adr/0003-pham-vi-token-theo-tai-khoan-nhom-quyen.md) ở trạng thái ĐÃ CHẤP NHẬN (chủ dự án merge PR).
+> Hiệu lực từ 02/12/2026: [ADR-0003](adr/0003-pham-vi-token-theo-tai-khoan-nhom-quyen.md) ĐÃ CHẤP NHẬN (chủ dự án merge PR #134, v10.11.0).
 > Áp cho MỌI dự án. Khoá ký phát hành (updater, keystore, code signing, GPG kho gói) ngoài phạm vi - theo mục 12.3 ý 4.
 
 | Tầng | Dùng cho | Nơi giữ, đặt tên | Bắt buộc |
