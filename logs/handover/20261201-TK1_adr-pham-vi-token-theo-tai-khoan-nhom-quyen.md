@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261201-TK1
 - **Từ**: phiên `tsugamelabs/tsudev-game-kit` (phiên 82) - **Đến**: phiên `tsudev-standards` (+ phiên điều phối cho CLAUDE.md toàn máy)
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐANG XỬ LÝ (ADR ĐỀ XUẤT - PR #134 chờ chủ dự án)
 - **Nhánh git**: chưa tạo (phiên standards tạo `docs/adr-0003-pham-vi-token`)
 
 Chủ dự án đã chốt HƯỚNG ngày 01/12/2026 (hội thoại phiên game-kit): "đi theo đề xuất; dùng phương án chuyên nghiệp, hiện đại,
@@ -123,3 +123,17 @@ nhiều dự án. Quay lại phương án A cho đúng nền tảng/nhóm đó t
 ## 6. Trạng thái cổng kiểm
 
 Chỉ tài liệu; chưa sửa tệp nào ngoài phiếu này.
+
+## 7. Kết quả phiên `tsudev-standards` (01/12/2026)
+
+Theo chỉ dẫn đã sửa của phiên điều phối (12.5: ADR chỉ chấp nhận khi chủ dự án tự merge):
+
+- [x] `docs/adr/0003-pham-vi-token-theo-tai-khoan-nhom-quyen.md` - mục 4 + 8 điểm chốt (mục 8 phiếu điều phối), trạng thái **ĐỀ XUẤT**.
+- [x] `SECURITY_BASELINE.md` 12.2 (Vị trí `~/.config/tsumind/`, Phạm vi), 12.6 mới, checklist 10.1; `templates/AGENTS.downstream.md`
+      dòng token nền tảng. **PR #134 - để mở cho chủ dự án duyệt/merge** (agent không merge, không tag, không phát hành).
+- [ ] 👤 Chủ dự án duyệt/merge PR #134 ⇒ phiên standards: đổi Trạng thái ADR + tiêu đề 12.6 thành ĐÃ CHẤP NHẬN, bump minor
+      (10.x.0) + CHANGELOG + tag theo quy trình phát hành.
+- [x] Kiểm kê token: `logs/TK1_TOKEN_INVENTORY.md` (chỉ `noleak-inspect` + tên tệp).
+- [x] Đoạn thay khối CLAUDE.md: `logs/handover/20261201-TK1-CLAUDEMD_doan-thay-the.md` (áp SAU khi ADR chấp nhận).
+- [x] Bản nháp phiếu con 14 repo: `logs/handover/20261201-TK1-PHIEU-CON_ban-nhap.md` (phát SAU khi ADR chấp nhận).
+- [ ] Ô "(đo lại)" ADR mục 2 (Vercel, Render, Supabase, Neon) chưa đo - tới khi đo coi như tầng 1.
