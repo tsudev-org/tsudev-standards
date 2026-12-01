@@ -121,6 +121,19 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
+  (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
+  Phiếu XK2 (chưa commit, repo con tự commit): app-la-ban `logs/handover/20261201-XK2_xoay-khoa-quyen-loi-prod.md` (khoá quyền lợi
+  production LỘ TOÀN BỘ - đề xuất xoay + đổi tệp sang KEY=VALUE); tsucwico `logs/handover/20261201-XK2_ban-ma-hoa-khoa-updater-hien-trong-phien.md`
+  (chỉ bản ĐÃ MÃ HOÁ khoá updater lộ, mật khẩu không lộ - khoá ký: KHÔNG xoay, tách tệp mật khẩu khỏi thư mục khoá).
+  👤 Chủ dự án quyết: (1) xoay khoá quyền lợi prod la-ban; (2) giữ khoá updater tsucwico; (3) 3 tệp RAW_TOKEN cần đổi KEY=VALUE:
+  `~/.tsudev-pkg-gpg/PASSPHRASE-KHOA-CHINH.txt`, `~/khoa-ky/qulythuchi/qulythuchi-upload.pass`, `~/khoa-ky/qulythuchi/qulythuchi-apk.pass`
+  (tự sửa hoặc ủy quyền rõ `noleak-inspect.py --to-env`); (4) `sudo apt install age minisign`.
+- [ ] **MH1 tiếp** (sau sự cố): kết quả khảo sát 31 repo đã có (báo cáo agent 01/12: nặng nhất tsumind `backup/neon-*.dump` quyền 644 trong
+  thư mục repo + `~/tsudev-backups/truoc-*.dump` chưa `.age`). Phát phiếu con phải dùng agent KHÔNG cô lập worktree (worktree chặn ghi repo khác).
+- [ ] **TK1/TB1 agent dừng do hạn mức Opus 01/12** (mở lại 19:30): TK1 đang ở worktree `.claude/worktrees/agent-ac7d981d909c2a842` (ADR Đề xuất,
+  KHÔNG merge - 12.5); TB1 ở `~/projects/tsulink` (chưa PR). Gửi tiếp cho đúng agent để làm nốt, kiểm tra kết quả trước khi dùng.
+
 - [ ] **TB1 - `.tsubak` trong ràng buộc Dart của tsulink** (01/12/2026, từ phiên sound-db; phiếu ở repo tsulink
   `logs/handover/20261201-TB1_tsubak-trong-rang-buoc-dart.md`, CHƯA commit - phiên tsulink tự commit). Thêm
   `tsubakWrite`/`tsubakRead`/`tsubakInspect` vào `bindings/dart`, lỗi theo kiểu, chạy lại `tsubak-vectors-v1.json` qua ràng buộc.
