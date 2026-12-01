@@ -121,6 +121,12 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **TB1 - `.tsubak` trong ràng buộc Dart của tsulink** (01/12/2026, từ phiên sound-db; phiếu ở repo tsulink
+  `logs/handover/20261201-TB1_tsubak-trong-rang-buoc-dart.md`, CHƯA commit - phiên tsulink tự commit). Thêm
+  `tsubakWrite`/`tsubakRead`/`tsubakInspect` vào `bindings/dart`, lỗi theo kiểu, chạy lại `tsubak-vectors-v1.json` qua ràng buộc.
+  Đang chặn sound-db Phase S4 và qulythuchi (pilot SYN1). Không có phiên tsulink ⇒ chủ dự án mở phiên ở `~/projects/tsulink`
+  và gõ "làm phiếu TB1". Xong thì báo sound-db + qulythuchi.
+
 - [ ] **TK1 - ADR-0003 phạm vi token theo tài khoản × nhóm quyền, deploy production qua CI** (chủ dự án chốt hướng 01/12/2026,
   phiếu `logs/handover/20261201-TK1_adr-pham-vi-token-theo-tai-khoan-nhom-quyen.md`, từ phiên game-kit). Việc: (1) viết
   `docs/adr/0003` + sửa `SECURITY_BASELINE` 12.2/12.6 theo bản nháp mục 4 (bảo mật ⇒ Opus, ngữ cảnh riêng, gõ "tiếp TK1");
