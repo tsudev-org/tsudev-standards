@@ -261,3 +261,13 @@ Pages có 14 dự án (API phân trang 10/trang - nhớ lấy trang 2).
 - Trước khi gắn hàng loạt (6b): kiểm `wrangler deploy` có gỡ custom domain không khai trong cấu hình không; DS `.com`: chạy lại
   `verify-public.sh` trước khi coi là việc [OWNER] (Registrar Cloudflare thường tự đẩy DS).
 - Tổng quát: rà MỌI updater đã phát hành có tắt tự theo chuyển hướng (tsutramon, tsuswico, tsucwico, tsucontact) để bổ sung miễn trừ 301.
+- **Resend `tsumind.com` (phiên tsuswico, 01/12/2026, chủ dự án ủy quyền rõ):** domain Resend `tsumind.com` (id `a6c4d16b-...`,
+  `ap-northeast-1`) **verified**. Đã thêm 4 bản ghi DNS-only vào zone `tsumind.com` (comment "Resend tsumind.com (TMD1...)"):
+  `TXT resend._domainkey`, `MX send` (10, `feedback-smtp.ap-northeast-1.amazonses.com`), `TXT send` (`v=spf1 include:amazonses.com ~all`),
+  `CNAME rsend` → `send.forge.rmta.net`. Không đụng SPF apex/DMARC. ⇒ **Phiên điều phối: đưa 4 bản ghi này vào `tsumind-infra/iac/zone-tsumind`
+  + xuất lại `dns/*.zone` + `CHANGELOG-INFRA.md`.**
+  Khoá gửi thư mới `tsumind-sending` (`sending_access`, chỉ domain `tsumind.com`) ở `~/.config/tsumind/resend.env` (`RESEND_API_KEY`, 600):
+  POST `/emails {}` = 422, GET `/domains` = 401. Khoá tạm full-access `tsumind-thiet-lap-tam` đã xoá qua API + `shred` tệp. Khoá cũ
+  `Produc-Render-tsudev-2` (domain tsudev.com) và `wedding-sumy` giữ nguyên. Đổi `EMAIL_FROM`/khoá trên Render `tsudev-backend` sang `@tsumind.com`
+  là việc TM10/TM56 của repo tsudev (chưa làm); xong thì thu hồi `Produc-Render-tsudev-2`.
+  - **Phiên điều phối (01/12):** ĐÃ đưa vào IaC (tsumind-infra#12): 2 TXT khai trong `zone.json`; MX/CNAME ghi ở `dns_ngoai_script` (script chỉ quản TXT/CAA). Kế hoạch 0 thay đổi; `dns/*.zone` + inventory xuất lại; CHANGELOG-INFRA đã ghi.
