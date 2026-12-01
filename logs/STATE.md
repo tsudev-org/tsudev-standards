@@ -172,11 +172,14 @@
 - [ ] **TK1 theo dõi**: repo con báo token cũ hết chỗ dùng ⇒ 👤 thu hồi; ghi sổ hạn token mới (`so-han.py`). 02/12: chủ dự án gia hạn
   `tsumind-pages-deploy-20261201` + `tsu2015-agent` 90 ngày (đo `tokens/verify`: hết 02/03/2027, nhắc 16/02/2027) ⇒ hết hạn chót 16/12;
   lưu ý 12.6 đặt token ghi production <= 30 ngày - đây là ngoại lệ chủ dự án chọn, lần gia hạn sau theo 12.6.
-- [ ] **XK2 (Cao) - 👤 bỏ quyền "Account API Tokens Write"** khỏi `tsumind-pages-deploy-20261201` (phiếu
-  `logs/handover/20261202-XK2_*`; token đó tạo được token mới ⇒ ngang toàn quyền account). Sửa quyền không đổi giá trị token.
-- [ ] 👤 Xoá 2 token Cloudflare ĐÃ HẾT HẠN `20261111-access`, `20261116-Workers` (cái sau vẫn có nơi gọi 7 giờ trước 02/12 - tìm nguồn,
-  nghi `ban-do-3d/agents.sh`); `20261130-tokens` (Access Custom Pages +5) sắp hết, chưa có trong sổ - xác định nơi dùng trước khi gia hạn.
-  Tệp `~/.config/tsudev/cloudflare-access.env` đã vô hiệu ("Invalid API Token") - xoá khi chủ dự án đồng ý.
+- [x] **XK2 ĐÓNG** 02/12: chủ dự án bỏ quyền "Account API Tokens Write" khỏi token Pages; xoá 2 token đã hết hạn (`20261111-access`,
+  `20261116-Workers`). Còn 👤: xoá tệp vô hiệu `~/.config/tsudev/cloudflare-access.env` (agent bị chặn xoá - chủ dự án `shred -u`);
+  `tsudev/scripts/cloudflare-access-console.sh` cần token Access mới (tầng 1 nhóm hạ tầng nhạy) khi dùng lại; `20261130-tokens`
+  (Access Custom Pages +5) chưa rõ nơi dùng. `nuicam3d/agents.sh` vẫn trỏ tệp đã xoá (phiếu TK1 ban-do-3d).
+- [x] **TK1 tsutramon XONG** (PR #133 `e9bac93`): deploy đọc `cloudflare-tsumind-pages.env`, `--kiem` + deploy thật ĐẠT; workflow
+  tầng 0 `website-deploy.yml` (environment production chỉ `main`, chưa có secret thì bỏ qua). DL1 tsutramon XONG (PR #134).
+  👤 (1) tạo token CI Account API "Cloudflare Pages: Edit" <= 30 ngày ⇒ secret `CLOUDFLARE_API_TOKEN` environment production
+  `tsumind-org/tsutramon` + ghi sổ hạn; (2) thu hồi user token `tsutramon-cloudflare` (sổ đã đánh dấu CHỜ THU HỒI).
   Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`, `sumy-media-upload` (dự án khách, chỉ ghi nhận),
   `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
