@@ -79,6 +79,9 @@ Host chưa có dòng = chưa gắn; repo phụ trách + điều kiện chờ ở
 | `studio-nuicam3d.tsumind.com` | 302 → Access | 302 → Access | dat | - | 10:00 01/12/2026 |
 | `mta-sts.tsumind.com` | 200 `/.well-known/mta-sts.txt` (testing) | - (Worker riêng) | dat | - | 10:05 01/12/2026 |
 | `swico.tsumind.com` | 200 | 200 | dat | đủ 4 | 14:20 01/12/2026 (repo tsuswico tự gắn, Worker custom domain) |
+| `qulythuchi.tsumind.com` | 200 | 200 | dat | đủ 4 | 15:07 01/12/2026 (repo tự gắn qua Deploy Actions) |
+
+TM10 (301 host cũ, `/.well-known/` + miễn trừ theo host giữ nguyên): `tramon`, `swico`, `qulythuchi` `.tsudev.com` - tsumind-infra #15/#18. Bot Fight Mode + JS Detections tsumind.com TẮT (tsumind-infra ADR-0003, #17).
 
 Chưa gắn (Worker - repo tự khai `routes`): `id.` (TM5), `console.` (Access đã sẵn), `cwico.`, `swico.`, `contact.`, `disk.`, `lotus.`,
 `sound.`/`sounddb.`, `qulythuchi.`, `compass-api.`/`compass-api-stg.`, `phong-nuicam3d.`, `pkg.` (R2 + route, phối hợp), `2015.` (tsu2015).
