@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""So han token nen tang cua MAY (HT1, SECURITY_BASELINE 12.2/12.6) - CHI sieu du lieu, KHONG BAO GIO gia tri.
+
+So: ~/.local/share/tsumind/so-han.tsv (doi bang bien TSU_SO_HAN). Ten tep co y KHONG chua "token"/"secret" de
+noleak-guard khong coi la tep bi mat (so chi co ten tep/bien/nen tang/ngay - khong gia tri, khong id token).
+
+Cot (TSV, dong dau la tieu de):
+  tep  bien  nen_tang  du_an  quyen_tom_tat  ngay_tao  ngay_het_han  nhac_tao_lai  ghi_chu
+Ngay: YYYY-MM-DD hoac DD/MM/YYYY. `ngay_het_han` = `khong-han` (token vo han - can dat han theo 12.6) hoac `khong-ro`.
+`nhac_tao_lai` de trong => tu tinh = het han - 14 ngay.
+
+Dung:
+  python3 so-han.py kiem [--ngay N]        # liet ke dong sap het han (<= N ngay, mac dinh 14) / da het / khong han
+  python3 so-han.py ics [<tep.ics>]         # sinh lich gop moi dong (mac dinh ~/so-han-tsumind.ics)
+  python3 so-han.py them <tep> <bien> <nen_tang> <du_an> <quyen> <ngay_tao> <ngay_het_han> [ghi_chu]
+Ma thoat `kiem`: 0 = khong co gi can lam, 1 = co dong can nhac.
+"""
+import sys; sys.dont_write_bytecode = True  # noqa: E702
+import datetime as dt
+import os
+import re
+
+COLS = ["tep", "bien", "nen_tang", "du_an", "quyen_tom_tat", "ngay_tao", "ngay_het_han", "nhac_tao_lai", "ghi_chu"]
+NHAC_TRUOC = 14
+# Chuoi giong gia tri bi mat (lien, dai, co ca chu va so; duong dan co "/" khong tinh) - tu choi ghi vao so.
+GIONG_BI_MAT = re.compile(r"(?=[A-Za-z_+=-]*[0-9])(?=[0-9_+=-]*[A-Za-z])[A-Za-z0-9_+=-]{32,}")
+
+
+def duong_dan():
+    return os.path.expanduser(os.environ.get("TSU_SO_HAN", "~/.local/share/tsumind/so-han.tsv"))
+
+
+def doc_ngay(s):
+    s = (s or "").strip()
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y"):
+        try:
+            return dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def doc(path=None):
+    """Tra danh sach dong (dict). Tep khong co/hong => []. Khong bao gio nem loi (hook SessionStart dung)."""
+    path = path or duong_dan()
+    rows = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            for i, line in enumerate(f):
+                line = line.rstrip("\n")
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if i == 0 and parts[0] == "tep":
+                    continue
+                parts += [""] * (len(COLS) - len(parts))
+                rows.append(dict(zip(COLS, parts[:len(COLS)])))
+    except OSError:
+        pass
+    return rows
+
+
+def ngay_nhac(r):
+    n = doc_ngay(r.get("nhac_tao_lai"))
+    h = doc_ngay(r.get("ngay_het_han"))
+    return n or (h - dt.timedelta(days=NHAC_TRUOC) if h else None)
+
+
+def can_nhac(rows, hom_nay=None, ngay=NHAC_TRUOC):
+    """[(muc_do, dong, so_ngay_con)] - muc_do: 'HET HAN' | 'SAP HET' | 'KHONG HAN'."""
+    hom_nay = hom_nay or dt.date.today()
+    out = []
+    for r in rows:
+        het = (r.get("ngay_het_han") or "").strip()
+        if het == "khong-han":
+            out.append(("KHONG HAN", r, None))
+            continue
+        h = doc_ngay(het)
+        if not h:
+            continue
+        con = (h - hom_nay).days
+        nhac = ngay_nhac(r)
+        if con < 0:
+            out.append(("HET HAN", r, con))
+        elif con <= ngay or (nhac and hom_nay >= nhac):
+            out.append(("SAP HET", r, con))
+    return out
+
+
+def dong_nhac(items):
+    """Dong ngan cho hook: chi ten tep/bien/ngay - khong gia tri."""
+    lines = []
+    for muc, r, con in items:
+        ten = f"`{r['tep']}`" + (f" ({r['bien']})" if r.get("bien") else "")
+        if muc == "KHONG HAN":
+            lines.append(f"- [12.6] Token KHONG HAN: {ten} - nen tao lai co han (30-90 ngay).")
+        elif muc == "HET HAN":
+            lines.append(f"- ⚠ TOKEN DA HET HAN {-con} ngay: {ten} (het {r['ngay_het_han']}) - nhac chu du an tao lai; "
+                         "KHONG doc/in gia tri.")
+        else:
+            lines.append(f"- ⚠ Token sap het han ({con} ngay, {r['ngay_het_han']}): {ten} - nhac chu du an tao lai TRUOC han.")
+    return lines
+
+
+def _ics_escape(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def ics(rows, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//tsumind//so-han//VI", "CALSCALE:GREGORIAN",
+           "X-WR-CALNAME:Han token TsuMIND"]
+    for r in rows:
+        h = doc_ngay(r.get("ngay_het_han"))
+        if not h:
+            continue
+        nhac = ngay_nhac(r)
+        ten = r["tep"] + (f" ({r['bien']})" if r.get("bien") else "")
+        mo_ta = (f"Nen tang: {r.get('nen_tang', '')}. Du an: {r.get('du_an', '')}. Quyen: {r.get('quyen_tom_tat', '')}. "
+                 f"Het han: {h.strftime('%d/%m/%Y')}. Tao lai token moi, ghi vao tep, sua so-han.tsv. {r.get('ghi_chu', '')}")
+        uid_goc = re.sub(r"[^A-Za-z0-9]+", "-", f"{r['tep']}-{r.get('bien', '')}").strip("-").lower()
+        su_kien = [("nhac", nhac, f"Tao lai token: {ten}", [7, 1]), ("het", h, f"HET HAN token: {ten}", [1])]
+        for loai, ngay, tieu_de, bao_truoc in su_kien:
+            if not ngay:
+                continue
+            out += ["BEGIN:VEVENT", f"UID:{uid_goc}-{loai}-{h.strftime('%Y%m%d')}@so-han.tsumind",
+                    f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{ngay.strftime('%Y%m%d')}",
+                    f"DTEND;VALUE=DATE:{(ngay + dt.timedelta(days=1)).strftime('%Y%m%d')}",
+                    f"SUMMARY:{_ics_escape(tieu_de)}", f"DESCRIPTION:{_ics_escape(mo_ta)}"]
+            for d in bao_truoc:
+                out += ["BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{_ics_escape(tieu_de)}",
+                        f"TRIGGER:-P{d}D", "END:VALARM"]
+            out.append("END:VEVENT")
+    out.append("END:VCALENDAR")
+    return "\r\n".join(out) + "\r\n"
+
+
+def them(path, vals):
+    if len(vals) < 7:
+        print(__doc__.strip())
+        return 2
+    vals = list(vals[:8]) + [""] * (8 - len(vals[:8]))
+    tep, bien, nen_tang, du_an, quyen, tao, het, ghi_chu = vals
+    for v in vals:
+        if "\t" in v or "\n" in v or GIONG_BI_MAT.search(v):
+            print("   tu choi: gia tri co tab/xuong dong hoac giong bi mat (so chi ghi sieu du lieu)")
+            return 2
+    if not (doc_ngay(tao) or tao == "khong-ro") or not (doc_ngay(het) or het in ("khong-han", "khong-ro")):
+        print("   ngay khong hop le (YYYY-MM-DD hoac DD/MM/YYYY; ngay tao co the la khong-ro, het han co the la "
+              "khong-han/khong-ro)")
+        return 2
+    h = doc_ngay(het)
+    nhac = (h - dt.timedelta(days=NHAC_TRUOC)).isoformat() if h else ""
+    rows = [r for r in doc(path) if not (r["tep"] == tep and r["bien"] == bien)]
+    rows.append(dict(zip(COLS, [tep, bien, nen_tang, du_an, quyen, tao, het, nhac, ghi_chu])))
+    os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write("\t".join(COLS) + "\n")
+        for r in rows:
+            f.write("\t".join(r.get(c, "") for c in COLS) + "\n")
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+    print(f"   da ghi {tep} ({bien}) het {het}" + (f", nhac {nhac}" if nhac else "") + f" vao {path}")
+    return 0
+
+
+def main(argv):
+    path = duong_dan()
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0 if argv else 2
+    cmd = argv[0]
+    if cmd == "kiem":
+        n = int(argv[argv.index("--ngay") + 1]) if "--ngay" in argv else NHAC_TRUOC
+        rows = doc(path)
+        items = can_nhac(rows, ngay=n)
+        print(f"So han: {path} ({len(rows)} dong)")
+        for line in dong_nhac(items) or ["- khong co token nao can nhac"]:
+            print(line)
+        return 1 if items else 0
+    if cmd == "ics":
+        out = os.path.expanduser(argv[1]) if len(argv) > 1 else os.path.expanduser("~/so-han-tsumind.ics")
+        rows = doc(path)
+        with open(out, "w", encoding="utf-8", newline="") as f:
+            f.write(ics(rows))
+        print(f"   da sinh {out} ({sum(1 for r in rows if doc_ngay(r.get('ngay_het_han')))} token co han)")
+        return 0
+    if cmd == "them":
+        return them(path, argv[1:])
+    print(__doc__.strip())
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
