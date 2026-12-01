@@ -162,6 +162,27 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
 - [ ] ADR gộp D-11: đổi tên repo `tsudev-standards` → `tsumind-standards` cùng org (kế hoạch nâng tag script đồng bộ,
       giữ chuyển hướng, thêm tên cũ vào danh sách bất khả xâm phạm). Làm ở phiên C; thực thi sau khi chủ dự án chốt org
 
+## Phase ACC1 - Tài khoản cá nhân và tên người trên GitHub (D-19, `v10.8.0`)
+
+Phiếu [`20261130-ACC1`](../logs/handover/20261130-ACC1_tai-khoan-ca-nhan-tsudev-tsudev-lo-trinh-doi-ten.md). Hiện trạng + lộ trình:
+`TSUMIND_MIGRATION.md` mục 0.6.2.
+
+- [x] D-19 vào `TSUMIND_MIGRATION.md` mục 0.4 + mục 0.6.2 (hiện trạng hai tài khoản, điểm (a)-(d) phiên `projects-ae`, lộ trình 4 bước)
+- [x] Nguyên tắc: `GIT_WORKFLOW.md` mục 7, `AGENTS.md` mục 4 (bất khả xâm phạm cấp tài khoản), `SECURITY_BASELINE.md` mục 6.3
+- [x] Cổng kiểm `check-standards.sh` mục 5c (tên người/email/org cũ trong `CODEOWNERS` + `codeowners/errors`), test
+      `test-check-codeowners.sh`, CI truyền `GH_TOKEN` chỉ đọc
+- [x] `scripts/b11/gh-url-audit.sh --owner <tên>` (đo `tsudev-tsudev`: 95 dòng / 10 repo, 01/12/2026)
+- [x] `make-manifest.sh` bỏ `__pycache__`/`*.pyc`
+- [x] Phiếu ACC1R sang tsuswico, tsutramon, tsufiles, lotus-share, app-la-ban, tsucwico, tsumind (đã nhắn tsuswico-30, tsufiles-7b, tsudev-6d)
+- [ ] [OWNER] Duyệt PR CODEOWNERS: tsumind#431, lotus-share#119, tsumind-standards#112 (tsutramon#113 đã merge; tsufiles phiên repo)
+- [ ] [OWNER] Sau khi 5 repo dùng team org: gỡ quyền ghi của tài khoản giữ tên `tsudev-tsudev` ở mọi repo
+- [ ] [OWNER] Chuyển `app-la-ban` vào `tsumind-org` (hoặc ủy quyền phiên điều phối làm bằng tài khoản admin) + bật lại bảo mật
+- [ ] [OWNER] Duyệt nội dung cập nhật `~/.claude/CLAUDE.md` mục tên cũ (cấp tài khoản) - agent không tự sửa
+- [ ] Bước 3 D-19: đo lại `gh-url-audit.sh --owner tsudev-tsudev` sau bản mới tsuswico/tsutramon
+- [ ] TM-L (đồng bộ tên `tsumind-standards` trên máy) - Phase riêng, sau khi hết worktree `.wt-b11`
+
+Nghiệm thu: `check-standards.sh` + `test-check-codeowners.sh` đạt; MANIFEST khớp; PR `v10.8.0` merge.
+
 ## Phase TM9 - Khoá ký liên tục + phân phối gói
 
 - [ ] Tuyên bố liên tục khoá ký bằng khoá hiện tại; KHÔNG xoay khoá (D-06)

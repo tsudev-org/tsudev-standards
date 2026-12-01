@@ -352,6 +352,42 @@ if [[ $IS_CENTRAL == 0 && -f packaging/package.json ]] && git rev-parse --git-di
   fi
 fi
 
+# 5c. CODEOWNERS chỉ team org, không tên người (GIT_WORKFLOW.md mục 7, D-19). Mức LƯU Ý.
+#     Kiểm tĩnh luôn chạy; kiểm GitHub (`codeowners/errors`) chạy khi có `gh` + token (CI: GH_TOKEN=github.token),
+#     không có mạng/token thì bỏ qua - không đổi kết quả cổng.
+co_file=""
+for f in .github/CODEOWNERS CODEOWNERS docs/CODEOWNERS; do
+  [[ -f "$f" ]] && { co_file="$f"; break; }
+done
+if [[ -n "$co_file" ]]; then
+  echo
+  echo "5c. CODEOWNERS (GIT_WORKFLOW.md mục 7)"
+  co_owners="$(sed -e 's/#.*//' "$co_file" | awk 'NF > 1 { for (i = 2; i <= NF; i++) print $i }' | sort -u)"
+  co_people="$(printf '%s\n' "$co_owners" | grep -E '^@[A-Za-z0-9-]+$' | tr '\n' ' ' || true)"
+  co_mail="$(printf '%s\n' "$co_owners" | grep -E '^[^@[:space:]]+@[^@[:space:]]+$' | tr '\n' ' ' || true)"
+  co_legacy="$(printf '%s\n' "$co_owners" | grep -E '^@tsudev-org/' | tr '\n' ' ' || true)"
+  [[ -n "$co_people$co_mail" ]] && warn "$co_file dùng tên người/email: ${co_people}${co_mail}- đổi sang team org (@tsumind-org/chu-so-huu)"
+  [[ -n "$co_legacy" ]] && warn "$co_file trỏ team của org cũ: ${co_legacy}- đổi sang @tsumind-org/..."
+  [[ -z "$co_people$co_mail$co_legacy" ]] && pass "$co_file chỉ dùng team org"
+  co_slug="$(git remote get-url origin 2>/dev/null | sed -nE 's#^(https://|ssh://)?(git@)?github\.com[:/]([^/]+/[^/]+)$#\3#p' | sed 's/\.git$//')"
+  if [[ -n "$co_slug" ]] && command -v gh >/dev/null 2>&1; then
+    co_ref="${GITHUB_HEAD_REF:-$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)}"
+    [[ "$co_ref" == "HEAD" ]] && co_ref=""
+    # Nhánh chưa đẩy lên GitHub (404) thì kiểm nhánh mặc định. gh in thân lỗi ra stdout nên không gộp bằng ||.
+    co_n="$(gh api "repos/$co_slug/codeowners/errors${co_ref:+?ref=$co_ref}" -q '.errors | length' 2>/dev/null)" || co_n=""
+    [[ "$co_n" =~ ^[0-9]+$ ]] || { co_n="$(gh api "repos/$co_slug/codeowners/errors" -q '.errors | length' 2>/dev/null)" || co_n=""; }
+    if [[ "$co_n" =~ ^[0-9]+$ ]]; then
+      if [[ "$co_n" == 0 ]]; then
+        pass "GitHub không báo lỗi CODEOWNERS ($co_slug)"
+      else
+        warn "GitHub báo $co_n lỗi CODEOWNERS ($co_slug) - xem: gh api repos/$co_slug/codeowners/errors"
+      fi
+    else
+      printf '  BỎ QUA %s\n' "kiểm codeowners/errors trên GitHub (không có token/mạng)"
+    fi
+  fi
+fi
+
 # ------------------------------------------------------------------
 if [[ $IS_CENTRAL == 1 ]]; then
   echo
