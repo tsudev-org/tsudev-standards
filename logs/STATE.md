@@ -121,6 +121,12 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **UIF1/UIF2 (từ tsumind-ui-flutter, 01/12/2026)** - điều kiện còn lại của TM7b thư viện; phiếu đã đặt (chưa commit) ở repo đích,
+  CHƯA có phiên nào ở 3 repo này (ListAgents 01/12) ⇒ chủ dự án mở phiên khi cần, gõ "tiếp UIF1"/"tiếp UIF2":
+  `tsudev/logs/handover/20261201-UIF1_*` (repo tsumind, đi cùng TM5: issuer + scope `tsumind.*`),
+  `qulythuchi/logs/handover/20261201-UIF2_*`, `sound-db/logs/handover/20261201-UIF2_*` (tsudev_ui v0.4.0 → tsumind_ui v0.12.0).
+  Xong mục nào ⇒ phiên repo nhắn `tsudev-ui-flutter-4c` (hoặc ghi STATE tsumind-ui-flutter). Xong cả 3 ⇒ TM11 thư viện mở khoá.
+
 - [x] **TS-15** XONG trong v3.4.0 (10/11/2026): `tsudev-contact` xếp hạng C ở `AUTH_AND_ACCOUNT.md` mục 1.
 
 - [x] **v3.4.0** XONG - nhãn + Release `v3.4.0` đã có (kiểm lại 21/11/2026).
