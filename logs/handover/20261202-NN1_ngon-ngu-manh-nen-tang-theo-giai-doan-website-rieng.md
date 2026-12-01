@@ -30,4 +30,4 @@
 
 ## 4. Kết quả
 
-- PR bộ quy ước `v11.0.0`: (điền khi merge)
+- PR #153 merge `de28a4d`, Release `v11.0.0` (02/12/2026). Còn: phiếu con + tracker (mục 3).

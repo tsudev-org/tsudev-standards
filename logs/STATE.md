@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (05:10)**: Phase **PH1** - `v11.1.0`: `AGENT_PROTOCOL.md` v2.6.0 mục 4.3.1 (ngưỡng ngữ cảnh 60/75/85% ⇒ bàn giao rồi dừng)
+> + 7.1 (ủy quyền các phiên tự trao đổi/bắt lỗi/chọn phương án cùng phiên điều phối); `~/.claude/CLAUDE.md` khối 🤝. NN1 đã phát hành
+> `v11.0.0` (PR #153). **Bước tiếp** không đổi: "tiếp NN1" (phiếu con + tracker) → TM7U → DS `tsumind.com` sau 16:08.
+>
 > **02/12/2026 (04:50)**: Phase **NN1** (chủ dự án yêu cầu) - bộ quy ước `v11.0.0` MAJOR: `LANGUAGE_SELECTION.md` v3.0.0 mục 5.2 (ngôn ngữ
 > mạnh theo định hướng + kiến trúc bảo mật từ bản đầu) + 5.3 (GĐ1 Web/Windows/Android → GĐ2 Linux → GĐ3 macOS/iOS); `PRODUCT_POLICY.md` v4.0.0
 > (iOS sang GĐ3, mục 5.1 website riêng không trùng bố cục); `KNOWLEDGE_BASE.md` v1.1.0 (nâng cái hay thành quy ước); `~/.claude/CLAUDE.md`
