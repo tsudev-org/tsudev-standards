@@ -239,6 +239,15 @@ Chủ dự án yêu cầu 02/12/2026; phiếu [`20261202-NN1`](../logs/handover/
 
 Nghiệm thu: `check-standards.sh` đạt; MANIFEST khớp; CI PR xanh; release `v11.0.0`.
 
+## Phase PH1 - Ủy quyền trao đổi giữa các phiên + ngưỡng ngữ cảnh bàn giao (`v11.1.0`)
+
+Chủ dự án yêu cầu 02/12/2026; phiếu [`20261202-PH1`](../logs/handover/20261202-PH1_uy-quyen-trao-doi-giua-phien-nguong-ban-giao.md).
+
+- [x] `AGENT_PROTOCOL.md` v2.6.0 mục 4.3.1 (ngưỡng 60/75/85%) + mục 7.1 (ủy quyền phối hợp giữa phiên)
+- [x] `~/.claude/CLAUDE.md` khối ngắn; CHANGELOG 11.1.0
+
+Nghiệm thu: `check-standards.sh` đạt; CI xanh; release `v11.1.0`.
+
 ## Phase TM7U - `check-naming.sh` quét cả tệp UTF-16 (`v11.0.1`)
 
 Phiếu [`20261201-TM7U`](../logs/handover/20261201-TM7U_check-naming-bo-qua-tep-utf16.md) (từ tsutramon).
