@@ -130,7 +130,7 @@
   4. `pkg.tsumind.com`: gắn R2 domain bucket `pkg-tsudev` khi linux-packages sẵn sàng thêm route.
   5. Workflow lệch định kỳ + sao lưu DNS tuần ở tsumind-infra (cần token chỉ-đọc trong GitHub Secrets - Phụ lục A).
   6. Rà updater tắt tự theo chuyển hướng (tsutramon, tsuswico, tsucwico, tsucontact) để bổ sung `exempt_host_paths` trước TM10.
-  8. **👤 Bật 301 `tramon.tsudev.com` → `tramon.tsumind.com`** (TM10, host đầu tiên): tsutramon báo xong TM7 + TMD1 (PR #114), không cần
+  8. ~~**Bật 301 `tramon.tsudev.com`**~~ XONG 01/12 (chủ dự án cho phép trong phiên điều phối; tsumind-infra PR feat/tm10-tramon-301-ap; kiểm đạt). Ghi cũ: **👤 Bật 301 `tramon.tsudev.com` → `tramon.tsumind.com`** (TM10, host đầu tiên): tsutramon báo xong TM7 + TMD1 (PR #114), không cần
      miễn trừ. Kế hoạch đã kiểm: đúng 1 rule `tsumind_redirect_hosts`. Lệnh `apply-zone.sh tsudev --apply` bị trình kiểm duyệt quyền chặn ⇒ chủ dự án
      duyệt/tự chạy: thêm `"tramon.tsudev.com"` vào `redirect_ready_hosts` (iac/zone-tsudev/zone.json) rồi `scripts/apply-zone.sh tsudev --apply`.
      `trafficmonitor.tsudev.com` cần rule riêng (nhãn khác) - chưa làm. Đã thêm miễn trừ `tsudev.com/oidc/`, `/api/` cho lúc bật apex.
