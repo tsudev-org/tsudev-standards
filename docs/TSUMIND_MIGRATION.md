@@ -230,6 +230,24 @@ phát hành không còn URL `tsudev-org`; (c) tài liệu kiểm bản cũ dùng
 2. `CODEOWNERS`, ruleset bypass, link updater `MUST NOT` dùng tên người; chỉ team/org. Cổng `check-standards.sh` mục 5c cảnh báo.
 3. Đổi tên xong `MUST` giữ tên cũ **cùng lúc** (tài khoản/org trống giữ tên) và thêm tên cũ vào danh sách bất khả xâm phạm.
 
+#### 0.6.3. Đổi tên check CI bắt buộc (phiếu TM7X, v10.10.0)
+
+Ruleset đòi check theo **tên job** (`context`). Đổi tên job trước ruleset ⇒ PR treo chờ check không tồn tại; đổi ruleset
+trước ⇒ MỌI PR đang mở của repo treo. Vì vậy **không đổi một lượt toàn hệ**, mà đổi từng repo, đúng thời điểm:
+
+1. Phiên repo mở PR đổi tên job (`Quy ước tsudev` → `Quy ước TsuMIND`...), chờ mọi job khác xanh; check tên mới chạy xanh
+   nhưng PR còn chờ tên cũ. Ghi phiếu sang phiên điều phối: repo, PR, cặp tên cũ/mới.
+2. Phiên điều phối (admin org) chạy thử rồi ghi:
+   `GH_TOKEN=$(gh auth token --user <admin org>) scripts/b11/ruleset-check-rename.sh [--ap] <owner/repo> "<cũ>" "<mới>"`.
+   Script chỉ thay đúng `context`, dừng nếu không đọc được `bypass_actors`, đọc lại và đối chiếu sau khi ghi.
+3. Merge PR đổi tên job ngay; các PR khác của repo rebase lên `main` để chạy job tên mới.
+4. Tên job mới `SHOULD` là chữ trung tính, không chứa tên thương hiệu/gói (`Quy ước`, `Gói Flutter`) để lần đổi tên sau
+   không phải lặp quy trình này.
+
+Đo 01/12/2026 (`--kiem`): 8 check tên cũ ở 6 repo - `tsumind-ui-flutter` (`Quy ước tsudev`, `Gói Flutter (tsudev_ui)`),
+`lotus-share` (`Cổng kiểm quy ước tsudev`, `Website lotus.tsudev.com (build + kiểm tra)`), `qulythuchi`, `tsuscan`,
+`tsulink`, `sound-db` (`Quy ước tsudev`). TsuGameLabs: không có. Ruleset cấp org chưa đo (token thiếu `admin:org`).
+
 ### 0.7. Token chủ dự án cấp cho phiên điều phối
 
 Đặt trong `~/.config/tsumind/` (thư mục `700`, tệp `600`, ổ Linux, dạng `KEY=VALUE`). Agent chỉ nạp bằng `set -a; . <tệp>; set +a`,

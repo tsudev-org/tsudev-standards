@@ -136,6 +136,9 @@ Ký hiệu: **[OWNER]** chỉ chủ dự án làm được (đăng nhập, 2FA, 
       TsuGameLabs; mẫu `docs/templates/TM7_PHIEU_REPO.md`). Dự án riêng/khách hàng: không đổi (chủ dự án 30/11/2026)
 - [x] `check-naming.sh`: `NAMING_LEGACY=full` quét mọi dạng tên cũ, bỏ qua `.standards/`, sửa lỗi dừng sớm khi > 50 dòng (`v10.5.0`)
 - [x] Bảng theo dõi: [`logs/TM7_TRACKER.md`](../logs/TM7_TRACKER.md)
+- [x] Phiếu `20261201-TM7X` (`v10.10.0`): cổng `check-naming.sh` hết fail-open + test CI; chữ hợp đồng TsuDEV → TsuMIND, tên gói
+      `tsumind_ui`/`@tsumind/ui`; tiền tố QR hai tên miền (`CROSS_DEVICE_LOGIN` 4.0); quy trình + script đổi tên check CI theo từng repo
+      (`TSUMIND_MIGRATION` 0.6.3). Phiếu `TM7XR` báo các repo đồng bộ
 - [ ] Mỗi repo: PR TM7 merge, `NAMING_LEGACY=full NAMING_STRICT=1` xanh trong CI (đo lại vào tracker)
 - [ ] Phần chờ của mỗi repo (URL `tsumind.com`, `id.`, updater cầu nối, gói) mở khoá theo TM4/TM5/TM6/TM9
 
