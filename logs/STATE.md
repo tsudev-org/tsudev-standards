@@ -123,11 +123,13 @@
 
 - [ ] **DL1 - bẫy thư mục dữ liệu khi đổi định danh** (01/12, từ qulythuchi #100/#111; phiếu `logs/handover/20261201-DL1_*`). Đưa bảng + quy tắc
   vào `TSUMIND_MIGRATION.md` mục 0.5 ở bản bộ quy ước kế tiếp (sau PR ADR-0003 TK1 để tránh đụng phiên bản). Phiếu con: lotus-share, sound-db, tsuscan
-  (qulythuchi đặt) + tsucwico, tsuswico, tsucontact, tsudisk (điều phối đặt). ⚠ tsucwico `identifier` còn `com.tsudev.cwico` - đổi là mất `appDataDir`.
+  (qulythuchi đặt) + tsucwico, tsuswico (ĐÓNG #112 - có bước chép + test), tsucontact, tsudisk (điều phối đặt). ⚠ tsucwico `identifier` còn `com.tsudev.cwico` - đổi là mất `appDataDir`.
 - [ ] **B10S scoop-bucket** đổi URL `tsudev-org` → `tsumind-org` cả bucket (P8-T04; phiếu `scoop-bucket/logs/handover/20261201-B10S_*`). Không gấp
   (URL cũ còn chuyển hướng). Chưa có phiên scoop-bucket.
-- [ ] **Token hết hạn `~/.config/tsudev/cloudflare.env`**: game-kit #19 + nuicam3d #149 đã gỡ; còn `tsudev/scripts/cloudflare-access-console.sh` (đã giao
-  phiên tsumind) ⇒ xong thì chủ dự án/điều phối xoá tệp.
+- [x] **Token hết hạn `~/.config/tsudev/cloudflare.env` ĐÃ XOÁ** (`shred` 19:2x 01/12) sau khi game-kit #19, nuicam3d #149, tsumind #447 gỡ tham chiếu.
+  👤 `~/.config/tsudev/cloudflare-access.env` cũng hết hiệu lực: khi cần sửa Access, chủ dự án tạo token (Access: Organizations/IdP/Groups Edit + Access: Apps and
+  Policies Edit) vào `~/.config/tsumind/cloudflare-access.env`, rồi xoá tệp cũ.
+- [ ] 👤 **Sao `AGE_IDENTITY`** (`~/.config/tsumind/backup-age.env`) ra trình quản lý mật khẩu/nơi ngoại tuyến - hiện chỉ một bản trên máy, mất máy = mất 7 bản sao lưu CSDL.
 
 - [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
   (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
