@@ -54,3 +54,30 @@ Phát phiếu: bản 1 lúc 02:14, bản 2 lúc 02:28, **bản 3 lúc 02:41 30/1
 | `tsusync` | đã ngừng từ 25/11/2026, chỉ đọc (README) |
 | `ubnd`, `ubnd-app`, `ubnd-app-tong`, `ubnd-ap-an-hoa`, `ubnd-ttpvhcc-qr`, `quansu-xanuicam`, `mieubathuong`, `b4djl1h-cmdb`, `wedding-sumy` | dự án riêng/khách hàng - chủ dự án 30/11/2026: **không đổi** |
 | `ban-do-3d`, `tsugamelabs/tsudev-ban-do-3d`, `tsudev-lotus` | symlink tới `tsudev-nuicam3d` / `lotus-share` - phiếu nằm ở repo gốc |
+
+## TMD1 - host `*.tsumind.com` (P1-T40)
+
+Đo bằng `tsumind-infra/scripts/check-hosts.sh --md <nhãn>`: mã mới == mã cũ, chứng chỉ phủ host mới, 4 header bảo mật zone.
+Host chưa có dòng = chưa gắn; repo phụ trách + điều kiện chờ ở phiếu chủ `logs/handover/20261201-TMD1_*` mục 3.
+
+| Host mới | Mã mới | Mã cũ | Chứng chỉ | Header | Đo lúc |
+| --- | --- | --- | --- | --- | --- |
+| `tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `www.tsumind.com` | 308 | 308 | dat | đủ 4 | 10:07 01/12/2026 |
+| `tramon.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `compass.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `compass-status.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `compass-cdn.tsumind.com` | 404 | 404 | dat | đủ 4 | 10:07 01/12/2026 |
+| `nuicam3d.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `files.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `xin-chao-nui-cam.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `chu-chim-vo-canh.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `lat-manh-ghep.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `noi-hinh-giong-nhau.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `luyen-go-phim.tsumind.com` | 200 | 200 | dat | đủ 4 | 10:07 01/12/2026 |
+| `compass-admin.tsumind.com` | 302 → Access | 302 → Access | dat | - | 10:00 01/12/2026 |
+| `studio-nuicam3d.tsumind.com` | 302 → Access | 302 → Access | dat | - | 10:00 01/12/2026 |
+| `mta-sts.tsumind.com` | 200 `/.well-known/mta-sts.txt` (testing) | - (Worker riêng) | dat | - | 10:05 01/12/2026 |
+
+Chưa gắn (Worker - repo tự khai `routes`): `id.` (TM5), `console.` (Access đã sẵn), `cwico.`, `swico.`, `contact.`, `disk.`, `lotus.`,
+`sound.`/`sounddb.`, `qulythuchi.`, `compass-api.`/`compass-api-stg.`, `phong-nuicam3d.`, `pkg.` (R2 + route, phối hợp), `2015.` (tsu2015).
