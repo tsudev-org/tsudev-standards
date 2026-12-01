@@ -101,6 +101,23 @@ def security_audit(root):
     return lines
 
 
+def token_expiry():
+    """HT1 (SECURITY_BASELINE 12.6): nhac token trong so han may sap het (<= 14 ngay) / da het / khong han.
+    So chi co sieu du lieu (`so-han.py`); loi bat ky => im lang (khong lam hong phien)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "so_han", os.path.join(os.path.dirname(os.path.abspath(__file__)), "so-han.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        lines = m.dong_nhac(m.can_nhac(m.doc()))
+    except Exception:
+        return []
+    if len(lines) > 4:
+        lines = lines[:4] + [f"- (+{len(lines) - 4} token khac - `python3 ~/.claude/hooks/so-han.py kiem`)"]
+    return lines
+
+
 def main():
     try:
         data = json.load(sys.stdin)
@@ -134,6 +151,7 @@ def main():
         out.append(f"- Phieu ban giao moi nhat: `{os.path.relpath(ho[-1], root)}`")
 
     out += security_audit(root)
+    out += token_expiry()
 
     if not out and source == "startup":
         return  # repo khong theo quy trinh Phase: khong chen gi khi mo phien

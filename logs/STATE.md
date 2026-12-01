@@ -129,6 +129,13 @@
 - [x] **Token hết hạn `~/.config/tsudev/cloudflare.env` ĐÃ XOÁ** (`shred` 19:2x 01/12) sau khi game-kit #19, nuicam3d #149, tsumind #447 gỡ tham chiếu.
   👤 `~/.config/tsudev/cloudflare-access.env` cũng hết hiệu lực: khi cần sửa Access, chủ dự án tạo token (Access: Organizations/IdP/Groups Edit + Access: Apps and
   Policies Edit) vào `~/.config/tsumind/cloudflare-access.env`, rồi xoá tệp cũ.
+- [ ] **HT1 sổ hạn token** (phiếu `~/projects/logs/handover/20261201-HT1_*`, phiên tsudev): công cụ `scripts/agent-hooks/so-han.py`
+  + nhắc ở `phase-context.py` (<= 14 ngày/đã hết/không hạn, mọi phiên) ĐÃ CÀI. Sổ máy `~/.local/share/tsumind/so-han.tsv` (9 dòng; hạn
+  Cloudflare đo bằng API verify chỉ đọc). Lịch gộp `Downloads/tsumind-lich-han-khoa-nen-tang.ics`. Gần nhất: `tsu2015-cloudflare`
+  30/12 (nhắc 16/12), `cloudflare-tsumind-pages` 31/12 (nhắc 17/12). 👤 nhập `.ics` vào lịch; 👤 xoá tệp cũ
+  `~/.config/tsumind/so-han-token.tsv` (tên có `token` ⇒ hook coi là tệp bí mật RAW_TOKEN, không đọc được - đã thay bằng sổ mới);
+  👤 điền hạn `resend`, `virustotal`, `winget` (API không trả hạn). Còn: quy tắc sổ hạn vào 12.6 (PR #134), phiếu con HT1 phát
+  cùng phiếu con TK1 sau khi ADR chấp nhận.
 - [ ] 👤 **Sao `AGE_IDENTITY`** (`~/.config/tsumind/backup-age.env`) ra trình quản lý mật khẩu/nơi ngoại tuyến - hiện chỉ một bản trên máy, mất máy = mất 7 bản sao lưu CSDL.
 
 - [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
