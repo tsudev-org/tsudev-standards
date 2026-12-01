@@ -132,11 +132,12 @@
 - [ ] **HT1 sổ hạn token** (phiếu `~/projects/logs/handover/20261201-HT1_*`, phiên tsudev): công cụ `scripts/agent-hooks/so-han.py`
   + nhắc ở `phase-context.py` (<= 14 ngày/đã hết/không hạn, mọi phiên) ĐÃ CÀI. Sổ máy `~/.local/share/tsumind/so-han.tsv` (9 dòng; hạn
   Cloudflare đo bằng API verify chỉ đọc). Lịch gộp `Downloads/tsumind-lich-han-khoa-nen-tang.ics`. Gần nhất: `tsu2015-cloudflare`
-  30/12 (nhắc 16/12), `cloudflare-tsumind-pages` 31/12 (nhắc 17/12). 👤 nhập `.ics` vào lịch; 👤 xoá tệp cũ
-  `~/.config/tsumind/so-han-token.tsv` (tên có `token` ⇒ hook coi là tệp bí mật RAW_TOKEN, không đọc được - đã thay bằng sổ mới);
-  👤 điền hạn `resend`, `virustotal`, `winget` (API không trả hạn). Còn: quy tắc sổ hạn vào 12.6 (PR #134), phiếu con HT1 phát
-  cùng phiếu con TK1 sau khi ADR chấp nhận.
-- [ ] 👤 **Sao `AGE_IDENTITY`** (`~/.config/tsumind/backup-age.env`) ra trình quản lý mật khẩu/nơi ngoại tuyến - hiện chỉ một bản trên máy, mất máy = mất 7 bản sao lưu CSDL.
+  30/12 (nhắc 16/12), `cloudflare-tsumind-pages` 31/12 (nhắc 17/12). 02/12 (chủ dự án ủy quyền): đã xoá sổ cũ
+  `so-han-token.tsv` (shred, không đọc) + `.ics` lẻ; đủ hạn 9/9 - winget PAT `public_repo` 24/02/2027 (header GitHub), Resend
+  (sending access) + VirusTotal không hỗ trợ hạn ⇒ hạn tự đặt xoay 90 ngày 02/03/2027; lịch gộp sinh lại (18 sự kiện) và đã mở để
+  nhập. 👤 bấm nhập lịch nếu chưa. Còn: quy tắc 12.6 điểm 4 trong PR #134; phiếu con HT1 phát cùng phiếu con TK1 sau khi ADR
+  chấp nhận.
+- [ ] 👤 **Sao `AGE_IDENTITY`** - NAY CHẶN cả tsucwico: khoá updater đã mã hoá `age` nhưng GIỮ bản rõ tới khi có bản sao ngoại tuyến (02/12, chủ dự án duyệt XK2: tách mật khẩu + mã hoá, không xoay) (`~/.config/tsumind/backup-age.env`) ra trình quản lý mật khẩu/nơi ngoại tuyến - hiện chỉ một bản trên máy, mất máy = mất 7 bản sao lưu CSDL.
 
 - [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
   (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
