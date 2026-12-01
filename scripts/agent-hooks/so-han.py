@@ -5,14 +5,17 @@ So: ~/.local/share/tsumind/so-han.tsv (doi bang bien TSU_SO_HAN). Ten tep co y K
 noleak-guard khong coi la tep bi mat (so chi co ten tep/bien/nen tang/ngay - khong gia tri, khong id token).
 
 Cot (TSV, dong dau la tieu de):
-  tep  bien  nen_tang  du_an  quyen_tom_tat  ngay_tao  ngay_het_han  nhac_tao_lai  ghi_chu
+  tep  bien  nen_tang  du_an  quyen_tom_tat  ngay_tao  ngay_het_han  nhac_tao_lai  ghi_chu  ten_hien_thi  trang_quan_ly
+`ten_hien_thi` = ten token tren dashboard nen tang (chu du an tim theo ten nay, khong theo ten tep); `trang_quan_ly` =
+noi quan ly (vd. "Cloudflare > Manage Account > Account API Tokens" hoac "My Profile > API Tokens"). So cu 9 cot van doc duoc.
 Ngay: YYYY-MM-DD hoac DD/MM/YYYY. `ngay_het_han` = `khong-han` (token vo han - can dat han theo 12.6) hoac `khong-ro`.
 `nhac_tao_lai` de trong => tu tinh = het han - 14 ngay.
 
 Dung:
   python3 so-han.py kiem [--ngay N]        # liet ke dong sap het han (<= N ngay, mac dinh 14) / da het / khong han
   python3 so-han.py ics [<tep.ics>]         # sinh lich gop moi dong (mac dinh ~/so-han-tsumind.ics)
-  python3 so-han.py them <tep> <bien> <nen_tang> <du_an> <quyen> <ngay_tao> <ngay_het_han> [ghi_chu]
+  python3 so-han.py them <tep> <bien> <nen_tang> <du_an> <quyen> <ngay_tao> <ngay_het_han> [ghi_chu] [ten_hien_thi]
+                         [trang_quan_ly]
 Ma thoat `kiem`: 0 = khong co gi can lam, 1 = co dong can nhac.
 """
 import sys; sys.dont_write_bytecode = True  # noqa: E702
@@ -20,7 +23,8 @@ import datetime as dt
 import os
 import re
 
-COLS = ["tep", "bien", "nen_tang", "du_an", "quyen_tom_tat", "ngay_tao", "ngay_het_han", "nhac_tao_lai", "ghi_chu"]
+COLS = ["tep", "bien", "nen_tang", "du_an", "quyen_tom_tat", "ngay_tao", "ngay_het_han", "nhac_tao_lai", "ghi_chu",
+        "ten_hien_thi", "trang_quan_ly"]
 NHAC_TRUOC = 14
 # Chuoi giong gia tri bi mat (lien, dai, co ca chu va so; duong dan co "/" khong tinh) - tu choi ghi vao so.
 GIONG_BI_MAT = re.compile(r"(?=[A-Za-z_+=-]*[0-9])(?=[0-9_+=-]*[A-Za-z])[A-Za-z0-9_+=-]{32,}")
@@ -91,7 +95,7 @@ def dong_nhac(items):
     """Dong ngan cho hook: chi ten tep/bien/ngay - khong gia tri."""
     lines = []
     for muc, r, con in items:
-        ten = f"`{r['tep']}`" + (f" ({r['bien']})" if r.get("bien") else "")
+        ten = f"`{r['tep']}`" + (f" ({r['bien']})" if r.get("bien") else "") + _noi_tim(r)
         if muc == "KHONG HAN":
             lines.append(f"- [12.6] Token KHONG HAN: {ten} - nen tao lai co han (30-90 ngay).")
         elif muc == "HET HAN":
@@ -100,6 +104,14 @@ def dong_nhac(items):
         else:
             lines.append(f"- ⚠ Token sap het han ({con} ngay, {r['ngay_het_han']}): {ten} - nhac chu du an tao lai TRUOC han.")
     return lines
+
+
+def _noi_tim(r):
+    """' - dashboard: "<ten>" @ <trang>' khi so co - giup chu du an tim dung token tren nen tang."""
+    ten, trang = (r.get("ten_hien_thi") or "").strip(), (r.get("trang_quan_ly") or "").strip()
+    if not (ten or trang):
+        return ""
+    return " - dashboard: " + (f'"{ten}"' if ten else "?") + (f" @ {trang}" if trang else "")
 
 
 def _ics_escape(s):
@@ -118,7 +130,7 @@ def ics(rows, now=None):
         nhac = ngay_nhac(r)
         ten = r["tep"] + (f" ({r['bien']})" if r.get("bien") else "")
         mo_ta = (f"Nen tang: {r.get('nen_tang', '')}. Du an: {r.get('du_an', '')}. Quyen: {r.get('quyen_tom_tat', '')}. "
-                 f"Het han: {h.strftime('%d/%m/%Y')}. Tao lai token moi, ghi vao tep, sua so-han.tsv. {r.get('ghi_chu', '')}")
+                 f"Het han: {h.strftime('%d/%m/%Y')}.{_noi_tim(r)}. Tao lai token moi, ghi vao tep, sua so-han.tsv. {r.get('ghi_chu', '')}")
         uid_goc = re.sub(r"[^A-Za-z0-9]+", "-", f"{r['tep']}-{r.get('bien', '')}").strip("-").lower()
         su_kien = [("nhac", nhac, f"Tao lai token: {ten}", [7, 1]), ("het", h, f"HET HAN token: {ten}", [1])]
         for loai, ngay, tieu_de, bao_truoc in su_kien:
@@ -140,8 +152,8 @@ def them(path, vals):
     if len(vals) < 7:
         print(__doc__.strip())
         return 2
-    vals = list(vals[:8]) + [""] * (8 - len(vals[:8]))
-    tep, bien, nen_tang, du_an, quyen, tao, het, ghi_chu = vals
+    vals = list(vals[:10]) + [""] * (10 - len(vals[:10]))
+    tep, bien, nen_tang, du_an, quyen, tao, het, ghi_chu, ten_hien_thi, trang = vals
     for v in vals:
         if "\t" in v or "\n" in v or GIONG_BI_MAT.search(v):
             print("   tu choi: gia tri co tab/xuong dong hoac giong bi mat (so chi ghi sieu du lieu)")
@@ -153,7 +165,8 @@ def them(path, vals):
     h = doc_ngay(het)
     nhac = (h - dt.timedelta(days=NHAC_TRUOC)).isoformat() if h else ""
     rows = [r for r in doc(path) if not (r["tep"] == tep and r["bien"] == bien)]
-    rows.append(dict(zip(COLS, [tep, bien, nen_tang, du_an, quyen, tao, het, nhac, ghi_chu])))
+    rows.append(dict(zip(COLS, [tep, bien, nen_tang, du_an, quyen, tao, het, nhac, ghi_chu,
+                                ten_hien_thi, trang])))
     os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:

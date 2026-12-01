@@ -8,7 +8,7 @@ Phiếu gốc: `logs/handover/20261201-MH1_ma-hoa-du-lieu-bi-mat-luc-luu-tru-toa
 | --- | --- | --- | --- | --- |
 | tsudev (tsumind) | A, B, C, D | 6 bản `.dump` chưa `.age` (2 tệp 644 trong repo) | MH1 | XONG: 7 dump mã hoá `age` (giải mã thử khớp sha256 cả 7), bản rõ đã `shred`; khoá `~/.config/tsumind/backup-age.env` - 👤 sao `AGE_IDENTITY` ra nơi ngoại tuyến |
 | app-la-ban | A, B, C | XK2 xoay khoá quyền lợi prod (quyết: XOAY); jks + key.properties cùng thư mục; PEM bản rõ | MH1 + XK2 | đã phát |
-| tsucwico | A, C | XK2 (quyết: GIỮ khoá updater); tách mật khẩu khỏi thư mục khoá | MH1 + XK2 | đã phát |
+| tsucwico | A, C | XK2 (quyết: GIỮ khoá updater); tách mật khẩu khỏi thư mục khoá | MH1 + XK2 | XONG (#138, XK2 đóng 02/12): mật khẩu → `~/.config/tsumind/tsucwico-updater.env` (bản cũ shred); `updater.key.age` khớp sha256; ký thử bằng `scripts/ky-updater.sh` đạt theo pubkey cũ. Sau khi chủ dự án sao `AGE_IDENTITY`: bản rõ đã shred, ký thử chỉ từ `.age` đạt - ĐÓNG |
 | linux-packages | A | passphrase GPG RAW_TOKEN cạnh khoá | MH1 | đã phát |
 | qulythuchi | A, B | 2 `.pass` RAW_TOKEN cạnh keystore; JWK riêng | MH1 | XONG (#111): `.pass` → `~/.config/tsumind/qulythuchi-android-*.env`, `keytool -storepass:env`, vân tay khớp |
 | lotus-share | A, B | jks + key.properties cùng thư mục; identity.pem; symlink hỏng | MH1 | đã phát |

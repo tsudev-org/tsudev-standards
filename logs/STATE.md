@@ -132,12 +132,18 @@
 - [ ] **HT1 sổ hạn token** (phiếu `~/projects/logs/handover/20261201-HT1_*`, phiên tsudev): công cụ `scripts/agent-hooks/so-han.py`
   + nhắc ở `phase-context.py` (<= 14 ngày/đã hết/không hạn, mọi phiên) ĐÃ CÀI. Sổ máy `~/.local/share/tsumind/so-han.tsv` (9 dòng; hạn
   Cloudflare đo bằng API verify chỉ đọc). Lịch gộp `Downloads/tsumind-lich-han-khoa-nen-tang.ics`. Gần nhất: `tsu2015-cloudflare`
-  30/12 (nhắc 16/12), `cloudflare-tsumind-pages` 31/12 (nhắc 17/12). 👤 nhập `.ics` vào lịch; 👤 xoá tệp cũ
-  `~/.config/tsumind/so-han-token.tsv` (tên có `token` ⇒ hook coi là tệp bí mật RAW_TOKEN, không đọc được - đã thay bằng sổ mới);
-  👤 điền hạn `resend`, `virustotal`, `winget` (API không trả hạn). Còn: quy tắc sổ hạn vào 12.6 (PR #134), phiếu con HT1 phát
-  cùng phiếu con TK1 sau khi ADR chấp nhận.
-- [ ] 👤 **Sao `AGE_IDENTITY`** (`~/.config/tsumind/backup-age.env`) ra trình quản lý mật khẩu/nơi ngoại tuyến - hiện chỉ một bản trên máy, mất máy = mất 7 bản sao lưu CSDL.
-
+  30/12 (nhắc 16/12), `cloudflare-tsumind-pages` 31/12 (nhắc 17/12). 02/12 (chủ dự án ủy quyền): đã xoá sổ cũ
+  `so-han-token.tsv` (shred, không đọc) + `.ics` lẻ; đủ hạn 9/9 - winget PAT `public_repo` 24/02/2027 (header GitHub), Resend
+  (sending access) + VirusTotal không hỗ trợ hạn ⇒ hạn tự đặt xoay 90 ngày 02/03/2027; lịch gộp sinh lại (18 sự kiện) và đã mở để
+  nhập. Chủ dự án đã nhập lịch vào Outlook 02/12. Còn: quy tắc 12.6 điểm 4 trong PR #134; phiếu con HT1 phát cùng phiếu con
+  TK1 sau khi ADR chấp nhận. 02/12 (góp ý phiên tsudev): sổ thêm cột `ten_hien_thi` + `trang_quan_ly` (chủ dự án tìm token
+  trên dashboard theo tên, không theo tên tệp); pages = "tsumind-pages-deploy-20261201" (Account API Tokens); tsu2015 = user
+  token, không đọc được tên. Theo TK1 mục 69 (ghi production <= 30 ngày) KHÔNG gia hạn sớm: pages gia hạn Edit TTL <= 30 ngày
+  vào 17/12; tsu2015 chuyển sang token pages tầng 1 trước 30/12, chưa kịp thì gia hạn <= 30 ngày vào 16/12.
+  **⏰ HẠN CỨNG 16/12: phát phiếu con TK1/HT1 cho tsu2015** (ADR #134 chưa gộp thì vẫn phát phiếu riêng phần chuyển token
+  deploy tsu2015, không chờ) - không thì deploy tsu2015 gãy 31/12. 02/12: ĐÃ ghi hạn này vào phiếu sẵn có của tsu2015
+  `logs/handover/20261201-TK1_chuyen-token-tang-1-va-deploy-ci.md` (chưa theo dõi bởi git ở repo đó; phiên tsu2015 đọc khi mở).
+- [x] 👤 **Sao `AGE_IDENTITY`** ngoại tuyến: XONG 02/12 theo báo cáo phiên tsucwico (chủ dự án sao rồi đồng ý xoá bản rõ khoá updater tsucwico).
 - [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
   (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
   Phiếu XK2 (chưa commit, repo con tự commit): app-la-ban `logs/handover/20261201-XK2_xoay-khoa-quyen-loi-prod.md` (khoá quyền lợi
@@ -149,14 +155,14 @@
 - [ ] **MH1 tiếp**: phiếu con ĐÃ PHÁT 18:2x 01/12 cho 17 repo (bảng `logs/MH1_TRACKER.md`); repo con tự làm + commit phiếu. Quyết định XK2 đã ghi
   (la-ban: XOAY không gián đoạn; tsucwico: GIỮ khoá updater). Phiên điều phối: cập nhật tracker khi repo báo xong.
 
-- [ ] **TK1/TB1 agent dừng do hạn mức Opus 01/12** (mở lại 19:30): TK1 đang ở worktree `.claude/worktrees/agent-ac7d981d909c2a842` (ADR Đề xuất,
-  KHÔNG merge - 12.5); TB1 ở `~/projects/tsulink` (chưa PR). Gửi tiếp cho đúng agent để làm nốt, kiểm tra kết quả trước khi dùng.
-
-- [ ] **TB1 - `.tsubak` trong ràng buộc Dart của tsulink** (01/12/2026, từ phiên sound-db; phiếu ở repo tsulink
-  `logs/handover/20261201-TB1_tsubak-trong-rang-buoc-dart.md`, CHƯA commit - phiên tsulink tự commit). Thêm
-  `tsubakWrite`/`tsubakRead`/`tsubakInspect` vào `bindings/dart`, lỗi theo kiểu, chạy lại `tsubak-vectors-v1.json` qua ràng buộc.
-  Đang chặn sound-db Phase S4 và qulythuchi (pilot SYN1). Không có phiên tsulink ⇒ chủ dự án mở phiên ở `~/projects/tsulink`
-  và gõ "làm phiếu TB1". Xong thì báo sound-db + qulythuchi.
+- [x] **TK1 agent**: PR tài liệu #140 đã gộp (kiểm kê, đoạn thay CLAUDE.md, bản nháp phiếu con). PR ADR #134 để mở, đã cập nhật
+  theo main, thêm 12.6 điểm 4 (sổ hạn HT1). 👤 chủ dự án duyệt/merge #134.
+- [x] **TB1 - `.tsubak` trong ràng buộc Dart** XONG: tsulink #13 gộp (main `91fa03e`, CI xanh). Điều phối làm nốt sau khi agent dừng
+  vì hạn mức, sửa: alias `R` trùng (mã sinh không biên dịch), tệp hỏng báo `Io` ⇒ `Corrupt` (+ test sửa từng byte), báo nhầm
+  GitGuardian (tham số `password` đặt cuối, gộp một commit; `.gitguardian.yaml` #14). Phiếu ghi đúng trạng thái tag (#15).
+  **Release `v0.7.0` tsulink ĐÃ CÓ** (02/12 00:12, đích `f245a3b` = sau sửa TB2: tên gói `tsulink_dart` để cargokit đóng gói
+  thư viện + job CI dựng app Flutter Linux thật, #17). sound-db #88 đã ghim `f245a3b` (= v0.7.0; phiên sound-db tự đổi chữ ghim + xử lý GitGuardian). qulythuchi: phiếu thông
+  tin `logs/handover/20261202-TL2_tsulink-v0.7.0-tsubak-cho-dart.md` (02/12).
 
 - [ ] **TK1 - ADR-0003 phạm vi token theo tài khoản × nhóm quyền, deploy production qua CI** (chủ dự án chốt hướng 01/12/2026,
   phiếu `logs/handover/20261201-TK1_adr-pham-vi-token-theo-tai-khoan-nhom-quyen.md`, từ phiên game-kit). Việc: (1) viết
