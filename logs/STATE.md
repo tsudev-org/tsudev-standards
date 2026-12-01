@@ -141,7 +141,7 @@
   trên dashboard theo tên, không theo tên tệp); pages = "tsumind-pages-deploy-20261201" (Account API Tokens); tsu2015 = user
   token, không đọc được tên. Theo TK1 mục 69 (ghi production <= 30 ngày) KHÔNG gia hạn sớm: pages gia hạn Edit TTL <= 30 ngày
   vào 17/12; tsu2015 chuyển sang token pages tầng 1 trước 30/12, chưa kịp thì gia hạn <= 30 ngày vào 16/12.
-  **⏰ HẠN CỨNG 16/12: phát phiếu con TK1/HT1 cho tsu2015** (ADR #134 chưa gộp thì vẫn phát phiếu riêng phần chuyển token
+  ~~HẠN CỨNG 16/12~~ (hết hiệu lực: token tsu2015 gia hạn tới 02/03/2027): phát phiếu con TK1/HT1 cho tsu2015 (ADR #134 chưa gộp thì vẫn phát phiếu riêng phần chuyển token
   deploy tsu2015, không chờ) - không thì deploy tsu2015 gãy 31/12. 02/12: ĐÃ ghi hạn này vào phiếu sẵn có của tsu2015
   `logs/handover/20261201-TK1_chuyen-token-tang-1-va-deploy-ci.md` (chưa theo dõi bởi git ở repo đó; phiên tsu2015 đọc khi mở).
 - [x] 👤 **Sao `AGE_IDENTITY`** ngoại tuyến: XONG 02/12 theo báo cáo phiên tsucwico (chủ dự án sao rồi đồng ý xoá bản rõ khoá updater tsucwico).
@@ -169,7 +169,14 @@
   v3.4.0 12.6, CHANGELOG). `~/.claude/CLAUDE.md` đã áp khối "🔑 Token nền tảng theo (tài khoản × nhóm quyền)" (+ dòng sổ hạn HT1).
   Phiếu con TK1+HT1 ĐÃ PHÁT 02/12 (13 repo, `logs/handover/20261202-TK1-ADR3_*`, chưa commit ở repo con); phiếu cũ qulythuchi, tsutramon,
   tsu2015 đổi trạng thái "làm được ngay". Token tầng 1 Pages `cloudflare-tsumind-pages.env` sẵn (hết 31/12, gia hạn <= 30 ngày 17/12).
-- [ ] **TK1 theo dõi**: repo con báo token cũ hết chỗ dùng ⇒ 👤 thu hồi; ghi sổ hạn token mới (`so-han.py`). ⏰ tsu2015 trước 16/12.
+- [ ] **TK1 theo dõi**: repo con báo token cũ hết chỗ dùng ⇒ 👤 thu hồi; ghi sổ hạn token mới (`so-han.py`). 02/12: chủ dự án gia hạn
+  `tsumind-pages-deploy-20261201` + `tsu2015-agent` 90 ngày (đo `tokens/verify`: hết 02/03/2027, nhắc 16/02/2027) ⇒ hết hạn chót 16/12;
+  lưu ý 12.6 đặt token ghi production <= 30 ngày - đây là ngoại lệ chủ dự án chọn, lần gia hạn sau theo 12.6.
+- [ ] **XK2 (Cao) - 👤 bỏ quyền "Account API Tokens Write"** khỏi `tsumind-pages-deploy-20261201` (phiếu
+  `logs/handover/20261202-XK2_*`; token đó tạo được token mới ⇒ ngang toàn quyền account). Sửa quyền không đổi giá trị token.
+- [ ] 👤 Xoá 2 token Cloudflare ĐÃ HẾT HẠN `20261111-access`, `20261116-Workers` (cái sau vẫn có nơi gọi 7 giờ trước 02/12 - tìm nguồn,
+  nghi `ban-do-3d/agents.sh`); `20261130-tokens` (Access Custom Pages +5) sắp hết, chưa có trong sổ - xác định nơi dùng trước khi gia hạn.
+  Tệp `~/.config/tsudev/cloudflare-access.env` đã vô hiệu ("Invalid API Token") - xoá khi chủ dự án đồng ý.
   Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`, `sumy-media-upload` (dự án khách, chỉ ghi nhận),
   `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
