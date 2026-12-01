@@ -130,6 +130,12 @@
   4. `pkg.tsumind.com`: gắn R2 domain bucket `pkg-tsudev` khi linux-packages sẵn sàng thêm route.
   5. Workflow lệch định kỳ + sao lưu DNS tuần ở tsumind-infra (cần token chỉ-đọc trong GitHub Secrets - Phụ lục A).
   6. Rà updater tắt tự theo chuyển hướng (tsutramon, tsuswico, tsucwico, tsucontact) để bổ sung `exempt_host_paths` trước TM10.
+  8. **👤 Bật 301 `tramon.tsudev.com` → `tramon.tsumind.com`** (TM10, host đầu tiên): tsutramon báo xong TM7 + TMD1 (PR #114), không cần
+     miễn trừ. Kế hoạch đã kiểm: đúng 1 rule `tsumind_redirect_hosts`. Lệnh `apply-zone.sh tsudev --apply` bị trình kiểm duyệt quyền chặn ⇒ chủ dự án
+     duyệt/tự chạy: thêm `"tramon.tsudev.com"` vào `redirect_ready_hosts` (iac/zone-tsudev/zone.json) rồi `scripts/apply-zone.sh tsudev --apply`.
+     `trafficmonitor.tsudev.com` cần rule riêng (nhãn khác) - chưa làm. Đã thêm miễn trừ `tsudev.com/oidc/`, `/api/` cho lúc bật apex.
+  9. **TM7U** (phiếu `logs/handover/20261201-TM7U_check-naming-bo-qua-tep-utf16.md`, từ tsutramon): `check-naming.sh` dùng `git grep -I` bỏ qua tệp
+     UTF-16 (.rc) ⇒ xanh giả. Việc của bộ quy ước - làm ở ngữ cảnh riêng (mẫu: bước CI của tsutramon).
   7. Tệp bí mật còn chờ chủ dự án quyết: bảng ngay dưới (render, resend cũ, winget, neon, cloudflare cũ còn script trỏ).
 
 - [ ] **UIF1/UIF2 (từ tsumind-ui-flutter, 01/12/2026)** - điều kiện còn lại của TM7b thư viện; phiếu đã đặt (chưa commit) ở repo đích,
