@@ -147,7 +147,7 @@ if (asJson) {
     const vi = [h.congDo ? 'cổng bản quyền đỏ' : '', h.choDuyet.length ? `chờ ${h.choDuyet.join(', ')}` : '', h.canReview ? 'ruleset cần review' : '']
       .filter(Boolean)
       .join('; ');
-    const t = h.tieuDe.replace(/\|/g, '\\|');
+    const t = h.tieuDe.replace(/[\\|]/g, '\\$&').replace(/[\r\n]+/g, ' ');
     console.log(`| ${h.repo} | #${h.so}${h.nhap ? ' (nháp)' : ''} | ${t} | ${vi} | ${h.link} |`);
   }
   for (const h of hang.filter((x) => x.lyDo.length)) {
