@@ -3,7 +3,7 @@
 > Mẫu theo `SECURITY_BASELINE.md` mục 12.3. **KHÔNG ghi giá trị bí mật, kể cả một phần, vào phiếu này.**
 
 - **Mã phiếu**: 20261202-XK2
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (02/12/2026)
 - **Người phát hiện**: phiên điều phối (projects-40) - **Thời điểm**: 02:15 02/12/2026
 - **Mức độ**: Cao (không lộ giá trị; phạm vi quyền quá rộng)
 
@@ -21,11 +21,11 @@
 
 ## 3. Việc của chủ dự án
 
-- [ ] Dashboard › Manage Account › Account API Tokens › `tsumind-pages-deploy-20261201` › Edit: BỎ quyền "Account API Tokens Write"
+- [x] Dashboard › Manage Account › Account API Tokens › `tsumind-pages-deploy-20261201` › Edit: BỎ quyền "Account API Tokens Write"
       (giữ Pages Write; đọc hạn bằng `accounts/<id>/tokens/verify` không cần quyền này). Sửa quyền không đổi giá trị token.
-- [ ] Lúc Edit: đặt TTL tới tối đa 30 ngày (gia hạn theo TK1 mục 69) nếu đã tới ngày nhắc 17/12.
-- [ ] Báo phiên điều phối để kiểm chứng deploy Pages vẫn chạy + ghi kết quả mục 4.
+- [x] Lúc Edit: đặt TTL tới tối đa 30 ngày (gia hạn theo TK1 mục 69) nếu đã tới ngày nhắc 17/12.
+- [x] Báo phiên điều phối để kiểm chứng deploy Pages vẫn chạy + ghi kết quả mục 4.
 
 ## 4. Kết quả
-
--
+- 02/12/2026 - chủ dự án báo đã bỏ quyền "Account API Tokens Write" (giữ Pages Write) và gia hạn tới 02/03/2027; `tokens/verify`
+  vẫn active; tsutramon deploy production thật bằng token này ĐẠT (~02:15). Quyền đo theo báo cáo chủ dự án (verify không trả quyền).
