@@ -85,3 +85,4 @@ Quy trình cho TỪNG tệp (không lặp lại giá trị, chỉ `noleak-inspec
 - Mục 2: bảng ở `logs/STATE.md` (01/12 10:30). 3 tệp đủ điều kiện xoá ngay (`cloudflare-dns.env`, `cloudflare-sounddb.env`, `cloudflare-tsumind.env`
   - Invalid API Token, không script trỏ) nhưng lệnh `shred -u` bị trình phân loại tự động của phiên chặn ⇒ 👤 chủ dự án xoá/cho phép. Còn lại cần
   chủ dự án quyết (thu hồi trước rồi xoá). Không có giá trị bí mật nào trong log/phiếu.
+- **01/12/2026**: chủ dự án tự chạy `shred -u` 3 tệp (`cloudflare-dns.env`, `cloudflare-sounddb.env`, `cloudflare-tsumind.env`); đã kiểm: không còn trên máy. Các tệp còn lại chờ chủ dự án quyết theo bảng ở `logs/STATE.md`.

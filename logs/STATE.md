@@ -13,9 +13,9 @@
 >
 > | Tệp (`~/.config/...`) | Chủ / nơi dùng | Hiệu lực | Đề xuất |
 > | --- | --- | --- | --- |
-> | `tsudev/cloudflare-dns.env` | không script nào (chỉ ví dụ trong EMAIL.md) | Invalid API Token (1000) | XOÁ - lệnh `shred -u` bị trình phân loại tự động chặn ⇒ chủ dự án tự xoá hoặc cho phép |
-> | `tsudev/cloudflare-sounddb.env` | không script (sound-db đã thôi) | Invalid (1000) | XOÁ (như trên) |
-> | `tsudev/cloudflare-tsumind.env` | không script (thay bằng `tsumind/cloudflare.env`) | Invalid (1000) | XOÁ (như trên) |
+> | `tsudev/cloudflare-dns.env` | không script nào (chỉ ví dụ trong EMAIL.md) | Invalid API Token (1000) | **ĐÃ XOÁ** (chủ dự án `shred -u`, 01/12) |
+> | `tsudev/cloudflare-sounddb.env` | không script (sound-db đã thôi) | Invalid (1000) | **ĐÃ XOÁ** (chủ dự án `shred -u`, 01/12) |
+> | `tsudev/cloudflare-tsumind.env` | không script (thay bằng `tsumind/cloudflare.env`) | Invalid (1000) | **ĐÃ XOÁ** (chủ dự án `shred -u`, 01/12) |
 > | `tsudev/cloudflare.env` | `tsudev/scripts/cloudflare-access-console.sh`, `nuicam3d/agents.sh`, `game-kit/tools/cloudflare.py` | **expired 23/11** | Repo chủ đổi script sang `tsumind/cloudflare.env` rồi xoá; chưa xoá vì còn script trỏ |
 > | `tsudev/cloudflare-access.env` | `tsudev/scripts/cloudflare-access-console.sh` | Invalid (1000) | như trên (token điều phối đã có Access Edit) |
 > | `tsudev/render.env` | không script | **còn hiệu lực** | Chủ dự án THU HỒI trên dashboard Render trước, rồi xoá tệp |
