@@ -8,6 +8,31 @@ Mới nhất trên cùng.
 
 ---
 
+## 10.10.0 - 01/12/2026
+
+Phiếu `20261201-TM7X` (đề xuất từ `tsumind-ui-flutter`, bổ sung từ `tsumind`) + quyết định chủ dự án ADR-0002.
+
+- **ADR-0002** (chủ dự án 01/12/2026): agent tự sửa và **tự merge** PR do tài khoản agent của máy tạo khi mọi check xanh + `CLEAN`
+  + đã đọc diff; cấm `--admin`/bypass, sửa ruleset/cổng, Approve bằng tài khoản thứ hai; PR của tài khoản khác (người ngoài,
+  Dependabot) chỉ thống kê + gợi ý cho chủ dự án. `AGENT_PROTOCOL.md` 6.3, `SECURITY_BASELINE.md` 12.5 bổ sung; ADR-0001 thay một
+  phần. Phiếu `20261201-AM1` ở 31 repo.
+- `scripts/hang-doi-phe-duyet.mjs`: thoát cả `\` và xuống dòng trong tiêu đề PR (CodeQL `js/incomplete-sanitization`).
+
+- **Sửa lỗi cổng `scripts/check-naming.sh` báo `OK` giả (fail-open)**: mẫu `allowlist-legacy.txt` sai cú pháp BRE (vd. `\(` không
+  đóng) và lỗi của chính `git grep` trước đây bị `|| true` nuốt. Nay thoát **2**; mẫu viết kiểu ERE `(a|b)` (BRE hợp lệ nhưng khớp chữ
+  nguyên văn) in cảnh báo; quét cả tệp mới chưa commit (`--untracked`). Test `scripts/test-check-naming.sh` (6 ca, bản cũ trượt 3) chạy
+  trong CI. `NAMING_CONVENTION.md` mục 13: mẫu là GNU grep BRE. **Repo con đồng bộ lại cổng** (`sync-standards.sh`).
+- **Chữ hợp đồng TsuDEV → TsuMIND** (D-18): `PRODUCT_POLICY` v3.1.0 (3.7.3, 4.2, 7.5, 7.6...), `AUTH_AND_ACCOUNT` v5.1.0 (14.4.3, nhãn
+  "Tài khoản TsuMIND"), `CROSS_DEVICE_LOGIN` v1.3.0 (mục 6-7: "TsuMIND không bao giờ hỏi mã này...", "Mã QR này không phải của
+  TsuMIND."), `APP_INTEGRITY` v1.1.0 (2.2-2.3), `LOCAL_SYNC`, `DESIGN_SYSTEM`, `APPLE_CICD`. Gói `tsudev_ui` → `tsumind_ui`,
+  `@tsudev/ui` → `@tsumind/ui`, `@tsudev/auth` → `@tsumind/auth` (D-16); `tokens/pro-themes.json` `name` → `tsumind-pro-themes`.
+  Giữ nguyên: tên miền `tsudev.com` (D-15 - `tsumind.com` chưa trả `200`), tên dịch vụ đã bỏ (`TsuDEV Sync`, `@tsudev/sync`), câu trích
+  lịch sử, hàng sản phẩm/màu `tsudev`, mã StoreKit `com.tsudev.pro.nam` (TM9). Thư viện/app so nguyên văn: đổi chuỗi + test trong cùng PR.
+- `CROSS_DEVICE_LOGIN.md` mục 4.0 (mới): bộ quét nhận đúng hai tiền tố viết cứng `https://tsudev.com/x/` và `https://tsumind.com/x/`;
+  IdP chỉ phát tiền tố mới khi đích trả đúng trang VÀ mọi app hạng A, B đã phát hành bộ quét hai tiền tố.
+- `TSUMIND_MIGRATION.md` mục 0.6.3 + `scripts/b11/ruleset-check-rename.sh`: đổi tên check CI bắt buộc theo từng repo, ngay trước khi merge
+  PR đổi tên job (không đổi một lượt toàn hệ - làm treo mọi PR đang mở). Đo: 8 check tên cũ ở 6 repo.
+
 ## 10.9.0 - 01/12/2026
 
 - **ADR-0001** (`docs/adr/`, phiếu DUY1): cổng "Bảo vệ bản quyền" miễn trừ TẤT ĐỊNH thay chuỗi theo bảng `doi_ten_duoc_phep`

@@ -37,6 +37,9 @@ jobs:
       - name: Quy ước đặt tên TsuMIND (cảnh báo, NAMING_CONVENTION 14)
         run: ./scripts/check-naming.sh
 
+      - name: Cổng đặt tên không fail-open (TM7X)
+        run: ./scripts/test-check-naming.sh
+
       - name: Cổng kiểm quy ước
         run: ./scripts/check-standards.sh
         env:

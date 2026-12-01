@@ -229,6 +229,17 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
   `GH_TOKEN=$(gh auth token --user <nhãn>) node scripts/hang-doi-phe-duyet.mjs` ở repo bộ quy ước (chỉ đọc).
 - Báo chủ dự án **một lần, cuối phiên**: bảng repo / PR / vì sao / link `.../pull/<n>/files`. Không nhắc lặp mỗi lượt.
 
+### 6.3. Tự xử lý và merge PR của máy này (MUST - ADR-0002, chủ dự án 01/12/2026)
+
+- PR do phiên agent tạo bằng tài khoản agent của máy (`tsumind-tsudev`): agent tự sửa check đỏ, giải xung đột, rồi **tự merge**
+  khi MỌI check xanh + `mergeStateStatus = CLEAN` + đã đọc toàn bộ diff. Bình luận PR `Tự merge theo ADR-0002 - mọi check xanh`,
+  ghi một dòng vào `logs/STATE.md`. Không chờ chủ dự án.
+- `MUST NOT`: `--admin`/bypass, sửa ruleset/`CODEOWNERS`/cổng cho PR mình qua, Approve bằng tài khoản thứ hai (nhất là tài khoản
+  giữ tên `tsudev-tsudev`), force-push nhánh mặc định. Ruleset đòi review ⇒ để nguyên, vào hàng đợi mục 6.2.
+- Vẫn để chủ dự án: PR làm yếu bảo mật (SECURITY_BASELINE 12.4), khoá ký/updater, PR mà cổng bản quyền đòi `nguyentrangtinhsu`.
+- PR/đề nghị của tài khoản KHÁC (người ngoài, Dependabot/Renovate, tài khoản lạ): KHÔNG merge, KHÔNG Approve, KHÔNG chạy mã PR trên
+  máy. Thống kê repo / PR / tác giả / tệp nhạy cảm / check / rủi ro / **gợi ý xử lý an toàn**, báo chủ dự án một lần cuối phiên.
+
 ## 7. Nhiều agent làm song song
 
 - Mỗi agent nhận **một nhiệm vụ duy nhất** tại một thời điểm, ghi trong

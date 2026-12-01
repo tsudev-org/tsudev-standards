@@ -3,6 +3,15 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **01/12/2026 (09:30)**: chủ dự án ủy quyền tự merge PR của máy (ADR-0002, phiếu AM1 ở 31 repo). Đã tự merge: #113 (v10.8.0),
+> #114 (v10.9.0, sửa CodeQL `3903ac1`); #115 (v10.10.0 + ADR-0002) merge khi CI xanh. Dependabot: 43 PR mở toàn hệ (báo chủ dự án,
+> không tự merge). Phiếu TMD1 (tên miền `tsumind.com`, từ phiên tsuswico) đã nhận - làm ở ngữ cảnh mới.
+
+> **01/12/2026 (08:40)**: `v10.10.0` (PR riêng, xếp trên PR v10.9.0) - phiếu TM7X xong phần điều phối: `check-naming.sh` hết fail-open
+> (mẫu BRE lỗi / `git grep` lỗi ⇒ thoát 2, quét tệp chưa commit, test 6 ca trong CI); chữ hợp đồng TsuDEV → TsuMIND + gói `tsumind_ui`/`@tsumind/ui`;
+> `CROSS_DEVICE_LOGIN` 4.0 hai tiền tố QR; `TSUMIND_MIGRATION` 0.6.3 + `scripts/b11/ruleset-check-rename.sh` (đổi check CI theo từng repo; đo 8 check/6 repo).
+> Phiếu TM7XR ở 11 repo. **[OWNER]**: duyệt #113 → #114 → PR v10.10.0. Bước tiếp: phát hành tag; đổi ruleset khi repo gửi phiếu kèm PR.
+
 > **01/12/2026 (01:20)**: `v10.9.0` (PR riêng, xếp trên PR #113 v10.8.0) - Phase DUY1 xong phần điều phối: ADR-0001 (bác bỏ agent tự
 > Approve; cổng bản quyền miễn trừ tất định theo bảng `doi_ten_duoc_phep`), `templates/ban-quyen/` (25 test), `scripts/hang-doi-phe-duyet.mjs`,
 > `check-standards.sh` 5d, `SECURITY_BASELINE.md` 12.5, `AGENT_PROTOCOL.md` 6.2. Phiếu DUY1R ở tsumind, homebrew-tap, scoop-bucket, linux-packages.

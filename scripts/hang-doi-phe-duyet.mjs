@@ -155,5 +155,5 @@ if (asJson) {
     for (const r of h.lyDo.slice(0, 20)) console.log(`  - ${r}`);
     if (h.lyDo.length > 20) console.log(`  - ... và ${h.lyDo.length - 20} mục khác`);
   }
-  console.log('\nAgent: chỉ báo danh sách này cho chủ dự án. KHÔNG Approve thay (DUY1, SECURITY_BASELINE.md mục 12.5).');
+  console.log('\nAgent: chỉ báo danh sách này cho chủ dự án. KHÔNG Approve thay bằng tài khoản duyệt (SECURITY_BASELINE.md 12.5); PR máy này đủ điều kiện thì tự merge (ADR-0002).');
 }
