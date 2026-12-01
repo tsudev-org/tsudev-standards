@@ -62,7 +62,9 @@ jobs:
         run: ./scripts/test-check-central-login.sh
 
       - name: Hook Zero Secret Exposure chặn đúng (SECURITY_BASELINE 12.1)
-        run: python3 scripts/agent-hooks/test-noleak-guard.py
+        run: |
+          python3 scripts/agent-hooks/test-noleak-guard.py
+          python3 scripts/agent-hooks/test-so-han.py
 
       - name: Script phải chạy được trên shell chuẩn
         run: |
