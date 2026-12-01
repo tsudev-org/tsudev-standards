@@ -8,6 +8,27 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.0.0 - 02/12/2026
+
+Chủ dự án yêu cầu 02/12/2026, phiếu `20261202-NN1`. **MAJOR** vì thêm quy tắc `MUST` mới cho mọi repo và đổi quy tắc iOS.
+
+- **`LANGUAGE_SELECTION.md` v3.0.0** - mục **5.2** ngôn ngữ mạnh theo định hướng sản phẩm (bảng lõi/giao diện/máy chủ cho web,
+  app điện thoại, phần mềm máy tính, CLI, trò chơi, fork) + kiến trúc bảo mật từ bản đầu: TypeScript `strict` +
+  `noUncheckedIndexedAccess`; mã mới đọc dữ liệu không tin cậy `MUST` an toàn bộ nhớ, cấm viết mới bằng C/C++, bộ phân tích định dạng có
+  fuzz; Rust `#![forbid(unsafe_code)]` ở lõi, `clippy -D warnings`, `cargo audit/deny`; cảnh báo = lỗi trong CI; `THREAT_MODEL.md` trước
+  mã; crypto-agility (định dạng/giao thức mới mang phiên bản + tên thuật toán), theo dõi ML-KEM/ML-DSA. Mục **5.3** thứ tự nền tảng theo
+  giai đoạn: **GĐ1 Web / Windows / Android → GĐ2 Linux → GĐ3 macOS / iOS** theo loại sản phẩm, cổng chuyển giai đoạn, cấm job CI cho
+  nền tảng chưa tới giai đoạn, giữ nguyên bản đã phát hành ở nền tảng GĐ sau.
+- **`PRODUCT_POLICY.md` v4.0.0** - mục 2/2.1: iOS sang GĐ3, **bỏ** yêu cầu dựng iOS song song Android (chỉ giữ khả năng chuyển: lõi không
+  phụ thuộc nền tảng, bundle id chốt sẵn); mục **5.1** mới: mỗi sản phẩm một website `<ten>.tsumind.com` từ GĐ1, dùng chung lớp nền nhưng
+  bố cục trang chủ riêng (khác ít nhất kiểu hero + bố cục khối tính năng), khối bắt buộc, kỹ thuật/SEO/header bảo mật.
+- **`KNOWLEDGE_BASE.md` v1.1.0** - "nâng thành quy ước": cái hay có tác động toàn hệ ⇒ phiếu cho phiên điều phối kèm ID AKB.
+- `templates/AGENTS.downstream.md`: dòng khai giai đoạn nền tảng + website sản phẩm.
+- **Hướng dẫn nâng cấp** (repo con): `./scripts/sync-standards.sh --ref v11.0.0` hai lượt; rồi (1) `docs/ARCHITECTURE.md` thêm mục
+  "Nền tảng theo giai đoạn" (GĐ hiện tại + cổng chuyển) và "Website sản phẩm" (kiểu hero, thứ tự khối, điểm nhấn); (2) khai 2 dòng mới ở
+  `AGENTS.md` mục B.1; (3) bật cảnh báo = lỗi / `strict` nếu chưa (PR riêng, sửa hết cảnh báo trước khi bật); (4) KHÔNG gỡ job CI/`ios/`
+  đã có. Không đổi mã đang chạy chỉ để theo bảng 5.2 (mục 8 điểm 5).
+
 ## 10.11.0 - 02/12/2026
 
 Phiếu `20261201-TK1` (từ phiên game-kit) + `HT1`; chủ dự án tự merge ADR-0003 (PR #134).

@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (04:50)**: Phase **NN1** (chủ dự án yêu cầu) - bộ quy ước `v11.0.0` MAJOR: `LANGUAGE_SELECTION.md` v3.0.0 mục 5.2 (ngôn ngữ
+> mạnh theo định hướng + kiến trúc bảo mật từ bản đầu) + 5.3 (GĐ1 Web/Windows/Android → GĐ2 Linux → GĐ3 macOS/iOS); `PRODUCT_POLICY.md` v4.0.0
+> (iOS sang GĐ3, mục 5.1 website riêng không trùng bố cục); `KNOWLEDGE_BASE.md` v1.1.0 (nâng cái hay thành quy ước); `~/.claude/CLAUDE.md`
+> khối 🏗️. Phiếu `logs/handover/20261202-NN1_*`. **Bước tiếp**: "tiếp NN1" (phát phiếu con + `logs/NN1_TRACKER.md`), rồi Phase TM7U
+> (`check-naming.sh` quét UTF-16, PLAN). Sau 16:08 02/12: `verify-public.sh tsumind.com` (DS). Không có [OWNER] mới từ NN1.
+>
 > **01/12/2026 (10:30)**: TMD1/TMD1b phần điều phối - 16 host `*.tsumind.com` chạy, ĐẠT P1-T40 (bảng `logs/TM7_TRACKER.md` mục TMD1):
 > apex/www/console (phiên tsudev-6d), Pages tramon/compass/compass-status/nuicam3d/5 game, R2 compass-cdn, files (deploy hộ, phương án a),
 > sau Access compass-admin/studio-nuicam3d, Worker mới `tsumind-mta-sts`. Thí nghiệm: wrangler có `routes` ⇒ GỠ custom domain không khai
