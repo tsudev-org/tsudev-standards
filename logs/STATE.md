@@ -3,6 +3,31 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **01/12/2026 (10:30)**: TMD1/TMD1b phần điều phối - 16 host `*.tsumind.com` chạy, ĐẠT P1-T40 (bảng `logs/TM7_TRACKER.md` mục TMD1):
+> apex/www/console (phiên tsudev-6d), Pages tramon/compass/compass-status/nuicam3d/5 game, R2 compass-cdn, files (deploy hộ, phương án a),
+> sau Access compass-admin/studio-nuicam3d, Worker mới `tsumind-mta-sts`. Thí nghiệm: wrangler có `routes` ⇒ GỠ custom domain không khai
+> (AKB `tsumind-infra#LES-20261201-0910-9f92`) ⇒ Worker do repo tự gắn. Miễn 301 `files.tsudev.com/phien-ban.json` (`exempt_host_paths`).
+> DS `tsumind.com` chưa lên `.com` - chờ tới 16:08 02/12. Còn: host Worker của 10 repo (ghi chú đã thêm vào phiếu TMD1 từng repo).
+>
+> **👤 Rà tệp bí mật (TMD1b mục 2, đo 01/12, không xem giá trị):**
+>
+> | Tệp (`~/.config/...`) | Chủ / nơi dùng | Hiệu lực | Đề xuất |
+> | --- | --- | --- | --- |
+> | `tsudev/cloudflare-dns.env` | không script nào (chỉ ví dụ trong EMAIL.md) | Invalid API Token (1000) | XOÁ - lệnh `shred -u` bị trình phân loại tự động chặn ⇒ chủ dự án tự xoá hoặc cho phép |
+> | `tsudev/cloudflare-sounddb.env` | không script (sound-db đã thôi) | Invalid (1000) | XOÁ (như trên) |
+> | `tsudev/cloudflare-tsumind.env` | không script (thay bằng `tsumind/cloudflare.env`) | Invalid (1000) | XOÁ (như trên) |
+> | `tsudev/cloudflare.env` | `tsudev/scripts/cloudflare-access-console.sh`, `nuicam3d/agents.sh`, `game-kit/tools/cloudflare.py` | **expired 23/11** | Repo chủ đổi script sang `tsumind/cloudflare.env` rồi xoá; chưa xoá vì còn script trỏ |
+> | `tsudev/cloudflare-access.env` | `tsudev/scripts/cloudflare-access-console.sh` | Invalid (1000) | như trên (token điều phối đã có Access Edit) |
+> | `tsudev/render.env` | không script | **còn hiệu lực** | Chủ dự án THU HỒI trên dashboard Render trước, rồi xoá tệp |
+> | `tsudev/resend.env` | không script | còn hiệu lực (khoá chỉ gửi) | Xác nhận còn dùng gửi thư không; không ⇒ thu hồi rồi xoá |
+> | `tsudev/virustotal.env` | không script (phiếu XK1 đang mở) | còn hiệu lực | Theo XK1 |
+> | `tsudev/winget.env` | không script | còn hiệu lực (GitHub PAT) | Xác nhận phạm vi/hạn; không dùng ⇒ thu hồi rồi xoá |
+> | `tsudev/neon.env` | không script | chưa kiểm (URL DB) | Chủ dự án xác nhận |
+> | `tsumind/cloudflare.env`, `qulythuchi-cloudflare.env`, `tsu2015-cloudflare.env` | điều phối / repo | active (hết hạn 01/03, 28/02, **30/12**) | Giữ |
+> | `tsudev/wedding-sumy.env.bak-*`, `resend-wedding.env`, `ubnd-*` | dự án khách/UBND | không kiểm | Ngoài phạm vi; `.bak` xoá khi chủ dự án đồng ý |
+> | `doc-cccd.jks`, `keys/`, `android/`, `qulythuchi-rp.jwk`, `signpath-applicant.json`, `sounddb/` | khoá ký | - | GIỮ, không thuộc phạm vi |
+> | `tsudev/ubnd-oidc.env` | UBND | - | Nội dung là khoá PEM, không phải `KEY=VALUE` - ngoài phạm vi điều phối; báo để chủ dự án biết |
+>
 > **01/12/2026 (09:30)**: chủ dự án ủy quyền tự merge PR của máy (ADR-0002, phiếu AM1 ở 31 repo). Đã tự merge: #113 (v10.8.0),
 > #114 (v10.9.0, sửa CodeQL `3903ac1`); #115 (v10.10.0 + ADR-0002) merge khi CI xanh. Dependabot: 43 PR mở toàn hệ (báo chủ dự án,
 > không tự merge). Phiếu TMD1 (tên miền `tsumind.com`, từ phiên tsuswico) đã nhận - làm ở ngữ cảnh mới.
