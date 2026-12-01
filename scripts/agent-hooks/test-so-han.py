@@ -56,6 +56,22 @@ check("dong nhac khong chua ky tu gia tri/id", all(not m.GIONG_BI_MAT.search(x) 
 cal = m.ics(rows, now=dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc))
 check("ics: 2 su kien moi token co han (3 dong, bo khong-han)", cal.count("BEGIN:VEVENT") == 6 and cal.endswith("END:VCALENDAR\r\n"))
 check("ics: nhac 15/02/2027 + bao truoc 7 ngay", "DTSTART;VALUE=DATE:20270215" in cal and "TRIGGER:-P7D" in cal)
+# Cot ten_hien_thi + trang_quan_ly (chu du an tim token tren dashboard theo ten, khong theo ten tep).
+check("them: ten hien thi + trang quan ly", m.them(path, ["pages.env", "CLOUDFLARE_API_TOKEN", "cloudflare", "chung",
+                                                         "Pages Edit", "2026-12-01", "2027-02-25", "",
+                                                         "tsumind-pages-deploy-20261201",
+                                                         "Manage Account > Account API Tokens"]) == 0)
+r_p = [r for r in m.doc(path) if r["tep"] == "pages.env"][0]
+check("doc: ten hien thi doc lai dung", r_p["ten_hien_thi"] == "tsumind-pages-deploy-20261201"
+      and r_p["trang_quan_ly"].startswith("Manage Account"))
+nh = m.dong_nhac(m.can_nhac(m.doc(path), hom_nay=today))
+check("dong nhac kem ten dashboard", any('dashboard: "tsumind-pages-deploy-20261201"' in x for x in nh))
+check("ics kem ten dashboard", "tsumind-pages-deploy-20261201" in m.ics(m.doc(path)))
+so_cu = os.path.join(d, "cu9.tsv")
+with open(so_cu, "w", encoding="utf-8") as f:
+    f.write("\t".join(m.COLS[:9]) + "\n" + "\t".join(["a.env", "A", "p", "d", "q", "2026-12-01", "2027-01-01", "", ""]) + "\n")
+check("so cu 9 cot van doc duoc, cot moi rong", m.doc(so_cu)[0]["ten_hien_thi"] == ""
+      and m.dong_nhac([("SAP HET", m.doc(so_cu)[0], 3)])[0].count("dashboard") == 0)
 with open(path, "a", encoding="utf-8") as f:
     f.write("dong hong khong tab\n")
 check("dong hong => khong nem loi", isinstance(m.can_nhac(m.doc(path), hom_nay=today), list))
