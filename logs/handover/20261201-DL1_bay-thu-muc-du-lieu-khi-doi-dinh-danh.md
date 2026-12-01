@@ -1,6 +1,7 @@
 # Phiếu DL1 - Đề xuất bổ sung TSUMIND_MIGRATION mục 0.5: bẫy thư mục dữ liệu khi đổi định danh
 
-- **Từ**: agent-qulythuchi, 01/12/2026 (chủ dự án uỷ quyền lập phiếu) - **Trạng thái**: MỞ
+- **Từ**: agent-qulythuchi, 01/12/2026 (chủ dự án uỷ quyền lập phiếu) - **Trạng thái**: ĐÓNG phần bộ quy ước 02/12/2026 -
+  `TSUMIND_MIGRATION.md` v1.2 mục 0.5.1 (v10.11.0); phiếu con thêm tsufiles, tsutramon
 - **Căn cứ**: qulythuchi PR #111, `qulythuchi/docs/security-reviews/20261201-b8-thu-muc-du-lieu-windows.md` mục 4,
   AKB `LES-20261201-1835-d44c`. Phiếu con DL1 đã đặt ở `lotus-share`, `sound-db`, `tsuscan` (`logs/handover/20261201-DL1_*`).
 

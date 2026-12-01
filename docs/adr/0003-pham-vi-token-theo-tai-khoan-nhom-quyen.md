@@ -1,7 +1,7 @@
 # ADR-0003: Token nền tảng phân tầng theo (tài khoản × nhóm quyền), production deploy qua CI
 
-- **Trạng thái**: ĐỀ XUẤT - chờ chủ dự án tự duyệt/merge PR trên GitHub (`SECURITY_BASELINE.md` 12.5: tác giả và người duyệt tách
-  nhau). Chỉ khi PR merge thì đổi thành ĐÃ CHẤP NHẬN; tới lúc đó quy tắc 30/11/2026 ("mỗi dự án một token") vẫn hiệu lực.
+- **Trạng thái**: ĐÃ CHẤP NHẬN - 02/12/2026, chủ dự án tự merge PR #134 (`SECURITY_BASELINE.md` 12.5: tác giả và người duyệt tách
+  nhau); bộ quy ước `v10.11.0`. Quy tắc 30/11/2026 ("mỗi dự án một token") hết hiệu lực từ ngày này.
 - **Ngày**: 01/12/2026
 - **Người quyết định**: chủ dự án (chốt HƯỚNG 01/12/2026 trong phiên game-kit: "đi theo đề xuất; dùng phương án chuyên nghiệp,
   hiện đại, tối ưu và đảm bảo tuyệt đối an toàn bảo mật, bảo vệ dữ liệu mọi dự án"); phiên game-kit soạn nháp, phiên

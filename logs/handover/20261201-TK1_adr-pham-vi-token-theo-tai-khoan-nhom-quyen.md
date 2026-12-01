@@ -3,7 +3,8 @@
 - **Mã phiếu**: 20261201-TK1
 - **Từ**: phiên `tsugamelabs/tsudev-game-kit` (phiên 82) - **Đến**: phiên `tsudev-standards` (+ phiên điều phối cho CLAUDE.md toàn máy)
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ (ADR ĐỀ XUẤT - PR #134 chờ chủ dự án)
+- **Trạng thái**: ĐÓNG phần bộ quy ước - ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026 (PR #134), v10.11.0; CLAUDE.md đã áp; phiếu con đã phát.
+  Còn theo dõi ở STATE: repo con chuyển token + chủ dự án thu hồi token cũ
 - **Nhánh git**: chưa tạo (phiên standards tạo `docs/adr-0003-pham-vi-token`)
 
 Chủ dự án đã chốt HƯỚNG ngày 01/12/2026 (hội thoại phiên game-kit): "đi theo đề xuất; dùng phương án chuyên nghiệp, hiện đại,

@@ -3,7 +3,8 @@
 - **Mã phiếu**: 20261201-TK1-PHIEU-CON
 - **Từ**: phiên `tsudev-standards` (TK1) - **Đến**: phiên điều phối
 - **Thời điểm**: 01/12/2026
-- **Trạng thái**: BẢN NHÁP - **phát ngay sau khi ADR-0003 ĐÃ CHẤP NHẬN** (chủ dự án merge PR #134), không phát sớm
+- **Trạng thái**: ĐÃ PHÁT 02/12/2026 (ADR-0003 chấp nhận, PR #134): 13 tệp `logs/handover/20261202-TK1-ADR3_chuyen-token-theo-adr-0003.md`
+  (mẫu mục 3 + mục HT1; `tsudev-lotus` = liên kết tới `lotus-share`, chung một phiếu)
 - **Nhánh git**: không
 
 ## 1. Cách phát
