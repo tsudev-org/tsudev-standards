@@ -6,19 +6,23 @@ Phiếu gốc: `logs/handover/20261201-MH1_ma-hoa-du-lieu-bi-mat-luc-luu-tru-toa
 
 | Repo | Nhóm | Việc chính | Phiếu | Trạng thái |
 | --- | --- | --- | --- | --- |
-| tsudev (tsumind) | A, B, C, D | 6 bản `.dump` chưa `.age` (2 tệp 644 trong repo) | MH1 | đã phát |
+| tsudev (tsumind) | A, B, C, D | 6 bản `.dump` chưa `.age` (2 tệp 644 trong repo) | MH1 | MỘT PHẦN: 2 dump trong repo đã 600, `backup/` 700 + gitignore; mã hoá `age` chờ 👤 cài `age` |
 | app-la-ban | A, B, C | XK2 xoay khoá quyền lợi prod (quyết: XOAY); jks + key.properties cùng thư mục; PEM bản rõ | MH1 + XK2 | đã phát |
 | tsucwico | A, C | XK2 (quyết: GIỮ khoá updater); tách mật khẩu khỏi thư mục khoá | MH1 + XK2 | đã phát |
 | linux-packages | A | passphrase GPG RAW_TOKEN cạnh khoá | MH1 | đã phát |
-| qulythuchi | A, B | 2 `.pass` RAW_TOKEN cạnh keystore; JWK riêng | MH1 | đã phát |
+| qulythuchi | A, B | 2 `.pass` RAW_TOKEN cạnh keystore; JWK riêng | MH1 | XONG (#111): `.pass` → `~/.config/tsumind/qulythuchi-android-*.env`, `keytool -storepass:env`, vân tay khớp |
 | lotus-share | A, B | jks + key.properties cùng thư mục; identity.pem; symlink hỏng | MH1 | đã phát |
-| sound-db | A, B | jks + env cùng thư mục; JWK riêng | MH1 | đã phát |
+| sound-db | A, B | jks + env cùng thư mục; JWK riêng | MH1 | MỞ: 4 tệp 600/700 đạt; tách + mã hoá khoá ký SAU phát hành 26.12.0101 |
 | tsudisk | A, B | jks; tệp token thô cũ | MH1 | đã phát |
-| tsutramon | A, C | xác nhận không bản rõ khoá ECDSA | MH1 | đã phát |
-| tsufiles | D | settings.json 644 | MH1 | đã phát (MH1 chính đã xong #165) |
+| tsutramon | A, C | xác nhận không bản rõ khoá ECDSA | MH1 | XONG (#125): 49 tệp khoá so khoá công khai - 0 trùng; backup gitleaks sạch |
+| tsufiles | A, D | settings.json 644 | MH1 | XONG (#165/#167/#169): khoá ký PKCS#8 mã hoá AES-256 (không cần `age`), app ghi dữ liệu 600/700 |
 | tsuguard | D | kiểm history.anchor.json | MH1 | đã phát |
-| tsu2015, tsuswico, tsuscan, tsucontact, tsumind-infra | B | `.env` KEY=VALUE/600 | MH1 | đã phát |
-| game-kit (+5 game, nuicam3d) | B | `.env`, bản clone trùng | MH1 | đã phát |
+| tsuswico | A, B | `.env` KEY=VALUE/600 | MH1 | XONG (#110): Sigstore keyless, CHƯA có SignPath/Authenticode; deploy bằng token hạ tầng (→ TK1) |
+| tsu2015, tsuscan, tsucontact, tsumind-infra | B | `.env` KEY=VALUE/600 | MH1 | đã phát |
+| game-kit (+5 game, nuicam3d) | B | `.env`, bản clone trùng | MH1 | XONG (game-kit #19): không tệp bí mật trong repo; `ban-do-3d` là symlink |
 
 Không có việc: homebrew-tap, scoop-bucket, tsudev-org-dotgithub, tsudev-ui-flutter, tsulink. Ngoài phạm vi (khách/UBND): chỉ ghi nhận, không phát.
 Chặn chung: máy chưa có `age`/`minisign` (👤 `sudo apt install age minisign`).
+
+**Mẫu tham chiếu khoá ký không cần `age`** (tsufiles #167/#169): khoá ký giữ dạng PKCS#8 mã hoá (AES-256, PBKDF2 200000) - openssl/.NET đọc thẳng,
+không giải mã ra tệp tạm; passphrase ở tệp `KEY=VALUE` 600/700 khác nơi với khoá; script ký từ chối tệp sai quyền hoặc nằm trên `/mnt`.

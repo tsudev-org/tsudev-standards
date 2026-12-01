@@ -121,6 +121,14 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **DL1 - bẫy thư mục dữ liệu khi đổi định danh** (01/12, từ qulythuchi #100/#111; phiếu `logs/handover/20261201-DL1_*`). Đưa bảng + quy tắc
+  vào `TSUMIND_MIGRATION.md` mục 0.5 ở bản bộ quy ước kế tiếp (sau PR ADR-0003 TK1 để tránh đụng phiên bản). Phiếu con: lotus-share, sound-db, tsuscan
+  (qulythuchi đặt) + tsucwico, tsuswico, tsucontact, tsudisk (điều phối đặt). ⚠ tsucwico `identifier` còn `com.tsudev.cwico` - đổi là mất `appDataDir`.
+- [ ] **B10S scoop-bucket** đổi URL `tsudev-org` → `tsumind-org` cả bucket (P8-T04; phiếu `scoop-bucket/logs/handover/20261201-B10S_*`). Không gấp
+  (URL cũ còn chuyển hướng). Chưa có phiên scoop-bucket.
+- [ ] **Token hết hạn `~/.config/tsudev/cloudflare.env`**: game-kit #19 + nuicam3d #149 đã gỡ; còn `tsudev/scripts/cloudflare-access-console.sh` (đã giao
+  phiên tsumind) ⇒ xong thì chủ dự án/điều phối xoá tệp.
+
 - [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
   (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
   Phiếu XK2 (chưa commit, repo con tự commit): app-la-ban `logs/handover/20261201-XK2_xoay-khoa-quyen-loi-prod.md` (khoá quyền lợi
