@@ -126,6 +126,8 @@
   `docs/adr/0003` + sửa `SECURITY_BASELINE` 12.2/12.6 theo bản nháp mục 4 (bảo mật ⇒ Opus, ngữ cảnh riêng, gõ "tiếp TK1");
   (2) CHỈ SAU KHI chủ dự án chấp nhận ADR: chủ dự án duyệt thay khối "🔑 Token triển khai theo DỰ ÁN" trong `~/.claude/CLAUDE.md`
   bằng tóm tắt mục 4.5; (3) kiểm kê token (chỉ `noleak-inspect`) + lộ trình gộp, KHÔNG thu hồi trước khi chuyển xong.
+  Phiếu điều phối kèm checklist: `~/projects/logs/handover/20261201-TK1_pham-vi-token-tai-khoan-nhom-quyen-toan-he.md`; phiếu con
+  (chờ ADR) đã có ở qulythuchi, tsutramon, tsu2015; game-kit tự lo 5 game ⇒ báo các phiên đó khi ADR chấp nhận + token tầng 1 sẵn.
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
 
 - [ ] **MH1 - mã hoá mọi khoá/bí mật lúc lưu trữ, toàn hệ** (chủ dự án yêu cầu 01/12/2026, phiếu
