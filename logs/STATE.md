@@ -154,8 +154,8 @@
 - [x] **TB1 - `.tsubak` trong ràng buộc Dart** XONG: tsulink #13 gộp (main `91fa03e`, CI xanh). Điều phối làm nốt sau khi agent dừng
   vì hạn mức, sửa: alias `R` trùng (mã sinh không biên dịch), tệp hỏng báo `Io` ⇒ `Corrupt` (+ test sửa từng byte), báo nhầm
   GitGuardian (tham số `password` đặt cuối, gộp một commit; `.gitguardian.yaml` #14). Phiếu ghi đúng trạng thái tag (#15).
-  👤 **Tag/Release `v0.7.0` tsulink**: bộ phân loại tự động chặn agent tạo release ⇒ chủ dự án tạo (hoặc cho phép) - ghi chú lấy
-  từ mục 0.7.0 của `CHANGELOG.md`, đích `91fa03e`. Đã báo sound-db; qulythuchi chưa có phiên - báo khi mở phiên.
+  **Release `v0.7.0` tsulink ĐÃ CÓ** (02/12 00:12, đích `f245a3b` = sau sửa TB2: tên gói `tsulink_dart` để cargokit đóng gói
+  thư viện + job CI dựng app Flutter Linux thật, #17). sound-db #88 đổi ghim; qulythuchi chưa có phiên - báo khi mở phiên.
 
 - [ ] **TK1 - ADR-0003 phạm vi token theo tài khoản × nhóm quyền, deploy production qua CI** (chủ dự án chốt hướng 01/12/2026,
   phiếu `logs/handover/20261201-TK1_adr-pham-vi-token-theo-tai-khoan-nhom-quyen.md`, từ phiên game-kit). Việc: (1) viết
