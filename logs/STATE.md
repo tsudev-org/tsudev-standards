@@ -122,7 +122,7 @@
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] **TMD1 còn mở (01/12/2026 tối)** - phiếu chủ `logs/handover/20261201-TMD1_*` mục 7:
-  1. **Deploy lại website tsufiles** khi `tsumind-org/tsufiles#160` (B9) gộp: worktree sạch từ `origin/main`, `npm ci` trong `website/`,
+  1. ~~**Deploy lại website tsufiles**~~ XONG 01/12 (c6ba9dd2, version `19495c29`, kiểm đạt) - giữ lệnh làm mẫu cho lần sau; trước đây chờ `tsumind-org/tsufiles#160` (B9) gộp: worktree sạch từ `origin/main`, `npm ci` trong `website/`,
      `TSUFILES_CF_ENV=~/.config/tsumind/cloudflare.env tools/deploy-website.sh --kiem` rồi chạy lại không `--kiem`; kiểm
      `tsumind-infra/scripts/check-hosts.sh files` + `/phien-ban.json` 200 ở cả hai host.
   2. **DS `tsumind.com`**: sau 16:08 02/12 chạy `tsumind-infra/scripts/verify-public.sh tsumind.com`; vẫn trượt ⇒ điều tra Registrar (không tắt/bật DNSSEC).
