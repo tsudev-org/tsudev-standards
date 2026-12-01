@@ -137,8 +137,7 @@
   (sending access) + VirusTotal không hỗ trợ hạn ⇒ hạn tự đặt xoay 90 ngày 02/03/2027; lịch gộp sinh lại (18 sự kiện) và đã mở để
   nhập. 👤 bấm nhập lịch nếu chưa. Còn: quy tắc 12.6 điểm 4 trong PR #134; phiếu con HT1 phát cùng phiếu con TK1 sau khi ADR
   chấp nhận.
-- [ ] 👤 **Sao `AGE_IDENTITY`** - NAY CHẶN cả tsucwico: khoá updater đã mã hoá `age` nhưng GIỮ bản rõ tới khi có bản sao ngoại tuyến (02/12, chủ dự án duyệt XK2: tách mật khẩu + mã hoá, không xoay) (`~/.config/tsumind/backup-age.env`) ra trình quản lý mật khẩu/nơi ngoại tuyến - hiện chỉ một bản trên máy, mất máy = mất 7 bản sao lưu CSDL.
-
+- [x] 👤 **Sao `AGE_IDENTITY`** ngoại tuyến: XONG 02/12 theo báo cáo phiên tsucwico (chủ dự án sao rồi đồng ý xoá bản rõ khoá updater tsucwico).
 - [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
   (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
   Phiếu XK2 (chưa commit, repo con tự commit): app-la-ban `logs/handover/20261201-XK2_xoay-khoa-quyen-loi-prod.md` (khoá quyền lợi
