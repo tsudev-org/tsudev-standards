@@ -149,14 +149,13 @@
 - [ ] **MH1 tiếp**: phiếu con ĐÃ PHÁT 18:2x 01/12 cho 17 repo (bảng `logs/MH1_TRACKER.md`); repo con tự làm + commit phiếu. Quyết định XK2 đã ghi
   (la-ban: XOAY không gián đoạn; tsucwico: GIỮ khoá updater). Phiên điều phối: cập nhật tracker khi repo báo xong.
 
-- [ ] **TK1/TB1 agent dừng do hạn mức Opus 01/12** (mở lại 19:30): TK1 đang ở worktree `.claude/worktrees/agent-ac7d981d909c2a842` (ADR Đề xuất,
-  KHÔNG merge - 12.5); TB1 ở `~/projects/tsulink` (chưa PR). Gửi tiếp cho đúng agent để làm nốt, kiểm tra kết quả trước khi dùng.
-
-- [ ] **TB1 - `.tsubak` trong ràng buộc Dart của tsulink** (01/12/2026, từ phiên sound-db; phiếu ở repo tsulink
-  `logs/handover/20261201-TB1_tsubak-trong-rang-buoc-dart.md`, CHƯA commit - phiên tsulink tự commit). Thêm
-  `tsubakWrite`/`tsubakRead`/`tsubakInspect` vào `bindings/dart`, lỗi theo kiểu, chạy lại `tsubak-vectors-v1.json` qua ràng buộc.
-  Đang chặn sound-db Phase S4 và qulythuchi (pilot SYN1). Không có phiên tsulink ⇒ chủ dự án mở phiên ở `~/projects/tsulink`
-  và gõ "làm phiếu TB1". Xong thì báo sound-db + qulythuchi.
+- [x] **TK1 agent**: PR tài liệu #140 đã gộp (kiểm kê, đoạn thay CLAUDE.md, bản nháp phiếu con). PR ADR #134 để mở, đã cập nhật
+  theo main, thêm 12.6 điểm 4 (sổ hạn HT1). 👤 chủ dự án duyệt/merge #134.
+- [x] **TB1 - `.tsubak` trong ràng buộc Dart** XONG: tsulink #13 gộp (main `91fa03e`, CI xanh). Điều phối làm nốt sau khi agent dừng
+  vì hạn mức, sửa: alias `R` trùng (mã sinh không biên dịch), tệp hỏng báo `Io` ⇒ `Corrupt` (+ test sửa từng byte), báo nhầm
+  GitGuardian (tham số `password` đặt cuối, gộp một commit; `.gitguardian.yaml` #14). Phiếu ghi đúng trạng thái tag (#15).
+  👤 **Tag/Release `v0.7.0` tsulink**: bộ phân loại tự động chặn agent tạo release ⇒ chủ dự án tạo (hoặc cho phép) - ghi chú lấy
+  từ mục 0.7.0 của `CHANGELOG.md`, đích `91fa03e`. Đã báo sound-db; qulythuchi chưa có phiên - báo khi mở phiên.
 
 - [ ] **TK1 - ADR-0003 phạm vi token theo tài khoản × nhóm quyền, deploy production qua CI** (chủ dự án chốt hướng 01/12/2026,
   phiếu `logs/handover/20261201-TK1_adr-pham-vi-token-theo-tai-khoan-nhom-quyen.md`, từ phiên game-kit). Việc: (1) viết
