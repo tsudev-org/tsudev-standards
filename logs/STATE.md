@@ -134,6 +134,8 @@
   bằng tóm tắt mục 4.5; (3) kiểm kê token (chỉ `noleak-inspect`) + lộ trình gộp, KHÔNG thu hồi trước khi chuyển xong.
   Phiếu điều phối kèm checklist: `~/projects/logs/handover/20261201-TK1_pham-vi-token-tai-khoan-nhom-quyen-toan-he.md`; phiếu con
   (chờ ADR) đã có ở qulythuchi, tsutramon, tsu2015; game-kit tự lo 5 game ⇒ báo các phiên đó khi ADR chấp nhận + token tầng 1 sẵn.
+  Token tầng 1 Pages `~/.config/tsumind/cloudflare-tsumind-pages.env` ĐÃ CÓ (chủ dự án tạo 01/12, token người dùng ⇒ kiểm bằng
+  `/user/tokens/verify`, hết hạn 31/12/2026; quyền Pages phủ cả account). Chưa chuyển repo nào - chờ ADR chấp nhận.
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
 
 - [ ] **MH1 - mã hoá mọi khoá/bí mật lúc lưu trữ, toàn hệ** (chủ dự án yêu cầu 01/12/2026, phiếu
