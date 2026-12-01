@@ -46,6 +46,12 @@ jobs:
       - name: Cổng CODEOWNERS bắt đúng tên người (GIT_WORKFLOW 7)
         run: ./scripts/test-check-codeowners.sh
 
+      - name: Cổng bảo vệ bản quyền chuẩn - miễn trừ đổi tên (ADR-0001)
+        run: node --test templates/ban-quyen/bao-ve-ban-quyen.test.mjs
+
+      - name: Hàng đợi phê duyệt nạp được cổng chuẩn
+        run: node scripts/hang-doi-phe-duyet.mjs --help
+
       - name: Ngoại lệ upstream của mục 7.1 hoạt động đúng
         run: ./scripts/test-upstream-exempt.sh
 

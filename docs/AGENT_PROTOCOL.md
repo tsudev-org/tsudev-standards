@@ -220,6 +220,15 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
 - Không áp dụng cho chỗ AI LÀ đối tượng của nội dung (ví dụ tài liệu cách dùng agent, `AGENTS.md`, AKB, `logs/`): các
   tệp điều phối nội bộ vẫn gọi đúng tên agent.
 
+### 6.2. Cổng đòi chủ dự án duyệt: hàng đợi, không tự duyệt (MUST - DUY1, 01/12/2026)
+
+- Gặp check "Bảo vệ bản quyền" đỏ, ruleset báo thiếu review, hay PR chờ `@tsumind-org/chu-so-huu`: agent `MUST NOT` Approve thay,
+  `MUST NOT` lách (bypass, đổi tên check, tắt workflow, tách PR để né), `MUST NOT` hoàn tác một thay đổi cần thiết chỉ để khỏi duyệt.
+- Thay đổi chỉ là đổi tên máy móc theo bảng `doi_ten_duoc_phep` thì cổng tự cho qua (ADR-0001); còn lại vào hàng đợi: phiên
+  repo con ghi dòng `<repo>#<số> - <vì sao>` vào `logs/STATE.md` mục [OWNER]; phiên điều phối gom toàn hệ bằng
+  `GH_TOKEN=$(gh auth token --user <nhãn>) node scripts/hang-doi-phe-duyet.mjs` ở repo bộ quy ước (chỉ đọc).
+- Báo chủ dự án **một lần, cuối phiên**: bảng repo / PR / vì sao / link `.../pull/<n>/files`. Không nhắc lặp mỗi lượt.
+
 ## 7. Nhiều agent làm song song
 
 - Mỗi agent nhận **một nhiệm vụ duy nhất** tại một thời điểm, ghi trong

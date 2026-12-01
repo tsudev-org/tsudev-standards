@@ -388,6 +388,29 @@ if [[ -n "$co_file" ]]; then
   fi
 fi
 
+# 5d. Cổng "Bảo vệ bản quyền" khớp bản chuẩn (ADR-0001, templates/ban-quyen/). Chỉ repo con đã có cổng. Mức LƯU Ý:
+#     nâng cổng là PR riêng chủ dự án duyệt (cổng tự bảo vệ) - không tự chép đè ở đây.
+BQ_STD="$STD_DIR/templates/ban-quyen"
+if [[ $IS_CENTRAL == 0 && -f scripts/bao-ve-ban-quyen.mjs && -f "$BQ_STD/bao-ve-ban-quyen.mjs" ]]; then
+  echo
+  echo "5d. Cổng bảo vệ bản quyền (templates/ban-quyen, ADR-0001)"
+  bq_lech=""
+  for pair in "bao-ve-ban-quyen.mjs:scripts/bao-ve-ban-quyen.mjs" "bao-ve-ban-quyen.test.mjs:scripts/bao-ve-ban-quyen.test.mjs" \
+              "bao-ve-ban-quyen.yml:.github/workflows/bao-ve-ban-quyen.yml" "bao-ve-ban-quyen-tu-kiem.yml:.github/workflows/bao-ve-ban-quyen-tu-kiem.yml"; do
+    src="$BQ_STD/${pair%%:*}"; dst="${pair#*:}"
+    [[ -f "$src" ]] || continue
+    cmp -s "$src" "$dst" 2>/dev/null || bq_lech+="$dst "
+  done
+  if [[ -n "$bq_lech" ]]; then
+    warn "cổng bản quyền lệch bản chuẩn: ${bq_lech}- nâng theo $BQ_STD/README.md (PR riêng, chủ dự án duyệt)"
+  else
+    pass "cổng bản quyền khớp bản chuẩn"
+  fi
+  if [[ -f config/ban-quyen.json ]] && ! grep -q '"doi_ten_duoc_phep"' config/ban-quyen.json; then
+    warn "config/ban-quyen.json chưa có doi_ten_duoc_phep - mọi PR đổi tên máy móc vẫn phải duyệt tay"
+  fi
+fi
+
 # ------------------------------------------------------------------
 if [[ $IS_CENTRAL == 1 ]]; then
   echo

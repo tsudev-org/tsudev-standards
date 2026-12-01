@@ -535,6 +535,17 @@ suất và chống lạm dụng mọi API công khai; mã hoá khi truyền và 
 thời - `MUST` dừng, viết ADR nêu rủi ro và chờ chủ dự án duyệt. Phát hiện điểm yếu kiến trúc ngoài task: báo theo mục 12
 ý 7, không tự sửa ngoài phạm vi.
 
+### 12.5. Tài khoản phê duyệt tách khỏi máy agent (MUST - DUY1, 01/12/2026)
+
+- Tài khoản trong `nguoi_duyet` của cổng "Bảo vệ bản quyền" (`nguyentrangtinhsu`) `MUST NOT` đăng nhập ở `gh`, git credential,
+  trình duyệt hay công cụ nào mà agent điều khiển trên máy agent. Chủ dự án duyệt trên web/GitHub Mobile, tài khoản có 2FA.
+- Agent `MUST NOT` Approve, Request changes hay bấm duyệt thay chủ dự án bằng bất kỳ tài khoản nào trong `nguoi_duyet`, kể cả
+  khi PR "do agent/máy này tạo" - tác giả và người duyệt phải tách nhau (ADR-0001).
+- Agent thấy tài khoản duyệt trong `gh auth status` (chỉ xem tên tài khoản, không `-t`) hay token của nó trên máy ⇒ báo chủ dự án
+  theo mục 12.3 (đề nghị `gh auth logout --user <tk>` + Revoke "GitHub CLI" ở Authorized OAuth Apps); không tự dùng.
+- Giảm lượt duyệt chỉ bằng cơ chế TẤT ĐỊNH chạy trong CI với cấu hình ở nhánh gốc (`doi_ten_duoc_phep`, `templates/ban-quyen/`),
+  không bằng bypass ruleset hay tài khoản agent trong danh sách duyệt.
+
 ---
 
 ## 13. Tài liệu liên quan
