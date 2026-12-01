@@ -9,7 +9,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from noleaklib import STOP_MSG, inspect_file  # noqa: E402
+from noleaklib import STOP_MSG, inspect_file, safe_name  # noqa: E402
 
 
 def to_env(var, path):
@@ -79,9 +79,9 @@ def main(argv):
         print(f"   kich thuoc {r['size']} byte, quyen {perm}, dinh dang: {r.get('format', '?')}")
         for item in r.get("keys") or []:
             if isinstance(item, (tuple, list)) and len(item) == 2:
-                print(f"   - {item[0]}: {item[1]}")
+                print(f"   - {safe_name(str(item[0]))}: {item[1]}")
             else:
-                print(f"   - {item}")  # khoa JSON cap 1: chi ten
+                print(f"   - {safe_name(str(item))}")  # khoa JSON cap 1: chi ten
         if r.get("format") in ("RAW_TOKEN", "MIXED_RAW"):
             lines = ",".join(map(str, r.get("raw_line_numbers", [])))
             print("   " + STOP_MSG.format(path=p, lines=lines))

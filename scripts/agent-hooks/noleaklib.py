@@ -94,6 +94,24 @@ YAML_RE = re.compile(r"^\s*-?\s*([A-Za-z_][\w.-]*)\s*:(\s|$)")
 INI_RE = re.compile(r"^\s*\[[^\]]+\]\s*$")
 
 
+def looks_like_secret_name(name: str, val: str = "-") -> bool:
+    """Tên "khoá" thực chất là chuỗi bí mật (vd. base64 có `=` đệm, chuỗi ngẫu nhiên có `:`) - KHÔNG được in.
+
+    Sự cố MH1 01/12/2026: dòng base64 thô khớp KEY_RE nên cả dòng bị in như tên khoá.
+    """
+    if len(name) > 48:
+        return True
+    if len(name) >= 16 and val in ("", "="):  # base64 đệm `=`/`==`: phần sau dấu = rỗng
+        return True
+    mixed = bool(re.search(r"[a-z]", name)) + bool(re.search(r"[A-Z]", name)) + bool(re.search(r"[0-9]", name))
+    return len(name) >= 20 and mixed == 3 and "_" not in name
+
+
+def safe_name(name: str) -> str:
+    """Lớp chặn cuối khi in: tên khả nghi chỉ hiện độ dài."""
+    return f"<an ten khoa kha nghi, dai {len(name)}>" if looks_like_secret_name(name) else name
+
+
 def inspect_file(path: str) -> dict:
     """Siêu dữ liệu an toàn của tệp bí mật. Không bao giờ chứa giá trị."""
     r = {"path": path, "exists": os.path.exists(path)}
@@ -124,7 +142,7 @@ def inspect_file(path: str) -> dict:
         try:
             obj = json.loads(text)
             r["format"] = "json"
-            r["keys"] = sorted(obj.keys()) if isinstance(obj, dict) else []
+            r["keys"] = sorted(safe_name(str(k)) for k in obj.keys()) if isinstance(obj, dict) else []
             return r
         except Exception:
             pass
@@ -134,13 +152,13 @@ def inspect_file(path: str) -> dict:
             continue
         n += 1
         m = KEY_RE.match(line)
-        if m:
+        if m and not looks_like_secret_name(m.group(2), line.split("=", 1)[1].strip()):
             fmt = fmt or "KEY=VALUE"
             val = line.split("=", 1)[1].strip().strip("'\"")
             keys.append((m.group(2), "rong" if not val else f"co gia tri, dai {len(val)}"))
             continue
         m = YAML_RE.match(line)
-        if m:
+        if m and not looks_like_secret_name(m.group(1)):
             fmt = fmt or "yaml/toml"
             keys.append((m.group(1), "-"))
             continue
