@@ -136,6 +136,9 @@
   (chờ ADR) đã có ở qulythuchi, tsutramon, tsu2015; game-kit tự lo 5 game ⇒ báo các phiên đó khi ADR chấp nhận + token tầng 1 sẵn.
   Token tầng 1 Pages `~/.config/tsumind/cloudflare-tsumind-pages.env` ĐÃ CÓ (chủ dự án tạo 01/12, token người dùng ⇒ kiểm bằng
   `/user/tokens/verify`, hết hạn 31/12/2026; quyền Pages phủ cả account). Chưa chuyển repo nào - chờ ADR chấp nhận.
+  Đang chuyển token tầng 1 sang Account API token (chủ dự án chọn; cùng tệp; kiểm `accounts/<id>/tokens/verify` rồi mới xoá token
+  người dùng cũ) - game-kit báo xong thì sửa dòng trên. Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`,
+  `sumy-media-upload` (dự án khách, chỉ ghi nhận), `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
 
 - [ ] **MH1 - mã hoá mọi khoá/bí mật lúc lưu trữ, toàn hệ** (chủ dự án yêu cầu 01/12/2026, phiếu
