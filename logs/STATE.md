@@ -134,11 +134,10 @@
   bằng tóm tắt mục 4.5; (3) kiểm kê token (chỉ `noleak-inspect`) + lộ trình gộp, KHÔNG thu hồi trước khi chuyển xong.
   Phiếu điều phối kèm checklist: `~/projects/logs/handover/20261201-TK1_pham-vi-token-tai-khoan-nhom-quyen-toan-he.md`; phiếu con
   (chờ ADR) đã có ở qulythuchi, tsutramon, tsu2015; game-kit tự lo 5 game ⇒ báo các phiên đó khi ADR chấp nhận + token tầng 1 sẵn.
-  Token tầng 1 Pages `~/.config/tsumind/cloudflare-tsumind-pages.env` ĐÃ CÓ (chủ dự án tạo 01/12, token người dùng ⇒ kiểm bằng
-  `/user/tokens/verify`, hết hạn 31/12/2026; quyền Pages phủ cả account). Chưa chuyển repo nào - chờ ADR chấp nhận.
-  Đang chuyển token tầng 1 sang Account API token (chủ dự án chọn; cùng tệp; kiểm `accounts/<id>/tokens/verify` rồi mới xoá token
-  người dùng cũ) - game-kit báo xong thì sửa dòng trên. Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`,
-  `sumy-media-upload` (dự án khách, chỉ ghi nhận), `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
+  Token tầng 1 Pages `~/.config/tsumind/cloudflare-tsumind-pages.env` ĐÃ CÓ: Account API token chỉ Pages Edit, kiểm bằng
+  `accounts/<id>/tokens/verify`, active, hết hạn 31/12/2026 (tạo 01/12; token người dùng cũ chủ dự án đã xoá). Chưa chuyển repo nào - chờ ADR.
+  Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`, `sumy-media-upload` (dự án khách, chỉ ghi nhận),
+  `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
   Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
 
 - [ ] **MH1 - mã hoá mọi khoá/bí mật lúc lưu trữ, toàn hệ** (chủ dự án yêu cầu 01/12/2026, phiếu
@@ -146,7 +145,7 @@
   con `20261201-MH1_*` cho từng repo (như AM1) + bảng theo dõi; agent repo tự kiểm kê/mã hoá lại CÙNG khoá, ký thử trước khi `shred`. Mẫu: tsufiles
   PR #165. Làm ở NGỮ CẢNH RIÊNG (chạm khoá ký phát hành ⇒ Opus), gõ "tiếp MH1".
 
-- [ ] **TMD1 còn mở (01/12/2026 tối)** - phiếu chủ `logs/handover/20261201-TMD1_*` mục 7:
+- [ ] **TMD1 còn mở (01/12 15:1x: qulythuchi + swico gắn xong và đã 301 cùng tramon; Bot Fight Mode tắt - ADR-0003 infra; TM5: báo qulythuchi đổi PUBLIC_ORIGIN khi IdP đăng ký `https://qulythuchi.tsumind.com/auth/callback`) (01/12/2026 tối)** - phiếu chủ `logs/handover/20261201-TMD1_*` mục 7:
   1. ~~**Deploy lại website tsufiles**~~ XONG 01/12 (c6ba9dd2, version `19495c29`, kiểm đạt) - giữ lệnh làm mẫu cho lần sau; trước đây chờ `tsumind-org/tsufiles#160` (B9) gộp: worktree sạch từ `origin/main`, `npm ci` trong `website/`,
      `TSUFILES_CF_ENV=~/.config/tsumind/cloudflare.env tools/deploy-website.sh --kiem` rồi chạy lại không `--kiem`; kiểm
      `tsumind-infra/scripts/check-hosts.sh files` + `/phien-ban.json` 200 ở cả hai host.
