@@ -121,6 +121,13 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **TK1 - ADR-0003 phạm vi token theo tài khoản × nhóm quyền, deploy production qua CI** (chủ dự án chốt hướng 01/12/2026,
+  phiếu `logs/handover/20261201-TK1_adr-pham-vi-token-theo-tai-khoan-nhom-quyen.md`, từ phiên game-kit). Việc: (1) viết
+  `docs/adr/0003` + sửa `SECURITY_BASELINE` 12.2/12.6 theo bản nháp mục 4 (bảo mật ⇒ Opus, ngữ cảnh riêng, gõ "tiếp TK1");
+  (2) CHỈ SAU KHI chủ dự án chấp nhận ADR: chủ dự án duyệt thay khối "🔑 Token triển khai theo DỰ ÁN" trong `~/.claude/CLAUDE.md`
+  bằng tóm tắt mục 4.5; (3) kiểm kê token (chỉ `noleak-inspect`) + lộ trình gộp, KHÔNG thu hồi trước khi chuyển xong.
+  Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
+
 - [ ] **MH1 - mã hoá mọi khoá/bí mật lúc lưu trữ, toàn hệ** (chủ dự án yêu cầu 01/12/2026, phiếu
   `logs/handover/20261201-MH1_ma-hoa-du-lieu-bi-mat-luc-luu-tru-toan-he.md`, chuyển từ repo tsumind sang đây). Việc phiên điều phối: phát phiếu
   con `20261201-MH1_*` cho từng repo (như AM1) + bảng theo dõi; agent repo tự kiểm kê/mã hoá lại CÙNG khoá, ký thử trước khi `shred`. Mẫu: tsufiles
