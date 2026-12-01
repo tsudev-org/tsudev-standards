@@ -545,6 +545,8 @@ thời - `MUST` dừng, viết ADR nêu rủi ro và chờ chủ dự án duyệ
   theo mục 12.3 (đề nghị `gh auth logout --user <tk>` + Revoke "GitHub CLI" ở Authorized OAuth Apps); không tự dùng.
 - Giảm lượt duyệt chỉ bằng cơ chế TẤT ĐỊNH chạy trong CI với cấu hình ở nhánh gốc (`doi_ten_duoc_phep`, `templates/ban-quyen/`),
   không bằng bypass ruleset hay tài khoản agent trong danh sách duyệt.
+- Ruleset không đòi review (0 lượt): agent được tự merge PR do chính tài khoản agent của máy tạo khi mọi check xanh, theo rào chắn
+  ADR-0002 (`AGENT_PROTOCOL.md` mục 6.3). Đó không phải "Approve thay": không tài khoản nào đóng vai người duyệt.
 
 ---
 

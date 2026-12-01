@@ -10,7 +10,13 @@ Mới nhất trên cùng.
 
 ## 10.10.0 - 01/12/2026
 
-Phiếu `20261201-TM7X` (đề xuất từ `tsumind-ui-flutter`, bổ sung từ `tsumind`).
+Phiếu `20261201-TM7X` (đề xuất từ `tsumind-ui-flutter`, bổ sung từ `tsumind`) + quyết định chủ dự án ADR-0002.
+
+- **ADR-0002** (chủ dự án 01/12/2026): agent tự sửa và **tự merge** PR do tài khoản agent của máy tạo khi mọi check xanh + `CLEAN`
+  + đã đọc diff; cấm `--admin`/bypass, sửa ruleset/cổng, Approve bằng tài khoản thứ hai; PR của tài khoản khác (người ngoài,
+  Dependabot) chỉ thống kê + gợi ý cho chủ dự án. `AGENT_PROTOCOL.md` 6.3, `SECURITY_BASELINE.md` 12.5 bổ sung; ADR-0001 thay một
+  phần. Phiếu `20261201-AM1` ở 31 repo.
+- `scripts/hang-doi-phe-duyet.mjs`: thoát cả `\` và xuống dòng trong tiêu đề PR (CodeQL `js/incomplete-sanitization`).
 
 - **Sửa lỗi cổng `scripts/check-naming.sh` báo `OK` giả (fail-open)**: mẫu `allowlist-legacy.txt` sai cú pháp BRE (vd. `\(` không
   đóng) và lỗi của chính `git grep` trước đây bị `|| true` nuốt. Nay thoát **2**; mẫu viết kiểu ERE `(a|b)` (BRE hợp lệ nhưng khớp chữ
