@@ -139,3 +139,9 @@ CI tầng 0: KHÔNG dùng kho này cho token ghi production (giữ Environment s
   v2.11.0); A2 xong (hai tệp vào git). Đã cài trên máy: `bws` 2.1.0, `tsu-kv`, cấu hình `~/.config/tsumind/bws/config` (US, không cache).
   **CÒN**: 👤 B4.1-B4.2 theo `scripts/kv/README.md` mục 1 (tài khoản, tổ chức, 3 project, 3 machine account, `tsu-kv dat-khoa`); sau đó agent
   B5.5 (nhập token A1 vào kho → `tsu-kv so-sanh` với tệp đang có, thu hồi thử access token) + B5.6 phiếu con + cài hook mới vào `~/.claude/hooks`.
+- 02/12/2026 21:57 - phiên điều phối: **B4.1-B4.3 + B5.5 XONG**. Chủ dự án tạo tổ chức TsuMIND (US, Free), nhập 3 project + 6 bí mật bằng
+  Settings › Import (tệp JSON agent sinh từ 3 tệp `.env`, không in giá trị; đã ghi đè + xoá ngay sau khi nhập), 3 machine account Can read,
+  `tsu-kv dat-khoa` cả 3 (600). Kiểm: `cai-kv.sh --kiem` đúng ghim; `kiem` 3 tài khoản đọc 1/2/3 project; `so-sanh` 6/6 khớp tệp máy;
+  tách quyền đạt (`may-agent-doc` không đọc bó `tsumind-ghi`); `tsu-kv chay cloudflare-tsumind-chi-doc -- ...tokens/verify` HTTP 200; nhật ký
+  ghi đủ; sổ hạn 3 dòng `bws-*.env` hết 02/03/2027 (nhắc 16/02) + `.ics`. **CÒN**: 👤 thử thu hồi (README mục 3, dùng token tạm, không đụng 3
+  token chính); B5.6 phiếu con; công cụ tạo tệp nhập vào `scripts/kv/` (PLAN NB1); lỗi nhỏ: nhật ký dòng lỗi không ghi tên bó.
