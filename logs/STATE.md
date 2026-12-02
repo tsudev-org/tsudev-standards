@@ -217,6 +217,9 @@
   (tự sửa hoặc ủy quyền rõ `noleak-inspect.py --to-env`); (4) `sudo apt install age minisign`.
 - [ ] **MH1 tiếp**: phiếu con ĐÃ PHÁT 18:2x 01/12 cho 17 repo (bảng `logs/MH1_TRACKER.md`); repo con tự làm + commit phiếu. Quyết định XK2 đã ghi
   (la-ban: XOAY không gián đoạn; tsucwico: GIỮ khoá updater). Phiên điều phối: cập nhật tracker khi repo báo xong.
+  **02/12**: phiên điều phối làm xong tsu2015, tsuscan, tsucontact, tsumind-infra, tsuguard, tsudisk (không có việc mã hoá), lotus-share
+  (PR lotus-share #139 chờ duyệt); linux-packages chờ 👤 (passphrase GPG RAW_TOKEN, HARD STOP 4a). **Còn: app-la-ban** (XK2 xoay khoá quyền lợi
+  prod TRƯỚC, rồi PEM/service account) - ngữ cảnh riêng, Opus, gõ "tiếp MH1 app-la-ban".
 
 - [x] **TK1 agent**: PR tài liệu #140 đã gộp (kiểm kê, đoạn thay CLAUDE.md, bản nháp phiếu con). PR ADR #134 để mở, đã cập nhật
   theo main, thêm 12.6 điểm 4 (sổ hạn HT1). 👤 chủ dự án duyệt/merge #134.
