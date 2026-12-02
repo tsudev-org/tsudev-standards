@@ -80,4 +80,22 @@ for i,(g,e) in enumerate(x):
     if g!=e: bad.append(("12.2",i,e,g))
 print(f"12.2: {sum(1 for g,e in x if g==e)}/{len(x)} dat")
 
-sys.exit(1 if bad else 0)
+# --ma-hoa-pem (MH1): khoa gia sinh tai cho, passphrase gia; khong in khoa, cung khoa cong khai, ban ro bi thay
+import subprocess as _sp
+_ok=[]
+for _alg in (["-algorithm","ED25519"],["-algorithm","RSA","-pkeyopt","rsa_keygen_bits:2048"]):
+    _k=S+"/k.pem"
+    _sp.run(["openssl","genpkey",*_alg,"-out",_k],check=True,capture_output=True); os.chmod(_k,0o600)
+    _p0=_sp.run(["openssl","pkey","-in",_k,"-pubout"],capture_output=True).stdout
+    _body=open(_k).read().splitlines()[1]
+    _env={**os.environ,"FAKE_KHOA_PASS":"test-token-not-real-0123456789"}
+    _r=_sp.run(["python3",I,"--ma-hoa-pem","FAKE_KHOA_PASS",_k],capture_output=True,text=True,env=_env)
+    _p1=_sp.run(["openssl","pkey","-in",_k,"-passin","env:FAKE_KHOA_PASS","-pubout"],capture_output=True,env=_env).stdout
+    _ok+=[_r.returncode==0, "ENCRYPTED PRIVATE KEY" in open(_k).read(), _p0==_p1 and bool(_p0), _body not in _r.stdout+_r.stderr,
+          oct(os.stat(_k).st_mode&0o777)=="0o600",
+          _sp.run(["python3",I,"--ma-hoa-pem","FAKE_KHOA_PASS",_k],capture_output=True,text=True,env=_env).returncode==0]
+_r=_sp.run(["python3",I,"--ma-hoa-pem","FAKE_KHONG_CO",S+"/k.pem"],capture_output=True,text=True,env={k:v for k,v in os.environ.items() if k!="FAKE_KHONG_CO"})
+_ok.append(_r.returncode==2)
+print(f"ma-hoa-pem: {sum(_ok)}/{len(_ok)} dat")
+sys.exit(1 if bad or not all(_ok) else 0)
+
