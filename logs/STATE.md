@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (02:30, phiên `tsudev-standards-87`)**: (1) **#192 v12.1.1** (LO1): Actions `major_outage` ⇒ kích CI bằng `gh workflow run`
+> (standards + security XANH, run 46942520259/46942529465); PR chạm cổng (`sync-standards.sh`, `check-standards.sh`) ⇒ **👤 chủ dự án Approve**
+> rồi agent gộp + tag. (2) Chủ dự án yêu cầu chuẩn hoá `~/projects` (2 bản nháp ở thư mục vỏ) ⇒ chọn "Lai" `~/projects/<org>/<kind>-<slug>` +
+> phân loại org ⇒ Phase **CT1** XONG trên PR `v12.2.0` (xếp chồng #192): ADR-0010, `PROJECTS_LAYOUT.md`, `PROJECTS_MIGRATION.md`, `templates/projects/`,
+> `projects-inventory.sh` (33 ca). Bản đồ máy `~/.local/share/tsumind/projects-map.tsv` (66 dòng, `de-xuat`). **CHƯA di chuyển thư mục nào.**
+> **👤 G1**: duyệt bản đồ máy (dòng `?`). Phiếu 03/12 KN1/KN2/KN3/LO2 ⇒ Phase **CI1** (chưa làm). **Bước tiếp**: "tiếp CI1" hoặc "tiếp CT0".
+
 > **02/12/2026 (23:30, phiếu `PH3`, chủ dự án yêu cầu)**: PR **v12.1.0** xếp chồng trên #190 (nhánh `ph3-tieng-viet-phieu-trao-doi`):
 > `AGENT_PROTOCOL` v2.12.0 mục 6.4 tiếng Việt tuyệt đối + mục 7.2 phiếu trao đổi liên dự án (`WEB`/`KN`/`XD`/`HD`/`LO`), `PRODUCT_POLICY`
 > v5.1.0 mục 5.1 điểm 7, mẫu `PHIEU_TRAO_DOI.md` + `PHIEU_WEBSITE_CHINH.md`; `~/.claude/CLAUDE.md` thêm khối 🇻🇳. Phiếu
