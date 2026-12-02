@@ -145,3 +145,5 @@ CI tầng 0: KHÔNG dùng kho này cho token ghi production (giữ Environment s
   tách quyền đạt (`may-agent-doc` không đọc bó `tsumind-ghi`); `tsu-kv chay cloudflare-tsumind-chi-doc -- ...tokens/verify` HTTP 200; nhật ký
   ghi đủ; sổ hạn 3 dòng `bws-*.env` hết 02/03/2027 (nhắc 16/02) + `.ics`. **CÒN**: 👤 thử thu hồi (README mục 3, dùng token tạm, không đụng 3
   token chính); B5.6 phiếu con; công cụ tạo tệp nhập vào `scripts/kv/` (PLAN NB1); lỗi nhỏ: nhật ký dòng lỗi không ghi tên bó.
+- 02/12/2026 22:05 - **Thu hồi thử ĐẠT** (chủ dự án): token tạm `thu-thu-hoi-20261202` của `may-agent-doc` đăng nhập được ⇒ Revoke trên web ⇒
+  cùng token bị máy chủ từ chối ngay (`400 invalid_client`); token chính `may-agent-doc` vẫn đăng nhập được. Nghiệm thu B5.7 về kho: đạt.
