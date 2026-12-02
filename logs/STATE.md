@@ -3,6 +3,8 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (12:20)**: NN1 lotus-share ĐÓNG (lotus-share#138); TK1 lotus-share đóng (chủ dự án đã xoá `lotus-share-cloudflare.env`).
+>
 > **02/12/2026 (12:00)** (chủ dự án ủy quyền làm tới khi xong): (1) `~/.claude/CLAUDE.md` thêm quy tắc ADR-0004 (khối 🤝).
 > (2) Token `tsumind-workers-deploy-20261202` (tầng 1, `cloudflare-tsumind-workers.env`) verify `active`, hạn 01/01/2027; tsufiles
 > deploy thật đạt (Worker d021ce64); `lotus-share-ci-20261202` đã ở Environment production lotus-share; cả hai đã có trong sổ hạn.
