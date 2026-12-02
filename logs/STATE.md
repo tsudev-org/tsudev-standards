@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (21:10, thảo luận chủ dự án)**: phiếu **NB1** (`logs/handover/20261202-NB1_*`) - chủ dự án chốt: dữ liệu TUYỆT ĐỐI ở thiết bị
+> (chỉ kiểm phiên bản; bỏ tài khoản/báo lỗi mạng/chứng thực máy chủ), cập nhật ngầm một chạm + cài theo người dùng, vị trí cài đặt chuẩn,
+> đổi thư mục máy theo lịch. Thêm Phase **NB1 → CN2 → TM12** (+ TM-L đã có) vào PLAN. **Bước tiếp: /clear rồi "tiếp NB1"** (Opus, MAJOR v12.0.0).
+> KV1 vẫn chờ 👤 `scripts/kv/README.md` mục 1.
+
 > **02/12/2026 (20:45)**: #182 chủ dự án Approve, agent gộp; phát hành **v11.9.0**; hook mới đã cài vào `~/.claude/hooks` (kiểm: `bws secret list` bị chặn). Còn 👤 `scripts/kv/README.md` mục 1.
 >
 > **02/12/2026 (20:20, phiên "tiếp KV1")**: Phase KV1 - ADR-0007 Bitwarden Secrets Manager Free (US) + `tsu-kv`; PR v11.9.0 (tệp nhạy cảm:
