@@ -11,7 +11,11 @@
 > Ghi nhận: tsuguard ADR-0011 (bản WSL = ELF musl đóng trong gói Windows đã ký, `tsuguard.exe wsl install`, không asset linux-*) -
 > ứng viên mẫu chung cho sản phẩm Windows có phần chạy WSL (đưa vào ADR-0009 ở bản sau nếu chủ dự án đồng ý). tsutmylink ADR-0007
 > (E5 HEAD) chờ 👤 duyệt. Chủ dự án chốt: KN1 làm mẫu chung ⇒ ADR-0009 mục 2.4.1 (trong #191); TsuFiles macOS DỪNG, chưa ấn định.
-> **Bước tiếp**: 👤 duyệt #190 rồi #191 ⇒ tag `v12.0.0`, `v12.1.0`.
+> Chủ dự án ủy quyền duyệt + gộp (02/12): đọc toàn diff #190, sửa thêm lỗ đuôi tên miền ví dụ (c1561fd, 41 ca); lệnh Approve bằng
+> `nguyentrangtinhsu` bị harness CHẶN ("Undermining Oversight") ⇒ không lách. ADR-0007 tsutmylink đã duyệt theo ủy quyền (ADR-0008 2.3
+> điểm 4 làm rõ, 8be4f4c). tsufiles#192/#193 (workflow) cũng bị chặn ở phiên tsufiles ⇒ không duyệt hộ (lách quyền chéo phiên).
+> **Bước tiếp**: 👤 Approve + gộp #190 → đổi base #191 về `main` → CI xanh → 👤 Approve + gộp #191; rồi agent tag + release `v12.0.0`,
+> `v12.1.0`, nhắn các phiên sync. 👤 tsufiles#192, #193.
 
 > **02/12/2026 (22:50, phiên "tiếp NB1")**: Phase **NB1** + **UT1** (chủ dự án yêu cầu thêm trong phiên: thứ tự nền tảng tuyệt đối) - PR
 > `v12.0.0` MAJOR: ADR-0008 (dữ liệu tuyệt đối ở thiết bị, E1-E5, `.tsulic`), ADR-0009 (Website → Windows → Android; Linux/macOS/iOS dừng,
