@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (18:50, phiên tsudev-standards-26 - khôi phục sau phiên bị tắt)**: Phase **GI1** đã gộp (#170) nhưng tag `v11.4.0`
+> CHƯA đẩy (repo con báo codeload 404) ⇒ đã đẩy tag + release; phiếu GI1 ĐÓNG. Phase **R0**: 7 phiếu tồn 25-28/11 chưa từng commit/xử lý
+> (TM1b, CN1, MTA1, SEC3, GH1, WR1; XK1 đã đóng) ⇒ đã commit + chia Phase trong PLAN: SY1 (`kiem-tai-khoan-may.sh` vào gói đồng bộ,
+> báo từ tsulink) → TM1b → WR1 → CN1 → GH1S → MTA1 (phần B tháng 12 quá hạn - cần token CF chỉ đọc; phần A từ 09/12).
+> `tsudev/scripts/console-secrets.sh` (GI1) vẫn chờ 👤 xem (HARD STOP 4a).
+
 > **02/12/2026 (AM3 xong)**: Phase **AM3** - `v11.3.0`: ADR-0005 (người duyệt `nguyentrangtinhsu` đăng nhập, KHÔNG active; agent Approve
 > code owner chỉ PR tác giả `agent` + check xanh + đọc toàn diff + `--tep-nhay-cam` thoát 0). `kiem-tai-khoan-may.sh` sửa (active phải
 > `agent`, fail-closed) + `--tep-nhay-cam`, test 37 ca; máy đo: OK (4 tài khoản, active `tsudev-tsudev`). Bản máy `tai-khoan-may.tsv` +
