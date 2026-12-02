@@ -1,8 +1,11 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.9.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.10.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
+>
+> **v2.10.0** (02/12/2026, bộ quy ước v11.7.0, phiếu `PH2` + `AM2`): mục 6.3 dạng lệnh chuẩn gộp/duyệt/tag/phát hành - mỗi lệnh một lời gọi; script
+> `scripts/cap-quyen-agent-may.py` cho chủ dự án cấp quyền máy.
 >
 > **v2.9.0** (02/12/2026, bộ quy ước v11.5.0, phiếu `WR1`): mục 6 thêm ranh giới ổ đĩa/WSL - không tắt WSL của chính mình, không sửa
 > VHDX/thiết bị khối, máy nghi nhiễm thì fetch/clone tắt credential helper (chi tiết `DISK_AND_WSL_SAFETY.md` mục 2).
@@ -292,6 +295,17 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
   MAJOR ⇒ PR nâng cấp riêng, đóng PR bot.
 - PR/đề nghị của tài khoản KHÁC (vai trò `ngoai`: người ngoài, Renovate, bot khác, tài khoản lạ; Dependabot không đủ điều kiện trên):
   KHÔNG merge, KHÔNG Approve, KHÔNG chạy mã PR trên máy. Thống kê repo / PR / tác giả / tệp nhạy cảm / check / rủi ro / **gợi ý xử lý an toàn**, báo chủ dự án một lần cuối phiên.
+
+- **Dạng lệnh chuẩn** (khớp quyền máy, không bị hỏi - phiếu AM2 + PH2, 02/12/2026). MỖI lệnh ghi một lời gọi Bash riêng; KHÔNG ghép
+  gộp + `git stash`/tag/release vào một lệnh (lệnh ghép không khớp quy tắc cho phép, rơi xuống bộ phân loại auto mode):
+  - Gộp: `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh pr merge <n> --repo <o/r> --squash --delete-branch`.
+  - Duyệt (ADR-0005): `GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review <n> --repo <o/r> --approve --body "..."`.
+  - Phát hành sau gộp: `git tag -a vX.Y.Z -m "..."` → `git push origin vX.Y.Z` →
+    `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh release create vX.Y.Z --repo <o/r> --title vX.Y.Z --notes-file <tệp>`.
+  - Secret Worker: `npx wrangler secret bulk <tệp KEY=VALUE 600>` (giá trị không qua stdout/argv).
+  - Cấm cứng: `--admin`, gộp bằng tài khoản người duyệt, xoá/dời tag đã phát hành.
+  - Quyền máy do CHỦ DỰ ÁN cấp bằng `scripts/cap-quyen-agent-may.py --ghi` (agent KHÔNG tự sửa `~/.claude/settings.json` - harness
+    chặn "Undermining Oversight"). Thiếu quyền ⇒ ghi 👤 vào STATE, làm việc khác.
 
 ## 7. Nhiều agent làm song song
 

@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.7.0 - 02/12/2026
+
+**MINOR** - phiếu PH2 + AM2 (chủ dự án yêu cầu 02/12): quyền máy cho agent tự gộp/gắn tag/phát hành không cần chủ dự án thao tác.
+
+- **`AGENT_PROTOCOL.md` v2.10.0** mục 6.3: dạng lệnh chuẩn gộp / duyệt (ADR-0005) / tag / release / secret Worker - MỖI lệnh một lời gọi
+  (lệnh ghép không khớp quy tắc cho phép); cấm cứng `--admin`, gộp bằng tài khoản người duyệt, xoá/dời tag.
+- **`scripts/cap-quyen-agent-may.py`** (chủ dự án chạy - harness không cho agent tự sửa quyền): xem trước mặc định, `--ghi` sao lưu rồi
+  chỉ THÊM quy tắc vào `~/.claude/settings.json`, thay dòng `hard_deny` cũ bằng bản khớp ADR-0005.
+- Phiếu `20261202-PH2`, `20261202-AM2`.
+
 ## 11.6.1 - 02/12/2026
 
 **PATCH** - cổng kiểm + gói đồng bộ (tệp nhạy cảm, chủ dự án duyệt theo ADR-0005).
