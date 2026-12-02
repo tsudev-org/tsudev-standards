@@ -26,6 +26,12 @@
   trình trong chính modal; Windows cài theo người dùng (không Program Files, không UAC, không cửa sổ trình cài đặt).
 - **D-NB3 Vị trí cài đặt thống nhất** trên ổ hệ thống theo vị trí mặc định của hệ điều hành (chủ dự án lấy ví dụ thư mục Start Menu của
   Office - đó là thư mục LỐI TẮT toàn máy; bản tương đương theo người dùng là `%APPDATA%\Microsoft\Windows\Start Menu\Programs`).
+- **D-NB5 Ngoại lệ chức năng chính (02/12/2026, chủ dự án chọn (a))**: Tsu Tmy LINK được giữ **giám sát truy cập bằng HEAD** làm ngoại lệ,
+  với ADR riêng của repo tsutmylink + chủ dự án duyệt ADR đó. Điều kiện tối thiểu (ADR-0008 ghi thành khuôn mẫu "E5 - kiểm tra truy cập
+  địa chỉ do người dùng/gói đơn vị khai" cho mọi repo tương tự): chỉ HEAD (không GET thân, không POST); chỉ URL trong danh bạ/gói đơn vị
+  hoặc người dùng tự nhập; tắt mặc định, người dùng bật rõ ràng (tắt được); chặn loopback/link-local/IP riêng + kiểm chuyển hướng; không
+  cookie, không header định danh, User-Agent chung; kết quả chỉ lưu trên thiết bị, không gửi đi đâu; khai miền/lớp địa chỉ trong
+  `network-egress.json` để cổng egress nhận diện. Đồng bộ TsuLink trong LAN thuộc E4 (được phép sẵn).
 - **D-NB4 Thư mục máy**: lên lịch, nhắn các phiên chốt việc rồi dừng; đổi tên + để symlink tên cũ trong thời gian chuyển tiếp.
 
 ## 3. Thiết kế đề xuất (phiên kế tiếp kiểm lại rồi viết ADR; điều chỉnh chi tiết được, KHÔNG nới quyết định mục 2)
