@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (10:45)**: PR #157 đã tự merge, release `v11.1.1`. Tracker NN1: tsufiles đã xử lý (PR tsufiles#174). Nhận phiếu
+> **AM2** (mở rộng ủy quyền tự duyệt/gộp, mức CAO) ⇒ Phase AM2 trong PLAN, làm ở ngữ cảnh mới bằng Opus. **[OWNER]**: chốt ngoại lệ
+> Dependabot vá/minor (AM2 mục 2.3); tsufiles cần token tầng 1 `cloudflare-tsumind-workers.env` (Workers Scripts/Routes Edit, Zone Read
+> tsumind.com + tsudev.com, hạn <= 30 ngày) + secret Environment production cho job Deploy; lotus-share cùng nhóm workers.
+>
 > **02/12/2026 (10:40)**: Phase **TM7U** XONG - `v11.1.1`: `check-naming.sh` quét tệp UTF-16 có BOM (iconv → UTF-8, fail-closed),
 > test 4 ca UTF-16 ở CI; phiếu TM7U ĐÓNG. `logs/NN1_TRACKER.md`: tsuscan đã nhận (PR tsuscan#17, GĐ1 Android+Windows → GĐ2 Linux+Web/PWA
 > → GĐ3 iOS+macOS, hero thanh trượt trước/sau, Phase S1); repo con khác chưa điền mục 7. **Bước tiếp**: sau 16:08 02/12 DS

@@ -258,3 +258,15 @@ Phiếu [`20261201-TM7U`](../logs/handover/20261201-TM7U_check-naming-bo-qua-tep
 - [x] `NAMING_CONVENTION.md` 14.2, `TSUMIND_MIGRATION.md` 0.6.4; CHANGELOG 11.1.1 (`v11.0.1` dự kiến cũ - đã qua `v11.1.0`)
 
 Nghiệm thu: test cổng đạt cả ca UTF-16; `check-standards.sh` đạt.
+
+## Phase AM2 - Mở rộng ủy quyền agent tự duyệt/gộp bằng tài khoản của máy (ADR mới / sửa ADR-0002)
+
+Phiếu `~/projects/logs/handover/20261202-AM2_mo-rong-uy-quyen-agent-tu-duyet-gop.md` (từ lotus-share-aa, chủ dự án yêu cầu; mức CAO).
+Chạm bảo mật ⇒ làm bằng Opus, ADR + chủ dự án duyệt (`SECURITY_BASELINE.md` 12.4).
+
+- [ ] ADR: danh sách tài khoản máy (`~/.config/tsumind/tai-khoan-may.tsv`, chỉ tên + vai trò `agent`/`chu-du-an`/`cam`)
+- [ ] `AGENT_PROTOCOL.md` 6.3 + `AGENTS.downstream.md`: được tự làm / vẫn báo chủ dự án / cấm giữ nguyên (không Approve bằng tài khoản thứ hai)
+- [ ] 👤 Chủ dự án chốt ngoại lệ Dependabot vá/minor (SHA action đối chiếu tag chính thức)
+- [ ] Phiếu con toàn hệ; CHANGELOG + release
+
+Nghiệm thu: ADR được chủ dự án chấp nhận; `check-standards.sh` đạt; CI xanh; release.
