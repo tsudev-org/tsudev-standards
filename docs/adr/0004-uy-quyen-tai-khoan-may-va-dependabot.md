@@ -5,6 +5,8 @@
 - **Ngày**: 02/12/2026
 - **Người quyết định**: chủ dự án; phiếu `20261202-AM2` (phiên `lotus-share-aa`) đề xuất, phiên điều phối soạn rào chắn
 - **Mở rộng**: ADR-0002 (giữ nguyên mọi điều kiện và điều cấm; ADR này chỉ thêm mục 2.1-2.3)
+- **Thay thế một phần bởi**: ADR-0005 (02/12/2026, chiều): vai trò `nguoi-duyet` ĐƯỢC đăng nhập (không active) và agent Approve code
+  owner có rào chắn - thay định nghĩa `nguoi-duyet` ở mục 2.1, câu "không Approve bằng tài khoản thứ hai" ở mục 2.4 (chỉ với `nguoi-duyet`)
 - **Liên quan**: `AGENT_PROTOCOL.md` 6.3, `SECURITY_BASELINE.md` 12.4-12.5, `scripts/kiem-tai-khoan-may.sh`, `templates/tai-khoan-may.tsv`
 
 ## 1. Bối cảnh

@@ -3,7 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **02/12/2026 (13:00)**: **Phiếu AM3** - chủ dự án xác nhận trực tiếp: "Đổi ADR, có rào chắn" (agent Approve code owner bằng
+> **02/12/2026 (AM3 xong)**: Phase **AM3** - `v11.3.0`: ADR-0005 (người duyệt `nguyentrangtinhsu` đăng nhập, KHÔNG active; agent Approve
+> code owner chỉ PR tác giả `agent` + check xanh + đọc toàn diff + `--tep-nhay-cam` thoát 0). `kiem-tai-khoan-may.sh` sửa (active phải
+> `agent`, fail-closed) + `--tep-nhay-cam`, test 37 ca; máy đo: OK (4 tài khoản, active `tsudev-tsudev`). Bản máy `tai-khoan-may.tsv` +
+> `~/.claude/CLAUDE.md` đã cập nhật. [OWNER] "thu hồi OAuth GitHub CLI của `nguyentrangtinhsu`" HẾT hiệu lực (ADR-0005 mục 3).
+> Hẹn 16:11 DS + 16:12 TL3 đã mất sau /clear ⇒ làm tay: DS `verify-public.sh tsumind.com`; TL3 ghi STATE.
+>
+> > **02/12/2026 (13:00)**: **Phiếu AM3** - chủ dự án xác nhận trực tiếp: "Đổi ADR, có rào chắn" (agent Approve code owner bằng
 > `nguyentrangtinhsu` CHỈ với PR tài khoản agent, check xanh, KHÔNG tệp nhạy cảm; active luôn = agent). Đã `gh auth switch` về
 > `tsudev-tsudev`. Rào chắn chi tiết: cuối phiếu `~/projects/logs/handover/20261202-AM3_*`. **Bước tiếp: "tiếp AM3"** (ADR-0005 +
 > sửa `kiem-tai-khoan-may.sh`, hiện script BÁO LỖI vì người duyệt đăng nhập - đúng theo ADR-0004 cũ, chưa sửa). Hẹn 16:11 DS + 16:12 TL3
