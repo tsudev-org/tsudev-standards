@@ -140,7 +140,8 @@ def files():
             continue
         yield rel
 
-URL_RE = re.compile(r"\b(?:https?|wss?)://(\[[0-9a-fA-F:]+\]|[A-Za-z0-9._-]+)")
+# phần userinfo@ (https://user:tok@host, https://x:${TOKEN}@host) bỏ qua trước khi tách host - RFC 3986 3.2.1
+URL_RE = re.compile(r"\b(?:https?|wss?)://(?:[\w.~%!$&()*+,;=:{}-]*@)?(\[[0-9a-fA-F:]+\]|[A-Za-z0-9._-]+)")
 SDK_RE = {
     "package.json": re.compile(r'"(firebase|@firebase/[^"]+|@sentry/[^"]+|@amplitude/[^"]+|amplitude-js|mixpanel[^"]*|@supabase/[^"]+|'
                                r'posthog[^"]*|@segment/[^"]+|react-ga[^"]*|@vercel/analytics|onesignal[^"]*|appcenter[^"]*|'

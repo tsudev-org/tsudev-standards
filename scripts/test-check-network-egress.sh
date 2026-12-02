@@ -124,5 +124,10 @@ expect 0 "connect-src trong mã JS không bị đọc nhầm" "$d"
 echo "const csp = \"connect-src 'self' https://plausible.io\";" >> "$d/src/h.ts"
 expect 1 "connect-src thật trong mã JS vẫn bắt" "$d"
 
+d=$(mk userinfo); printf '%s\n' 'let a = "https://user:tok@GitHub.com/o/r.git";' 'let b = "https://u:secret@tsumind.com/x";' 'let c = format!("https://x-access-token:${TOKEN}@github.com/o/r");' > "$d/src/a.rs"
+expect 0 "userinfo@ không bị lấy nhầm làm máy chủ" "$d"
+echo 'let d = "https://u:p@ngoai.net/api";' >> "$d/src/a.rs"
+expect 1 "máy chủ sau userinfo@ vẫn bị kiểm" "$d"
+
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]
