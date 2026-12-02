@@ -9,9 +9,9 @@ Phiếu gốc: `logs/handover/20261201-MH1_ma-hoa-du-lieu-bi-mat-luc-luu-tru-toa
 | tsudev (tsumind) | A, B, C, D | 6 bản `.dump` chưa `.age` (2 tệp 644 trong repo) | MH1 | XONG: 7 dump mã hoá `age` (giải mã thử khớp sha256 cả 7), bản rõ đã `shred`; khoá `~/.config/tsumind/backup-age.env` - 👤 sao `AGE_IDENTITY` ra nơi ngoại tuyến |
 | app-la-ban | A, B, C | XK2 xoay khoá quyền lợi prod (quyết: XOAY); jks + key.properties cùng thư mục; PEM bản rõ | MH1 + XK2 | đã phát |
 | tsucwico | A, C | XK2 (quyết: GIỮ khoá updater); tách mật khẩu khỏi thư mục khoá | MH1 + XK2 | XONG (#138, XK2 đóng 02/12): mật khẩu → `~/.config/tsumind/tsucwico-updater.env` (bản cũ shred); `updater.key.age` khớp sha256; ký thử bằng `scripts/ky-updater.sh` đạt theo pubkey cũ. Sau khi chủ dự án sao `AGE_IDENTITY`: bản rõ đã shred, ký thử chỉ từ `.age` đạt - ĐÓNG |
-| linux-packages | A | passphrase GPG RAW_TOKEN cạnh khoá | MH1 | CHỜ 👤 (02/12): khoá chính + khoá con có cờ `P` (đã có passphrase) - đạt; `PASSPHRASE-KHOA-CHINH.txt` RAW_TOKEN cạnh khoá = HARD STOP 4a, không script nào đọc lúc chạy ⇒ 👤 chép vào trình quản lý mật khẩu + `shred`, sao lưu thư mục khoá ngoại tuyến rồi xoá khỏi máy |
+| linux-packages | A | passphrase GPG RAW_TOKEN cạnh khoá | MH1 | XONG (02/12): chủ dự án sao lưu ra USB ⇒ thêm bản `/mnt/e/tsudev-sao-luu/tsudev-pkg-gpg-20261202.tar.age` (giải mã thử khớp, đủ 2 khoá), rồi shred + xoá `~/.tsudev-pkg-gpg` khỏi máy. 👤 còn bản rõ `/mnt/e/disk-D/.vscode/.tsudev-pkg-gpg` (NTFS 777) |
 | qulythuchi | A, B | 2 `.pass` RAW_TOKEN cạnh keystore; JWK riêng | MH1 | XONG (#111): `.pass` → `~/.config/tsumind/qulythuchi-android-*.env`, `keytool -storepass:env`, vân tay khớp |
-| lotus-share | A, B | jks + key.properties cùng thư mục; identity.pem; symlink hỏng | MH1 | XONG agent (02/12, PR #139 chờ duyệt - script ký): mật khẩu → `~/.config/tsumind/lotus-share-android.env`, vân tay chứng thư khớp bản công bố, ký thử đạt, `key.properties` đã shred; `identity.pem` khoá TLS thiết bị 600/700 đạt; symlink KHÔNG hỏng (`/home/devtsuitstmy` → `/home/tsumind`) |
+| lotus-share | A, B | jks + key.properties cùng thư mục; identity.pem; symlink hỏng | MH1 | XONG (02/12, #139 đã gộp theo lệnh chủ dự án): mật khẩu → `~/.config/tsumind/lotus-share-android.env`, vân tay khớp, ký thử đạt, `key.properties` đã shred; `identity.pem` 600/700 đạt; symlink không hỏng |
 | sound-db | A, B | jks + env cùng thư mục; JWK riêng | MH1 | XONG (#86): mật khẩu keystore → `~/.config/tsumind/sound-db-upload.env`, ký thử trước/sau cùng chứng chỉ, không xoay |
 | tsudisk | A, B | jks; tệp token thô cũ | MH1 | XONG (02/12): `doc-cccd.jks` thuộc UBND (cccd-reader) - ngoài phạm vi; `winget.env` đạt; `token1.txt` không còn tồn tại; ký bằng Sigstore keyless |
 | tsutramon | A, C | xác nhận không bản rõ khoá ECDSA | MH1 | XONG (#125): 49 tệp khoá so khoá công khai - 0 trùng; backup gitleaks sạch |
@@ -27,7 +27,8 @@ Không có việc: homebrew-tap, scoop-bucket, tsudev-org-dotgithub, tsudev-ui-f
 **Mẫu tham chiếu khoá ký không cần `age`** (tsufiles #167/#169): khoá ký giữ dạng PKCS#8 mã hoá (AES-256, PBKDF2 200000) - openssl/.NET đọc thẳng,
 không giải mã ra tệp tạm; passphrase ở tệp `KEY=VALUE` 600/700 khác nơi với khoá; script ký từ chối tệp sai quyền hoặc nằm trên `/mnt`.
 
-**Ghi nhận ngoài phạm vi (UBND, 02/12)**: `/mnt/e/tsudev-sao-luu/ubnd-app-khoa/updater.key` nằm trên ổ NTFS, không phải `.age` - không đọc, không xử lý;
-`~/.config/tsudev/doc-cccd.jks` (600) là của UBND. Chỉ báo chủ dự án.
+**UBND (02/12, theo lệnh trực tiếp của chủ dự án)**: bản rõ `/mnt/e/tsudev-sao-luu/ubnd-app-khoa/` → `ubnd-app-khoa-20261202.tar.age` (giải mã thử khớp
+từng byte, khoá khớp `~/.ubnd-app`, pub khớp `tauri.conf.json`), bản rõ đã ghi đè + xoá; phiếu ubnd-app XK5 ĐÓNG (chưa commit - repo UBND tự commit).
+`~/.config/tsudev/doc-cccd.jks` (600) của UBND - chỉ ghi nhận. Bẫy: uutils `shred -u` panic trên NTFS sau khi ghi đè ⇒ dùng `shred -n 3 -z` rồi `rm`.
 Phiếu con đã điền mục 4 nhưng CHƯA commit ở các repo con (repo con tự commit khi có phiên).
 
