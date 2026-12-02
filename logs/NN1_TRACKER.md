@@ -17,7 +17,7 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap`, `tsudev-org-dotg
 | `tsucontact` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
 | `tsutramon` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
 | `tsudisk` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
-| `tsufiles` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
+| `tsufiles` | sản phẩm | `website/` (Worker) | có | Windows (+ CLI Win/Linux) → Linux → macOS / GĐ1 (Linux đã phát hành giữ nguyên; macOS dừng ở 2.4.1 tới Q1/2027, không thêm CI macOS) | `files.tsumind.com`: hero "bảng thao tác" (chữ lớn trái + bảng tải về thao tác được, nền quy-dao); hero → ảnh app → Ba bước → Tính năng → định dạng → lưới ảnh → Riêng tư → Mã nguồn → ủng hộ | phiếu đã xử lý (PR tsufiles#174); khoảng trống ⇒ Phase NN1-B (5.2) + NN1-W (5.1); 👤 token tầng 1 nhóm workers |
 | `tsuscan` | sản phẩm | chưa thấy thư mục | có | Android + Windows → Linux + Web/PWA → iOS + macOS / GĐ1 (giữ CI iOS có sẵn, 5.3 điểm 4) | hero thanh trượt trước/sau: ảnh chụp lệch ↔ ảnh nắn phẳng có lớp chữ OCR | phiếu đã nhận (PR tsuscan#17); khoảng trống 5.2 ⇒ Phase S1 |
 | `tsuguard` | sản phẩm | chưa có (Phase PW) | có | Windows (+ CLI/daemon Linux/WSL) → Linux (khay) → macOS / trước GĐ1 | `guard.tsumind.com`: hero bản chạy thử tương tác (terminal mô phỏng `git push` bị chặn); tính năng = dòng thời gian vòng đời một secret | ĐÓNG 02/12 (commit cục bộ `408eda5`, repo chưa có remote); khoảng trống 5.2 ⇒ Phase PN |
 | `lotus-share` | sản phẩm | `website/` | chưa | - | - | MỞ - đã phát phiếu |
@@ -45,3 +45,4 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap`, `tsudev-org-dotg
 | --- | --- | --- |
 | bản chạy thử tương tác (terminal mô phỏng) | `tsuguard` | khối tính năng = dòng thời gian |
 | thanh trượt trước/sau trên ảnh | `tsuscan` | khác kiểu tsuguard - không trùng |
+| bảng thao tác (bảng tải về tương tác) | `tsufiles` | khác hai kiểu trên - không trùng |
