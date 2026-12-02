@@ -1,8 +1,11 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.8.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.9.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
+>
+> **v2.9.0** (02/12/2026, bộ quy ước v11.5.0, phiếu `WR1`): mục 6 thêm ranh giới ổ đĩa/WSL - không tắt WSL của chính mình, không sửa
+> VHDX/thiết bị khối, máy nghi nhiễm thì fetch/clone tắt credential helper (chi tiết `DISK_AND_WSL_SAFETY.md` mục 2).
 >
 > **v2.8.0** (02/12/2026, bộ quy ước v11.3.0, ADR-0005): mục 6.2-6.3 người duyệt đăng nhập trên máy (không bao giờ active); agent
 > Approve code owner thay cho PR tài khoản `agent` khi đủ rào chắn, tệp nhạy cảm vẫn chờ chủ dự án.
@@ -225,6 +228,9 @@ Ngoài các mục ở `SECURITY_BASELINE.md` mục 12, agent `MUST NOT`:
 - Tự ý xóa file hay thư mục ngoài phạm vi task.
 - Chạy lệnh phá hủy (`rm -rf`, `git reset --hard`, `DROP TABLE`) mà không hỏi trước.
 - Thêm phụ thuộc mới mà không khai báo theo `SECURITY_BASELINE.md` mục 5.
+- Chạy `wsl --shutdown` hoặc `wsl --terminate <distro đang chạy chính agent>`; thu nhỏ/gắn/sửa VHDX hay ghi thẳng lên thiết bị khối
+  (`e2fsck -fy`, `debugfs -w`, `dd of=`) - việc 👤 (`DISK_AND_WSL_SAFETY.md` mục 2, sự cố WR1 27/11/2026).
+- Trên máy nghi nhiễm mã độc: `git fetch/clone` khi chưa tắt credential helper (`git -c credential.helper= ...`, `GIT_TERMINAL_PROMPT=0`).
 
 Và `MUST`:
 

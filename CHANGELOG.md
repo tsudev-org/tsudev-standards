@@ -8,7 +8,19 @@ Mới nhất trên cùng.
 
 ---
 
-## 11.4.1 - 02/12/2026
+## 11.5.0 - 02/12/2026
+
+**MINOR** - phiếu WR1 (sự cố hỏng `ext4.vhdx` của WSL 27-28/11/2026): chuẩn mới an toàn ổ đĩa/WSL.
+
+- **`docs/DISK_AND_WSL_SAFETY.md` v1.0.0** (mới): D1 tiền kiểm (ổ trống < 15% ⇒ chặn, `HealthStatus`, dirty bit, điểm hoàn tác),
+  D2 VHDX (không đụng khi distro chạy, chờ theo điều kiện thay `sleep N`, ổ trống >= VHDX + 10%, `wsl --export` trước), D3 không phụ thuộc
+  module `Microsoft.PowerShell.Utility`, D4 nhật ký TRƯỚC/SAU + idempotent + hoàn tác, D5 phát hiện tệp toàn byte 0, D6 test trong
+  Sandbox/VM; mục 2 quy tắc agent; mục 3 danh mục kỹ thuật khắc phục đã kiểm chứng; mục 4 phân công sản phẩm.
+- **`AGENT_PROTOCOL.md` v2.9.0** mục 6: agent không tắt WSL của chính mình, không sửa VHDX/thiết bị khối; máy nghi nhiễm thì
+  fetch/clone tắt credential helper.
+- Phiếu con WR1-DISK/CWICO/GUARD/TRAMON đặt ở tsudisk, tsucwico, tsuguard, tsutramon (repo con tự commit khi xử lý).
+
+
 
 **PATCH** - phiếu TM1b (phiên tsutramon, 25/11): đường dẫn logo Tsu Tramon trong bản sắc.
 
