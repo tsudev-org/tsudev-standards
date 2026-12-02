@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (06:00)** **[OWNER]** từ phiên repo: (1) lotus-share TK1 cần token tầng 1 nhóm workers (`~/.config/tsumind/cloudflare-<tk>-workers.env`
+> theo ADR-0003) + sổ hạn thiếu dòng `lotus-share-cloudflare.env` (chi tiết cuối `~/projects/logs/handover/20261201-TK1_*`); (2) tsuguard chờ chủ
+> dự án quyết rekey lịch sử DPAPI (Windows máy cài lại 29/11) và gỡ ADR-0002 của tsuguard (repo chưa có remote). NN1: tsuguard ĐÓNG; lotus-share,
+> tsufiles, tsulink, tsuscan xếp NN1 làm Phase kế; tsuscan giữ CI iOS có sẵn (5.3 điểm 4, điều phối trả lời).
+>
 > **02/12/2026 (05:40)**: NN1 phần điều phối XONG - phiếu con `20261202-NN1_*` đặt ở 23 repo (chưa commit ở repo con) + `logs/NN1_TRACKER.md`.
 > TM7XR-CK4 (tsulink) ĐÓNG: ruleset `main-bao-ve` đổi `Quy ước tsudev` → `Quy ước`. **Bước tiếp: Phase TM7U** (`check-naming.sh` UTF-16).
 >
