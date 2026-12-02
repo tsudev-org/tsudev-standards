@@ -300,7 +300,7 @@ Nghiệm thu: test đạt, `kiem-tai-khoan-may.sh` OK trên máy, CI xanh, relea
 
 Báo từ phiên tsulink 02/12: `~/.claude/CLAUDE.md` gọi `.standards/scripts/kiem-tai-khoan-may.sh` nhưng `SYNC_SCRIPTS` không chép tệp này.
 
-- [ ] Thêm vào `SYNC_SCRIPTS` của `sync-standards.sh` + `check-standards.sh` LƯU Ý thiếu `app-integrity.json` (CN1 8.1); CHANGELOG; PR riêng (tệp nhạy cảm ⇒ chủ dự án duyệt) ⇒ tag + release
+- [x] Thêm vào `SYNC_SCRIPTS` của `sync-standards.sh` + `check-standards.sh` 5e LƯU Ý thiếu `app-integrity.json` (CN1 8.1), test 6 ca; CHANGELOG 11.6.1; PR riêng (tệp nhạy cảm ⇒ chủ dự án duyệt) ⇒ tag + release
 
 ## Phase TM1b - Tsu Tramon: đường dẫn logo trong bản sắc (`v11.4.1`)
 

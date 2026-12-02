@@ -64,6 +64,9 @@ jobs:
       - name: Cổng mục 3c bắt mã nguồn bị .gitignore giấu (GI1)
         run: ./scripts/test-check-ignored-source.sh
 
+      - name: Cổng mục 5e cổng phát hành app-integrity.json (CN1)
+        run: ./scripts/test-check-app-integrity.sh
+
       - name: Cổng kiểm một cổng đăng nhập bắt đúng (AUTH_AND_ACCOUNT 2.1)
         run: ./scripts/test-check-central-login.sh
 
