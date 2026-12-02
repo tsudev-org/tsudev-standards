@@ -3,7 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **02/12/2026 (12:20)**: NN1 lotus-share ĐÓNG (lotus-share#138); TK1 lotus-share đóng (chủ dự án đã xoá `lotus-share-cloudflare.env`).
+> **02/12/2026 (12:40)**: tsufiles Environment production: đã đặt `CLOUDFLARE_ACCOUNT_ID` (khớp `account_id` ghim); còn thiếu token CI.
+> PR tsufiles#175 (deploy tầng 0) do tài khoản `nguyentrangtinhsu` tạo (lúc còn đăng nhập trên máy), diff đã rà: an toàn. **Phiếu XK3**:
+> giai đoạn B CHƯA làm - WSL giữ nguyên khoá ký/token có từ trước 29/11 ⇒ tsuguard giữ phần cấm còn lại.
+>
+> > **02/12/2026 (12:20)**: NN1 lotus-share ĐÓNG (lotus-share#138); TK1 lotus-share đóng (chủ dự án đã xoá `lotus-share-cloudflare.env`).
 >
 > **02/12/2026 (12:00)** (chủ dự án ủy quyền làm tới khi xong): (1) `~/.claude/CLAUDE.md` thêm quy tắc ADR-0004 (khối 🤝).
 > (2) Token `tsumind-workers-deploy-20261202` (tầng 1, `cloudflare-tsumind-workers.env`) verify `active`, hạn 01/01/2027; tsufiles
