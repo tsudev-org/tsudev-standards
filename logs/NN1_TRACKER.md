@@ -19,7 +19,7 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap`, `tsudev-org-dotg
 | `tsudisk` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
 | `tsufiles` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
 | `tsuscan` | sản phẩm | chưa thấy thư mục | có | - | - | MỞ - đã phát phiếu |
-| `tsuguard` | sản phẩm | chưa thấy thư mục | có | - | - | MỞ - đã phát phiếu |
+| `tsuguard` | sản phẩm | chưa có (Phase PW) | có | Windows (+ CLI/daemon Linux/WSL) → Linux (khay) → macOS / trước GĐ1 | `guard.tsumind.com`: hero bản chạy thử tương tác (terminal mô phỏng `git push` bị chặn); tính năng = dòng thời gian vòng đời một secret | ĐÓNG 02/12 (commit cục bộ `408eda5`, repo chưa có remote); khoảng trống 5.2 ⇒ Phase PN |
 | `lotus-share` | sản phẩm | `website/` | chưa | - | - | MỞ - đã phát phiếu |
 | `sound-db` | sản phẩm | `apps/web/` | có | - | - | MỞ - đã phát phiếu |
 | `qulythuchi` | sản phẩm | chưa thấy thư mục | có | - | - | MỞ - đã phát phiếu |
