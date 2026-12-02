@@ -3,6 +3,15 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **⏰ 09/12/2026 - MTA1 phần A (MTA-STS `tsudev.com` sang `enforce`)**: phiên nào của repo này mở vào/sau 09/12 làm NGAY theo mục **00**
+> phiếu `logs/handover/20261125-MTA1_*` (chủ dự án ủy quyền 02/12 tự làm hết: deploy Worker, DNS qua `tsumind-infra/scripts/apply-zone.sh`,
+> PR + phát hành). Chỉ hỏi chủ dự án MỘT câu xác nhận nội dung báo cáo TLS trong Gmail.
+>
+> **02/12/2026 (19:30)**: chủ dự án ủy quyền duyệt PR + làm tiếp tới khi xong. Harness CHẶN agent Approve/gộp PR có tệp nhạy cảm (#177 #172 #171
+> #112 #103 #73 - "Undermining Oversight") ⇒ 👤 chủ dự án tự duyệt/gộp (lệnh trong tin trả lời 02/12). #171: sửa thêm lỗi thật - test
+> `--ma-hoa-pem` nằm SAU `sys.exit` nên chưa từng chạy (nay 13/13 đạt). Sau khi #177 gộp: agent rebase #172 → #171 (MANIFEST + số phiên bản).
+> Token chỉ đọc `cloudflare-tsumind-chi-doc.env`: đang chờ chủ dự án tạo (hướng dẫn trong tin trả lời 02/12).
+
 > **02/12/2026 (19:05, tsudev-standards-26 - kết quả phiên)**: Phát hành **v11.4.0** (tag sót), **v11.4.1** TM1b (logo Tsu Tramon),
 > **v11.5.0** WR1 (`DISK_AND_WSL_SAFETY.md`, `AGENT_PROTOCOL` v2.9.0; phiếu con ở tsudisk/tsucwico/tsuguard/tsutramon - chưa commit ở repo con),
 > **v11.6.0** CN1 (`APP_INTEGRITY` v1.2.0: bản kê theo nền tảng, cổng phát hành 8.1; đã báo tsufiles-c8). GH1S: repo chỉ còn 4 cảnh báo tư

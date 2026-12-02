@@ -10,6 +10,27 @@
 - **Trạng thái**: MỞ - Phần A đến hạn **09/12/2026**; Phần B lặp lại **ngày làm việc đầu tiên mỗi tháng**, bắt đầu
   **01/12/2026**
 
+## 00. CẬP NHẬT 02/12/2026 - quy trình phần A ngày 09/12 (THAY mục 1 và A2.3, A2.5, A2.8; chủ dự án ủy quyền agent tự làm hết)
+
+Mục 1 cũ đã lỗi thời: OAuth `wrangler login` bị cấm (ADR-0003), `~/.config/tsudev/cloudflare-dns.env` + `resend.env` cũ đã xoá 01/12.
+Dùng (không in giá trị, nạp bằng `set -a; . <tệp>; set +a` trong subshell):
+
+| Việc | Token / công cụ | Đã kiểm 02/12 |
+| --- | --- | --- |
+| Đếm báo cáo TLS-RPT, nhật ký Email Routing, DMARC Management (A1.1, A1.4, phần B) | `~/.config/tsumind/cloudflare-tsumind-chi-doc.env` (tầng 3, chỉ đọc, chủ dự án tạo 02/12) | chờ tạo |
+| Deploy Worker `tsudev-mta-sts` (A2.3) | `~/.config/tsumind/cloudflare.env` (điều phối, active tới 01/03/2027) hoặc `cloudflare-tsumind-workers.env`; `npx wrangler deploy` với `CLOUDFLARE_API_TOKEN` từ tệp | Workers scripts/domains đọc 200 |
+| DNS `_mta-sts.tsudev.com` (A2.5) | repo `tsumind-infra`: sửa `dns/tsudev.com.zone` dòng `_mta-sts` ⇒ `scripts/apply-zone.sh tsudev` (xem trước) ⇒ `--apply` (token `cloudflare.env`) - DNS là mã ở đó, KHÔNG PATCH tay | DNS đọc 200 |
+| Thư thử (A2.8) | `~/.config/tsumind/resend.env` | - |
+| Kiểm công khai | `tsumind-infra/scripts/verify-public.sh tsudev.com`, DoH, `curl` chính sách | không cần token |
+
+**Điều kiện A1.1 - nội dung báo cáo TLS-RPT**: agent không đọc được Gmail. Quy tắc 02/12: agent đếm số báo cáo `delivered` 14 ngày
+(GraphQL `emailRoutingAdaptive`, token chỉ đọc). >= 2 nguồn báo cáo (Google, Microsoft) và không có `deliveryFailed` ⇒ agent hỏi chủ dự án
+MỘT câu "các báo cáo TLS trong Gmail có `total-failure-session-count` > 0 với `policy-type: sts` không?" (mở 2-3 tệp gần nhất). Chủ dự án
+trả lời "sạch" ⇒ chuyển. Không có báo cáo / chủ dự án chưa trả lời ⇒ KHÔNG chuyển, lùi 7 ngày (16/12), ghi mục 5.
+
+**Phiên bản bộ quy ước**: tài liệu A2.9 ghi `5.x.0` (cũ) ⇒ dùng MINOR kế tiếp của `VERSION` lúc làm (hiện 11.6.x ⇒ 11.7.0 hoặc số kế).
+**`tsumind.com`**: Worker `tsumind-mta-sts` có lịch enforce riêng >= 15/12/2026 (tsumind-infra CHANGELOG-INFRA 01/12) - KHÔNG gộp vào 09/12.
+
 ## 0. Hiện trạng lúc bàn giao (đo 25/11/2026)
 
 | Hạng mục        | Giá trị                                                                                                   |
