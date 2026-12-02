@@ -8,6 +8,19 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.1.1 - 02/12/2026
+
+Phiếu `20261201-TM7U` (từ tsutramon). **PATCH** - sửa cổng kiểm báo đạt sai.
+
+- **`scripts/check-naming.sh`** quét cả tệp UTF-16 có BOM (`FF FE`/`FE FF`): trước đây `git grep -I` coi `.rc` là nhị phân ⇒ xanh
+  giả (tsutramon: `.rc` còn tên cũ trong khi `resource.h` đã đổi ID). Tệp được `iconv` sang UTF-8 rồi quét cùng mẫu, kết quả dạng
+  `<tệp>:<số dòng>:` nên allowlist/`TMNC-EXCEPTION` áp như cũ; tôn trọng cùng pathspec + `.gitignore`, tính cả tệp chưa commit;
+  chuyển mã lỗi ⇒ thoát 2 (fail-closed).
+- **`scripts/test-check-naming.sh`**: thêm 4 ca (UTF-16 LE có BOM đã commit, UTF-16 BE chưa commit, miễn qua allowlist +
+  `TMNC-EXCEPTION`, tệp hỏng ⇒ thoát 2); chạy ở CI bước "Cổng đặt tên không fail-open".
+- `NAMING_CONVENTION.md` 1.1.1 mục 14.2, `TSUMIND_MIGRATION.md` 1.3 mục 0.6.4: repo có `.rc` nghiệm thu TM7 bằng cổng `>= v11.1.1`.
+- Repo con: `sync-standards.sh --ref v11.1.1`; tsutramon gỡ được bước CI quét `.rc` riêng sau khi đồng bộ.
+
 ## 11.1.0 - 02/12/2026
 
 Chủ dự án yêu cầu 02/12/2026, phiếu `20261202-PH1`.

@@ -18,7 +18,7 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap`, `tsudev-org-dotg
 | `tsutramon` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
 | `tsudisk` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
 | `tsufiles` | sản phẩm | `website/` | có | - | - | MỞ - đã phát phiếu |
-| `tsuscan` | sản phẩm | chưa thấy thư mục | có | - | - | MỞ - đã phát phiếu |
+| `tsuscan` | sản phẩm | chưa thấy thư mục | có | Android + Windows → Linux + Web/PWA → iOS + macOS / GĐ1 (giữ CI iOS có sẵn, 5.3 điểm 4) | hero thanh trượt trước/sau: ảnh chụp lệch ↔ ảnh nắn phẳng có lớp chữ OCR | phiếu đã nhận (PR tsuscan#17); khoảng trống 5.2 ⇒ Phase S1 |
 | `tsuguard` | sản phẩm | chưa có (Phase PW) | có | Windows (+ CLI/daemon Linux/WSL) → Linux (khay) → macOS / trước GĐ1 | `guard.tsumind.com`: hero bản chạy thử tương tác (terminal mô phỏng `git push` bị chặn); tính năng = dòng thời gian vòng đời một secret | ĐÓNG 02/12 (commit cục bộ `408eda5`, repo chưa có remote); khoảng trống 5.2 ⇒ Phase PN |
 | `lotus-share` | sản phẩm | `website/` | chưa | - | - | MỞ - đã phát phiếu |
 | `sound-db` | sản phẩm | `apps/web/` | có | - | - | MỞ - đã phát phiếu |
@@ -40,3 +40,8 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap`, `tsudev-org-dotg
 
 Điền khi repo khai: hai website cùng kiểu hero ⇒ kiểm bố cục khối tính năng; trùng cả hai ⇒ phiếu cho repo đến sau đổi bố cục
 (`PRODUCT_POLICY.md` 5.1 điểm 3).
+
+| Kiểu hero | Repo | Ghi chú |
+| --- | --- | --- |
+| bản chạy thử tương tác (terminal mô phỏng) | `tsuguard` | khối tính năng = dòng thời gian |
+| thanh trượt trước/sau trên ảnh | `tsuscan` | khác kiểu tsuguard - không trùng |
