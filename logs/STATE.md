@@ -3,7 +3,17 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **02/12/2026 (11:20)**: Phase **AM2** - `v11.2.0`: ADR-0004 (chủ dự án chốt: Dependabot vá/minor tự gộp có rào chắn; đăng xuất
+> **02/12/2026 (12:00)** (chủ dự án ủy quyền làm tới khi xong): (1) `~/.claude/CLAUDE.md` thêm quy tắc ADR-0004 (khối 🤝).
+> (2) Token `tsumind-workers-deploy-20261202` (tầng 1, `cloudflare-tsumind-workers.env`) verify `active`, hạn 01/01/2027; tsufiles
+> deploy thật đạt (Worker d021ce64); `lotus-share-ci-20261202` đã ở Environment production lotus-share; cả hai đã có trong sổ hạn.
+> (3) tsuguard: phiếu `TG1` - rekey DPAPI = CÓ; ADR-0002 gỡ MỘT PHẦN (repo Private + push sau rà lịch sử; khoá ký/build phát hành/
+> Public vẫn cấm tới khi xác nhận giai đoạn B); phiên tsuguard nhận, làm sau P6. (4) `/tmp` tmpfs đầy 100% ⇒ chuyển (sao chép +
+> `diff` khớp rồi mới xoá) thư mục tạm của 4 repo không có phiên chạy (sound-db 1,6 GB, game-kit, tsudev, tsucontact) sang
+> `~/.cache/tsumind-tmp-chuyen-20261202/`, phiếu `TMP1` ở từng repo; tsufiles (đang chạy) tự dọn theo phiếu TMP1; `/tmp` còn 46%.
+> **[OWNER] còn**: thu hồi OAuth "GitHub CLI" của `nguyentrangtinhsu` (chỉ làm được khi đăng nhập web tài khoản đó); token CI tầng 0
+> riêng cho tsufiles (Environment production đã tạo, chỉ nhánh main). DS `tsumind.com` đã hẹn 16:11.
+>
+> > **02/12/2026 (11:20)**: Phase **AM2** - `v11.2.0`: ADR-0004 (chủ dự án chốt: Dependabot vá/minor tự gộp có rào chắn; đăng xuất
 > người duyệt khỏi máy - ĐÃ chạy `gh auth logout --user nguyentrangtinhsu`), `scripts/kiem-tai-khoan-may.sh` (máy đo: OK, 3 tài khoản),
 > danh sách `~/.local/share/tsumind/tai-khoan-may.tsv` đã đặt. **[OWNER]**: thu hồi OAuth "GitHub CLI" của `nguyentrangtinhsu` trên
 > GitHub (Settings → Applications) vì đăng xuất máy không thu hồi token phía GitHub; tìm hiểu ai đăng nhập lại tài khoản này sau 01/12.
