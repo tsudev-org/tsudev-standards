@@ -96,7 +96,7 @@ NEUTRAL = {
     "www.gnu.org", "gnu.org", "spdx.org", "www.mozilla.org", "creativecommons.org", "schema.org",
     "localhost", "127.0.0.1", "0.0.0.0", "[::1]",
 }
-NEUTRAL_SUFFIX = (".example", ".invalid", ".test", ".localhost", "example.com", "example.org", "example.net")
+NEUTRAL_SUFFIX = ("example", "invalid", "test", "localhost", "example.com", "example.org", "example.net")  # so theo nhãn, không theo chuỗi
 
 def is_private_ip(h):
     if re.fullmatch(r"10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+", h):
@@ -106,7 +106,7 @@ def is_private_ip(h):
 
 def host_ok(h):
     h = h.lower().rstrip(".")
-    if h in NEUTRAL or h in neutral_extra or h.endswith(NEUTRAL_SUFFIX) or h.endswith(".local") and local_network:
+    if h in NEUTRAL or h in neutral_extra or any(h == x or h.endswith("." + x) for x in NEUTRAL_SUFFIX) or h.endswith(".local") and local_network:
         return True
     if is_private_ip(h):
         return local_network

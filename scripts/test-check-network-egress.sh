@@ -137,5 +137,10 @@ expect 1 "mã sau khối test Rust vẫn bị kiểm" "$d"
 printf '%s\n' '#[cfg(test)]' 'fn h() { let u = "https://ngoai.net/fn"; }' > "$d/src/b.rs"; sed -i '$d' "$d/src/a.rs"
 expect 1 "#[cfg(test)] trên hàm (không phải mod) vẫn bị kiểm" "$d"
 
+d=$(mk duoi-vidu); echo 'fetch("https://api.example.com/x"); fetch("https://a.b.test/y")' > "$d/src/a.ts"
+expect 0 "tên miền ví dụ RFC 2606 (miền con) bỏ qua" "$d"
+echo 'fetch("https://evilexample.com/track")' >> "$d/src/a.ts"
+expect 1 "evilexample.com không lọt vì đuôi chuỗi example.com" "$d"
+
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]

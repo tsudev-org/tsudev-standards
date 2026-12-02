@@ -27,7 +27,7 @@ Mới nhất trên cùng.
   người dùng sản phẩm; `CONTROL_PLANE.md` ghi chú; `AGENTS.md` 7.2, `templates/AGENTS.downstream.md`, `00-INDEX.md`.
 - **Cổng mới** `scripts/check-network-egress.sh` (URL ngoài danh sách, SDK mạng đã biết trong tệp phụ thuộc, CSP `connect-src`, Android
   `allowBackup`/cleartext/quyền Wi-Fi; fail-closed) + `templates/network-egress.json` + README + `scripts/test-check-network-egress.sh`
-  39 ca (CI); bỏ phần `userinfo@` (`https://user:tok@host`) trước khi tách host; bỏ qua test Rust (`tests.rs`, khối `#[cfg(test)] mod` nội tuyến). Vào gói đồng bộ. `check-standards.sh` thêm **5f** (egress: có tệp khai ⇒ TRƯỢT được; repo phát hành chưa khai ⇒ LƯU Ý) và
+  41 ca (CI); bỏ phần `userinfo@` (`https://user:tok@host`) trước khi tách host; bỏ qua test Rust (`tests.rs`, khối `#[cfg(test)] mod` nội tuyến). Vào gói đồng bộ. `check-standards.sh` thêm **5f** (egress: có tệp khai ⇒ TRƯỢT được; repo phát hành chưa khai ⇒ LƯU Ý) và
   **5g** (job macOS/iOS ⇒ TRƯỢT trừ khi `ARCHITECTURE.md` có `Lịch nền tảng (ADR-0009)` đã tới ngày; đóng gói Linux ⇒ LƯU Ý, miễn Lotus Share).
 
 **Nâng cấp ở repo con** (phiếu `20261202-UT1` mọi repo trên máy, `20261202-NB1R` repo hệ TsuMIND; theo dõi `logs/UT1_TRACKER.md`):
