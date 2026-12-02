@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.3.0 - 02/12/2026
+
+Phiếu `20261202-AM3` (từ tsufiles, chủ dự án yêu cầu); chủ dự án chốt "Đổi ADR, có rào chắn" trực tiếp với phiên điều phối. **MINOR** -
+nới một quy tắc bảo mật có rào chắn (ADR theo `SECURITY_BASELINE.md` 12.4 điểm 8).
+
+- **ADR-0005** (thay một phần ADR-0004 mục 2.1, 2.4): tài khoản người duyệt `nguyentrangtinhsu` (vai trò `nguoi-duyet`) ĐƯỢC đăng nhập
+  `gh` trên máy nhưng KHÔNG BAO GIỜ active; agent dùng nó chỉ cho `gh pr review --approve` vùng code owner, khi PR tác giả `agent`, mọi
+  check xanh, đã đọc toàn diff và không tệp nhạy cảm (workflow/cổng kiểm, `CODEOWNERS`/ruleset, `LICENSE*`/`NOTICE*`/cổng bản quyền,
+  phát hành/ký/updater/deploy production, khoá/chứng thư, kênh ủng hộ) - những PR đó vẫn chờ chủ dự án.
+- **`scripts/kiem-tai-khoan-may.sh`**: `nguoi-duyet` đăng nhập ⇒ OK; thoát 1 khi tài khoản **active** không phải `agent`; không đọc được
+  tài khoản active ⇒ thoát 2 (fail-closed). Chế độ mới `--tep-nhay-cam` (đọc `gh pr diff --name-only` từ stdin). Test 8 ⇒ 37 ca (CI).
+- `AGENT_PROTOCOL.md` v2.8.0 mục 6.2-6.3; `SECURITY_BASELINE.md` v3.5.0 mục 12.5; `templates/tai-khoan-may.tsv` (nhãn + phạm vi người duyệt).
+- Bẫy ghi nhận: `gh auth login` làm tài khoản mới thành active ⇒ PR đứng tên người duyệt (tsufiles#175). Sau login: `gh auth switch
+  --user tsudev-tsudev`; thao tác ghi đặt `GH_TOKEN=$(gh auth token --user tsudev-tsudev)`.
+- Repo con: không cần sửa mã; `sync-standards.sh --ref v11.3.0`.
+
 ## 11.2.0 - 02/12/2026
 
 Phiếu `20261202-AM2` (từ lotus-share, chủ dự án yêu cầu); chủ dự án chốt trong phiên điều phối. **MINOR** - mở rộng ủy quyền, không

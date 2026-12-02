@@ -276,9 +276,9 @@ Nghiệm thu: ADR được chủ dự án chấp nhận; `check-standards.sh` đ
 
 Phiếu `~/projects/logs/handover/20261202-AM3_*` (chủ dự án xác nhận "Đổi ADR, có rào chắn" 02/12).
 
-- [ ] ADR-0005 thay ADR-0004 mục 2.1 (vai trò `nguoi-duyet`) + 2.4
-- [ ] `kiem-tai-khoan-may.sh`: `nguoi-duyet` được đăng nhập, lỗi nếu active; active phải là `agent`; test
-- [ ] `AGENT_PROTOCOL` 6.3, `SECURITY_BASELINE` 12.5, mẫu + bản máy `tai-khoan-may.tsv`, dòng `~/.claude/CLAUDE.md`
+- [x] ADR-0005 thay ADR-0004 mục 2.1 (vai trò `nguoi-duyet`) + 2.4
+- [x] `kiem-tai-khoan-may.sh`: `nguoi-duyet` được đăng nhập, lỗi nếu active; active phải là `agent`; test (37 ca, thêm `--tep-nhay-cam`)
+- [x] `AGENT_PROTOCOL` 6.3, `SECURITY_BASELINE` 12.5, mẫu + bản máy `tai-khoan-may.tsv`, dòng `~/.claude/CLAUDE.md`
 - [x] Khôi phục active = agent (`gh auth switch`, 02/12 13:00)
 
 Nghiệm thu: test đạt, `kiem-tai-khoan-may.sh` OK trên máy, CI xanh, release `v11.3.0`.
