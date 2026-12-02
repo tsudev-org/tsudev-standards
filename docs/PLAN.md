@@ -321,14 +321,15 @@ Agent chọn theo đề xuất phiếu (chủ dự án ủy quyền chọn phư�
 - [x] `APP_INTEGRITY.md`: `latest` theo kênh + nền tảng (tương thích khoá `github` cũ), nền tảng tạm dừng không bị khoá; bản đã phát hành
   chưa có cổng (426 / hướng dẫn kênh gói); chuyển tiếp cơ chế riêng; cổng phát hành MUST (bản mới phải có cổng + test)
 - [x] Checklist phát hành (`GIT_WORKFLOW` 5.7, `PACKAGING` 9): "Bản cũ mở lên có thấy yêu cầu cập nhật không?"
-- [ ] Báo phiên tsufiles (INT1 đợt 2 chờ mục nền tảng); release
+- [x] Báo phiên tsufiles (INT1 đợt 2 chờ mục nền tảng); release `v11.6.0`
 
 ## Phase GH1S - SEC3/GH1 cho chính repo `tsumind-standards`
 
-- [ ] Kiểm kê `gh api` (code scanning, Dependabot, secret scanning, PR, nhánh, workflow đỏ); sửa lỗi thật / dismiss có kiểm chứng
-- [ ] Điền mục 4 hai phiếu (bản repo + bản gốc `~/projects/logs/handover/`)
+- [x] Kiểm kê `gh api` (code scanning, Dependabot, secret scanning, PR, nhánh, workflow đỏ); sửa lỗi thật / dismiss có kiểm chứng
+  (02/12: chỉ 4 cảnh báo tư thế; #171 gitleaks dương tính giả sửa; #172 rebase; nhánh cục bộ đã gộp xoá)
+- [x] Điền mục 4 hai phiếu (bản repo + bản gốc `~/projects/logs/handover/`)
 
 ## Phase MTA1 - MTA-STS `enforce` (phần A, ĐẾN HẠN 09/12/2026) + rà DMARC hằng tháng (phần B)
 
-- [ ] Phần B tháng 12/2026 (quá hạn 01/12): cần token Cloudflare tầng 3 chỉ đọc (Analytics + Email Routing Read) - xem phiếu
+- [ ] Phần B tháng 12/2026: phần DoH ĐẠT 02/12; số liệu DMARC chờ 👤 token tầng 3 chỉ đọc (Analytics + Email Routing Read)
 - [ ] Phần A: chỉ làm từ 09/12 khi đủ điều kiện A1 (TLS-RPT >= 14 ngày sạch); xét thêm `tsumind.com` (Worker `tsumind-mta-sts`)
