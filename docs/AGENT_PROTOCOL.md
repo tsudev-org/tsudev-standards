@@ -4,7 +4,7 @@
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
-> **v2.10.0** (02/12/2026, phiếu `PH2` + `AM2`): mục 6.3 dạng lệnh chuẩn gộp/duyệt/tag/phát hành - mỗi lệnh một lời gọi; script
+> **v2.10.0** (02/12/2026, bộ quy ước v11.7.0, phiếu `PH2` + `AM2`): mục 6.3 dạng lệnh chuẩn gộp/duyệt/tag/phát hành - mỗi lệnh một lời gọi; script
 > `scripts/cap-quyen-agent-may.py` cho chủ dự án cấp quyền máy.
 >
 > **v2.9.0** (02/12/2026, bộ quy ước v11.5.0, phiếu `WR1`): mục 6 thêm ranh giới ổ đĩa/WSL - không tắt WSL của chính mình, không sửa
