@@ -1,7 +1,7 @@
 # PHIẾU - GI1: mẫu `.gitignore` theo tên (`*secret*`, `.npmrc`...) giấu tệp mã nguồn khỏi git
 
 - **Mã phiếu**: 20261202-GI1 - **Từ**: phiên `tsuguard` - **Đến**: phiên điều phối `tsumind-standards`
-- **Trạng thái**: MỞ - **Mức**: cao (có thể đang xảy ra ở repo khác, im lặng)
+- **Trạng thái**: ĐÓNG (02/12/2026, v11.4.0 đã phát hành) - **Mức**: cao (có thể đang xảy ra ở repo khác, im lặng)
 - **AKB**: `tsuguard#ISS-20261202-1539-38b3`, `tsuguard#LES-20261202-1540-0fb8`
 
 ## 1. Chuyện gì xảy ra
@@ -36,4 +36,4 @@ mẫu `*secret*` và `.npmrc` của `templates/gitignore/base.gitignore`. `git a
   - Đề xuất 2-3: `GITIGNORE_POLICY.md` v2.1.0 mục 8 (đổi tên trước, ngoại lệ hẹp SAU mẫu chặn, tách giá trị bí mật trước, build từ clone sạch).
   - Đề xuất 4: **ADR-0006** - giữ Free; Public mặc định; Private dùng lớp bù (gitleaks binary ghim, CodeQL bằng workflow, quy trình PR + ADR-0005).
 - `tsudev/scripts/console-secrets.sh`: GIỮ ngoài git tới khi chủ dự án xem (HARD STOP 4a, phiếu GI1T của phiên tsuguard ở repo tsudev).
-- Trạng thái: ĐÓNG khi PR v11.4.0 gộp.
+- Trạng thái: ĐÓNG - PR #170 gộp, tag + release `v11.4.0` đẩy 02/12/2026 (phiên tsudev-standards-26; tag bị sót ở phiên trước, repo con báo codeload 404).
