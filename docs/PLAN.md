@@ -264,9 +264,10 @@ Nghiệm thu: test cổng đạt cả ca UTF-16; `check-standards.sh` đạt.
 Phiếu `~/projects/logs/handover/20261202-AM2_mo-rong-uy-quyen-agent-tu-duyet-gop.md` (từ lotus-share-aa, chủ dự án yêu cầu; mức CAO).
 Chạm bảo mật ⇒ làm bằng Opus, ADR + chủ dự án duyệt (`SECURITY_BASELINE.md` 12.4).
 
-- [ ] ADR: danh sách tài khoản máy (`~/.config/tsumind/tai-khoan-may.tsv`, chỉ tên + vai trò `agent`/`chu-du-an`/`cam`)
-- [ ] `AGENT_PROTOCOL.md` 6.3 + `AGENTS.downstream.md`: được tự làm / vẫn báo chủ dự án / cấm giữ nguyên (không Approve bằng tài khoản thứ hai)
-- [ ] 👤 Chủ dự án chốt ngoại lệ Dependabot vá/minor (SHA action đối chiếu tag chính thức)
-- [ ] Phiếu con toàn hệ; CHANGELOG + release
+- [x] ADR-0004: danh sách tài khoản máy `~/.local/share/tsumind/tai-khoan-may.tsv` (siêu dữ liệu ⇒ cạnh sổ hạn, không trong thư mục
+  bí mật) + `scripts/kiem-tai-khoan-may.sh` + test 8 ca CI; `nguyentrangtinhsu` đăng xuất khỏi máy (chủ dự án chọn)
+- [x] `AGENT_PROTOCOL.md` 6.3/7.1 (v2.7.0); `AGENTS.downstream.md` không nhắc quy tắc gộp ⇒ không cần sửa; `SECURITY_BASELINE.md` 12.5
+- [x] Chủ dự án chốt ngoại lệ Dependabot vá/minor: "Cho, có rào chắn" (02/12)
+- [x] Phiếu con toàn hệ: KHÔNG cần - áp ngay qua `~/.claude/CLAUDE.md` + sync; CHANGELOG 11.2.0 + release
 
 Nghiệm thu: ADR được chủ dự án chấp nhận; `check-standards.sh` đạt; CI xanh; release.

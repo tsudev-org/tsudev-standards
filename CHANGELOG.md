@@ -8,6 +8,21 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.2.0 - 02/12/2026
+
+Phiếu `20261202-AM2` (từ lotus-share, chủ dự án yêu cầu); chủ dự án chốt trong phiên điều phối. **MINOR** - mở rộng ủy quyền, không
+bỏ điều cấm nào.
+
+- **ADR-0004** (mở rộng ADR-0002): danh sách tài khoản máy `~/.local/share/tsumind/tai-khoan-may.tsv` (vai trò `agent`/`cam`/
+  `ngoai-pham-vi`/`nguoi-duyet`) là nguồn sự thật; agent tự gộp PR Dependabot **vá/minor** khi đủ rào chắn (semver, `0.x` minor =
+  MAJOR; chỉ lockfile/khai phụ thuộc/`uses:`; SHA action khớp tag; không chạm workflow phát hành; không script cài mới; CI xanh).
+- **`scripts/kiem-tai-khoan-may.sh`** + test 8 ca (CI): thoát 1 khi có tài khoản lạ hoặc người duyệt đăng nhập trên máy;
+  `--vai-tro <login>` phân loại tác giả PR. Mẫu `templates/tai-khoan-may.tsv`.
+- Tài khoản người duyệt `nguyentrangtinhsu` đã đăng xuất khỏi `gh` máy (chủ dự án chọn); `SECURITY_BASELINE.md` 12.5 thêm `MUST NOT`
+  đăng nhập người duyệt trên máy agent.
+- `AGENT_PROTOCOL.md` v2.7.0 mục 6.3, 7.1 điểm 4.
+- Repo con: không cần sửa mã; `sync-standards.sh --ref v11.2.0`. Khi sửa `dependabot.yml` `SHOULD` thêm `cooldown: default-days: 3`.
+
 ## 11.1.1 - 02/12/2026
 
 Phiếu `20261201-TM7U` (từ tsutramon). **PATCH** - sửa cổng kiểm báo đạt sai.

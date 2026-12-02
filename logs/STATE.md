@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (11:20)**: Phase **AM2** - `v11.2.0`: ADR-0004 (chủ dự án chốt: Dependabot vá/minor tự gộp có rào chắn; đăng xuất
+> người duyệt khỏi máy - ĐÃ chạy `gh auth logout --user nguyentrangtinhsu`), `scripts/kiem-tai-khoan-may.sh` (máy đo: OK, 3 tài khoản),
+> danh sách `~/.local/share/tsumind/tai-khoan-may.tsv` đã đặt. **[OWNER]**: thu hồi OAuth "GitHub CLI" của `nguyentrangtinhsu` trên
+> GitHub (Settings → Applications) vì đăng xuất máy không thu hồi token phía GitHub; tìm hiểu ai đăng nhập lại tài khoản này sau 01/12.
+>
 > **02/12/2026 (10:45)**: PR #157 đã tự merge, release `v11.1.1`. Tracker NN1: tsufiles đã xử lý (PR tsufiles#174). Nhận phiếu
 > **AM2** (mở rộng ủy quyền tự duyệt/gộp, mức CAO) ⇒ Phase AM2 trong PLAN, làm ở ngữ cảnh mới bằng Opus. **[OWNER]**: chốt ngoại lệ
 > Dependabot vá/minor (AM2 mục 2.3); tsufiles cần token tầng 1 `cloudflare-tsumind-workers.env` (Workers Scripts/Routes Edit, Zone Read
