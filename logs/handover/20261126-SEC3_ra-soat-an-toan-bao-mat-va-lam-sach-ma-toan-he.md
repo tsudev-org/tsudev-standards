@@ -111,6 +111,7 @@ gh api repos/$R --jq '.security_and_analysis'   # secret scanning + push protect
 
 | Repo | Ngày | Cảnh báo trước → sau | PR | Ghi chú |
 | --- | --- | --- | --- | --- |
+| tsumind-standards | 02/12/2026 | 4 → 4 (tư thế Scorecard, để mở theo mục 2.2) | #171 #172 #177 (chờ 👤) | gộp với GH1 - xem dòng GH1 |
 
 ## 5. Prompt chuẩn cho phiên của từng repo
 

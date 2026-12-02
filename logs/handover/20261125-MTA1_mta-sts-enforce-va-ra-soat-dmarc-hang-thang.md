@@ -137,4 +137,4 @@ Không ghi IP người dùng cuối hay địa chỉ email cá nhân.
 
 | Ngày | Phần | Kết quả | Người làm |
 | ---- | ---- | ------- | --------- |
-|      |      |         |           |
+| 02/12/2026 | B (11/2026) | MỘT PHẦN: DoH đạt - `_dmarc` đúng chuỗi mục 0 (`rua` chỉ Cloudflare), đúng một SPF, MX chỉ `route1-3.mx.cloudflare.net`, `_mta-sts` `id=20261125T01`, chính sách `mode: testing`; `tsumind.com` cùng `p=reject`, `_mta-sts` `id=20261201T01`. Số liệu DMARC Management + `emailRoutingAdaptive` CHƯA lấy: token điều phối thiếu `Zone Analytics Read` (authz) - 👤 cấp token tầng 3 chỉ đọc (Analytics Read + Email Routing Read, zone `tsudev.com` + `tsumind.com`, hạn <= 90 ngày, ADR-0003). OAuth wrangler ở mục 1 đã bỏ (cấm `wrangler login` dùng chung); `cloudflare-dns.env` đã xoá 01/12 ⇒ phần A cần token ghi DNS `_mta-sts` + Workers (tầng 1 nhóm workers có sẵn cho Worker). | tsudev-standards-26 |

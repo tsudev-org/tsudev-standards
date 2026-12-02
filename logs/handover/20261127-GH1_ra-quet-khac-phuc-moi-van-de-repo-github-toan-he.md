@@ -116,6 +116,7 @@ gh api repos/$R --jq '.security_and_analysis'
 | Repo | Ngày | Phiên | Trước → sau (CS / Dependabot H+C / workflow đỏ / PR / issue) | PR | Còn lại + lý do |
 | --- | --- | --- | --- | --- | --- |
 | tsudev-org/tsudev | 27/11/2026 | CP4a | CodeQL `js/missing-rate-limiting` 19 → 0 (dismiss có kiểm chứng: `@tsudev/ratelimit` `createRateLimit`, `services/auth-service/src/index.ts:885`) | #426 | #139 log-injection, #107 BranchProtection; 6 PR; GitGuardian 41140300 (👤) |
+| tsumind-org/tsumind-standards | 02/12/2026 | tsudev-standards-26 | CS 4 → 4 (chỉ tư thế Scorecard: BranchProtection, CodeReview, CII, Fuzzing - không dismiss) · Dependabot 0 · secret 0 · workflow đỏ 0 · PR 6 (gồm #176 đã gộp sau đo) · issue 0 · secret scanning + push protection BẬT | #171 (gitleaks dương tính giả - sửa), #172 (rebase, v2.10.0), #177 | 👤 duyệt #171 #172 #177 (tệp nhạy cảm), #112 CODEOWNERS, Dependabot #103 #73 (sửa workflow - tệp nhạy cảm); nhánh `proposal/*` của PR #52 #55 đã đóng - giữ, 👤 quyết xoá; nhánh cục bộ đã gộp: đã xoá |
 
 ## 5. Bảng điều phối theo mức rủi ro (phiên điều phối giao việc)
 

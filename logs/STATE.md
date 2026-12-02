@@ -3,6 +3,17 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (19:05, tsudev-standards-26 - kết quả phiên)**: Phát hành **v11.4.0** (tag sót), **v11.4.1** TM1b (logo Tsu Tramon),
+> **v11.5.0** WR1 (`DISK_AND_WSL_SAFETY.md`, `AGENT_PROTOCOL` v2.9.0; phiếu con ở tsudisk/tsucwico/tsuguard/tsutramon - chưa commit ở repo con),
+> **v11.6.0** CN1 (`APP_INTEGRITY` v1.2.0: bản kê theo nền tảng, cổng phát hành 8.1; đã báo tsufiles-c8). GH1S: repo chỉ còn 4 cảnh báo tư
+> thế Scorecard. MTA1 phần B tháng 12: DoH đạt, số liệu DMARC thiếu quyền. **👤 chủ dự án**: (1) duyệt PR tệp nhạy cảm **#177** (v11.6.1:
+> `kiem-tai-khoan-may.sh` vào gói đồng bộ + cổng 5e `app-integrity.json`), **#171** (noleak `--ma-hoa-pem`, MH1), **#172** (PH2, AGENT_PROTOCOL
+> v2.10.0 + `cap-quyen-agent-may.py`), #112 CODEOWNERS, Dependabot #103 #73 (workflow); thứ tự gộp gợi ý #177 → #172 → #171, mỗi PR sau gộp
+> cần tạo lại MANIFEST + số phiên bản (agent làm khi được báo); (2) token Cloudflare tầng 3 chỉ đọc (Zone Analytics Read + Email Routing
+> Read, `tsudev.com` + `tsumind.com`) cho MTA1-B hằng tháng; (3) MTA1 phần A ngày **09/12**: cần xác nhận TLS-RPT 14 ngày sạch (Gmail nhãn
+> báo cáo TLS - agent không đọc được) + token ghi DNS `_mta-sts`; (4) `tsudev/scripts/console-secrets.sh` (GI1, HARD STOP 4a) vẫn chờ xem.
+> **Bước tiếp**: khi #177/#172/#171 gộp ⇒ tag + release; 09/12 ⇒ "tiếp MTA1" (phần A).
+
 > **02/12/2026 (18:50, phiên tsudev-standards-26 - khôi phục sau phiên bị tắt)**: Phase **GI1** đã gộp (#170) nhưng tag `v11.4.0`
 > CHƯA đẩy (repo con báo codeload 404) ⇒ đã đẩy tag + release; phiếu GI1 ĐÓNG. Phase **R0**: 7 phiếu tồn 25-28/11 chưa từng commit/xử lý
 > (TM1b, CN1, MTA1, SEC3, GH1, WR1; XK1 đã đóng) ⇒ đã commit + chia Phase trong PLAN: SY1 (`kiem-tai-khoan-may.sh` vào gói đồng bộ,
