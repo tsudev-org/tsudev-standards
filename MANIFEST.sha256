@@ -45,8 +45,8 @@ f12fd93e96d7dbeb1dcd1978d91f05e2195f7f779aae5338df98b5df51372ca9  docs/adr/0004-
 36add9ab6fc623644dc1e1994804aab8417b21e56e96e31072de81a8740c49c7  docs/adr/0005-nguoi-duyet-tren-may-agent-duyet-code-owner.md
 addf82372387d144c848476590ef26adaba8f549fb59387eb20497413fa7dd22  docs/adr/0006-goi-github-free-va-lop-bu-repo-private.md
 4cc0d2f3942e806f8989b08167167ee5bc887c6102a8735a425cf8507f04a597  docs/adr/0007-kho-bi-mat-cli-may-agent.md
-e18a2f938fce272d1b6b0ef7ab20fdd4d94d882af15dd8b80d250f1c1a7320fa  docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md
-39995ca9d2ec68f2a6cf5316dc29ea4818aa7ad907b472b0d853c7ec11a60dc9  docs/adr/0009-thu-tu-nen-tang-website-windows-android.md
+05cec235f1c1dd2c3ac23987ab38c9682e7f9eb479f2e3f3700cf7a59d84a96f  docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md
+20c68406cc1fefb4a8d327cef2e6e446c841eee72943ed372219dffd67d7000c  docs/adr/0009-thu-tu-nen-tang-website-windows-android.md
 5376f33d31e172bbd94134043d03aa6f3257c9a5360a83f0561cb639df53547f  docs/templates/ADR.md
 f737633ef1a7021d02ac53a2d52c61dd4658e1971d46d65a181f932d362d565e  docs/templates/HANDOVER.md
 c5c81cc9709b3043884d279dc8fdc97f689d30eb228a19d85c40aa54a841f8fa  docs/templates/PLAN.md

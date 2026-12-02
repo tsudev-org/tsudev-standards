@@ -26,7 +26,7 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap` (kho gói - tự 
 | `tsudev-lotus` | Lotus: Linux song song | `apple.yml release-lotus.yml` | `release-lotus.yml` | 32 vị trí | MỞ | MỞ |
 | `tsudev-ui-flutter` | TsuMIND | - | - | 0 vị trí | MỞ | MỞ |
 | `tsudisk` | TsuMIND | - | - | 36 vị trí | MỞ | MỞ |
-| `tsufiles` | TsuMIND | - (macOS tắt từ MAC0) | `portable.yml` (linux-x64/arm64 portable - phiếu đo sót, tsufiles-c8 báo 02/12) | 34 vị trí | MỞ | MỞ |
+| `tsufiles` | TsuMIND | - (macOS tắt từ MAC0) | `portable.yml` (linux-x64/arm64 portable) - chủ dự án chốt 02/12: DỪNG Linux | 34 vị trí | MỞ | MỞ |
 | `tsuguard` | TsuMIND | - | - | 24 vị trí | MỞ | MỞ |
 | `tsulink` | TsuMIND | - | - | 4 vị trí | MỞ | MỞ |
 | `tsuscan` | TsuMIND | `app-platforms.yml` | `ci.yml` | 10 vị trí | MỞ | MỞ |

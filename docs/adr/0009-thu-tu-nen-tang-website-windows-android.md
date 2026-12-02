@@ -81,4 +81,5 @@ cổng (trừ khi chủ dự án ấn định khác ở mục 4).
 | Sản phẩm | Nền tảng | Từ ngày | Ghi chú |
 | --- | --- | --- | --- |
 | Lotus Share | Linux | 02/12/2026 (song song) | Ngoại lệ trong yêu cầu gốc |
+| TsuFiles | Linux | **DỪNG** (chủ dự án chốt 02/12/2026, thay MAC0 26/11) | Tắt dựng Linux trong `portable.yml`; giữ bản 2.4.x đã phát hành, bản kê `paused: true` |
 | (mọi sản phẩm khác) | Linux, macOS, iOS | chưa ấn định | Hỏi chủ dự án khi Windows + Android đạt cổng |

@@ -23,7 +23,7 @@ dùng lên internet**.
 | Mã | Đường | Điều kiện |
 | --- | --- | --- |
 | **E1** | `GET` bản kê phiên bản có chữ ký (`APP_INTEGRITY.md` 2.1) | Chỉ header `X-Tsu-App: <sản phẩm>/<phiên bản>/<kênh>[/<nền tảng>]`; KHÔNG mã cài đặt, cookie, token, định danh thiết bị/người dùng, ngôn ngữ, múi giờ. Không thân yêu cầu |
-| **E2** | Tải gói cập nhật đã ký | Từ GitHub Releases / CDN TsuMIND / cửa hàng; kiểm SHA-256 + chữ ký + phiên bản tăng dần TRƯỚC khi cài (`DISTRIBUTION_TRUST.md` 2.5) |
+| **E2** | Tải gói cập nhật đã ký, hoặc tài nguyên cố định của chính sản phẩm | Từ GitHub Releases / CDN TsuMIND / cửa hàng. Gói cập nhật: kiểm SHA-256 + chữ ký + phiên bản tăng dần TRƯỚC khi cài (`DISTRIBUTION_TRUST.md` 2.5). Tài nguyên cố định tải theo yêu cầu (engine, mô hình, bộ từ điển...): SHA-256 ghim sẵn trong bản app đã ký thay cho chữ ký rời; sai hash ⇒ xoá, không dùng. Không gửi gì ngoài yêu cầu GET tệp |
 | **E3** | Cơ chế do hệ điều hành/cửa hàng tự chạy | Play In-App Updates, Play Billing, Microsoft Store (cập nhật gói, giấy phép add-on), App Store khi tới giai đoạn. App chỉ gọi thư viện chính thức của cửa hàng, không chuyển tiếp dữ liệu sang máy chủ khác |
 | **E4** | Mạng NỘI BỘ không qua internet | `LOCAL_SYNC.md`: Wi-Fi cùng mạng, Bluetooth, QR; đích chỉ trong lớp địa chỉ riêng/link-local đã ghép đôi |
 | **E5** | Ngoại lệ chức năng chính (khuôn mẫu) | Chỉ khi chức năng chính của sản phẩm CẦN internet. ADR riêng của repo + chủ dự án duyệt ADR đó; điều kiện tối thiểu mục 2.3 |
