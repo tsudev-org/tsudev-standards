@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (04:20, G1 XONG - chủ dự án ủy quyền agent tự chọn)**: bản đồ `~/.local/share/tsumind/projects-map.tsv` (bản trước G1: `.bak-20261203-truoc-G1`)
+> 62 dòng `duyet`, cấp `PRJ-0001`..`PRJ-0040` cho 39 repo + 1 chua-repo. Quyết định: `app-la-ban` ⇒ `tsumind/app-compass` (khớp
+> `compass.tsumind.com` + worktree đã đặt, giữ remote); `ubnd` ⇒ `xanuicam/web-ubnd` (monorepo web + API); `quansu-xanuicam` ⇒
+> `xanuicam/web-quansu` (web nội bộ, android là client; rủi ro cao giữ nguyên); `tsugamelabs/tsudev-ban-do-3d` đo lại là **symlink** tới
+> `tsudev-nuicam3d` (cùng inode) chứ không phải clone ⇒ gỡ ở CT6; `ubnd-app-tong` ⇒ worktree. Chuẩn hoá `loai_muc` về tập hợp lệ. 40 tên qua
+> `--kiem-ten`, không trùng. **Bước tiếp**: "tiếp CT0" (kiểm kê sâu + sao lưu, chỉ đọc).
+
 > **03/12/2026 (04:05)**: ĐÃ GỘP #193 (chủ dự án, vào nhánh #192), #192 (tiến trình nền, 20:55 UTC, gộp thường khi GitHub hết chặn), #194
 > (chủ dự án). **Đã tag + release** `v12.1.1` (`4df6ee5`), `v12.2.0` (`da5d606`), `v12.3.0` (`9781e10`, Latest). Phiếu `20261203-KN1` ở
 > tsulink/tsufiles/tsumind: tsumind đã nhận (xếp PLAN), tsulink/tsufiles chưa trả lời. AKB `LES-20261203-0346-05e3`.
