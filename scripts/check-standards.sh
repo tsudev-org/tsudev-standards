@@ -456,7 +456,7 @@ PY
   else
     pass "không có job dựng macOS/iOS"
   fi
-  linux_wf="$(grep -lE 'cargo[- ]deb|cargo generate-rpm|appimagetool|linuxdeploy|flatpak-builder|nfpm|dpkg-deb|rpmbuild|flutter build linux|--bundles +[a-z,]*(deb|rpm|appimage)' \
+  linux_wf="$(grep -lE 'cargo[- ]deb|cargo generate-rpm|appimagetool|linuxdeploy|flatpak-builder|nfpm|dpkg-deb|rpmbuild|flutter build linux|--bundles +[a-z,]*(deb|rpm|appimage)|rid: *linux-(x64|arm64|musl)|(-r|--runtime) +linux-(x64|arm64)|target: *(x86_64|aarch64)-unknown-linux' \
               .github/workflows/*.yml .github/workflows/*.yaml 2>/dev/null | tr '\n' ' ' || true)"
   repo_url="$(git remote get-url origin 2>/dev/null || true)"
   if [[ -n "$linux_wf" && "$repo_url" != *lotus-share* ]] && ! lich_ok Linux; then
