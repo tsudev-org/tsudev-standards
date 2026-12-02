@@ -8,6 +8,19 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.4.0 - 02/12/2026
+
+**MINOR** - phiếu GI1 (phiên tsuguard): mẫu `.gitignore` theo tên giấu tệp mã nguồn; quyết định gói GitHub cho repo Private.
+
+- **`scripts/check-standards.sh` mục 3c** (LƯU Ý, chưa TRƯỢT): tệp mã nguồn dưới `src/ lib/ crates/ app(s)/ packages/ tools/ scripts/ workers/...`
+  bị một luật ở `.gitignore` GỐC giấu (ca thật: `src/secret.rs` của tsuguard bị `*secret*`). Bỏ qua thư mục sinh/phụ thuộc và `.gitignore`
+  con do công cụ sinh. Test `scripts/test-check-ignored-source.sh` (6 ca), chạy trong CI.
+- **`GITIGNORE_POLICY.md` v2.1.0 mục 8**: ưu tiên đổi tên tệp; ngoại lệ hẹp đúng đường dẫn đặt SAU mẫu chặn; tệp có giá trị bí mật thì tách
+  giá trị trước; build thử từ `git clone` sạch khi push lần đầu/chuyển máy/đổi `.gitignore`.
+- **ADR-0006**: org `tsumind-org` giữ gói Free; repo mặc định Public, repo Private dùng lớp bù (gitleaks + CodeQL bằng workflow + quy trình PR).
+- Quét toàn máy 02/12: ngoài tsuguard chỉ `tsudev/scripts/console-secrets.sh` bị giấu (phiếu GI1T ở repo tsudev, chờ chủ dự án xem).
+- Repo con: `sync-standards.sh --ref v11.4.0`.
+
 ## 11.3.1 - 02/12/2026
 
 **PATCH** - sửa cổng kiểm báo đạt sai (phát hiện khi chạy thật sau v11.3.0).
