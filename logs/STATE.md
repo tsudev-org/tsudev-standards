@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (02:50, bổ sung theo yêu cầu chủ dự án)**: lần chạy THẬT `ci-cho.sh 194` lúc sự cố Actions: 300s không có check ⇒ tự dispatch
+> `security.yml` + `standards.yml` ⇒ XANH thoát 0 (run 46951105790/46951115367); sự kiện PR tới trễ 8 phút 29 giây (run trùng
+> 46951750403/510). Lộ 2 lỗi: kết luận chưa lấy check-run mới nhất theo tên; chưa chờ run trễ sau dispatch ⇒ phiếu **`20261203-KN4`** +
+> Phase **CI1b** (làm TRƯỚC khi tag `v12.3.0`). **Bước tiếp**: "tiếp CI1b" (sửa trên nhánh #194), rồi luồng gộp/tag như dòng dưới.
+
 > **03/12/2026 (02:40, phiên điều phối "CI1")**: (1) **#192/#193 CHƯA gộp**: CI cả hai XANH (dispatch; `ci-cho.sh 192 193` thoát 0) nhưng
 > #192 `BLOCKED` chờ **👤 chủ dự án Approve** (chạm cổng `sync-standards.sh`/`check-standards.sh`) ⇒ chưa tag `v12.1.1`/`v12.2.0`.
 > (2) Phase **CI1 XONG** trên PR **v12.3.0** (nhánh `ci1-su-co-actions-egress-library`, xếp chồng #193): `scripts/ci-cho.sh` + test 10 ca,
