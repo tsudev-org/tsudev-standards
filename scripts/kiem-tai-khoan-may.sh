@@ -83,7 +83,11 @@ if [[ "${1:-}" == --vai-tro ]]; then
   vai_tro "$2"; exit 0
 fi
 
+# Kiểm CẤU HÌNH LƯU (hosts.yml), không phải token môi trường: GH_TOKEN/GITHUB_TOKEN làm gh báo tài khoản môi trường là active,
+# che tài khoản active thật (lỗi báo OK giả, 02/12/2026). Dòng "(GH_TOKEN)"/"(GITHUB_TOKEN)" trong output cũng bị bỏ qua.
+unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN
 if [[ -n "${KIEM_GH_STATUS:-}" ]]; then status=$(cat -- "$KIEM_GH_STATUS"); else status=$(gh auth status 2>&1 || true); fi
+status=$(awk '/Logged in to .* account /{skip=($0 ~ /\((GH|GITHUB)(_ENTERPRISE)?_TOKEN\)/)} !skip' <<<"$status")
 mapfile -t nhans < <(sed -n 's/.*Logged in to [^ ]* account \([^ ]*\).*/\1/p' <<<"$status")
 (( ${#nhans[@]} )) || { echo "kiem-tai-khoan-may: không đọc được tài khoản nào từ gh auth status." >&2; exit 2; }
 # Nhãn active = tài khoản ngay trước dòng "Active account: true" (ADR-0005 mục 2.1).

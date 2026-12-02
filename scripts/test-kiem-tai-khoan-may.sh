@@ -21,6 +21,9 @@ expect duyet-khong-act 0 'OK'               env KIEM_GH_STATUS="$(st tsumind-tsu
 expect duyet-active    1 'active MUST là'   env KIEM_GH_STATUS="$(st nguyentrangtinhsu tsumind-tsudev)" bash "$k"
 expect cam-active      1 "vai trò 'cam'"    env KIEM_GH_STATUS="$(st tsudev-tsudev tsumind-tsudev)" bash "$k"
 expect khong-active    2 'fail-closed'      env KIEM_GH_STATUS="$(st_khong_active tsumind-tsudev)" bash "$k"
+printf '  ✓ Logged in to github.com account tsumind-tsudev (GH_TOKEN)\n  - Active account: true\n' > "$tmp/env"
+printf '  ✓ Logged in to github.com account nguyentrangtinhsu (/x/hosts.yml)\n  - Active account: true\n' >> "$tmp/env"
+expect env-che-active  1 'active MUST là'   env KIEM_GH_STATUS="$tmp/env" bash "$k"
 expect tai-khoan-la    1 'không có trong'   env KIEM_GH_STATUS="$(st tsumind-tsudev someone-else)" bash "$k"
 expect vai-agent       0 '^agent$'          bash "$k" --vai-tro TSUMIND-tsudev
 expect vai-bot         0 '^bot-dependabot$' bash "$k" --vai-tro 'dependabot[bot]'
