@@ -549,6 +549,7 @@ thời - `MUST` dừng, viết ADR nêu rủi ro và chờ chủ dự án duyệ
   không bằng bypass ruleset hay tài khoản agent trong danh sách duyệt.
 - Ruleset không đòi review (0 lượt): agent được tự merge PR do chính tài khoản agent của máy tạo khi mọi check xanh, theo rào chắn
   ADR-0002 (`AGENT_PROTOCOL.md` mục 6.3). Đó không phải "Approve thay": không tài khoản nào đóng vai người duyệt.
+  Tài khoản người duyệt (`nguoi_duyet`, cổng bản quyền) `MUST NOT` đăng nhập trên máy agent; kiểm bằng `scripts/kiem-tai-khoan-may.sh` (ADR-0004).
 
 
 ### 12.6. Phân tầng thông tin xác thực nền tảng (MUST - ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026)
