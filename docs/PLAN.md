@@ -307,11 +307,11 @@ Báo từ phiên tsulink 02/12: `~/.claude/CLAUDE.md` gọi `.standards/scripts/
 - [x] `tokens/products/trafficmonitor.json` `seed.source` → `logo-tsutramon.png`; giữ `id` `trafficmonitor`
 - [x] Mục 3 phiếu TM1: chú thích `products.css`, bảng `DESIGN_SYSTEM` ghi "Tsu Tramon"; `build-tokens`/`check-products` đạt
 
-## Phase WR1 - An toàn ổ đĩa/WSL (`docs/DISK_AND_WSL_SAFETY.md`, MINOR)
+## Phase WR1 - An toàn ổ đĩa/WSL (`docs/DISK_AND_WSL_SAFETY.md`, `v11.5.0`)
 
-- [ ] Chuẩn mới (nguyên tắc mục 4 + danh mục kỹ thuật 1.2 của phiếu), `AGENT_PROTOCOL.md`: cấm `wsl --shutdown`/`--terminate` distro của chính
+- [x] Chuẩn mới (nguyên tắc mục 4 + danh mục kỹ thuật 1.2 của phiếu), `AGENT_PROTOCOL.md`: cấm `wsl --shutdown`/`--terminate` distro của chính
   agent; fetch/clone trên máy nghi nhiễm tắt credential helper; sao lưu có `.sha256`
-- [ ] Phiếu con WR1-DISK/CWICO/GUARD/TRAMON ở tsudisk, tsucwico, tsuguard, tsutramon (chưa commit ở repo con) + bảng theo dõi
+- [x] Phiếu con WR1-DISK/CWICO/GUARD/TRAMON ở tsudisk, tsucwico, tsuguard, tsutramon (chưa commit ở repo con) + bảng theo dõi
 - [ ] Nghiệm thu: `check-standards.sh` đạt, CI xanh, release
 
 ## Phase CN1 - Bản cũ phải thấy yêu cầu cập nhật: bản kê theo kênh + nền tảng (MINOR)

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261128-WR1
 - **Từ**: phiên khắc phục sự cố (Claude Code chạy trong distro Debian trợ giúp, máy cũ) - **Đến**: agent điều phối TsuMIND ở `tsudev-standards`, để phân phối phiếu con cho các repo sản phẩm
 - **Thời điểm**: 28/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG phần điều phối (02/12/2026, v11.5.0) - phiếu con MỞ ở 4 repo
 - **Nhánh git**: không có (phiếu sinh ngoài repo; khi đưa vào repo, agent điều phối tạo nhánh `docs/wr1-bai-hoc-su-co-vhdx` theo `GIT_WORKFLOW.md`)
 
 > Phiếu không chứa thông tin cá nhân: tên tài khoản Windows/Linux, email, đường dẫn profile đều thay bằng `<user-win>`, `<user-linux>`.
@@ -79,4 +79,7 @@
 - [ ] `git status` sạch ngoài phạm vi bàn giao
 
 ## 7. Kết quả xử lý (agent nhận điền sau khi thực hiện)
--
+- 02/12/2026 - tsudev-standards-26 (phiếu chưa từng vào git tới 02/12 - đã commit ở PR #173): WR1-STD XONG - `docs/DISK_AND_WSL_SAFETY.md`
+  v1.0.0 + `AGENT_PROTOCOL.md` v2.9.0 mục 6, bộ quy ước `v11.5.0`. Phiếu con `20261128-WR1-{DISK,CWICO,GUARD,TRAMON}_*` đặt ở logs/handover
+  của tsudisk, tsucwico, tsuguard, tsutramon (repo con tự commit). Mục 2 (máy mới, 3 repo private thiếu object, push commit tồn, xoay token):
+  thuộc phiên khôi phục/👤 - XK3 giai đoạn B đang theo dõi phần xoay bí mật; không làm ở bộ quy ước.
