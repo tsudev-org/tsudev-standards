@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (10:40)**: Phase **TM7U** XONG - `v11.1.1`: `check-naming.sh` quét tệp UTF-16 có BOM (iconv → UTF-8, fail-closed),
+> test 4 ca UTF-16 ở CI; phiếu TM7U ĐÓNG. `logs/NN1_TRACKER.md`: tsuscan đã nhận (PR tsuscan#17, GĐ1 Android+Windows → GĐ2 Linux+Web/PWA
+> → GĐ3 iOS+macOS, hero thanh trượt trước/sau, Phase S1); repo con khác chưa điền mục 7. **Bước tiếp**: sau 16:08 02/12 DS
+> `tsumind-infra/scripts/verify-public.sh tsumind.com`; cập nhật tracker khi repo con điền mục 7. [OWNER] 06:00 vẫn mở.
+>
 > **02/12/2026 (06:00)** **[OWNER]** từ phiên repo: (1) lotus-share TK1 cần token tầng 1 nhóm workers (`~/.config/tsumind/cloudflare-<tk>-workers.env`
 > theo ADR-0003) + sổ hạn thiếu dòng `lotus-share-cloudflare.env` (chi tiết cuối `~/projects/logs/handover/20261201-TK1_*`); (2) tsuguard chờ chủ
 > dự án quyết rekey lịch sử DPAPI (Windows máy cài lại 29/11) và gỡ ADR-0002 của tsuguard (repo chưa có remote). NN1: tsuguard ĐÓNG; lotus-share,

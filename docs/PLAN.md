@@ -253,7 +253,8 @@ Nghiệm thu: `check-standards.sh` đạt; CI xanh; release `v11.1.0`.
 
 Phiếu [`20261201-TM7U`](../logs/handover/20261201-TM7U_check-naming-bo-qua-tep-utf16.md) (từ tsutramon).
 
-- [ ] `check-naming.sh`: `git grep -I` bỏ qua tệp UTF-16 (.rc) ⇒ xanh giả - chuyển mã UTF-16 → UTF-8 rồi quét (mẫu: bước CI tsutramon)
-- [ ] Test ca UTF-16 LE có BOM trong `test-check-naming` chạy ở CI
+- [x] `check-naming.sh`: `git grep -I` bỏ qua tệp UTF-16 (.rc) ⇒ xanh giả - chuyển mã UTF-16 → UTF-8 rồi quét (mẫu: bước CI tsutramon)
+- [x] Test ca UTF-16 LE có BOM trong `test-check-naming` chạy ở CI (+ BE chưa commit, miễn, tệp hỏng ⇒ thoát 2)
+- [x] `NAMING_CONVENTION.md` 14.2, `TSUMIND_MIGRATION.md` 0.6.4; CHANGELOG 11.1.1 (`v11.0.1` dự kiến cũ - đã qua `v11.1.0`)
 
 Nghiệm thu: test cổng đạt cả ca UTF-16; `check-standards.sh` đạt.
