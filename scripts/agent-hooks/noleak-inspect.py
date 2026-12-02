@@ -2,6 +2,8 @@
 """Kiem tra AN TOAN tep bi mat: chi in ten khoa + sieu du lieu, KHONG BAO GIO in gia tri.
 
 Dung: python3 ~/.claude/hooks/noleak-inspect.py <tep> [<tep>...]
+      python3 ~/.claude/hooks/noleak-inspect.py --to-env <BIEN> <tep>          (doi tep token tho -> KEY=VALUE)
+      python3 ~/.claude/hooks/noleak-inspect.py --ma-hoa-pem <BIEN_PASS> <tep.pem> (PEM ban ro -> PKCS#8 ma hoa tai cho)
 Ma thoat: 0 = tat ca tep dung dinh dang; 3 = co tep RAW_TOKEN/MIXED_RAW (HARD STOP, bao chu du an).
 """
 import sys; sys.dont_write_bytecode = True  # khong sinh __pycache__
@@ -59,12 +61,84 @@ def to_env(var, path):
     return 0
 
 
+def ma_hoa_pem(var, path):
+    """MH1: ma hoa TAI CHO khoa rieng PEM ban ro -> PKCS#8 (AES-256-CBC, PBKDF2-HMAC-SHA256 200000 vong), CUNG khoa.
+
+    Passphrase lay tu bien moi truong <var> (nap bang `set -a; . <tep.env>; set +a`), KHONG qua argv. Khong in gia tri khoa.
+    Kiem chung: khoa cong khai (DER) cua ban ma hoa == ban ro, giai ma lai duoc; chi khi dat moi ghi de (shred) ban ro.
+    """
+    import hashlib
+    import re
+    import subprocess
+    import tempfile
+    if not re.fullmatch(r"[A-Z_][A-Z0-9_]*", var) or not os.environ.get(var):
+        print(f"   thieu bien passphrase {var} (nap: set -a; . <tep.env>; set +a)")
+        return 2
+    if len(os.environ[var]) < 20:
+        print(f"   passphrase {var} qua ngan (< 20 ky tu)")
+        return 2
+    p = os.path.expanduser(path)
+    if not os.path.isfile(p) or os.path.islink(p):
+        print(f"   bo qua {path}: khong phai tep thuong")
+        return 2
+    if os.path.realpath(p).startswith("/mnt/"):
+        print(f"   bo qua {path}: nam tren o Windows - chuyen ve o Linux truoc")
+        return 2
+    with open(p, "rb") as f:
+        pem = f.read()
+    if b"-----BEGIN ENCRYPTED PRIVATE KEY-----" in pem:  # gitleaks:allow - chuỗi nhận diện định dạng, không phải khoá
+        print(f"   {path}: da ma hoa san - khong doi")
+        return 0
+    if not re.search(rb"-----BEGIN (RSA |EC |)PRIVATE KEY-----", pem):
+        print(f"   bo qua {path}: khong phai khoa rieng PEM ban ro (PKCS#8/RSA/EC)")
+        return 2
+    env = {**os.environ, "NOLEAK_PASS_TAM": os.environ[var]}
+
+    def pub(data, passin):
+        cmd = ["openssl", "pkey", "-pubout", "-outform", "DER"] + (["-passin", "env:NOLEAK_PASS_TAM"] if passin else [])
+        r = subprocess.run(cmd, input=data, capture_output=True, env=env, timeout=60)
+        return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 and r.stdout else None
+
+    h0 = pub(pem, False)
+    if not h0:
+        print(f"   THAT BAI {path}: openssl khong doc duoc khoa (giu nguyen)")
+        return 1
+    enc = subprocess.run(["openssl", "pkcs8", "-topk8", "-v2", "aes-256-cbc", "-v2prf", "hmacWithSHA256", "-iter", "200000",
+                          "-passout", "env:NOLEAK_PASS_TAM"], input=pem, capture_output=True, env=env, timeout=120)
+    if enc.returncode != 0 or b"-----BEGIN ENCRYPTED PRIVATE KEY-----" not in enc.stdout:
+        print(f"   THAT BAI {path}: openssl pkcs8 loi (giu nguyen)")
+        return 1
+    if pub(enc.stdout, True) != h0:
+        print(f"   THAT BAI {path}: khoa cong khai lech sau ma hoa (giu nguyen)")
+        return 1
+    d = os.path.dirname(p) or "."
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".noleak-")
+    try:
+        os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "wb") as f:
+            f.write(enc.stdout)
+        if pub(open(tmp, "rb").read(), True) != h0:
+            raise RuntimeError("doc lai lech")
+        subprocess.run(["shred", "-n", "3", "-z", p], check=True, capture_output=True, timeout=60)
+        os.replace(tmp, p)
+        os.chmod(p, 0o600)
+    except Exception as e:  # noqa: BLE001
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        print(f"   THAT BAI {path}: {type(e).__name__} (kiem tra tep goc)")
+        return 1
+    print(f"   da ma hoa {path} -> PKCS#8 AES-256 PBKDF2 200000 (quyen 600, khoa cong khai khop sha256 {h0[:12]}, ban ro da shred)")
+    return 0
+
+
 def main(argv):
     if not argv:
         print(__doc__.strip())
         return 2
     if argv[0] == "--to-env" and len(argv) == 3:
         return to_env(argv[1], argv[2])
+    if argv[0] == "--ma-hoa-pem" and len(argv) == 3:
+        return ma_hoa_pem(argv[1], argv[2])
     rc = 0
     for p in argv:
         r = inspect_file(os.path.expanduser(p))
