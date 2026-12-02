@@ -456,13 +456,13 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 
 - [ ] Mỗi repo một phiếu; tên cũ vào khối ⛔ bất khả xâm phạm
 
-## Phase CI1 - Sự cố GitHub Actions + lối thư viện cho cổng egress (phiếu 03/12 KN1, KN2 x2, KN3, LO2)
+## Phase CI1 - Sự cố GitHub Actions + lối thư viện cho cổng egress (phiếu 03/12 KN1, KN2 x2, KN3, LO2) - XONG `v12.3.0`
 
-- [ ] `AGENT_PROTOCOL.md` mục chờ CI: chờ theo SHA/tên check, 10 phút không run ⇒ `githubstatus.com` trước; `gh workflow run --ref` tạo run kể cả
+- [x] `AGENT_PROTOCOL.md` mục chờ CI: chờ theo SHA/tên check, 10 phút không run ⇒ `githubstatus.com` trước; `gh workflow run --ref` tạo run kể cả
       lúc Actions `major_outage` (đã kiểm ở #192 03/12); CẤM commit rỗng/đóng-mở PR lặp/`--admin`/nới ruleset
-- [ ] Script chung `scripts/ci-cho.sh` (gộp tsulink `ci-cho.sh` + tsufiles `kich-lai-ci.sh`) qua `sync-scripts.list`; cổng LƯU Ý workflow có
+- [x] Script chung `scripts/ci-cho.sh` (gộp tsulink `ci-cho.sh` + tsufiles `kich-lai-ci.sh`) qua `sync-scripts.list`; cổng LƯU Ý workflow có
       `pull_request` thiếu `workflow_dispatch`
-- [ ] `GIT_WORKFLOW.md`: test theo đồ thị phụ thuộc trước khi đẩy (KN2 tsumind); nhắc chạy đủ test sau sync đổi nguyên văn (KN1)
-- [ ] LO2: `network-egress.json` `"kind": "library"` cho phép `update_hosts` rỗng + test; ADR-0008 2.6
-- [ ] KN1: cập nhật `NN1_TRACKER.md` dòng website chính; quyết định cổng `og-image.png`
+- [x] `GIT_WORKFLOW.md`: test theo đồ thị phụ thuộc trước khi đẩy (KN2 tsumind); nhắc chạy đủ test sau sync đổi nguyên văn (KN1)
+- [x] LO2: `network-egress.json` `"kind": "library"` cho phép `update_hosts` rỗng + test; ADR-0008 2.6
+- [x] KN1: cập nhật `NN1_TRACKER.md` dòng website chính; quyết định cổng `og-image.png`
 

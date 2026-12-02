@@ -1,4 +1,8 @@
-# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.1.0)
+# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.2.0)
+
+> **v2.2.0** (03/12/2026, bộ quy ước v12.3.0, phiếu KN1/KN2/KN3 03/12): mục 4.1 test theo đồ thị phụ thuộc + chạy đủ test sau
+> sync đổi nguyên văn; mục 4.6 CI và sự cố GitHub (`workflow_dispatch` bắt buộc cho workflow PR, `scripts/ci-cho.sh`); mục 6 cấm lách
+> ruleset khi sự cố.
 
 ## 1. Nhánh
 
@@ -74,7 +78,12 @@ docs(security): bổ sung quy trình ứng phó lộ secret
 
 - [ ] Đã chạy `./scripts/check-standards.sh` và đạt.
 - [ ] Đã chạy `gitleaks detect --redact` và sạch.
-- [ ] Đã chạy lint và test.
+- [ ] Đã chạy lint và test **theo đồ thị phụ thuộc** (`MUST`, v2.2.0): workspace bị chạm + mọi workspace phụ thuộc nó (lan truyền tới
+      hết) + test đọc `.standards/` khi PR có sync. Không chọn test theo TÊN tệp. Gợi ý: npm workspaces - script kiểu
+      `tsumind/scripts/test-cham.js`; Cargo - `cargo test --workspace`; Flutter melos -
+      `melos run test --diff=origin/main --include-dependents`. Nên gắn vào hook `pre-push`.
+- [ ] PR sync bộ quy ước có đổi nguyên văn chuẩn (APP_INTEGRITY, PRODUCT_POLICY, mẫu...) ⇒ chạy **đủ test của mọi workspace** trong
+      cùng PR (test so nguyên văn ở repo con hay đỏ sau sync - phiếu KN1 03/12/2026).
 - [ ] Đã tự đọc lại toàn bộ diễn biến của chính mình.
 - [ ] Đã nhả khóa của mình trong `logs/LOCKS.md`.
 
@@ -130,6 +139,19 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
 - **Rebase and merge** khi chuỗi commit thực sự có ý nghĩa riêng và đã được dọn.
 - **Merge commit**: chỉ cho nhánh phát hành.
 
+### 4.6. CI và sự cố GitHub (`MUST`, v2.2.0 - phiếu KN2/KN3 03/12/2026)
+
+- Mọi workflow chạy cho `pull_request` (nhất là workflow tạo check bắt buộc của ruleset) `MUST` có `workflow_dispatch:` và job không
+  dựa vào `github.event.pull_request` để chạy được khi kích tay. Lý do: lúc Actions/Webhooks sự cố, sự kiện `pull_request` không sinh run
+  (ruleset BLOCKED hàng giờ) nhưng `gh workflow run <wf> --ref <nhánh>` đi qua API vẫn tạo run ngay, gắn SHA đầu nhánh nên ruleset
+  tính (đo 03/12/2026 ở tsulink, tsufiles, bộ quy ước #192/#193). Cổng `check-standards.sh` mục 5h LƯU Ý workflow thiếu.
+- Chờ CI bằng `.standards/scripts/ci-cho.sh <PR|SHA>` chạy MỘT lần trong tiến trình nền (AGENT_PROTOCOL 4.3.2): đọc check-run theo SHA,
+  10 phút không có run ⇒ tra githubstatus + dispatch một lần, xong ⇒ in job đỏ + dòng lỗi.
+- Nhận dạng: PR 0 run sau 10 phút; run `queued` lâu; run `cancelled` do `concurrency` (đẩy commit mới huỷ run cũ); runner chập chờn; lỗi
+  thật. Bốn loại đầu là phía GitHub - xem `https://www.githubstatus.com/api/v2/components.json` TRƯỚC khi đụng workflow.
+- "Đường nhanh" (khuyến nghị): repo có thể cho PR chỉ sửa tài liệu/`.standards/` vẫn thoả check bắt buộc bằng job nhẹ (lọc `paths` trong
+  job, không `paths-ignore` ở `on:` - check bắt buộc bị bỏ qua sẽ treo PR) để hàng đợi sau sự cố tan nhanh.
+
 ## 5. Phát hành
 
 1. Cập nhật `CHANGELOG.md`.
@@ -152,6 +174,9 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
   theo `SECURITY_BASELINE.md` mục 9.2.
 - `MUST NOT` merge PR của chính mình khi repo có từ 2 người trở lên.
 - `MUST NOT` tắt cổng kiểm CI để merge cho kịp. Cổng kiểm đỏ nghĩa là chưa xong.
+- `MUST NOT` (sự cố CI/GitHub, mục 4.6): `gh pr merge --admin`, thêm `bypass_actors`, tắt/nới check bắt buộc hay ruleset, nhờ phiên khác
+  duyệt/gộp hộ, đẩy commit rỗng hoặc đóng/mở PR lặp lại. Sự cố CI không phải lý do hạ tư thế bảo mật (`SECURITY_BASELINE.md` 12.4) -
+  dispatch bằng `ci-cho.sh` hoặc chờ GitHub khôi phục.
 
 ## 7. Tên tài khoản, org và `CODEOWNERS` (từ `v10.8.0`, D-19)
 

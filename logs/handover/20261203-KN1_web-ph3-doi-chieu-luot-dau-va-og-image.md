@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN1 (`KN` kinh nghiệm)
 - **Từ**: `tsumind-org/tsumind` (phiên `tsudev-18`, website chính) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 01:30 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: thấp
 - **AKB**: LES-20261203-0054-bb30
 
@@ -43,6 +43,6 @@ Không áp dụng (phiếu KN).
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: ĐÓNG. `NN1_TRACKER.md` dòng `tsudev` cập nhật kết quả đối chiếu lượt đầu. Cổng `og-image.png`: KHÔNG LÀM ở `check-standards.sh` (chạy trước bản dựng, không biết thư mục dựng của từng repo) ⇒ phiên website chính kiểm `curl -I <web>/og-image.png` = 200 khi đối chiếu. Đề xuất "chạy test mọi workspace sau sync đổi nguyên văn": LÀM - `GIT_WORKFLOW.md` v2.2.0 mục 4.1 (bộ quy ước v12.3.0).
+- **Ngày**: 03/12/2026 (PR v12.3.0, nhánh `ci1-su-co-actions-egress-library`)
 - **Ghi chú cho phiên gửi**:

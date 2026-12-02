@@ -8,6 +8,29 @@ Mới nhất trên cùng.
 
 ---
 
+## 12.3.0 - 03/12/2026
+
+Phase **CI1** - sự cố GitHub Actions 02-03/12/2026 + lối thư viện cho cổng egress (phiếu 03/12 KN1 tsumind, KN2 tsumind, KN2 tsufiles,
+KN3 tsulink, LO2 tsulink).
+
+- **`scripts/ci-cho.sh`** (mới, phân phối qua `sync-scripts.list`): gộp tsulink `ci-cho.sh` + tsufiles `kich-lai-ci.sh` + tsumind `cho-ci.sh`.
+  Chờ theo SHA (check-run app `github-actions`, không `gh pr checks --watch`, không bộ lọc `actions/runs?head_sha=`); 10 phút không run ⇒
+  githubstatus + `gh workflow run --ref <nhánh>` MỘT lần cho workflow có `pull_request` + `workflow_dispatch`; xong ⇒ in job đỏ + dòng lỗi.
+  `--tat-ca` (mọi PR mở của agent), `--khong-kich`. Mã thoát 0/1/2/3/4. Test `scripts/test-ci-cho.sh` (10 ca, `gh`/`curl` giả) chạy trong CI.
+- `check-standards.sh` **mục 5h** (LƯU Ý, mọi repo): workflow chạy cho `pull_request` thiếu `workflow_dispatch`.
+- `GIT_WORKFLOW.md` v2.2.0: 4.1 test theo **đồ thị phụ thuộc** + chạy đủ test sau sync đổi nguyên văn (KN1); **4.6 CI và sự cố GitHub**
+  (`workflow_dispatch` bắt buộc cho workflow PR, nhận dạng sự cố, "đường nhanh" khuyến nghị); mục 6 cấm `--admin`/`bypass_actors`/nới
+  ruleset/commit rỗng/đóng-mở PR lặp/nhờ duyệt hộ khi sự cố.
+- `AGENT_PROTOCOL.md` v2.13.0 **mục 4.3.2** chờ CI theo SHA, githubstatus trước khi nghi workflow. `SECURITY_BASELINE.md` v3.7.1 mục 12.4: sự cố
+  CI không phải lý do nới lớp bảo vệ.
+- **LO2**: `network-egress.json` thêm `"kind": "app" | "library"` (mặc định `app`); `library` được `update_hosts: []`, các kiểm khác giữ nguyên
+  (ADR-0008 mục 2.6 điểm 5, `templates/network-egress.README.md`); test egress 44 ca.
+- KN1: `logs/NN1_TRACKER.md` dòng website chính; cổng `og-image.png` KHÔNG LÀM ở `check-standards.sh` (cổng chạy trước bản dựng) ⇒ phiên
+  website chính kiểm bằng `curl` khi đối chiếu.
+- CI nối thêm `test-projects-inventory.sh` (33 ca, còn để ngỏ ở 12.2.0).
+
+---
+
 ## 12.2.0 - 03/12/2026
 
 Phase **CT1** (chủ dự án yêu cầu: tên thư mục dự án chuyên nghiệp, một nguồn sự thật cho agent, sẵn sàng bàn giao/chuyển nhượng).

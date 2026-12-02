@@ -142,5 +142,13 @@ expect 0 "tên miền ví dụ RFC 2606 (miền con) bỏ qua" "$d"
 echo 'fetch("https://evilexample.com/track")' >> "$d/src/a.ts"
 expect 1 "evilexample.com không lọt vì đuôi chuỗi example.com" "$d"
 
+d=$(mk thu-vien); sed -i 's/"update_hosts":\["tsumind.com","github.com"\]/"kind":"library","update_hosts":[]/' "$d/network-egress.json"
+echo 'pub fn f() {}' > "$d/src/lib.rs"
+expect 0 "kind library: update_hosts rỗng được phép (LO2)" "$d"
+echo 'let u = "https://ngoai.net/x";' >> "$d/src/lib.rs"
+expect 1 "kind library vẫn kiểm máy chủ lạ" "$d"
+sed -i 's/"kind":"library"/"kind":"plugin"/' "$d/network-egress.json"
+expect 2 "kind lạ ⇒ thoát 2" "$d"
+
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]
