@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.4.1 - 02/12/2026
+
+**PATCH** - phiếu TM1b (phiên tsutramon, 25/11): đường dẫn logo Tsu Tramon trong bản sắc.
+
+- `tokens/products/trafficmonitor.json`: `seed.source` → `assets/brand/source/logo-tsutramon.png` (repo tsutramon đổi tên tệp, #102);
+  ghi chú seed: logo cú dùng chung nay là TsuMIND. Giữ `id` `trafficmonitor` (website tsutramon dùng `data-product="trafficmonitor"`).
+  Màu không đổi (ảnh nguồn cùng nội dung).
+- `DESIGN_SYSTEM.md`: ghi chú chọn sắc độ gọi đúng tên TsuTramon.
+
 ## 11.4.0 - 02/12/2026
 
 **MINOR** - phiếu GI1 (phiên tsuguard): mẫu `.gitignore` theo tên giấu tệp mã nguồn; quyết định gói GitHub cho repo Private.
