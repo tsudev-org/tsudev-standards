@@ -235,7 +235,8 @@ Chủ dự án yêu cầu 02/12/2026; phiếu [`20261202-NN1`](../logs/handover/
 - [x] `KNOWLEDGE_BASE.md` v1.1.0: nâng cái hay từ AKB thành quy ước qua phiếu cho phiên điều phối
 - [x] `templates/AGENTS.downstream.md` (GĐ nền tảng + website), `00-INDEX.md`, CHANGELOG 11.0.0 + hướng dẫn nâng cấp
 - [x] `~/.claude/CLAUDE.md` khối ngắn (chủ dự án yêu cầu trực tiếp) - áp cho mọi phiên ngay
-- [ ] Phiếu con `NN1` cho repo sản phẩm (khai GĐ + bố cục website vào `docs/ARCHITECTURE.md`) + `logs/NN1_TRACKER.md` - ngữ cảnh riêng, sau khi phát hành v11.0.0
+- [x] Phiếu con `NN1` ĐÃ PHÁT 02/12/2026 cho 23 repo (19 sản phẩm/trò chơi, 3 thư viện, website gốc) + `logs/NN1_TRACKER.md`
+- [ ] Theo dõi: repo điền mục 7 phiếu ⇒ cập nhật tracker + đối chiếu bố cục không trùng (việc định kỳ, không chặn Phase kế)
 
 Nghiệm thu: `check-standards.sh` đạt; MANIFEST khớp; CI PR xanh; release `v11.0.0`.
 
