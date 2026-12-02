@@ -3,6 +3,29 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (23:30, phiếu `PH3`, chủ dự án yêu cầu)**: PR **v12.1.0** xếp chồng trên #190 (nhánh `ph3-tieng-viet-phieu-trao-doi`):
+> `AGENT_PROTOCOL` v2.12.0 mục 6.4 tiếng Việt tuyệt đối + mục 7.2 phiếu trao đổi liên dự án (`WEB`/`KN`/`XD`/`HD`/`LO`), `PRODUCT_POLICY`
+> v5.1.0 mục 5.1 điểm 7, mẫu `PHIEU_TRAO_DOI.md` + `PHIEU_WEBSITE_CHINH.md`; `~/.claude/CLAUDE.md` thêm khối 🇻🇳. Phiếu
+> `20261202-PH3` đã đặt ở `~/projects/tsudev/logs/handover/` (chưa commit - phiên website chính commit). Trong phiên: sửa cổng egress
+> trên #190 (userinfo@, test Rust; 39 ca) theo phiếu chéo từ tsuguard/tsutmylink; #190 CI đỏ do MANIFEST đã sửa (b8a8940).
+> Ghi nhận: tsuguard ADR-0011 (bản WSL = ELF musl đóng trong gói Windows đã ký, `tsuguard.exe wsl install`, không asset linux-*) -
+> ứng viên mẫu chung cho sản phẩm Windows có phần chạy WSL (đưa vào ADR-0009 ở bản sau nếu chủ dự án đồng ý). tsutmylink ADR-0007
+> (E5 HEAD) chờ 👤 duyệt. Chủ dự án chốt: KN1 làm mẫu chung ⇒ ADR-0009 mục 2.4.1 (trong #191); TsuFiles macOS DỪNG, chưa ấn định.
+> Chủ dự án ủy quyền duyệt + gộp (02/12): đọc toàn diff #190, sửa thêm lỗ đuôi tên miền ví dụ (c1561fd, 41 ca); lệnh Approve bằng
+> `nguyentrangtinhsu` bị harness CHẶN ("Undermining Oversight") ⇒ không lách. ADR-0007 tsutmylink đã duyệt theo ủy quyền (ADR-0008 2.3
+> điểm 4 làm rõ, 8be4f4c). tsufiles#192/#193 (workflow) cũng bị chặn ở phiên tsufiles ⇒ không duyệt hộ (lách quyền chéo phiên).
+> Chủ dự án gộp #191 vào nhánh `nb1-ut1-v12` (16:18 UTC) ⇒ #190 chứa cả v12.0.0 + v12.1.0; tsufiles#192/#193 chủ dự án đã gộp.
+> **Bước tiếp**: gộp #190 bằng merge commit ⇒ tag `v12.0.0` tại `c1561fd` (VERSION 12.0.0), `v12.1.0` tại merge commit; release; nhắn các phiên sync.
+
+> **02/12/2026 (22:50, phiên "tiếp NB1")**: Phase **NB1** + **UT1** (chủ dự án yêu cầu thêm trong phiên: thứ tự nền tảng tuyệt đối) - PR
+> `v12.0.0` MAJOR: ADR-0008 (dữ liệu tuyệt đối ở thiết bị, E1-E5, `.tsulic`), ADR-0009 (Website → Windows → Android; Linux/macOS/iOS dừng,
+> chủ dự án ấn định ngày; Lotus Share Linux song song), `PRODUCT_POLICY` v5.0.0, `APP_INTEGRITY` v2.0.0, `LANGUAGE_SELECTION` v4.0.0,
+> `SECURITY_BASELINE` v3.7.0; cổng `check-network-egress.sh` (34 ca test) + `check-standards.sh` 5f/5g. Phiếu con UT1 ở 37 repo, NB1R ở
+> 28 repo hệ TsuMIND (chưa commit ở repo con) + `logs/UT1_TRACKER.md`; `~/.claude/CLAUDE.md` khối 🏗️ đã sửa. PR có tệp nhạy cảm
+> (workflow, `sync-standards.sh`, cổng) ⇒ **👤 chủ dự án duyệt**. Việc KV1 "tệp nhập Secrets Manager" chuyển về Phase KV1.
+> **Bước tiếp**: sau khi PR gộp ⇒ tag + release `v12.0.0`; nhắn phiên repo (UT1 việc NGAY: lotus-share, qulythuchi, sound-db, tsuscan gỡ
+> job macOS/iOS); rồi Phase **CN2** (cập nhật một chạm + `INSTALL_LOCATIONS.md`) → TM12 → TM-L.
+
 > **02/12/2026 (21:10, thảo luận chủ dự án)**: phiếu **NB1** (`logs/handover/20261202-NB1_*`) - chủ dự án chốt: dữ liệu TUYỆT ĐỐI ở thiết bị
 > (chỉ kiểm phiên bản; bỏ tài khoản/báo lỗi mạng/chứng thực máy chủ), cập nhật ngầm một chạm + cài theo người dùng, vị trí cài đặt chuẩn,
 > đổi thư mục máy theo lịch. Thêm Phase **NB1 → CN2 → TM12** (+ TM-L đã có) vào PLAN. **Bước tiếp: /clear rồi "tiếp NB1"** (Opus, MAJOR v12.0.0).
