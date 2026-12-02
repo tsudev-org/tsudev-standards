@@ -302,10 +302,10 @@ Báo từ phiên tsulink 02/12: `~/.claude/CLAUDE.md` gọi `.standards/scripts/
 
 - [ ] Thêm vào `SYNC_SCRIPTS` của `sync-standards.sh`; CHANGELOG 11.4.1; PR riêng (tệp nhạy cảm ⇒ chủ dự án duyệt) ⇒ tag + release
 
-## Phase TM1b - Tsu Tramon: đường dẫn logo trong bản sắc (PATCH)
+## Phase TM1b - Tsu Tramon: đường dẫn logo trong bản sắc (`v11.4.1`)
 
-- [ ] `tokens/products/trafficmonitor.json` `seed.source` → `logo-tsutramon.png`; giữ `id` `trafficmonitor`
-- [ ] Mục 3 phiếu TM1: chú thích `products.css`, bảng `DESIGN_SYSTEM` ghi "Tsu Tramon"; `build-tokens`/`check-products` đạt
+- [x] `tokens/products/trafficmonitor.json` `seed.source` → `logo-tsutramon.png`; giữ `id` `trafficmonitor`
+- [x] Mục 3 phiếu TM1: chú thích `products.css`, bảng `DESIGN_SYSTEM` ghi "Tsu Tramon"; `build-tokens`/`check-products` đạt
 
 ## Phase WR1 - An toàn ổ đĩa/WSL (`docs/DISK_AND_WSL_SAFETY.md`, MINOR)
 
