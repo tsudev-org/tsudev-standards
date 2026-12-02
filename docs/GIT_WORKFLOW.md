@@ -165,6 +165,9 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
   `CI_CHO_SAU_KICH`. Lúc đó `actions/runs?head_sha=` và `gh run list --branch` chỉ liệt kê 2 run `pull_request`, không thấy 2 run dispatch
   dù check-run có thật ⇒ nguồn sự thật khi sự cố là `commits/<sha>/check-runs`. Thành phần githubstatus đã `operational` nhưng sự cố còn
   `investigating` thì hàng đợi sự kiện vẫn trễ ⇒ đọc cả `incidents`.
+- Cũng đo 03/12 (#192): check bắt buộc (bảo vệ nhánh cổ điển) đều xanh qua dispatch, check suite gắn đúng PR, PR đã duyệt - GitHub vẫn
+  `BLOCKED` vì bảng check phía PR (statusCheckRollup) chưa cập nhật trong lúc sự cố. `ci-cho.sh` đọc cả ruleset lẫn bảo vệ nhánh cổ điển
+  và in `LƯU Ý` khi xanh mà PR còn `blocked`; cách đúng là chờ (tiến trình nền có trần) rồi gộp thường, không `--admin`.
 - Nhận dạng: PR 0 run sau 10 phút; run `queued` lâu; run `cancelled` do `concurrency` (đẩy commit mới huỷ run cũ); runner chập chờn; lỗi
   thật. Bốn loại đầu là phía GitHub - xem `https://www.githubstatus.com/api/v2/components.json` TRƯỚC khi đụng workflow.
 - "Đường nhanh" (khuyến nghị): repo có thể cho PR chỉ sửa tài liệu/`.standards/` vẫn thoả check bắt buộc bằng job nhẹ (lọc `paths` trong

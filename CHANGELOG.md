@@ -16,7 +16,7 @@ KN3 tsulink, LO2 tsulink).
 - **`scripts/ci-cho.sh`** (mới, phân phối qua `sync-scripts.list`): gộp tsulink `ci-cho.sh` + tsufiles `kich-lai-ci.sh` + tsumind `cho-ci.sh`.
   Chờ theo SHA (check-run app `github-actions`, không `gh pr checks --watch`, không bộ lọc `actions/runs?head_sha=`); 10 phút không run ⇒
   githubstatus + `gh workflow run --ref <nhánh>` MỘT lần cho workflow có `pull_request` + `workflow_dispatch`; xong ⇒ in job đỏ + dòng lỗi.
-  `--tat-ca` (mọi PR mở của agent), `--khong-kich`. Mã thoát 0/1/2/3/4/5. Test `scripts/test-ci-cho.sh` (20 ca, `gh`/`curl` giả) chạy trong CI.
+  `--tat-ca` (mọi PR mở của agent), `--khong-kich`. Mã thoát 0/1/2/3/4/5. Test `scripts/test-ci-cho.sh` (22 ca, `gh`/`curl` giả) chạy trong CI.
 - `check-standards.sh` **mục 5h** (LƯU Ý, mọi repo): workflow chạy cho `pull_request` thiếu `workflow_dispatch`.
 - `GIT_WORKFLOW.md` v2.2.0: 4.1 test theo **đồ thị phụ thuộc** + chạy đủ test sau sync đổi nguyên văn (KN1); **4.6 CI và sự cố GitHub**
   (`workflow_dispatch` bắt buộc cho workflow PR, nhận dạng sự cố, "đường nhanh" khuyến nghị); mục 6 cấm `--admin`/`bypass_actors`/nới
@@ -33,7 +33,8 @@ KN3 tsulink, LO2 tsulink).
   tên** (trước đây đếm mọi check-run ⇒ chạy lại job trên cùng SHA vẫn báo ĐỎ mãi, run trùng bị đếm đôi); dòng lỗi lấy run id từ
   `html_url` của check-run đỏ thay cho bộ lọc `actions/runs?head_sha=`; (2) đã dispatch ⇒ sau khi xanh chờ thêm `CI_CHO_SAU_KICH`
   (mặc định 300s) cho run trễ. Thêm: đích là PR ⇒ đối chiếu `required_status_checks` của ruleset nhánh đích, thiếu ⇒ **thoát 5**.
-  `test-ci-cho.sh` 20 ca. Bằng chứng đo ghi ở `GIT_WORKFLOW.md` 4.6; `AGENT_PROTOCOL.md` 4.3.2 mã thoát 5.
+  Đối chiếu cả bảo vệ nhánh cổ điển (`branches/<base>/protection`); xanh mà PR vẫn `blocked` ⇒ in `LƯU Ý` (đo ở #192).
+  `test-ci-cho.sh` 22 ca. Bằng chứng đo ghi ở `GIT_WORKFLOW.md` 4.6; `AGENT_PROTOCOL.md` 4.3.2 mã thoát 5.
 
 ---
 

@@ -24,7 +24,7 @@
 #   4. Đã dispatch cho SHA đó ⇒ sau khi xanh chờ thêm CI_CHO_SAU_KICH giây (mặc định 300) cho run trễ của sự kiện PR (đo 03/12: trễ
 #      8 phút 29 giây); run trễ xuất hiện ⇒ chờ nó xong rồi mới kết luận.
 #   5. Mọi đích xong ⇒ in kết luận; đỏ ⇒ in tên job + dòng lỗi/test hỏng (không mở log dài). Đích là PR ⇒ đối chiếu check bắt buộc của
-#      ruleset nhánh đích (`rules/branches/<base>`): thiếu tên nào ⇒ in ra, thoát 5.
+#      ruleset + bảo vệ nhánh cổ điển của nhánh đích: thiếu tên nào ⇒ in ra, thoát 5. Xanh mà PR vẫn `blocked` ⇒ in LƯU Ý (mã 0).
 #
 # Mã thoát: 0 mọi check xanh · 1 có check đỏ · 2 hết trần HAN_CHO (mặc định 5400 giây) · 3 hết trần, không có run nào VÀ GitHub đang
 #           sự cố (chạy lại sau khi githubstatus hết sự cố) · 4 lỗi dùng/công cụ · 5 xanh nhưng thiếu check bắt buộc của ruleset
@@ -120,8 +120,10 @@ tom_tat() { # tom_tat <sha> ⇒ "tổng chưa_xong đỏ" của check-run github
 
 thieu_bat_buoc() { # thieu_bat_buoc <sha> <base>: in tên check bắt buộc của ruleset nhánh base chưa có check-run (mọi app) hay commit status trên SHA
   local can co
-  can=$(gh api "repos/$REPO/rules/branches/$2" --jq '.[] | select(.type == "required_status_checks")
-    | .parameters.required_status_checks[].context' 2>/dev/null | sort -u) || return 0
+  # Hai nguồn: ruleset (rules/branches) + bảo vệ nhánh cổ điển (branches/<base>/protection - cần quyền admin, thiếu quyền thì bỏ qua).
+  can=$( { gh api "repos/$REPO/rules/branches/$2" --jq '.[] | select(.type == "required_status_checks")
+             | .parameters.required_status_checks[].context' 2>/dev/null
+           gh api "repos/$REPO/branches/$2/protection/required_status_checks" --jq '.contexts[]' 2>/dev/null; } | sort -u) || return 0
   [[ -n "$can" ]] || return 0
   co=$( { gh api "repos/$REPO/commits/$1/check-runs?per_page=100" --jq '.check_runs[].name' 2>/dev/null
           gh api "repos/$REPO/commits/$1/status" --jq '.statuses[].context' 2>/dev/null; } | sort -u)
@@ -220,6 +222,10 @@ for d in "${DICH[@]}"; do
       (( ma == 1 )) || ma=5
     else
       echo "ci-cho: XANH $d (${sha:0:12}) - $tong check github-actions"
+      if [[ "$d" =~ ^[0-9]+$ ]]; then # đo 03/12 (#192): check xanh đủ mà PR vẫn BLOCKED vì bảng check phía PR chưa cập nhật lúc sự cố
+        ms=$(gh api "repos/$REPO/pulls/$d" --jq '.mergeable_state // ""' 2>/dev/null || true)
+        [[ "$ms" != blocked ]] || echo "  LƯU Ý: GitHub vẫn chặn gộp #$d (mergeable_state=blocked): thiếu duyệt bắt buộc, hoặc bảng check phía PR chưa cập nhật (sự cố) ⇒ KHÔNG --admin; chờ/kiểm lại sau."
+      fi
     fi
   else
     echo "ci-cho: ĐỎ $d (${sha:0:12}) - $do/$tong check hỏng:"

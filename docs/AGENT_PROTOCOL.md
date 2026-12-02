@@ -187,7 +187,9 @@ token/hạn mức. Agent đo bằng `ctx %` (status line, khối nhắc của ho
   5 xanh nhưng thiếu check bắt buộc của ruleset (workflow tạo check đó không chạy/không kích được).
 - `ci-cho.sh` thoát 0 sau khi đã tự dispatch là kết luận **tin được**: script kết luận theo check-run mới nhất theo tên (như ruleset) và
   đã chờ thêm `CI_CHO_SAU_KICH` (mặc định 300s) cho run trễ của sự kiện PR (đo 03/12/2026: trễ 8 phút 29 giây - phiếu KN4,
-  `GIT_WORKFLOW.md` 4.6). Không cần kiểm lại bằng tay.
+  `GIT_WORKFLOW.md` 4.6) - về **CI**. Gộp được hay chưa là chuyện khác: đích là PR mà GitHub vẫn `blocked` thì script in `LƯU Ý`
+  (thiếu duyệt, hoặc bảng check phía PR chưa cập nhật lúc sự cố - đo ở #192 03/12: 4 check bắt buộc xanh, check suite gắn đúng PR, vẫn
+  `BLOCKED`) ⇒ chờ GitHub tính lại, KHÔNG `--admin`.
 
 ### 4.4. Nhiều tài khoản Claude trên một máy: lệnh `cc` (MUST - chủ dự án 27/11/2026)
 

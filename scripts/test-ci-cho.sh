@@ -28,7 +28,8 @@ if [[ "$1" == api ]]; then
   url="$2"; shift 2; q="."
   while [[ $# -gt 0 ]]; do [[ "$1" == --jq ]] && q="$2"; shift; done
   case "$url" in
-    */pulls/*) n="${url##*/pulls/}"; echo "{\"head\":{\"sha\":\"sha$n\",\"ref\":\"nhanh$n\"},\"base\":{\"ref\":\"main\"}}" | jq -r "$q" ;;
+    */pulls/*) n="${url##*/pulls/}"; echo "{\"head\":{\"sha\":\"sha$n\",\"ref\":\"nhanh$n\"},\"base\":{\"ref\":\"main\"},\"mergeable_state\":\"$(cat "$FX/ms" 2>/dev/null)\"}" | jq -r "$q" ;;
+    */branches/*/protection/required_status_checks) f="$FX/protection.json"; [[ -f "$f" ]] || echo '{"contexts":[]}' > "$f"; jq -r "$q" "$f" ;;
     */rules/branches/*) f="$FX/rules.json"; [[ -f "$f" ]] || echo '[]' > "$f"; jq -r "$q" "$f" ;;
     */commits/*/status) echo '{"statuses":[]}' | jq -r "$q" ;;
     */commits/*/check-runs*) s="${url#*/commits/}"; s="${s%%/*}"
@@ -124,6 +125,12 @@ echo '[{"type":"required_status_checks","parameters":{"required_status_checks":[
 expect 5 "thiếu check bắt buộc của ruleset ⇒ thoát 5, in tên" "Quét bảo mật" "$SCRIPT" 1
 echo '[{"type":"required_status_checks","parameters":{"required_status_checks":[{"context":"build"}]}}]' > "$T/fx/rules.json"
 expect 0 "đủ check bắt buộc ⇒ XANH" "XANH 1" "$SCRIPT" 1
+echo '{"contexts":["build","Quét secret (gitleaks)"]}' > "$T/fx/protection.json"
+expect 5 "thiếu check bắt buộc của bảo vệ nhánh cổ điển ⇒ thoát 5" "Quét secret" "$SCRIPT" 1
+rm -f "$T/fx/protection.json"
+echo blocked > "$T/fx/ms"
+expect 0 "xanh nhưng PR vẫn blocked (sự cố) ⇒ LƯU Ý, mã 0" "LƯU Ý: GitHub vẫn chặn gộp #1" "$SCRIPT" 1
+rm -f "$T/fx/ms"
 
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]
