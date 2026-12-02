@@ -146,7 +146,25 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
   (ruleset BLOCKED hàng giờ) nhưng `gh workflow run <wf> --ref <nhánh>` đi qua API vẫn tạo run ngay, gắn SHA đầu nhánh nên ruleset
   tính (đo 03/12/2026 ở tsulink, tsufiles, bộ quy ước #192/#193). Cổng `check-standards.sh` mục 5h LƯU Ý workflow thiếu.
 - Chờ CI bằng `.standards/scripts/ci-cho.sh <PR|SHA>` chạy MỘT lần trong tiến trình nền (AGENT_PROTOCOL 4.3.2): đọc check-run theo SHA,
-  10 phút không có run ⇒ tra githubstatus + dispatch một lần, xong ⇒ in job đỏ + dòng lỗi.
+  10 phút không có run ⇒ tra githubstatus + dispatch một lần, xong ⇒ in job đỏ + dòng lỗi. Kết luận theo check-run **mới nhất theo tên**
+  (đúng cách ruleset xét): chạy lại job chập chờn trên cùng SHA (`gh run rerun --failed`) thì check đỏ cũ không còn tính; run trùng
+  (dispatch + sự kiện PR tới trễ) không đếm đôi. Đã dispatch ⇒ sau khi xanh chờ thêm `CI_CHO_SAU_KICH` (mặc định 300s) cho run trễ; đích
+  là PR ⇒ đối chiếu check bắt buộc của ruleset nhánh đích, thiếu ⇒ thoát 5 (phiếu KN4).
+- Bằng chứng đo 03/12/2026 (PR #194 bộ quy ước, SHA `8d9ae8d`, UTC 02/12, sự cố "Incident with Webhooks and Actions" còn mở) - lần chạy
+  thật đầu tiên của `ci-cho.sh`, agent không can thiệp lần nào:
+
+  | Thời điểm | Sự kiện |
+  | --- | --- |
+  | 19:17:21 | Mở PR; `ci-cho.sh` bắt đầu chờ (`TRE=300`) |
+  | 19:20:26 | Chỉ có check ứng dụng ngoài (GitGuardian), 0 check `github-actions` - không coi là "CI đã chạy" |
+  | ~19:22:3x | Hết 300s ⇒ githubstatus báo sự cố ⇒ dispatch `security.yml` + `standards.yml` |
+  | 19:22:44 → 19:23:52 | Hai run dispatch chạy và XANH |
+  | 19:25:50 | Run của sự kiện `pull_request` mới tới (trễ 8 phút 29 giây so với lúc mở PR) - run trùng, XANH lúc 19:27:00 |
+
+  Run trễ tới SAU lúc bản đầu của script đã báo xanh; nếu nó đỏ thì ruleset chặn gộp dù agent đã nhận "XANH" ⇒ lý do của
+  `CI_CHO_SAU_KICH`. Lúc đó `actions/runs?head_sha=` và `gh run list --branch` chỉ liệt kê 2 run `pull_request`, không thấy 2 run dispatch
+  dù check-run có thật ⇒ nguồn sự thật khi sự cố là `commits/<sha>/check-runs`. Thành phần githubstatus đã `operational` nhưng sự cố còn
+  `investigating` thì hàng đợi sự kiện vẫn trễ ⇒ đọc cả `incidents`.
 - Nhận dạng: PR 0 run sau 10 phút; run `queued` lâu; run `cancelled` do `concurrency` (đẩy commit mới huỷ run cũ); runner chập chờn; lỗi
   thật. Bốn loại đầu là phía GitHub - xem `https://www.githubstatus.com/api/v2/components.json` TRƯỚC khi đụng workflow.
 - "Đường nhanh" (khuyến nghị): repo có thể cho PR chỉ sửa tài liệu/`.standards/` vẫn thoả check bắt buộc bằng job nhẹ (lọc `paths` trong

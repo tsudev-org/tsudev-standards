@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # test-ci-cho.sh - test scripts/ci-cho.sh bằng `gh`/`curl` giả (không gọi mạng). Chạy: ./scripts/test-ci-cho.sh
-# Ca: xanh, đỏ (in job + dòng lỗi), check ứng dụng ngoài không tính, 0 run ⇒ dispatch đúng workflow một lần, hết trần + sự cố ⇒ 3.
+# Ca: xanh, đỏ (in job + dòng lỗi), check ứng dụng ngoài không tính, 0 run ⇒ dispatch đúng workflow một lần, hết trần + sự cố ⇒ 3,
+# check mới nhất theo tên (KN4: đỏ cũ/xanh mới, xanh cũ/đỏ mới, run trùng), chờ run trễ sau dispatch (KN4), thiếu check bắt buộc ⇒ 5.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SCRIPT="$HERE/ci-cho.sh"
@@ -15,14 +16,21 @@ cat > "$T/bin/gh" <<'G'
 FX="$FX_DIR"
 case "$1 $2" in
   "api user") echo agent; exit 0 ;;
-  "workflow run") echo "$3 $*" >> "$FX/dispatch.log"; exit 0 ;;
+  "workflow run") echo "$3 $*" >> "$FX/dispatch.log"
+    # Mô phỏng lần chạy thật 03/12: run dispatch có ngay ($FX/sau-kich.json); run trễ của sự kiện PR tới sau ($FX/tre.json, TRE_GIA giây).
+    ref="${!#}"; s="sha${ref#nhanh}"
+    [[ -f "$FX/sau-kich.json" ]] && cp "$FX/sau-kich.json" "$FX/$s.json"
+    [[ -f "$FX/tre.json" ]] && ( sleep "${TRE_GIA:-1}"; cp "$FX/tre.json" "$FX/$s.json" ) >/dev/null 2>&1 &
+    exit 0 ;;
   "run view") echo "2026-12-03T00:00:00.0Z   TRƯỢT test_gia hỏng"; exit 0 ;;
 esac
 if [[ "$1" == api ]]; then
   url="$2"; shift 2; q="."
   while [[ $# -gt 0 ]]; do [[ "$1" == --jq ]] && q="$2"; shift; done
   case "$url" in
-    */pulls/*) n="${url##*/pulls/}"; echo "{\"head\":{\"sha\":\"sha$n\",\"ref\":\"nhanh$n\"}}" | jq -r "$q" ;;
+    */pulls/*) n="${url##*/pulls/}"; echo "{\"head\":{\"sha\":\"sha$n\",\"ref\":\"nhanh$n\"},\"base\":{\"ref\":\"main\"}}" | jq -r "$q" ;;
+    */rules/branches/*) f="$FX/rules.json"; [[ -f "$f" ]] || echo '[]' > "$f"; jq -r "$q" "$f" ;;
+    */commits/*/status) echo '{"statuses":[]}' | jq -r "$q" ;;
     */commits/*/check-runs*) s="${url#*/commits/}"; s="${s%%/*}"
       f="$FX/$s.json"; [[ -f "$f" ]] || echo '{"check_runs":[]}' > "$f"; jq -r "$q" "$f" ;;
     */actions/runs*) echo '{"workflow_runs":[{"id":1,"conclusion":"failure"}]}' | jq -r "$q" ;;
@@ -61,7 +69,7 @@ expect() { # expect <mã mong đợi> <mô tả> <mẫu grep phải có trong ou
 cr sha1 "{\"name\":\"build\",\"status\":\"completed\",\"conclusion\":\"success\",$A}"
 expect 0 "PR xanh" "XANH 1" "$SCRIPT" 1
 
-cr sha2 "{\"name\":\"build\",\"status\":\"completed\",\"conclusion\":\"failure\",\"html_url\":\"u\",$A},{\"name\":\"lint\",\"status\":\"completed\",\"conclusion\":\"success\",$A}"
+cr sha2 "{\"name\":\"build\",\"status\":\"completed\",\"conclusion\":\"failure\",\"html_url\":\"https://github.com/org/gia/actions/runs/7/job/9\",$A},{\"name\":\"lint\",\"status\":\"completed\",\"conclusion\":\"success\",$A}"
 expect 1 "PR đỏ in job hỏng + dòng TRƯỢT" "build \[failure\]" "$SCRIPT" 1 2
 expect 1 "PR đỏ in dòng lỗi từ log" "TRƯỢT test_gia" "$SCRIPT" 2
 
@@ -85,6 +93,37 @@ expect 3 "hết trần, 0 run, GitHub sự cố ⇒ thoát 3" "Actions=major_out
 cr sha4 "{\"name\":\"build\",\"status\":\"in_progress\",\"conclusion\":null,$A}"
 expect 2 "check còn chạy ⇒ chờ tới trần (không báo xanh sớm)" "HẾT TRẦN" env HAN_CHO=0 "$SCRIPT" 4
 expect 4 "tham số lạ ⇒ thoát 4" - "$SCRIPT" --la
+
+# KN4 lỗi 1: kết luận theo check-run MỚI NHẤT theo tên (ruleset chỉ xét bản mới nhất).
+ck() { # ck <tên> <kết luận> <started_at> <id>
+  echo "{\"name\":\"$1\",\"status\":\"completed\",\"conclusion\":\"$2\",\"started_at\":\"$3\",\"id\":$4,\"html_url\":\"https://github.com/org/gia/actions/runs/$4/job/1\",$A}"
+}
+echo '{"components":[{"name":"Actions","status":"operational"}],"incidents":[]}' > "$T/fx/status.json"
+cr sha5 "$(ck build failure 2026-12-03T01:00:00Z 51),$(ck build success 2026-12-03T02:00:00Z 52)"
+expect 0 "đỏ cũ + xanh mới cùng tên (chạy lại job) ⇒ XANH" "XANH 5 .* 1 check" "$SCRIPT" 5
+cr sha6 "$(ck build success 2026-12-03T01:00:00Z 61),$(ck build failure 2026-12-03T02:00:00Z 62)"
+expect 1 "xanh cũ + đỏ mới cùng tên ⇒ ĐỎ, chỉ in check mới" "runs/62/" "$SCRIPT" 6
+if run "$SCRIPT" 6 2>&1 | grep -q "runs/61/"; then FAILN=$((FAILN+1)); echo "  HỎNG in cả check xanh cũ"
+else PASS=$((PASS+1)); echo "  ok   không in check cũ đã bị thay"; fi
+cr sha7 "$(ck build success 2026-12-03T01:00:00Z 71),$(ck lint success 2026-12-03T01:00:00Z 72),$(ck build success 2026-12-03T02:00:00Z 73),$(ck lint success 2026-12-03T02:00:00Z 74)"
+expect 0 "run trùng (dispatch + sự kiện PR) không đếm đôi" "XANH 7 .* 2 check" "$SCRIPT" 7
+cr sha8 "$(ck build success 2026-12-03T01:00:00Z 81),{\"name\":\"build\",\"status\":\"queued\",\"conclusion\":null,\"started_at\":null,\"id\":82,$A}"
+expect 2 "xanh cũ + bản mới đang xếp hàng ⇒ chưa xong" "HẾT TRẦN" env HAN_CHO=0 "$SCRIPT" 8
+
+# KN4 lỗi 2: đã dispatch ⇒ sau khi xanh chờ thêm CI_CHO_SAU_KICH cho run trễ của sự kiện PR.
+rm -f "$T/fx/dispatch.log"
+cr sau-kich "$(ck build success 2026-12-03T01:00:00Z 91)"
+expect 0 "dispatch xanh, không run trễ ⇒ chờ thêm rồi XANH" "chờ thêm 1s cho run trễ" env TRE=0 CI_CHO_SAU_KICH=1 NHIP=0.2 HAN_CHO=20 "$SCRIPT" 9
+cr tre "$(ck build success 2026-12-03T01:00:00Z 101),$(ck build failure 2026-12-03T02:00:00Z 102)"
+expect 1 "run trễ của sự kiện PR đỏ tới trong lúc chờ ⇒ ĐỎ" "runs/102/" env TRE=0 CI_CHO_SAU_KICH=3 TRE_GIA=1 NHIP=0.2 HAN_CHO=20 "$SCRIPT" 10
+expect 0 "không dispatch ⇒ không chờ thêm" "XANH 1" env CI_CHO_SAU_KICH=999 HAN_CHO=5 "$SCRIPT" 1
+rm -f "$T/fx/sau-kich.json" "$T/fx/tre.json"
+
+# Tuỳ chọn KN4: check bắt buộc của ruleset chưa có ⇒ thoát 5.
+echo '[{"type":"required_status_checks","parameters":{"required_status_checks":[{"context":"build"},{"context":"Quét bảo mật"}]}}]' > "$T/fx/rules.json"
+expect 5 "thiếu check bắt buộc của ruleset ⇒ thoát 5, in tên" "Quét bảo mật" "$SCRIPT" 1
+echo '[{"type":"required_status_checks","parameters":{"required_status_checks":[{"context":"build"}]}}]' > "$T/fx/rules.json"
+expect 0 "đủ check bắt buộc ⇒ XANH" "XANH 1" "$SCRIPT" 1
 
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]
