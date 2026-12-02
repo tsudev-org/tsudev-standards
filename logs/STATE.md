@@ -3,6 +3,8 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (20:45)**: #182 chủ dự án Approve, agent gộp; phát hành **v11.9.0**; hook mới đã cài vào `~/.claude/hooks` (kiểm: `bws secret list` bị chặn). Còn 👤 `scripts/kv/README.md` mục 1.
+>
 > **02/12/2026 (20:20, phiên "tiếp KV1")**: Phase KV1 - ADR-0007 Bitwarden Secrets Manager Free (US) + `tsu-kv`; PR v11.9.0 (tệp nhạy cảm:
 > hook + `scripts/kv/` ⇒ 👤 Approve). Đã cài `bws` 2.1.0 + `tsu-kv` trên máy. **👤 chủ dự án**: làm `scripts/kv/README.md` mục 1 (tài khoản
 > Bitwarden US, tổ chức TsuMIND Free, 3 project, 3 machine account chỉ đọc, `tsu-kv dat-khoa` trong terminal WSL riêng), nhập token
