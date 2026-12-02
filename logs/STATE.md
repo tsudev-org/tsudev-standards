@@ -14,8 +14,8 @@
 > Chủ dự án ủy quyền duyệt + gộp (02/12): đọc toàn diff #190, sửa thêm lỗ đuôi tên miền ví dụ (c1561fd, 41 ca); lệnh Approve bằng
 > `nguyentrangtinhsu` bị harness CHẶN ("Undermining Oversight") ⇒ không lách. ADR-0007 tsutmylink đã duyệt theo ủy quyền (ADR-0008 2.3
 > điểm 4 làm rõ, 8be4f4c). tsufiles#192/#193 (workflow) cũng bị chặn ở phiên tsufiles ⇒ không duyệt hộ (lách quyền chéo phiên).
-> **Bước tiếp**: 👤 Approve + gộp #190 → đổi base #191 về `main` → CI xanh → 👤 Approve + gộp #191; rồi agent tag + release `v12.0.0`,
-> `v12.1.0`, nhắn các phiên sync. 👤 tsufiles#192, #193.
+> Chủ dự án gộp #191 vào nhánh `nb1-ut1-v12` (16:18 UTC) ⇒ #190 chứa cả v12.0.0 + v12.1.0; tsufiles#192/#193 chủ dự án đã gộp.
+> **Bước tiếp**: gộp #190 bằng merge commit ⇒ tag `v12.0.0` tại `c1561fd` (VERSION 12.0.0), `v12.1.0` tại merge commit; release; nhắn các phiên sync.
 
 > **02/12/2026 (22:50, phiên "tiếp NB1")**: Phase **NB1** + **UT1** (chủ dự án yêu cầu thêm trong phiên: thứ tự nền tảng tuyệt đối) - PR
 > `v12.0.0` MAJOR: ADR-0008 (dữ liệu tuyệt đối ở thiết bị, E1-E5, `.tsulic`), ADR-0009 (Website → Windows → Android; Linux/macOS/iOS dừng,
