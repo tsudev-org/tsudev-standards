@@ -8,6 +8,20 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.9.0 - 02/12/2026
+
+**MINOR** - phiếu KV1 (chủ dự án yêu cầu 02/12): kho bí mật có CLI cho máy agent, thay đường clipboard.
+
+- **ADR-0007** (đã chấp nhận theo ủy quyền): Bitwarden Secrets Manager gói Free, máy chủ US; 3 project + 3 machine account chỉ đọc theo
+  nhóm quyền ADR-0003 (đủ cho 50+ repo); KeePassXC sẵn có làm kho của người; loại 1Password (phí), Infisical (5 identity), KeePassXC/
+  `pass`/`sops` cho máy (không thu hồi/không quyền theo nhóm), tự dựng Vaultwarden/OpenBao (vận hành).
+- **`SECURITY_BASELINE.md` v3.6.0** mục 12.7; **`AGENT_PROTOCOL.md` v2.11.0** mục 6.3 dạng lệnh `tsu-kv`.
+- **`scripts/kv/`**: `tsu-kv.py` (cổng duy nhất vào kho, không in giá trị, ghi tệp 600 nguyên tử, nhật ký cục bộ), `cai-kv.sh` + `bws.sha256`
+  (`bws` 2.1.0 ghim sha256, đối chiếu 3 nguồn), `test-tsu-kv.py` 21 ca với `bws` giả; đưa `tsu-nhan-bi-mat` + `tsu-clip.ps1` vào git (A2).
+- **`noleak-guard.py`**: chặn `bws secret|run`, `bws -t`, ghi project; `tsu-kv chay -- printenv/env/echo/bash/curl -v`, `tsu-kv dat-khoa`
+  từ agent; cho phép `so-han.py them` với đường dẫn tệp bí mật (chỉ ghi siêu dữ liệu - lỗi chặn nhầm 02/12); ngoại lệ python chỉ khi
+  script là đối số đầu. `noleaklib.py`: mẫu nhận diện access token Bitwarden SM. Test 68/68.
+
 ## 11.8.0 - 02/12/2026
 
 **MINOR** - phiếu MH1 bước 2: mã hoá tại chỗ khoá PEM bản rõ mà agent không phải đọc khoá.

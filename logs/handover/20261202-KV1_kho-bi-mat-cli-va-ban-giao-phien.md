@@ -131,3 +131,11 @@ CI tầng 0: KHÔNG dùng kho này cho token ghi production (giữ Environment s
   thêm `CLOUDFLARE_ACCOUNT_ID`, 600. CÒN: dòng sổ hạn - hook chặn agent vì lệnh chứa đường dẫn tệp bí mật ⇒ 👤 gõ
   `! python3 ~/.claude/hooks/so-han.py them '~/.config/tsumind/cloudflare-tsumind-chi-doc.env' CLOUDFLARE_API_TOKEN cloudflare 'chung (tang 3 chi doc)' 'Analytics/DNS/Email Routing Read' 2026-12-02 2027-03-02 'MTA1-B; KV1 A1' tsumind-chi-doc-20261202`
   rồi `so-han.py ics` (hoặc phiên sau xem lại luật hook cho `so-han.py them`). **A3 XONG** - DMARC 11/2026 100% pass (phiếu MTA1 mục 5).
+- 02/12/2026 20:20 - tsudev-standards (phiên "tiếp KV1"): A1 sổ hạn ĐÃ CÓ dòng. **B5.1**: chủ dự án ủy quyền agent tự chọn (0 đồng, 50+ dự án,
+  dùng thứ máy đã có - KeePassXC), vùng US ⇒ **ADR-0007**: Bitwarden Secrets Manager Free (3 project/3 machine account theo nhóm quyền -
+  không phụ thuộc số repo) + KeePassXC làm kho của người (không cần Bitwarden Password Manager). Đã đo: Free = 3 project, 3 machine
+  account, 2 người, bí mật không giới hạn; `bws` 2.1.0 sha256 trùng 3 nguồn. Phát hiện: `bws secret list` in CẢ giá trị ⇒ phiếu B4.3 ý 4
+  "cho phép `bws secret list`" SAI - thay bằng `tsu-kv liet-ke`. **B5.2-B5.4 xong** trong PR v11.9.0 (`scripts/kv/`, hook, 12.7, AGENT_PROTOCOL
+  v2.11.0); A2 xong (hai tệp vào git). Đã cài trên máy: `bws` 2.1.0, `tsu-kv`, cấu hình `~/.config/tsumind/bws/config` (US, không cache).
+  **CÒN**: 👤 B4.1-B4.2 theo `scripts/kv/README.md` mục 1 (tài khoản, tổ chức, 3 project, 3 machine account, `tsu-kv dat-khoa`); sau đó agent
+  B5.5 (nhập token A1 vào kho → `tsu-kv so-sanh` với tệp đang có, thu hồi thử access token) + B5.6 phiếu con + cài hook mới vào `~/.claude/hooks`.

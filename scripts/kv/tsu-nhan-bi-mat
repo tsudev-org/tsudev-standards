@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# tsu-nhan-bi-mat - agent nhan token/secret tu CLIPBOARD cua Windows, KHONG qua cuoc tro chuyen, KHONG qua tham so.
+# Quy trinh: agent chay lenh nay (run_in_background) -> nhan nguoi dung "bam Copy tren trang dich vu, KHONG dan vao chat"
+# -> lenh bat noi dung MOI xuat hien trong clipboard (bo qua noi dung co san luc bat dau), kiem dinh dang/kiem tra song,
+# luu (chmod 600) hoac day thang vao lenh dich, roi XOA khoi clipboard VA lich su Win+V.
+# Ban goc: tsumind-standards scripts/kv/ (cai bang scripts/kv/cai-kv.sh). ADR-0007: DUONG DU PHONG - chi dung khi kho bi mat
+# (tsu-kv) chua dung duoc, vd. nhan access token machine account lan dau. Token moi: chu du an dan thang vao Bitwarden Secrets Manager.
+#
+#   tsu-nhan-bi-mat --bien RESEND_API_KEY --tiento re_ --luu ~/.config/tsumind/resend.env
+#   tsu-nhan-bi-mat --min 35 --max 90 --kiem 'curl -sf -H "Authorization: Bearer $TSU_SECRET" https://api.cloudflare.com/client/v4/user/tokens/verify' --bien CLOUDFLARE_DNS_TOKEN --luu ~/.config/tsumind/cloudflare-dns.env
+#   tsu-nhan-bi-mat --dung-ngay --bien X --luu TEP   # nhan LUON noi dung DANG co trong clipboard (nguoi dung da Copy truoc khi agent chay lenh)
+#   tsu-nhan-bi-mat --tiento ghp_ --stdout | gh secret set TEN -R org/repo      # khong ghi dia
+#   tsu-nhan-bi-mat --xoa-lich-su ~/.config/tsumind/resend.env ...               # don lich su Win+V theo tep bi mat
+#   tsu-nhan-bi-mat --dua-vao-clipboard ~/.config/tsumind/resend.env            # dua bi mat VAO clipboard de nguoi dung dan vao dashboard
+set -euo pipefail
+PS1L="$HOME/.local/share/tsumind/tsu-clip.ps1"
+[ -f "$PS1L" ] || PS1L="$(dirname "$(readlink -f "$0")")/tsu-clip.ps1"  # chay thang tu repo
+# 02/12/2026: tệp cũ ~/.local/share/tsudev/tsu-clip.ps1 mất sau cài lại máy ⇒ công cụ đọc nhầm thông báo lỗi PowerShell thay clipboard. Kiểm trước.
+[ -f "$PS1L" ] || { printf '[tsu-nhan-bi-mat] thieu %s - khong doc duoc clipboard\n' "$PS1L" >&2; exit 3; }
+PS1F=$(wslpath -w "$PS1L")
+ps(){ timeout 20 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PS1F" "$@" 2>/dev/null | tr -d '\r'; }
+h(){ printf '%s' "$1" | sha256sum | cut -c1-64; }
+say(){ printf '[tsu-nhan-bi-mat] %s\n' "$*" >&2; }
+val_of(){ sed -n 's/^[A-Za-z_][A-Za-z0-9_]*=//p' "$1" | head -1 | tr -d "\"' \r\n"; }
+BIEN=SECRET; TIENTO=""; MIN=16; MAX=4096; CHO=480; LUU=""; STDOUT=0; KIEM=""; MAU='^[A-Za-z0-9_.:/+=@-]+$'
+case "${1:-}" in
+  --xoa-lich-su) shift; hs=(); for f in "$@"; do v=$(val_of "$f"); [ -n "$v" ] && hs+=("$(h "$v")"); done
+                 [ ${#hs[@]} -gt 0 ] || { say "khong doc duoc bi mat nao"; exit 1; }; ps purge "$(IFS=,; echo "${hs[*]}")" >&2; exit 0;;
+  --dua-vao-clipboard) v=$(val_of "$2"); [ -n "$v" ] || { say "tep rong"; exit 1; }; printf '%s' "$v" | clip.exe
+                 say "da dua vao clipboard (${#v} ky tu). Dan xong, chay: tsu-nhan-bi-mat --xoa-lich-su $2"; exit 0;;
+esac
+while [ $# -gt 0 ]; do case "$1" in
+  --bien) BIEN=$2; shift;; --tiento) TIENTO=$2; shift;; --min) MIN=$2; shift;; --max) MAX=$2; shift;;
+  --cho) CHO=$2; shift;; --dung-ngay) DUNGNGAY=1;; --luu) LUU=$2; shift;; --stdout) STDOUT=1;; --kiem) KIEM=$2; shift;; --mau) MAU=$2; shift;;
+  -h|--help) sed -n '2,14p' "$0"; exit 0;; *) say "tham so la: $1"; exit 2;; esac; shift; done
+[ -n "$LUU" ] || [ $STDOUT = 1 ] || { say "can --luu TEP hoac --stdout"; exit 2; }
+st=$(ps selftest || true); [[ "$st" == apartment=STA* ]] || { say "PowerShell/clipboard khong san sang: ${st:-khong phan hoi}"; exit 3; }
+goc=$(h "$(ps get || true)");[ "${DUNGNGAY:-0}" = 1 ] && goc=__nhan-ngay__; say "dang cho clipboard toi da ${CHO}s - hay bam Copy tren trang dich vu (KHONG dan vao chat)"
+end=$((SECONDS+CHO))
+while [ $SECONDS -lt $end ]; do
+  k=$(ps get | tr -d '\r\n' || true);k=${k#"${k%%[![:space:]]*}"}; k=${k%"${k##*[![:space:]]}"}
+  if [ -n "$k" ] && [ "$(h "$k")" != "$goc" ]; then
+    n=${#k}
+    if [[ "$k" == "$TIENTO"* ]] && [ $n -ge $MIN ] && [ $n -le $MAX ] && [[ "$k" =~ $MAU ]]; then
+      if [ -n "$KIEM" ] && ! TSU_SECRET="$k" bash -c "$KIEM" >/dev/null 2>&1; then say "noi dung moi khong qua buoc kiem tra - van cho"; goc=$(h "$k"); continue; fi
+      if [ -n "$LUU" ]; then mkdir -p "$(dirname "$LUU")"; (umask 077; printf '%s=%s\n' "$BIEN" "$k" > "$LUU"); chmod 600 "$LUU"; say "da luu $BIEN vao $LUU ($n ky tu)"; fi
+      [ $STDOUT = 1 ] && printf '%s' "$k"
+      say "$(ps purge "$(h "$k")")"; unset k; exit 0
+    fi
+    goc=$(h "$k")
+  fi
+  sleep 1
+done
+say "het gio - khong thay bi mat moi"; exit 1

@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (20:20, phiên "tiếp KV1")**: Phase KV1 - ADR-0007 Bitwarden Secrets Manager Free (US) + `tsu-kv`; PR v11.9.0 (tệp nhạy cảm:
+> hook + `scripts/kv/` ⇒ 👤 Approve). Đã cài `bws` 2.1.0 + `tsu-kv` trên máy. **👤 chủ dự án**: làm `scripts/kv/README.md` mục 1 (tài khoản
+> Bitwarden US, tổ chức TsuMIND Free, 3 project, 3 machine account chỉ đọc, `tsu-kv dat-khoa` trong terminal WSL riêng), nhập token
+> `CLOUDFLARE_TSUMIND_CHI_DOC__*` vào `tsumind-doc`. **Bước tiếp**: "tiếp KV1" ⇒ B5.5 (`tsu-kv so-sanh`, thu hồi thử), B5.6 phiếu con,
+> cài hook mới vào `~/.claude/hooks` sau khi PR gộp, release. ⏰ 09/12 MTA1 phần A vẫn giữ.
+
 > **02/12/2026 (21:00, tsudev-standards-26 - BÀN GIAO)**: Gộp xong #177 #112 #73 #103 #172 #171 (chủ dự án Approve, agent gộp); phát hành
 > `v11.6.1`, `v11.7.0`, `v11.8.0` (noleak `--ma-hoa-pem` đã cài vào `~/.claude/hooks`). Gỡ worktree `.wt-b11/co-tsumind-standards`.
 > **Mọi việc dở + kế hoạch KV1 (kho bí mật CLI, chủ dự án yêu cầu) gộp ở phiếu `logs/handover/20261202-KV1_*`.** Bước tiếp: "tiếp KV1"

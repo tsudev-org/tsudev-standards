@@ -59,6 +59,7 @@ HIGH_CONF = [
     ("Slack token", r"\bxox[abprs]-[A-Za-z0-9-]{10,}"),
     ("Stripe key", r"\b(sk|rk)_live_[0-9a-zA-Z]{20,}"),
     ("npm token", r"\bnpm_[A-Za-z0-9]{36}\b"),
+    ("Bitwarden SM access token", r"\b0\.[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\.[A-Za-z0-9]{20,}:[A-Za-z0-9+/]{20,}"),
     ("Resend key", r"\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}"),
     ("Private key", r"-----BEGIN (RSA |EC |DSA |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY( BLOCK)?-----\s*(\\n)?[A-Za-z0-9+/=]{60,}"),
     ("JWT", r"\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{20,}"),
