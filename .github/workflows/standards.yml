@@ -43,6 +43,12 @@ jobs:
       - name: Cổng đường mạng sản phẩm (ADR-0008)
         run: ./scripts/test-check-network-egress.sh
 
+      - name: Script chờ CI theo SHA + tự dispatch khi sự cố (GIT_WORKFLOW 4.6)
+        run: ./scripts/test-ci-cho.sh
+
+      - name: Kiểm kê ~/projects chỉ đọc, không lộ thông tin đăng nhập (ADR-0010)
+        run: ./scripts/test-projects-inventory.sh
+
       - name: Danh sách tài khoản máy phân loại đúng (ADR-0004)
         run: ./scripts/test-kiem-tai-khoan-may.sh
 

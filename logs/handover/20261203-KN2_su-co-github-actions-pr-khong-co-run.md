@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN2
 - **Từ**: `tsumind-org/tsufiles` (phiên `agent-tsufiles`) - **Đến**: `tsumind-org/tsumind-standards`
 - **Thời điểm**: 01:20 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa
 - **AKB**: ISS-20261203-0120-a206
 
@@ -64,6 +64,6 @@ Webhooks=degraded_performance; Pull Requests=degraded_performance; Actions=major
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: ĐÓNG. Quy trình "sự cố CI" ⇒ `GIT_WORKFLOW.md` 4.6 (nhận dạng, `workflow_dispatch` bắt buộc, "đường nhanh" khuyến nghị) + mục 6 + `SECURITY_BASELINE.md` 12.4 (cấm `--admin`/`bypass_actors`/nới ruleset/nhờ duyệt hộ). Script gộp thành `scripts/ci-cho.sh` (`--tat-ca` thay `kich-lai-ci.sh`; đếm check-run app `github-actions` theo SHA; dispatch thay đóng/mở PR - đóng/mở KHÔNG đưa vào vì cũng qua hàng đợi sự kiện). Giới hạn: một workflow đã chạy, workflow kia chưa ⇒ chưa tự kích (đặt `CI_CHO_WORKFLOWS`). Bộ quy ước v12.3.0.
+- **Ngày**: 03/12/2026 (PR v12.3.0, nhánh `ci1-su-co-actions-egress-library`)
 - **Ghi chú cho phiên gửi**:

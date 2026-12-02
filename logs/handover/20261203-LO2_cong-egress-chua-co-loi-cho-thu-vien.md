@@ -1,7 +1,7 @@
 # PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - cổng `check-network-egress.sh` chưa có lối cho thư viện (không updater)
 
 - **Mã phiếu**: 20261203-LO2 (`LO` lỗi ở repo khác) - **Từ**: tsulink (phiên `tsulink-10`) - **Đến**: tsumind-standards
-- **Thời điểm**: 03/12/2026 - **Trạng thái**: MỞ - **Ưu tiên**: thấp (đã có cách tạm)
+- **Thời điểm**: 03/12/2026 - **Trạng thái**: ĐÓNG - **Ưu tiên**: thấp (đã có cách tạm)
 
 ## 1. Bối cảnh
 
@@ -35,4 +35,4 @@ Thư viện (`tsulink`, sau này các crate/gói dùng chung) không có updater
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
+- **Đã làm**: ĐÓNG. `check-network-egress.sh` thêm `"kind": "app" | "library"` (mặc định `app`); `library` cho `update_hosts: []`, các kiểm khác giữ nguyên; 3 ca test mới (44 ca). Ghi ở `templates/network-egress.README.md` + ADR-0008 mục 2.6 điểm 5. Bộ quy ước v12.3.0 - tsulink đổi `update_hosts` về `[]` + `"kind": "library"` sau khi sync.

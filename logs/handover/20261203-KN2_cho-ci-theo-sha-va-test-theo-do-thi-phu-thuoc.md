@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN2 (`KN` kinh nghiệm)
 - **Từ**: `tsumind-org/tsumind` (phiên `tsudev-18`) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 01:45 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa - áp dụng được cho mọi repo ngay
 - **AKB**: ISS-20261203-0126-1748
 
@@ -50,6 +50,6 @@ Không áp dụng (phiếu KN).
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: ĐÓNG. `AGENT_PROTOCOL.md` v2.13.0 mục 4.3.2 (chờ theo SHA, githubstatus trước); `scripts/ci-cho.sh` dùng chung (gộp `cho-ci.sh` của tsumind: check-run theo SHA, in job đỏ + dòng lỗi, mã thoát 0/1/2/3, REPO tự dò); `GIT_WORKFLOW.md` 4.1 test theo đồ thị phụ thuộc (mẫu `test-cham.js`, `cargo test --workspace`, melos `--include-dependents`) + test đủ sau sync. Bộ quy ước v12.3.0 - repo sync rồi có thể bỏ bản `scripts/cho-ci.sh` riêng.
+- **Ngày**: 03/12/2026 (PR v12.3.0, nhánh `ci1-su-co-actions-egress-library`)
 - **Ghi chú cho phiên gửi**:

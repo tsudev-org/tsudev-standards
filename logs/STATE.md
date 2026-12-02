@@ -3,6 +3,23 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (03:05, phiên `tsudev-standards-87`, Phase CI1b)**: `ci-cho.sh` sửa 2 lỗi phiếu KN4 + đối chiếu check bắt buộc (thoát 5),
+> test 20 ca, cổng đạt, commit `2361452` trên #194. Phiếu KN4 HOÀN THÀNH; phiếu `20261203-KN1` đã gửi tsulink/tsufiles/tsumind + nhắn phiên.
+> **Bước tiếp**: luồng gộp/tag như dòng 02:40 bên dưới (👤 Approve #192 → gộp #192 → #193 → #194; tag `v12.1.1`, `v12.2.0`, `v12.3.0`).
+
+> **03/12/2026 (02:50, bổ sung theo yêu cầu chủ dự án)**: lần chạy THẬT `ci-cho.sh 194` lúc sự cố Actions: 300s không có check ⇒ tự dispatch
+> `security.yml` + `standards.yml` ⇒ XANH thoát 0 (run 46951105790/46951115367); sự kiện PR tới trễ 8 phút 29 giây (run trùng
+> 46951750403/510). Lộ 2 lỗi: kết luận chưa lấy check-run mới nhất theo tên; chưa chờ run trễ sau dispatch ⇒ phiếu **`20261203-KN4`** +
+> Phase **CI1b** (làm TRƯỚC khi tag `v12.3.0`). **Bước tiếp**: "tiếp CI1b" (sửa trên nhánh #194), rồi luồng gộp/tag như dòng dưới.
+
+> **03/12/2026 (02:40, phiên điều phối "CI1")**: (1) **#192/#193 CHƯA gộp**: CI cả hai XANH (dispatch; `ci-cho.sh 192 193` thoát 0) nhưng
+> #192 `BLOCKED` chờ **👤 chủ dự án Approve** (chạm cổng `sync-standards.sh`/`check-standards.sh`) ⇒ chưa tag `v12.1.1`/`v12.2.0`.
+> (2) Phase **CI1 XONG** trên PR **v12.3.0** (nhánh `ci1-su-co-actions-egress-library`, xếp chồng #193): `scripts/ci-cho.sh` + test 10 ca,
+> cổng 5h, `GIT_WORKFLOW` v2.2.0 (4.1, 4.6, 6), `AGENT_PROTOCOL` v2.13.0 4.3.2, `SECURITY_BASELINE` v3.7.1, egress `kind: library` (44 ca),
+> CI nối `test-ci-cho.sh` + `test-projects-inventory.sh` (chạm workflow ⇒ 👤 duyệt). 5 phiếu 03/12 ĐÓNG. (3) **CT0 KHÔNG làm**: bản đồ
+> `projects-map.tsv` vẫn 62/62 `de-xuat` (G1 chưa duyệt). **Bước tiếp**: 👤 Approve #192 → gộp #192 (merge commit) → gộp #193 → gộp PR
+> v12.3.0; tag + release `v12.1.1`, `v12.2.0`, `v12.3.0`; nhắn tsulink/tsufiles/tsumind sync (bỏ script riêng, tsulink `kind: library`).
+
 > **03/12/2026 (02:30, phiên `tsudev-standards-87`)**: (1) **#192 v12.1.1** (LO1): Actions `major_outage` ⇒ kích CI bằng `gh workflow run`
 > (standards + security XANH, run 46942520259/46942529465); PR chạm cổng (`sync-standards.sh`, `check-standards.sh`) ⇒ **👤 chủ dự án Approve**
 > rồi agent gộp + tag. (2) Chủ dự án yêu cầu chuẩn hoá `~/projects` (2 bản nháp ở thư mục vỏ) ⇒ chọn "Lai" `~/projects/<org>/<kind>-<slug>` +

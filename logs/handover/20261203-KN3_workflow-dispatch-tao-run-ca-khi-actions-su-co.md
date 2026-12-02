@@ -1,7 +1,7 @@
 # PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - BỔ SUNG KN2: `workflow_dispatch` tạo được run NGAY CẢ KHI Actions sự cố (`ci-cho.sh`)
 
 - **Mã phiếu**: 20261203-KN3 - bổ sung cho `20261203-KN2` (tsufiles, cùng sự cố) (`KN` kinh nghiệm dùng lại được) - **Từ**: tsulink (phiên `tsulink-10`) - **Đến**: tsumind-standards
-- **Thời điểm**: 03/12/2026 - **Trạng thái**: MỞ - **Ưu tiên**: trung bình (ảnh hưởng mọi repo có ruleset bắt check)
+- **Thời điểm**: 03/12/2026 - **Trạng thái**: ĐÓNG - **Ưu tiên**: trung bình (ảnh hưởng mọi repo có ruleset bắt check)
 - **AKB**: `tsulink#ISS-20261203-0124-95b0`, `tsulink#LES-20261203-0045-18ee`
 
 ## 1. Bối cảnh
@@ -48,4 +48,4 @@ hoặc gộp lách ruleset. Đo: `gh workflow run ci.yml --ref <nhánh>` VẪN t
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
+- **Đã làm**: ĐÓNG. Gộp với KN2: `scripts/ci-cho.sh` phân phối qua `sync-scripts.list` (nhiều PR, chạy nền một lần, dispatch một lần/SHA sau 10 phút); cổng `check-standards.sh` mục 5h LƯU Ý workflow `pull_request` thiếu `workflow_dispatch`; `AGENT_PROTOCOL` 4.3.2 + `GIT_WORKFLOW` 4.6/6. Bộ quy ước v12.3.0 - tsulink sync rồi có thể bỏ bản riêng.

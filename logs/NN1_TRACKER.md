@@ -34,7 +34,7 @@ Không phát: `linux-packages`, `scoop-bucket`, `homebrew-tap`, `tsudev-org-dotg
 | `tsulink` | thư viện | không áp dụng | chưa | - | - | MỞ - đã phát phiếu |
 | `tsudev-ui-flutter` | thư viện | không áp dụng | chưa | - | - | MỞ - đã phát phiếu |
 | `tsugamelabs/tsudev-game-kit` | thư viện trò chơi | không áp dụng | chưa | - | - | MỞ - đã phát phiếu |
-| `tsudev` | website gốc | cả repo là website | chưa | - | - | MỞ - đã phát phiếu |
+| `tsudev` | website gốc (`tsumind.com`) | cả repo là website | chưa | - | - | PH3 + WEB1 ĐÓNG 03/12 (PR tsumind#455, `/apps` theo ADR-0009). Đối chiếu lượt đầu: website `*.tsumind.com` chạy - tramon, cwico, swico, qulythuchi, files (tên cũ 301); lotus cả hai tên 200 (chưa 301); sound, disk, contact chưa có `*.tsumind.com`; La bàn còn `/og.png` (phiếu `20261203-XD1` cho app-la-ban). Cổng `og-image.png`: KHÔNG LÀM ở `check-standards.sh` (03/12, phiếu KN1 - cổng chạy trước bản dựng, không biết thư mục dựng của từng repo) ⇒ phiên website chính kiểm `curl -I <web>/og-image.png` = 200 khi đối chiếu |
 
 ## Đối chiếu bố cục (không trùng lặp)
 

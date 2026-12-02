@@ -501,6 +501,22 @@ WFPY
   fi
 fi
 
+# 5h. Đường kích CI thứ hai khi GitHub sự cố (GIT_WORKFLOW 4.6, phiếu KN2/KN3 03/12/2026): workflow chạy cho `pull_request` mà thiếu
+#     `workflow_dispatch` thì lúc Actions/Webhooks sự cố không kích lại được bằng `gh workflow run` (scripts/ci-cho.sh). Mức LƯU Ý.
+echo
+echo "5h. Workflow PR có workflow_dispatch (GIT_WORKFLOW 4.6)"
+pr_khong_dispatch=""
+for wf in .github/workflows/*.yml .github/workflows/*.yaml; do
+  [[ -f "$wf" ]] || continue
+  grep -qE '^\s*pull_request\s*:|^on:\s*\[?.*\bpull_request\b' "$wf" || continue
+  grep -qE '^\s*workflow_dispatch\s*:|^on:\s*\[.*\bworkflow_dispatch\b' "$wf" || pr_khong_dispatch+="$wf "
+done
+if [[ -n "$pr_khong_dispatch" ]]; then
+  warn "workflow chạy cho pull_request mà thiếu workflow_dispatch: ${pr_khong_dispatch% } - thêm 'workflow_dispatch:' để ci-cho.sh kích lại được khi GitHub sự cố"
+else
+  pass "mọi workflow chạy cho pull_request đều có workflow_dispatch (hoặc không có workflow PR)"
+fi
+
 # 5c. CODEOWNERS chỉ team org, không tên người (GIT_WORKFLOW.md mục 7, D-19). Mức LƯU Ý.
 #     Kiểm tĩnh luôn chạy; kiểm GitHub (`codeowners/errors`) chạy khi có `gh` + token (CI: GH_TOKEN=github.token),
 #     không có mạng/token thì bỏ qua - không đổi kết quả cổng.
