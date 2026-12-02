@@ -362,7 +362,7 @@ Nghiệm thu: B5.7 của phiếu.
 
 Chủ dự án quyết 02/12/2026 (D-NB1 "tuyệt đối - chỉ kiểm phiên bản"); phiếu `logs/handover/20261202-NB1_*` mục 3.1.
 
-- [ ] ADR-0008: danh sách đường mạng đóng E1-E4; bỏ tài khoản/báo lỗi mạng/chứng thực gửi máy chủ; Pro qua cửa hàng hoặc mã kích hoạt ngoại tuyến
+- [ ] ADR-0008: danh sách đường mạng đóng E1-E4 + khuôn ngoại lệ E5 (HEAD kiểm truy cập, D-NB5 - tsutmylink); bỏ tài khoản/báo lỗi mạng/chứng thực gửi máy chủ; Pro qua cửa hàng hoặc mã kích hoạt ngoại tuyến
 - [ ] `PRODUCT_POLICY` (N2, 3.7, 7.x), `APP_INTEGRITY` (Q-I4, I3, mục 3-4), `AUTH_AND_ACCOUNT` + `CROSS_DEVICE_LOGIN` (lịch sử), `CONTROL_PLANE`, `SECURITY_BASELINE`, `AGENTS.md` mục 7.2, `templates/AGENTS.downstream.md`
 - [ ] Cổng `scripts/check-network-egress.sh` + `network-egress.json` mẫu + test giả; đưa vào gói đồng bộ
 - [ ] CHANGELOG 12.0.0 + hướng dẫn nâng cấp; phiếu con mọi repo sản phẩm (kiểm kê đường mạng/tài khoản, kế hoạch gỡ, xoá dữ liệu tài khoản theo luật)
