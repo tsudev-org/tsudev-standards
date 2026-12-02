@@ -8,8 +8,11 @@
 [`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) (đặc tả, quyết định D-01..D-12) · [`PLAN.md`](PLAN.md) (Phase TM1-TM11)
 · [`NAMING_CONVENTION.md`](NAMING_CONVENTION.md) (bắt buộc mọi tên mới).
 
-## Quyết định bắt buộc mới nhất (v12.0.0)
+## Quyết định bắt buộc mới nhất (v12.1.0)
 
+- [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) mục 6.4 - **tiếng Việt tuyệt đối** khi trao đổi/thảo luận/trả lời chủ dự án, cả tin nhắn
+  giữa phiên, phiếu, commit, PR. Mục 7.2 - **phiếu trao đổi liên dự án** bắt buộc: `WEB` cho website chính `tsumind.com`, `KN` kinh
+  nghiệm, `XD` xung đột, `HD` hợp đồng dùng chung, `LO` lỗi ở repo khác.
 - [ADR-0008](adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md) - **dữ liệu tuyệt đối ở thiết bị**: sản phẩm chỉ dùng mạng để kiểm phiên bản/tải gói
   đã ký (E1-E5); không tài khoản, telemetry, báo lỗi qua mạng; cổng `scripts/check-network-egress.sh` + `templates/network-egress.json`.
 - [ADR-0009](adr/0009-thu-tu-nen-tang-website-windows-android.md) - **thứ tự nền tảng tuyệt đối** Website → Windows → Android;
@@ -122,6 +125,8 @@
 | [`templates/RA_SOAT_DANG_NHAP.md`](templates/RA_SOAT_DANG_NHAP.md) | Phiếu rà soát một cổng đăng nhập ở repo sản phẩm | Mẫu |
 | [`ONBOARDING.md`](ONBOARDING.md) | Triển khai và bộ câu lệnh agent | Hướng dẫn |
 | [`templates/HANDOVER.md`](templates/HANDOVER.md) | Mẫu phiếu bàn giao | Mẫu |
+| [`templates/PHIEU_TRAO_DOI.md`](templates/PHIEU_TRAO_DOI.md) | Mẫu phiếu trao đổi liên dự án `KN`/`XD`/`HD`/`LO` (`AGENT_PROTOCOL.md` 7.2) | Mẫu |
+| [`templates/PHIEU_WEBSITE_CHINH.md`](templates/PHIEU_WEBSITE_CHINH.md) | Mẫu phiếu `WEB` gửi website chính `tsumind.com` | Mẫu |
 | [`templates/ADR.md`](templates/ADR.md) | Mẫu ghi quyết định kiến trúc | Mẫu |
 | [`templates/SECURITY_REVIEW.md`](templates/SECURITY_REVIEW.md) | Mẫu phiếu rà soát bảo mật | Mẫu |
 | [`templates/TRUST_TICKET.md`](templates/TRUST_TICKET.md) | Mẫu phiếu tin cậy phát hành `logs/trust/TRUST.md` (ký, kênh, hồ sơ nền tảng, pháp lý, nghiệm thu) | Mẫu |

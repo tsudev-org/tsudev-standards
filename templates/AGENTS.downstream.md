@@ -13,6 +13,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | --- | --- |
 | Điểm vào, nguyên tắc chung | `.standards/AGENTS.md` |
 | Quy trình phiên, khóa file, bàn giao | `.standards/docs/AGENT_PROTOCOL.md` |
+| Tiếng Việt khi trao đổi, phiếu trao đổi liên dự án (WEB/KN/XD/HD/LO) | `.standards/docs/AGENT_PROTOCOL.md` mục 6.4, 7.2 |
 | Bảo mật bắt buộc | `.standards/docs/SECURITY_BASELINE.md` |
 | Token nền tảng, deploy production (tầng 0-3) | `.standards/docs/SECURITY_BASELINE.md` mục 12.6, `.standards/docs/adr/0003-*.md` |
 | Quy tắc `.gitignore` | `.standards/docs/GITIGNORE_POLICY.md` |
@@ -29,6 +30,9 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Tìm kiếm và lọc tiếng Việt | `.standards/docs/SEARCH_AND_FILTER.md` |
 | Kiểm thử và chất lượng mã | `.standards/docs/TESTING_QUALITY.md` |
 | Khả năng truy cập | `.standards/docs/ACCESSIBILITY.md` |
+
+`MUST` trao đổi với chủ dự án bằng tiếng Việt (mục 6.4) và gửi phiếu trao đổi liên dự án khi có sự kiện ở bảng mục 7.2 -
+website sản phẩm thay đổi ⇒ phiếu `WEB` cho website chính `tsumind-org/tsumind`.
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
 xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.

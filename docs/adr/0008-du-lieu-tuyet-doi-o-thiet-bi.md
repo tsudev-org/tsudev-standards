@@ -54,6 +54,10 @@ ADR repo `MUST` nêu: chức năng chính nào cần internet, vì sao không l�
 2. Đích chỉ là địa chỉ người dùng tự nhập hoặc trong gói/danh bạ người dùng tự nạp - không đích do nhà phát triển cài cứng ngoài E1/E2.
 3. Tắt mặc định; người dùng bật rõ ràng cho từng mục hoặc từng nhóm; tắt lại được bất cứ lúc nào.
 4. Chặn loopback, link-local, dải IP riêng, IP kim loại đám mây (`169.254.169.254`); kiểm lại từng bước chuyển hướng (giới hạn số bước).
+   Bổ sung `v12.1.0` (chủ dự án ủy quyền duyệt 02/12/2026, mẫu: ADR-0007 repo tsutmylink): dải IP riêng chặn MẶC ĐỊNH; được mở cho
+   từng đích chỉ khi gói/danh bạ **đã ký bằng khoá đã ghim** khai đích hẹp (IPv4 ≤ `/24`, IPv6 ≤ `/64`, ≤ 16 mục; khai rộng hơn ⇒ từ chối
+   cả gói) và người dùng xác nhận riêng trên màn đối chiếu. Loopback, link-local, `169.254.169.254` và chuyển hướng công khai → riêng
+   vẫn LUÔN chặn. Kiểm trên địa chỉ sau phân giải DNS (chống DNS rebinding).
 5. Không cookie, không header định danh, User-Agent chung (`TsuMIND/<sản phẩm>`), không gửi phiên bản chi tiết.
 6. Kết quả chỉ lưu trên thiết bị, không gửi đi đâu.
 7. Khai miền/lớp địa chỉ + phương thức trong `network-egress.json` mục `exceptions` để cổng egress nhận diện (mục 2.6).
