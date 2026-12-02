@@ -24,6 +24,9 @@ Phiếu `PH3` (chủ dự án yêu cầu 02/12/2026). MINOR: thêm quy tắc là
 - **ADR-0009 bổ sung** (chủ dự án đồng ý 02/12/2026): mục 2.4.1 - phần chạy trong WSL của sản phẩm Windows là bản Windows khi tệp Linux
   tĩnh nằm trong gói Windows đã ký, cài bằng lệnh của app vào `~/.local/bin` + kiểm SHA-256 (phiếu `KN1` từ tsuguard); asset `linux-*`,
   `.deb`/`.rpm`, APT vẫn là phát hành Linux. Mục 4: TsuFiles macOS DỪNG, chưa ấn định (bỏ mốc quý 1/2027).
+- **ADR-0008 mục 2.3 điểm 4 làm rõ** (chủ dự án ủy quyền 02/12/2026): IP riêng chặn mặc định, mở hẹp từng đích chỉ qua gói đã ký
+  bằng khoá đã ghim (≤ `/24`, ≤ `/64`, ≤ 16 mục) + người dùng xác nhận; loopback/link-local/kim loại đám mây luôn chặn. Mẫu: ADR-0007
+  của tsutmylink (đã duyệt).
 - Mẫu mới `docs/templates/PHIEU_TRAO_DOI.md`, `docs/templates/PHIEU_WEBSITE_CHINH.md`; `AGENTS.md`, `templates/AGENTS.downstream.md`,
   `docs/00-INDEX.md` trỏ tới quy tắc mới.
 
