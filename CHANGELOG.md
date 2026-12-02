@@ -8,7 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
-## 11.6.0 - 02/12/2026
+## 11.6.1 - 02/12/2026
+
+**PATCH** - cổng kiểm + gói đồng bộ (tệp nhạy cảm, chủ dự án duyệt theo ADR-0005).
+
+- **`sync-standards.sh`**: `kiem-tai-khoan-may.sh` vào gói đồng bộ (`SYNC_SCRIPTS`) - `~/.claude/CLAUDE.md` gọi
+  `.standards/scripts/kiem-tai-khoan-may.sh` nhưng gói chưa chép (phiên tsulink báo 02/12; phiếu SY1).
+- **`check-standards.sh` mục 5e** (LƯU Ý): repo con có workflow phát hành sản phẩm mà thiếu `app-integrity.json`, hoặc tệp khai sai
+  (`v`, `product`, `channels`, `platforms` thuộc danh sách cố định, `update_gate.test` phải tồn tại) - `APP_INTEGRITY.md` mục 8.1 (CN1).
+  Test `scripts/test-check-app-integrity.sh` 6 ca, thêm vào CI.
+
+
 
 **MINOR** - phiếu CN1 (phiên tsufiles, yêu cầu chủ dự án 27/11): mọi bản đã phát hành, khi có bản mới, mở lên phải thấy yêu cầu cập nhật.
 

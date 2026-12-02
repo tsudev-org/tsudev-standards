@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+#
+# test-check-app-integrity.sh - kiểm thử mục 5e của check-standards.sh (CN1: cổng phát hành, app-integrity.json).
+#
+# Dựng repo giả trong thư mục tạm, chạy cổng qua từng ca. Không cần mạng.
+#
+#   ./scripts/test-check-app-integrity.sh        # mã thoát khác 0 = có ca sai
+set -euo pipefail
+
+GATE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-standards.sh"
+STD="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+FAILED=0
+
+cd "$TMP" && git init -q .
+section5e() { { bash "$GATE" --standards-dir "$STD" 2>&1 || true; } | awk '/^5e\./{f=1;print;next} f&&/^[0-9]+[a-z]?\. /{exit} f'; }
+
+expect() {
+  # $1 = tên ca, $2 = "dat" | "luu-y", $3 = chuỗi bắt buộc có trong đầu ra (rỗng = bỏ qua)
+  local out ok=1; out="$(section5e)"
+  grep -q '^5e\.' <<< "$out" || ok=0
+  if [[ "$2" == dat ]]; then grep -q 'ĐẠT' <<< "$out" || ok=0; grep -q 'LƯU Ý' <<< "$out" && ok=0; fi
+  if [[ "$2" == luu-y ]]; then grep -q 'LƯU Ý' <<< "$out" || ok=0; fi
+  grep -q 'TRƯỢT' <<< "$out" && ok=0
+  if [[ -n "${3:-}" ]] && ! grep -qF -- "$3" <<< "$out"; then ok=0; fi
+  if [[ $ok == 1 ]]; then echo "  ĐÚNG $1"; else echo "  SAI   $1"; echo "$out" | sed 's/^/      /'; FAILED=1; fi
+}
+
+expect "không có workflow phát hành" dat
+
+mkdir -p .github/workflows
+printf 'on: push\njobs:\n  r:\n    runs-on: ubuntu-latest\n    steps:\n      - run: gh release create v1\n' > .github/workflows/release.yml
+expect "có workflow phát hành, thiếu app-integrity.json" luu-y "thiếu app-integrity.json"
+
+mkdir -p tests && : > tests/update_gate_test.dart
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows","linux"],"update_gate":{"since":"26.12.0101","test":"tests/update_gate_test.dart"},"legacy_mechanism":null}\n' > app-integrity.json
+expect "app-integrity.json hợp lệ" dat
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/khong-co.dart"}}\n' > app-integrity.json
+expect "update_gate.test trỏ tệp không tồn tại" luu-y "không tồn tại"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["amiga"],"update_gate":{"test":"tests/update_gate_test.dart"}}\n' > app-integrity.json
+expect "nền tảng lạ" luu-y '"platforms"'
+
+printf '{"v":1,' > app-integrity.json
+expect "JSON hỏng" luu-y "không đọc được JSON"
+
+if [[ $FAILED == 0 ]]; then echo "test-check-app-integrity: mọi ca đúng"; else echo "test-check-app-integrity: CÓ CA SAI" >&2; exit 1; fi

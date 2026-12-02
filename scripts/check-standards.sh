@@ -375,6 +375,45 @@ if [[ $IS_CENTRAL == 0 && -f packaging/package.json ]] && git rev-parse --git-di
   fi
 fi
 
+# 5e. Cổng phát hành "bản cũ thấy yêu cầu cập nhật" (APP_INTEGRITY.md mục 8.1, phiếu CN1). Repo con có workflow phát hành sản phẩm
+# chạy được phải khai app-integrity.json. Mức LƯU Ý (hạn chót = bản phát hành kế tiếp của từng repo, mục 7).
+if [[ $IS_CENTRAL == 0 ]] && git rev-parse --git-dir >/dev/null 2>&1; then
+  echo
+  echo "5e. Cổng phát hành - app-integrity.json (APP_INTEGRITY.md mục 8.1)"
+  REL_RE='gh release create|action-gh-release|tauri-apps/tauri-action|upload-google-play|goreleaser|electron-builder[^#]*--publish'
+  rel_wf="$(grep -lE "$REL_RE" .github/workflows/*.yml .github/workflows/*.yaml 2>/dev/null | head -1 || true)"
+  if [[ -f app-integrity.json ]]; then
+    if ai_err="$(python3 -I - app-integrity.json <<'PY' 2>&1
+import json, os, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception as e:
+    sys.exit(f"không đọc được JSON: {e}")
+loi = []
+if d.get("v") != 1: loi.append('"v" phải là 1')
+if not isinstance(d.get("product"), str) or not d["product"]: loi.append('thiếu "product"')
+if not isinstance(d.get("channels"), list) or not d["channels"]: loi.append('thiếu "channels"')
+nt = {"windows", "linux", "macos", "android", "ios", "web"}
+if not isinstance(d.get("platforms"), list) or not d["platforms"] or not set(d["platforms"]) <= nt:
+    loi.append('"platforms" phải là danh sách con của ' + ",".join(sorted(nt)))
+g = d.get("update_gate") or {}
+t = g.get("test") if isinstance(g, dict) else None
+if not isinstance(t, str) or not t: loi.append('thiếu "update_gate.test"')
+elif not os.path.exists(t): loi.append(f'"update_gate.test" trỏ tới {t} - không tồn tại')
+if loi: sys.exit("; ".join(loi))
+PY
+)"; then
+      pass "app-integrity.json hợp lệ"
+    else
+      warn "app-integrity.json: $ai_err"
+    fi
+  elif [[ -n "$rel_wf" ]]; then
+    warn "có workflow phát hành ($rel_wf) mà thiếu app-integrity.json - bản kế tiếp phải có cổng phiên bản + test bản cũ thấy yêu cầu cập nhật"
+  else
+    pass "không có workflow phát hành sản phẩm"
+  fi
+fi
+
 # 5c. CODEOWNERS chỉ team org, không tên người (GIT_WORKFLOW.md mục 7, D-19). Mức LƯU Ý.
 #     Kiểm tĩnh luôn chạy; kiểm GitHub (`codeowners/errors`) chạy khi có `gh` + token (CI: GH_TOKEN=github.token),
 #     không có mạng/token thì bỏ qua - không đổi kết quả cổng.
