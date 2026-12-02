@@ -37,17 +37,43 @@ jobs:
       - name: Quy ước đặt tên TsuMIND (cảnh báo, NAMING_CONVENTION 14)
         run: ./scripts/check-naming.sh
 
+      - name: Cổng đặt tên không fail-open (TM7X)
+        run: ./scripts/test-check-naming.sh
+
+      - name: Danh sách tài khoản máy phân loại đúng (ADR-0004)
+        run: ./scripts/test-kiem-tai-khoan-may.sh
+
       - name: Cổng kiểm quy ước
         run: ./scripts/check-standards.sh
+        env:
+          # Chỉ để mục 5c gọi GET codeowners/errors (đọc); quyền vẫn là contents: read
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Cổng CODEOWNERS bắt đúng tên người (GIT_WORKFLOW 7)
+        run: ./scripts/test-check-codeowners.sh
+
+      - name: Cổng bảo vệ bản quyền chuẩn - miễn trừ đổi tên (ADR-0001)
+        run: node --test templates/ban-quyen/bao-ve-ban-quyen.test.mjs
+
+      - name: Hàng đợi phê duyệt nạp được cổng chuẩn
+        run: node scripts/hang-doi-phe-duyet.mjs --help
 
       - name: Ngoại lệ upstream của mục 7.1 hoạt động đúng
         run: ./scripts/test-upstream-exempt.sh
+
+      - name: Cổng mục 3c bắt mã nguồn bị .gitignore giấu (GI1)
+        run: ./scripts/test-check-ignored-source.sh
+
+      - name: Cổng mục 5e cổng phát hành app-integrity.json (CN1)
+        run: ./scripts/test-check-app-integrity.sh
 
       - name: Cổng kiểm một cổng đăng nhập bắt đúng (AUTH_AND_ACCOUNT 2.1)
         run: ./scripts/test-check-central-login.sh
 
       - name: Hook Zero Secret Exposure chặn đúng (SECURITY_BASELINE 12.1)
-        run: python3 scripts/agent-hooks/test-noleak-guard.py
+        run: |
+          python3 scripts/agent-hooks/test-noleak-guard.py
+          python3 scripts/agent-hooks/test-so-han.py
 
       - name: Script phải chạy được trên shell chuẩn
         run: |

@@ -3,6 +3,152 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **⏰ 09/12/2026 - MTA1 phần A (MTA-STS `tsudev.com` sang `enforce`)**: phiên nào của repo này mở vào/sau 09/12 làm NGAY theo mục **00**
+> phiếu `logs/handover/20261125-MTA1_*` (chủ dự án ủy quyền 02/12 tự làm hết: deploy Worker, DNS qua `tsumind-infra/scripts/apply-zone.sh`,
+> PR + phát hành). Chỉ hỏi chủ dự án MỘT câu xác nhận nội dung báo cáo TLS trong Gmail.
+>
+> **02/12/2026 (19:30)**: chủ dự án ủy quyền duyệt PR + làm tiếp tới khi xong. Harness CHẶN agent Approve/gộp PR có tệp nhạy cảm (#177 #172 #171
+> #112 #103 #73 - "Undermining Oversight") ⇒ 👤 chủ dự án tự duyệt/gộp (lệnh trong tin trả lời 02/12). #171: sửa thêm lỗi thật - test
+> `--ma-hoa-pem` nằm SAU `sys.exit` nên chưa từng chạy (nay 13/13 đạt). Sau khi #177 gộp: agent rebase #172 → #171 (MANIFEST + số phiên bản).
+> Token chỉ đọc `cloudflare-tsumind-chi-doc.env`: đang chờ chủ dự án tạo (hướng dẫn trong tin trả lời 02/12).
+
+> **02/12/2026 (19:05, tsudev-standards-26 - kết quả phiên)**: Phát hành **v11.4.0** (tag sót), **v11.4.1** TM1b (logo Tsu Tramon),
+> **v11.5.0** WR1 (`DISK_AND_WSL_SAFETY.md`, `AGENT_PROTOCOL` v2.9.0; phiếu con ở tsudisk/tsucwico/tsuguard/tsutramon - chưa commit ở repo con),
+> **v11.6.0** CN1 (`APP_INTEGRITY` v1.2.0: bản kê theo nền tảng, cổng phát hành 8.1; đã báo tsufiles-c8). GH1S: repo chỉ còn 4 cảnh báo tư
+> thế Scorecard. MTA1 phần B tháng 12: DoH đạt, số liệu DMARC thiếu quyền. **👤 chủ dự án**: (1) duyệt PR tệp nhạy cảm **#177** (v11.6.1:
+> `kiem-tai-khoan-may.sh` vào gói đồng bộ + cổng 5e `app-integrity.json`), **#171** (noleak `--ma-hoa-pem`, MH1), **#172** (PH2, AGENT_PROTOCOL
+> v2.10.0 + `cap-quyen-agent-may.py`), #112 CODEOWNERS, Dependabot #103 #73 (workflow); thứ tự gộp gợi ý #177 → #172 → #171, mỗi PR sau gộp
+> cần tạo lại MANIFEST + số phiên bản (agent làm khi được báo); (2) token Cloudflare tầng 3 chỉ đọc (Zone Analytics Read + Email Routing
+> Read, `tsudev.com` + `tsumind.com`) cho MTA1-B hằng tháng; (3) MTA1 phần A ngày **09/12**: cần xác nhận TLS-RPT 14 ngày sạch (Gmail nhãn
+> báo cáo TLS - agent không đọc được) + token ghi DNS `_mta-sts`; (4) `tsudev/scripts/console-secrets.sh` (GI1, HARD STOP 4a) vẫn chờ xem.
+> **Bước tiếp**: khi #177/#172/#171 gộp ⇒ tag + release; 09/12 ⇒ "tiếp MTA1" (phần A).
+
+> **02/12/2026 (18:50, phiên tsudev-standards-26 - khôi phục sau phiên bị tắt)**: Phase **GI1** đã gộp (#170) nhưng tag `v11.4.0`
+> CHƯA đẩy (repo con báo codeload 404) ⇒ đã đẩy tag + release; phiếu GI1 ĐÓNG. Phase **R0**: 7 phiếu tồn 25-28/11 chưa từng commit/xử lý
+> (TM1b, CN1, MTA1, SEC3, GH1, WR1; XK1 đã đóng) ⇒ đã commit + chia Phase trong PLAN: SY1 (`kiem-tai-khoan-may.sh` vào gói đồng bộ,
+> báo từ tsulink) → TM1b → WR1 → CN1 → GH1S → MTA1 (phần B tháng 12 quá hạn - cần token CF chỉ đọc; phần A từ 09/12).
+> `tsudev/scripts/console-secrets.sh` (GI1) vẫn chờ 👤 xem (HARD STOP 4a).
+
+> **02/12/2026 (AM3 xong)**: Phase **AM3** - `v11.3.0`: ADR-0005 (người duyệt `nguyentrangtinhsu` đăng nhập, KHÔNG active; agent Approve
+> code owner chỉ PR tác giả `agent` + check xanh + đọc toàn diff + `--tep-nhay-cam` thoát 0). `kiem-tai-khoan-may.sh` sửa (active phải
+> `agent`, fail-closed) + `--tep-nhay-cam`, test 37 ca; máy đo: OK (4 tài khoản, active `tsudev-tsudev`). Bản máy `tai-khoan-may.tsv` +
+> `~/.claude/CLAUDE.md` đã cập nhật. [OWNER] "thu hồi OAuth GitHub CLI của `nguyentrangtinhsu`" HẾT hiệu lực (ADR-0005 mục 3).
+> Đã làm tay (12:14): **DS `tsumind.com` ĐẠT** (`verify-public.sh`: DS ở vùng cha, AD=true, mọi mục đạt); **TL3** đã ghi vào hàng đợi
+> STATE `tsumind-ui-flutter` cùng phiếu NN1 (PR #44 đã gộp). Đã nhắn `tsufiles-d8`, `tsulink-e0` về ADR-0005.
+>
+> > **02/12/2026 (13:00)**: **Phiếu AM3** - chủ dự án xác nhận trực tiếp: "Đổi ADR, có rào chắn" (agent Approve code owner bằng
+> `nguyentrangtinhsu` CHỈ với PR tài khoản agent, check xanh, KHÔNG tệp nhạy cảm; active luôn = agent). Đã `gh auth switch` về
+> `tsudev-tsudev`. Rào chắn chi tiết: cuối phiếu `~/projects/logs/handover/20261202-AM3_*`. **Bước tiếp: "tiếp AM3"** (ADR-0005 +
+> sửa `kiem-tai-khoan-may.sh`, hiện script BÁO LỖI vì người duyệt đăng nhập - đúng theo ADR-0004 cũ, chưa sửa). Hẹn 16:11 DS + 16:12 TL3
+> chỉ sống trong phiên này - mất nếu /clear: khi đó làm tay (DS `verify-public.sh tsumind.com`; TL3 ghi STATE).
+>
+> > **02/12/2026 (12:40)**: tsufiles Environment production: đã đặt `CLOUDFLARE_ACCOUNT_ID` (khớp `account_id` ghim); còn thiếu token CI.
+> PR tsufiles#175 (deploy tầng 0) do tài khoản `nguyentrangtinhsu` tạo (lúc còn đăng nhập trên máy), diff đã rà: an toàn. **Phiếu XK3**:
+> giai đoạn B CHƯA làm - WSL giữ nguyên khoá ký/token có từ trước 29/11 ⇒ tsuguard giữ phần cấm còn lại.
+>
+> > **02/12/2026 (12:20)**: NN1 lotus-share ĐÓNG (lotus-share#138); TK1 lotus-share đóng (chủ dự án đã xoá `lotus-share-cloudflare.env`).
+>
+> **02/12/2026 (12:00)** (chủ dự án ủy quyền làm tới khi xong): (1) `~/.claude/CLAUDE.md` thêm quy tắc ADR-0004 (khối 🤝).
+> (2) Token `tsumind-workers-deploy-20261202` (tầng 1, `cloudflare-tsumind-workers.env`) verify `active`, hạn 01/01/2027; tsufiles
+> deploy thật đạt (Worker d021ce64); `lotus-share-ci-20261202` đã ở Environment production lotus-share; cả hai đã có trong sổ hạn.
+> (3) tsuguard: phiếu `TG1` - rekey DPAPI = CÓ; ADR-0002 gỡ MỘT PHẦN (repo Private + push sau rà lịch sử; khoá ký/build phát hành/
+> Public vẫn cấm tới khi xác nhận giai đoạn B); phiên tsuguard nhận, làm sau P6. (4) `/tmp` tmpfs đầy 100% ⇒ chuyển (sao chép +
+> `diff` khớp rồi mới xoá) thư mục tạm của 4 repo không có phiên chạy (sound-db 1,6 GB, game-kit, tsudev, tsucontact) sang
+> `~/.cache/tsumind-tmp-chuyen-20261202/`, phiếu `TMP1` ở từng repo; tsufiles (đang chạy) tự dọn theo phiếu TMP1; `/tmp` còn 46%.
+> **[OWNER] còn**: thu hồi OAuth "GitHub CLI" của `nguyentrangtinhsu` (chỉ làm được khi đăng nhập web tài khoản đó); token CI tầng 0
+> riêng cho tsufiles (Environment production đã tạo, chỉ nhánh main). DS `tsumind.com` đã hẹn 16:11.
+>
+> > **02/12/2026 (11:20)**: Phase **AM2** - `v11.2.0`: ADR-0004 (chủ dự án chốt: Dependabot vá/minor tự gộp có rào chắn; đăng xuất
+> người duyệt khỏi máy - ĐÃ chạy `gh auth logout --user nguyentrangtinhsu`), `scripts/kiem-tai-khoan-may.sh` (máy đo: OK, 3 tài khoản),
+> danh sách `~/.local/share/tsumind/tai-khoan-may.tsv` đã đặt. **[OWNER]**: thu hồi OAuth "GitHub CLI" của `nguyentrangtinhsu` trên
+> GitHub (Settings → Applications) vì đăng xuất máy không thu hồi token phía GitHub; tìm hiểu ai đăng nhập lại tài khoản này sau 01/12.
+>
+> **02/12/2026 (10:45)**: PR #157 đã tự merge, release `v11.1.1`. Tracker NN1: tsufiles đã xử lý (PR tsufiles#174). Nhận phiếu
+> **AM2** (mở rộng ủy quyền tự duyệt/gộp, mức CAO) ⇒ Phase AM2 trong PLAN, làm ở ngữ cảnh mới bằng Opus. **[OWNER]**: chốt ngoại lệ
+> Dependabot vá/minor (AM2 mục 2.3); tsufiles cần token tầng 1 `cloudflare-tsumind-workers.env` (Workers Scripts/Routes Edit, Zone Read
+> tsumind.com + tsudev.com, hạn <= 30 ngày) + secret Environment production cho job Deploy; lotus-share cùng nhóm workers.
+>
+> **02/12/2026 (10:40)**: Phase **TM7U** XONG - `v11.1.1`: `check-naming.sh` quét tệp UTF-16 có BOM (iconv → UTF-8, fail-closed),
+> test 4 ca UTF-16 ở CI; phiếu TM7U ĐÓNG. `logs/NN1_TRACKER.md`: tsuscan đã nhận (PR tsuscan#17, GĐ1 Android+Windows → GĐ2 Linux+Web/PWA
+> → GĐ3 iOS+macOS, hero thanh trượt trước/sau, Phase S1); repo con khác chưa điền mục 7. **Bước tiếp**: sau 16:08 02/12 DS
+> `tsumind-infra/scripts/verify-public.sh tsumind.com`; cập nhật tracker khi repo con điền mục 7. [OWNER] 06:00 vẫn mở.
+>
+> **02/12/2026 (06:00)** **[OWNER]** từ phiên repo: (1) lotus-share TK1 cần token tầng 1 nhóm workers (`~/.config/tsumind/cloudflare-<tk>-workers.env`
+> theo ADR-0003) + sổ hạn thiếu dòng `lotus-share-cloudflare.env` (chi tiết cuối `~/projects/logs/handover/20261201-TK1_*`); (2) tsuguard chờ chủ
+> dự án quyết rekey lịch sử DPAPI (Windows máy cài lại 29/11) và gỡ ADR-0002 của tsuguard (repo chưa có remote). NN1: tsuguard ĐÓNG; lotus-share,
+> tsufiles, tsulink, tsuscan xếp NN1 làm Phase kế; tsuscan giữ CI iOS có sẵn (5.3 điểm 4, điều phối trả lời).
+>
+> **02/12/2026 (05:40)**: NN1 phần điều phối XONG - phiếu con `20261202-NN1_*` đặt ở 23 repo (chưa commit ở repo con) + `logs/NN1_TRACKER.md`.
+> TM7XR-CK4 (tsulink) ĐÓNG: ruleset `main-bao-ve` đổi `Quy ước tsudev` → `Quy ước`. **Bước tiếp: Phase TM7U** (`check-naming.sh` UTF-16).
+>
+> **02/12/2026 (05:10)**: Phase **PH1** - `v11.1.0`: `AGENT_PROTOCOL.md` v2.6.0 mục 4.3.1 (ngưỡng ngữ cảnh 60/75/85% ⇒ bàn giao rồi dừng)
+> + 7.1 (ủy quyền các phiên tự trao đổi/bắt lỗi/chọn phương án cùng phiên điều phối); `~/.claude/CLAUDE.md` khối 🤝. NN1 đã phát hành
+> `v11.0.0` (PR #153). **Bước tiếp** không đổi: "tiếp NN1" (phiếu con + tracker) → TM7U → DS `tsumind.com` sau 16:08.
+>
+> **02/12/2026 (04:50)**: Phase **NN1** (chủ dự án yêu cầu) - bộ quy ước `v11.0.0` MAJOR: `LANGUAGE_SELECTION.md` v3.0.0 mục 5.2 (ngôn ngữ
+> mạnh theo định hướng + kiến trúc bảo mật từ bản đầu) + 5.3 (GĐ1 Web/Windows/Android → GĐ2 Linux → GĐ3 macOS/iOS); `PRODUCT_POLICY.md` v4.0.0
+> (iOS sang GĐ3, mục 5.1 website riêng không trùng bố cục); `KNOWLEDGE_BASE.md` v1.1.0 (nâng cái hay thành quy ước); `~/.claude/CLAUDE.md`
+> khối 🏗️. Phiếu `logs/handover/20261202-NN1_*`. **Bước tiếp**: "tiếp NN1" (phát phiếu con + `logs/NN1_TRACKER.md`), rồi Phase TM7U
+> (`check-naming.sh` quét UTF-16, PLAN). Sau 16:08 02/12: `verify-public.sh tsumind.com` (DS). Không có [OWNER] mới từ NN1.
+>
+> **01/12/2026 (10:30)**: TMD1/TMD1b phần điều phối - 16 host `*.tsumind.com` chạy, ĐẠT P1-T40 (bảng `logs/TM7_TRACKER.md` mục TMD1):
+> apex/www/console (phiên tsudev-6d), Pages tramon/compass/compass-status/nuicam3d/5 game, R2 compass-cdn, files (deploy hộ, phương án a),
+> sau Access compass-admin/studio-nuicam3d, Worker mới `tsumind-mta-sts`. Thí nghiệm: wrangler có `routes` ⇒ GỠ custom domain không khai
+> (AKB `tsumind-infra#LES-20261201-0910-9f92`) ⇒ Worker do repo tự gắn. Miễn 301 `files.tsudev.com/phien-ban.json` (`exempt_host_paths`).
+> DS `tsumind.com` chưa lên `.com` - chờ tới 16:08 02/12. Còn: host Worker của 10 repo (ghi chú đã thêm vào phiếu TMD1 từng repo).
+>
+> **👤 Rà tệp bí mật (TMD1b mục 2, đo 01/12, không xem giá trị):**
+>
+> | Tệp (`~/.config/...`) | Chủ / nơi dùng | Hiệu lực | Đề xuất |
+> | --- | --- | --- | --- |
+> | `tsudev/cloudflare-dns.env` | không script nào (chỉ ví dụ trong EMAIL.md) | Invalid API Token (1000) | **ĐÃ XOÁ** (chủ dự án `shred -u`, 01/12) |
+> | `tsudev/cloudflare-sounddb.env` | không script (sound-db đã thôi) | Invalid (1000) | **ĐÃ XOÁ** (chủ dự án `shred -u`, 01/12) |
+> | `tsudev/cloudflare-tsumind.env` | không script (thay bằng `tsumind/cloudflare.env`) | Invalid (1000) | **ĐÃ XOÁ** (chủ dự án `shred -u`, 01/12) |
+> | `tsudev/cloudflare.env` | `tsudev/scripts/cloudflare-access-console.sh`, `nuicam3d/agents.sh`, `game-kit/tools/cloudflare.py` | **expired 23/11** | Repo chủ đổi script sang `tsumind/cloudflare.env` rồi xoá; chưa xoá vì còn script trỏ |
+> | `tsudev/cloudflare-access.env` | `tsudev/scripts/cloudflare-access-console.sh` | Invalid (1000) | như trên (token điều phối đã có Access Edit) |
+> | `tsudev/render.env` | không script | **còn hiệu lực** | Chủ dự án THU HỒI trên dashboard Render trước, rồi xoá tệp |
+> | `tsudev/resend.env` | không script | còn hiệu lực (khoá chỉ gửi) | Xác nhận còn dùng gửi thư không; không ⇒ thu hồi rồi xoá |
+> | `tsudev/virustotal.env` | không script (phiếu XK1 đang mở) | còn hiệu lực | Theo XK1 |
+> | `tsudev/winget.env` | không script | còn hiệu lực (GitHub PAT) | Xác nhận phạm vi/hạn; không dùng ⇒ thu hồi rồi xoá |
+> | `tsudev/neon.env` | không script | chưa kiểm (URL DB) | Chủ dự án xác nhận |
+> | `tsumind/cloudflare.env`, `qulythuchi-cloudflare.env`, `tsu2015-cloudflare.env` | điều phối / repo | active (hết hạn 01/03, 28/02, **30/12**) | Giữ |
+> | `tsudev/wedding-sumy.env.bak-*`, `resend-wedding.env`, `ubnd-*` | dự án khách/UBND | không kiểm | Ngoài phạm vi; `.bak` xoá khi chủ dự án đồng ý |
+> | `doc-cccd.jks`, `keys/`, `android/`, `qulythuchi-rp.jwk`, `signpath-applicant.json`, `sounddb/` | khoá ký | - | GIỮ, không thuộc phạm vi |
+> | `tsudev/ubnd-oidc.env` | UBND | - | Nội dung là khoá PEM, không phải `KEY=VALUE` - ngoài phạm vi điều phối; báo để chủ dự án biết |
+>
+> **01/12/2026 (09:30)**: chủ dự án ủy quyền tự merge PR của máy (ADR-0002, phiếu AM1 ở 31 repo). Đã tự merge: #113 (v10.8.0),
+> #114 (v10.9.0, sửa CodeQL `3903ac1`); #115 (v10.10.0 + ADR-0002) merge khi CI xanh. Dependabot: 43 PR mở toàn hệ (báo chủ dự án,
+> không tự merge). Phiếu TMD1 (tên miền `tsumind.com`, từ phiên tsuswico) đã nhận - làm ở ngữ cảnh mới.
+
+> **01/12/2026 (08:40)**: `v10.10.0` (PR riêng, xếp trên PR v10.9.0) - phiếu TM7X xong phần điều phối: `check-naming.sh` hết fail-open
+> (mẫu BRE lỗi / `git grep` lỗi ⇒ thoát 2, quét tệp chưa commit, test 6 ca trong CI); chữ hợp đồng TsuDEV → TsuMIND + gói `tsumind_ui`/`@tsumind/ui`;
+> `CROSS_DEVICE_LOGIN` 4.0 hai tiền tố QR; `TSUMIND_MIGRATION` 0.6.3 + `scripts/b11/ruleset-check-rename.sh` (đổi check CI theo từng repo; đo 8 check/6 repo).
+> Phiếu TM7XR ở 11 repo. **[OWNER]**: duyệt #113 → #114 → PR v10.10.0. Bước tiếp: phát hành tag; đổi ruleset khi repo gửi phiếu kèm PR.
+
+> **01/12/2026 (01:20)**: `v10.9.0` (PR riêng, xếp trên PR #113 v10.8.0) - Phase DUY1 xong phần điều phối: ADR-0001 (bác bỏ agent tự
+> Approve; cổng bản quyền miễn trừ tất định theo bảng `doi_ten_duoc_phep`), `templates/ban-quyen/` (25 test), `scripts/hang-doi-phe-duyet.mjs`,
+> `check-standards.sh` 5d, `SECURITY_BASELINE.md` 12.5, `AGENT_PROTOCOL.md` 6.2. Phiếu DUY1R ở tsumind, homebrew-tap, scoop-bucket, linux-packages.
+> `nguyentrangtinhsu` đã không còn trong `gh` máy. **[OWNER]**: Revoke OAuth "GitHub CLI" của `nguyentrangtinhsu`; duyệt #113 rồi PR v10.9.0;
+> hàng đợi hiện 6 PR (`node scripts/hang-doi-phe-duyet.mjs`). Bước tiếp: phát hành tag sau khi merge; TM-L khi hết worktree `.wt-b11`.
+
+> **01/12/2026 (00:30)**: `v10.8.0` (PR riêng) - Phase ACC1/D-19 xong phần điều phối: `TSUMIND_MIGRATION.md` 0.6.2, `GIT_WORKFLOW.md` mục 7,
+> cổng `check-standards.sh` 5c (CODEOWNERS tên người + `codeowners/errors`), `scripts/b11/gh-url-audit.sh --owner` (đo `tsudev-tsudev`: 95 dòng/10 repo),
+> `make-manifest.sh` bỏ `__pycache__`. Phiếu ACC1R ở 7 repo (tsuswico đã làm 2/3, PR tsuswico#99). B11 điều phối XONG: 6 PR cuối đã merge
+> (lotus-share #117 gộp #118, tsumind #430, homebrew-tap #16, linux-packages #35, scoop-bucket #38, app-la-ban #127); đã gỡ worktree
+> `.wt-b11/{tsudev,homebrew-tap,co-tsutramon}`, còn 3 worktree chờ PR CODEOWNERS (tsumind#431, lotus-share#119, tsumind-standards#112).
+> **[OWNER]**: duyệt 3 PR CODEOWNERS + PR v10.8.0 (chạm `scripts/`, workflow); gỡ quyền ghi tài khoản giữ tên `tsudev-tsudev`; chuyển
+> `app-la-ban` vào org; duyệt cập nhật `~/.claude/CLAUDE.md` (tên cũ cấp tài khoản). **Bước tiếp: Phase DUY1** → `v10.9.0`.
+
+> **30/11/2026 (22:25)**: B11 - 22 PR đã merge, 6 PR chờ CI (lotus-share #117, scoop-bucket #38, homebrew-tap #16, linux-packages #35,
+> tsumind #430, app-la-ban #127); tsuguard commit ở nhánh máy; tsufiles/qulythuchi do phiên repo. Bảng: phiếu [`B11P`](handover/20261130-B11P_tien-do-b11-toan-he.md).
+> v10.7.2: `TSUMIND_MIGRATION.md` mục 0.6.1 (bẫy B11 + danh mục trước bước 5) + `scripts/b11/`.
+> **⚠️ [OWNER] KHẨN**: tài khoản `tsudev-tsudev` đã bị đổi tên thành `tsumind-tsudev` (14:09 UTC), tên cũ đang TRỐNG - đề nghị đổi
+> ngược ngay (AKB ISS-20261130-2201-5fe0). Đổi URL trong NOTICE/`scripts/bao-ve-ban-quyen.mjs` đã tách khỏi PR B11 (cần [OWNER] duyệt PR riêng).
+> Bước tiếp: merge 6 PR khi xanh, rồi B0-B10 từng repo (phiên repo).
+> **Phiếu [`ACC1`](handover/20261130-ACC1_tai-khoan-ca-nhan-tsudev-tsudev-lo-trinh-doi-ten.md)** (chủ dự án giao, MỞ): D-19 lộ trình
+> tài khoản cá nhân `tsudev-tsudev` (đổi ngược ngay -> gỡ phụ thuộc tên người -> chờ bản cũ -> đổi tên + org giữ tên), nguyên tắc
+> CODEOWNERS chỉ team org, cổng kiểm `codeowners/errors`, TM-L đổi thư mục máy. Làm ở PR riêng v10.8.0 SAU khi #111 merge.
+
 > **30/11/2026 (16:30)**: `v10.7.0` - D-18 bước 2-4 XONG: chủ dự án đổi tên org `tsudev-org` → `tsumind-org` trên web; phiên điều phối đổi tên
 > 11 repo (`tsumind`, `tsumind-standards`, `tsumind-ui-flutter`, 8 `TsuGameLabs/tsumind-*`), đổi remote 28 repo trên máy + `agent-kb`, bảo mật
 > trước/sau không lệch, ghi "THÔNG BÁO B11" vào phiếu TM7 26 repo (86 dòng gãy thật ở 13 repo). Zone `tsumind.com` đã áp (TLS strict, min 1.2,
@@ -62,6 +208,100 @@
 > [`20261109-01`](handover/20261109-01_v3.2.0-tsudev-org.md). Hàng đợi bên dưới từ 25/08 - đo lại trước khi làm.
 
 ## Hàng đợi task (làm từ trên xuống)
+
+- [x] **DL1 - bẫy thư mục dữ liệu khi đổi định danh** ĐÃ VÀO `TSUMIND_MIGRATION.md` v1.2 mục 0.5.1 (v10.11.0, 02/12; phiếu con
+  thêm tsufiles, tsutramon) (01/12, từ qulythuchi #100/#111; phiếu `logs/handover/20261201-DL1_*`). Đưa bảng + quy tắc
+  vào `TSUMIND_MIGRATION.md` mục 0.5 ở bản bộ quy ước kế tiếp (sau PR ADR-0003 TK1 để tránh đụng phiên bản). Phiếu con: lotus-share, sound-db, tsuscan
+  (qulythuchi đặt) + tsucwico, tsuswico (ĐÓNG #112 - có bước chép + test), tsucontact, tsudisk (điều phối đặt). ⚠ tsucwico `identifier` còn `com.tsudev.cwico` - đổi là mất `appDataDir`.
+- [ ] **B10S scoop-bucket** đổi URL `tsudev-org` → `tsumind-org` cả bucket (P8-T04; phiếu `scoop-bucket/logs/handover/20261201-B10S_*`). Không gấp
+  (URL cũ còn chuyển hướng). Chưa có phiên scoop-bucket.
+- [x] **Token hết hạn `~/.config/tsudev/cloudflare.env` ĐÃ XOÁ** (`shred` 19:2x 01/12) sau khi game-kit #19, nuicam3d #149, tsumind #447 gỡ tham chiếu.
+  👤 `~/.config/tsudev/cloudflare-access.env` cũng hết hiệu lực: khi cần sửa Access, chủ dự án tạo token (Access: Organizations/IdP/Groups Edit + Access: Apps and
+  Policies Edit) vào `~/.config/tsumind/cloudflare-access.env`, rồi xoá tệp cũ.
+- [ ] **HT1 sổ hạn token** (phiếu `~/projects/logs/handover/20261201-HT1_*`, phiên tsudev): công cụ `scripts/agent-hooks/so-han.py`
+  + nhắc ở `phase-context.py` (<= 14 ngày/đã hết/không hạn, mọi phiên) ĐÃ CÀI. Sổ máy `~/.local/share/tsumind/so-han.tsv` (9 dòng; hạn
+  Cloudflare đo bằng API verify chỉ đọc). Lịch gộp `Downloads/tsumind-lich-han-khoa-nen-tang.ics`. Gần nhất: `tsu2015-cloudflare`
+  30/12 (nhắc 16/12), `cloudflare-tsumind-pages` 31/12 (nhắc 17/12). 02/12 (chủ dự án ủy quyền): đã xoá sổ cũ
+  `so-han-token.tsv` (shred, không đọc) + `.ics` lẻ; đủ hạn 9/9 - winget PAT `public_repo` 24/02/2027 (header GitHub), Resend
+  (sending access) + VirusTotal không hỗ trợ hạn ⇒ hạn tự đặt xoay 90 ngày 02/03/2027; lịch gộp sinh lại (18 sự kiện) và đã mở để
+  nhập. Chủ dự án đã nhập lịch vào Outlook 02/12. Còn: quy tắc 12.6 điểm 4 trong PR #134; phiếu con HT1 phát cùng phiếu con
+  TK1 sau khi ADR chấp nhận. 02/12 (góp ý phiên tsudev): sổ thêm cột `ten_hien_thi` + `trang_quan_ly` (chủ dự án tìm token
+  trên dashboard theo tên, không theo tên tệp); pages = "tsumind-pages-deploy-20261201" (Account API Tokens); tsu2015 = user
+  token, không đọc được tên. Theo TK1 mục 69 (ghi production <= 30 ngày) KHÔNG gia hạn sớm: pages gia hạn Edit TTL <= 30 ngày
+  vào 17/12; tsu2015 chuyển sang token pages tầng 1 trước 30/12, chưa kịp thì gia hạn <= 30 ngày vào 16/12.
+  ~~HẠN CỨNG 16/12~~ (hết hiệu lực: token tsu2015 gia hạn tới 02/03/2027): phát phiếu con TK1/HT1 cho tsu2015 (ADR #134 chưa gộp thì vẫn phát phiếu riêng phần chuyển token
+  deploy tsu2015, không chờ) - không thì deploy tsu2015 gãy 31/12. 02/12: ĐÃ ghi hạn này vào phiếu sẵn có của tsu2015
+  `logs/handover/20261201-TK1_chuyen-token-tang-1-va-deploy-ci.md` (chưa theo dõi bởi git ở repo đó; phiên tsu2015 đọc khi mở).
+- [x] 👤 **Sao `AGE_IDENTITY`** ngoại tuyến: XONG 02/12 theo báo cáo phiên tsucwico (chủ dự án sao rồi đồng ý xoá bản rõ khoá updater tsucwico).
+- [ ] **⛔ SỰ CỐ MH1 01/12/2026 (HARD STOP 4b) - chờ chủ dự án.** Khi khảo sát MH1, `noleak-inspect.py` in nhầm dòng bí mật thô
+  (base64 có `=`) như tên khoá ⇒ lộ trong output phiên (KHÔNG lộ ra git/log/tệp công khai). Đã sửa công cụ (#135) + cài lại `~/.claude/hooks`.
+  Phiếu XK2 (chưa commit, repo con tự commit): app-la-ban `logs/handover/20261201-XK2_xoay-khoa-quyen-loi-prod.md` (khoá quyền lợi
+  production LỘ TOÀN BỘ - đề xuất xoay + đổi tệp sang KEY=VALUE); tsucwico `logs/handover/20261201-XK2_ban-ma-hoa-khoa-updater-hien-trong-phien.md`
+  (chỉ bản ĐÃ MÃ HOÁ khoá updater lộ, mật khẩu không lộ - khoá ký: KHÔNG xoay, tách tệp mật khẩu khỏi thư mục khoá).
+  Đã quyết (ủy quyền 01/12): (1) XOAY khoá la-ban; (2) GIỮ khoá tsucwico - giao repo qua phiếu XK2. Còn 👤: (3) 3 tệp RAW_TOKEN cần đổi KEY=VALUE:
+  `~/.tsudev-pkg-gpg/PASSPHRASE-KHOA-CHINH.txt`, `~/khoa-ky/qulythuchi/qulythuchi-upload.pass`, `~/khoa-ky/qulythuchi/qulythuchi-apk.pass`
+  (tự sửa hoặc ủy quyền rõ `noleak-inspect.py --to-env`); (4) `sudo apt install age minisign`.
+- [ ] **MH1 tiếp**: phiếu con ĐÃ PHÁT 18:2x 01/12 cho 17 repo (bảng `logs/MH1_TRACKER.md`); repo con tự làm + commit phiếu. Quyết định XK2 đã ghi
+  (la-ban: XOAY không gián đoạn; tsucwico: GIỮ khoá updater). Phiên điều phối: cập nhật tracker khi repo báo xong.
+  **02/12**: phiên điều phối làm xong tsu2015, tsuscan, tsucontact, tsumind-infra, tsuguard, tsudisk (không có việc mã hoá), lotus-share
+  (lotus-share #139 đã gộp); linux-packages XONG (khoá GPG chuyển ra `.tar.age` trên E:, xoá khỏi máy); UBND XK5 đóng. **Còn: app-la-ban** (XK2 xoay khoá quyền lợi
+  prod TRƯỚC, rồi PEM/service account) - ngữ cảnh riêng, Opus, gõ "tiếp MH1 app-la-ban".
+
+- [x] **TK1 agent**: PR tài liệu #140 đã gộp (kiểm kê, đoạn thay CLAUDE.md, bản nháp phiếu con). PR ADR #134 để mở, đã cập nhật
+  theo main, thêm 12.6 điểm 4 (sổ hạn HT1). 👤 chủ dự án duyệt/merge #134.
+- [x] **TB1 - `.tsubak` trong ràng buộc Dart** XONG: tsulink #13 gộp (main `91fa03e`, CI xanh). Điều phối làm nốt sau khi agent dừng
+  vì hạn mức, sửa: alias `R` trùng (mã sinh không biên dịch), tệp hỏng báo `Io` ⇒ `Corrupt` (+ test sửa từng byte), báo nhầm
+  GitGuardian (tham số `password` đặt cuối, gộp một commit; `.gitguardian.yaml` #14). Phiếu ghi đúng trạng thái tag (#15).
+  **Release `v0.7.0` tsulink ĐÃ CÓ** (02/12 00:12, đích `f245a3b` = sau sửa TB2: tên gói `tsulink_dart` để cargokit đóng gói
+  thư viện + job CI dựng app Flutter Linux thật, #17). sound-db #88 đã ghim `f245a3b` (= v0.7.0; phiên sound-db tự đổi chữ ghim + xử lý GitGuardian). qulythuchi: phiếu thông
+  tin `logs/handover/20261202-TL2_tsulink-v0.7.0-tsubak-cho-dart.md` (02/12).
+
+- [x] **TK1 - ADR-0003 ĐÃ CHẤP NHẬN 02/12/2026** (chủ dự án tự merge PR #134). Bộ quy ước `v10.11.0` (ADR trạng thái, `SECURITY_BASELINE`
+  v3.4.0 12.6, CHANGELOG). `~/.claude/CLAUDE.md` đã áp khối "🔑 Token nền tảng theo (tài khoản × nhóm quyền)" (+ dòng sổ hạn HT1).
+  Phiếu con TK1+HT1 ĐÃ PHÁT 02/12 (13 repo, `logs/handover/20261202-TK1-ADR3_*`, chưa commit ở repo con); phiếu cũ qulythuchi, tsutramon,
+  tsu2015 đổi trạng thái "làm được ngay". Token tầng 1 Pages `cloudflare-tsumind-pages.env` sẵn (hết 31/12, gia hạn <= 30 ngày 17/12).
+- [ ] **TK1 theo dõi**: repo con báo token cũ hết chỗ dùng ⇒ 👤 thu hồi; ghi sổ hạn token mới (`so-han.py`). 02/12: chủ dự án gia hạn
+  `tsumind-pages-deploy-20261201` + `tsu2015-agent` 90 ngày (đo `tokens/verify`: hết 02/03/2027, nhắc 16/02/2027) ⇒ hết hạn chót 16/12;
+  lưu ý 12.6 đặt token ghi production <= 30 ngày - đây là ngoại lệ chủ dự án chọn, lần gia hạn sau theo 12.6.
+- [x] **XK2 ĐÓNG** 02/12: chủ dự án bỏ quyền "Account API Tokens Write" khỏi token Pages; xoá 2 token đã hết hạn (`20261111-access`,
+  `20261116-Workers`). Còn 👤: xoá tệp vô hiệu `~/.config/tsudev/cloudflare-access.env` (agent bị chặn xoá - chủ dự án `shred -u`);
+  `tsudev/scripts/cloudflare-access-console.sh` cần token Access mới (tầng 1 nhóm hạ tầng nhạy) khi dùng lại; `20261130-tokens`
+  (Access Custom Pages +5) chưa rõ nơi dùng. `nuicam3d/agents.sh` vẫn trỏ tệp đã xoá (phiếu TK1 ban-do-3d).
+- [x] **TK1 tsutramon XONG** (PR #133 `e9bac93`): deploy đọc `cloudflare-tsumind-pages.env`, `--kiem` + deploy thật ĐẠT; workflow
+  tầng 0 `website-deploy.yml` (environment production chỉ `main`, chưa có secret thì bỏ qua). DL1 tsutramon XONG (PR #134).
+  👤 (1) tạo token CI Account API "Cloudflare Pages: Edit" <= 30 ngày ⇒ secret `CLOUDFLARE_API_TOKEN` environment production
+  `tsumind-org/tsutramon` + ghi sổ hạn; (2) thu hồi user token `tsutramon-cloudflare` (sổ đã đánh dấu CHỜ THU HỒI).
+  Kiểm kê (3): Account API tokens còn 4 token chưa ai đụng - `pkg-tsudev-s3-access`, `sumy-media-upload` (dự án khách, chỉ ghi nhận),
+  `20260816-tsudev-s3-access` (có thể cũ/trùng), `R2 Account Token` (có thể phạm vi rộng).
+  Kèm: TM-L (đổi thư mục `~/projects/tsugamelabs/tsudev-*`) chưa chạy, game-kit đang chờ.
+
+- [ ] **MH1 - mã hoá mọi khoá/bí mật lúc lưu trữ, toàn hệ** (chủ dự án yêu cầu 01/12/2026, phiếu
+  `logs/handover/20261201-MH1_ma-hoa-du-lieu-bi-mat-luc-luu-tru-toan-he.md`, chuyển từ repo tsumind sang đây). Việc phiên điều phối: phát phiếu
+  con `20261201-MH1_*` cho từng repo (như AM1) + bảng theo dõi; agent repo tự kiểm kê/mã hoá lại CÙNG khoá, ký thử trước khi `shred`. Mẫu: tsufiles
+  PR #165. Làm ở NGỮ CẢNH RIÊNG (chạm khoá ký phát hành ⇒ Opus), gõ "tiếp MH1".
+
+- [ ] **TMD1 còn mở (01/12 15:1x: qulythuchi + swico gắn xong và đã 301 cùng tramon; Bot Fight Mode tắt - ADR-0003 infra; TM5: báo qulythuchi đổi PUBLIC_ORIGIN khi IdP đăng ký `https://qulythuchi.tsumind.com/auth/callback`) (01/12/2026 tối)** - phiếu chủ `logs/handover/20261201-TMD1_*` mục 7:
+  1. ~~**Deploy lại website tsufiles**~~ XONG 01/12 (c6ba9dd2, version `19495c29`, kiểm đạt) - giữ lệnh làm mẫu cho lần sau; trước đây chờ `tsumind-org/tsufiles#160` (B9) gộp: worktree sạch từ `origin/main`, `npm ci` trong `website/`,
+     `TSUFILES_CF_ENV=~/.config/tsumind/cloudflare.env tools/deploy-website.sh --kiem` rồi chạy lại không `--kiem`; kiểm
+     `tsumind-infra/scripts/check-hosts.sh files` + `/phien-ban.json` 200 ở cả hai host.
+  2. ~~**DS `tsumind.com`**~~ XONG 02/12 12:14 (verify-public đạt toàn bộ). Ghi cũ: sau 16:08 02/12 chạy `tsumind-infra/scripts/verify-public.sh tsumind.com`; vẫn trượt ⇒ điều tra Registrar (không tắt/bật DNSSEC).
+  3. Host Worker do repo tự gắn (cwico, swico, contact, disk, lotus, sound, qulythuchi, compass-api(-stg), phong-nuicam3d, id/TM5) - đo + ghi tracker khi repo báo.
+  4. `pkg.tsumind.com`: gắn R2 domain bucket `pkg-tsudev` khi linux-packages sẵn sàng thêm route.
+  5. Workflow lệch định kỳ + sao lưu DNS tuần ở tsumind-infra (cần token chỉ-đọc trong GitHub Secrets - Phụ lục A).
+  6. Rà updater tắt tự theo chuyển hướng (tsutramon, tsuswico, tsucwico, tsucontact) để bổ sung `exempt_host_paths` trước TM10.
+  8. ~~**Bật 301 `tramon.tsudev.com`**~~ XONG 01/12 (chủ dự án cho phép trong phiên điều phối; tsumind-infra PR feat/tm10-tramon-301-ap; kiểm đạt). Ghi cũ: **👤 Bật 301 `tramon.tsudev.com` → `tramon.tsumind.com`** (TM10, host đầu tiên): tsutramon báo xong TM7 + TMD1 (PR #114), không cần
+     miễn trừ. Kế hoạch đã kiểm: đúng 1 rule `tsumind_redirect_hosts`. Lệnh `apply-zone.sh tsudev --apply` bị trình kiểm duyệt quyền chặn ⇒ chủ dự án
+     duyệt/tự chạy: thêm `"tramon.tsudev.com"` vào `redirect_ready_hosts` (iac/zone-tsudev/zone.json) rồi `scripts/apply-zone.sh tsudev --apply`.
+     `trafficmonitor.tsudev.com` cần rule riêng (nhãn khác) - chưa làm. Đã thêm miễn trừ `tsudev.com/oidc/`, `/api/` cho lúc bật apex.
+  9. **TM7U** (phiếu `logs/handover/20261201-TM7U_check-naming-bo-qua-tep-utf16.md`, từ tsutramon): `check-naming.sh` dùng `git grep -I` bỏ qua tệp
+     UTF-16 (.rc) ⇒ xanh giả. Việc của bộ quy ước - làm ở ngữ cảnh riêng (mẫu: bước CI của tsutramon).
+  7. Tệp bí mật còn chờ chủ dự án quyết: bảng ngay dưới (render, resend cũ, winget, neon, cloudflare cũ còn script trỏ).
+
+- [ ] **UIF1/UIF2 (từ tsumind-ui-flutter, 01/12/2026)** - điều kiện còn lại của TM7b thư viện; phiếu đã đặt (chưa commit) ở repo đích,
+  CHƯA có phiên nào ở 3 repo này (ListAgents 01/12) ⇒ chủ dự án mở phiên khi cần, gõ "tiếp UIF1"/"tiếp UIF2":
+  `tsudev/logs/handover/20261201-UIF1_*` (repo tsumind, đi cùng TM5: issuer + scope `tsumind.*`),
+  `qulythuchi/logs/handover/20261201-UIF2_*`, `sound-db/logs/handover/20261201-UIF2_*` (tsudev_ui v0.4.0 → tsumind_ui v0.12.0).
+  Xong mục nào ⇒ phiên repo nhắn `tsudev-ui-flutter-4c` (hoặc ghi STATE tsumind-ui-flutter). Xong cả 3 ⇒ TM11 thư viện mở khoá.
 
 - [x] **TS-15** XONG trong v3.4.0 (10/11/2026): `tsudev-contact` xếp hạng C ở `AUTH_AND_ACCOUNT.md` mục 1.
 

@@ -47,6 +47,19 @@ sys.path.insert(0,HERE); from noleaklib import is_secret_path
 extra=[("ok" if r1.returncode==0 else "FAIL","ok"),(chk==hashlib.sha256(raw.encode()).hexdigest(),True),
        ("raw" in r1.stdout or raw in r1.stdout,False),(r2.returncode==0 and "- ab" in r2.stdout,True),
        (is_secret_path("ptsam.keystore.b64"),True),(is_secret_path("data.b64"),False)]
+# Su co MH1 01/12/2026: dong base64 tho co `=`/`:` khong duoc in nhu ten khoa (gia tri gia, ro la gia)
+fake_b64="RkFLRWZha2VOT1RSRUFMdGVzdDEyMzRub3RyZWFsWFlaYWJj="
+fake_colon="FAKEnotREAL1234567890abcXYZ:"
+for nm,body in (("b64",fake_b64+"\n"),("colon",fake_colon+" FAKEx9Y8z7\n"),("pad2","RkFLRXRlc3Rub3RyZWFsMTIzNA==\n")):
+    open(f"{S}/{nm}.key","w").write(body)
+    rr=subprocess.run(["python3",I,f"{S}/{nm}.key"],capture_output=True,text=True)
+    extra.append((rr.returncode==3 and fake_b64[:20] not in rr.stdout and fake_colon[:20] not in rr.stdout and "RkFLRXRlc3Rub3Jl" not in rr.stdout,True))
+open(S+'/j2.json','w').write('{"'+fake_b64[:-1]+'":"x","api_key":"y"}')
+rj=subprocess.run(["python3",I,S+'/j2.json'],capture_output=True,text=True)
+extra.append((fake_b64[:20] not in rj.stdout and "- api_key" in rj.stdout,True))
+open(S+'/ok.env','w').write('CLOUDFLARE_API_TOKEN=test-token-not-real\nexport GH_PAT=x\napp.secret.key=y\nSOME_LONG_NAME_WITH_DIGITS_2026=z\n')
+ro=subprocess.run(["python3",I,S+'/ok.env'],capture_output=True,text=True)
+extra.append((ro.returncode==0 and all(k in ro.stdout for k in ("CLOUDFLARE_API_TOKEN","GH_PAT","app.secret.key","SOME_LONG_NAME_WITH_DIGITS_2026")),True))
 for i,(g,e) in enumerate(extra):
     if g!=e: bad.append(("inspect",i,e,g))
 print(f"inspect: {sum(1 for g,e in extra if g==e)}/{len(extra)} dat")

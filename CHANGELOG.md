@@ -8,6 +8,221 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.6.1 - 02/12/2026
+
+**PATCH** - cổng kiểm + gói đồng bộ (tệp nhạy cảm, chủ dự án duyệt theo ADR-0005).
+
+- **`sync-standards.sh`**: `kiem-tai-khoan-may.sh` vào gói đồng bộ (`SYNC_SCRIPTS`) - `~/.claude/CLAUDE.md` gọi
+  `.standards/scripts/kiem-tai-khoan-may.sh` nhưng gói chưa chép (phiên tsulink báo 02/12; phiếu SY1).
+- **`check-standards.sh` mục 5e** (LƯU Ý): repo con có workflow phát hành sản phẩm mà thiếu `app-integrity.json`, hoặc tệp khai sai
+  (`v`, `product`, `channels`, `platforms` thuộc danh sách cố định, `update_gate.test` phải tồn tại) - `APP_INTEGRITY.md` mục 8.1 (CN1).
+  Test `scripts/test-check-app-integrity.sh` 6 ca, thêm vào CI.
+
+
+
+**MINOR** - phiếu CN1 (phiên tsufiles, yêu cầu chủ dự án 27/11): mọi bản đã phát hành, khi có bản mới, mở lên phải thấy yêu cầu cập nhật.
+
+- **`APP_INTEGRITY.md` v1.2.0**: mục 2.1.1 `latest` theo kênh + **nền tảng** (`platforms`, `paused`; `latest` cấp kênh = nhỏ nhất để bản
+  cũ không bị khoá oan; `X-Tsu-App` thêm phần nền tảng tuỳ chọn) - lấp lỗ hổng TsuFiles tạm dừng macOS bị khoá mà không có bản; mục 2.4
+  bản đã phát hành chưa có cổng (`426`, kênh tự nâng, thông báo website - không hứa bản cũ tự báo); mục 2.5 chuyển tiếp cơ chế riêng (giữ
+  đường cũ, bản kế tiếp đọc bản kê chung); mục 6 test chốt chặn nền tảng + test "bản cũ thấy yêu cầu cập nhật"; mục 7 hạn chót = bản phát
+  hành kế tiếp; mục 8.1 **cổng phát hành `MUST`** + tệp khai `app-integrity.json`. Giữ Q-I1 "khoá ngay" (không ân hạn).
+- `GIT_WORKFLOW.md` v2.1.0 mục 5 bước 7, `PACKAGING.md` v1.3.0 mục 9: dòng checklist "Bản cũ mở lên có thấy yêu cầu cập nhật không?".
+- Kiểm tự động `app-integrity.json` trong `check-standards.sh`: tách sang PR riêng (tệp cổng kiểm - chủ dự án duyệt), ở mức LƯU Ý trước.
+
+## 11.5.0 - 02/12/2026
+
+**MINOR** - phiếu WR1 (sự cố hỏng `ext4.vhdx` của WSL 27-28/11/2026): chuẩn mới an toàn ổ đĩa/WSL.
+
+- **`docs/DISK_AND_WSL_SAFETY.md` v1.0.0** (mới): D1 tiền kiểm (ổ trống < 15% ⇒ chặn, `HealthStatus`, dirty bit, điểm hoàn tác),
+  D2 VHDX (không đụng khi distro chạy, chờ theo điều kiện thay `sleep N`, ổ trống >= VHDX + 10%, `wsl --export` trước), D3 không phụ thuộc
+  module `Microsoft.PowerShell.Utility`, D4 nhật ký TRƯỚC/SAU + idempotent + hoàn tác, D5 phát hiện tệp toàn byte 0, D6 test trong
+  Sandbox/VM; mục 2 quy tắc agent; mục 3 danh mục kỹ thuật khắc phục đã kiểm chứng; mục 4 phân công sản phẩm.
+- **`AGENT_PROTOCOL.md` v2.9.0** mục 6: agent không tắt WSL của chính mình, không sửa VHDX/thiết bị khối; máy nghi nhiễm thì
+  fetch/clone tắt credential helper.
+- Phiếu con WR1-DISK/CWICO/GUARD/TRAMON đặt ở tsudisk, tsucwico, tsuguard, tsutramon (repo con tự commit khi xử lý).
+
+
+
+**PATCH** - phiếu TM1b (phiên tsutramon, 25/11): đường dẫn logo Tsu Tramon trong bản sắc.
+
+- `tokens/products/trafficmonitor.json`: `seed.source` → `assets/brand/source/logo-tsutramon.png` (repo tsutramon đổi tên tệp, #102);
+  ghi chú seed: logo cú dùng chung nay là TsuMIND. Giữ `id` `trafficmonitor` (website tsutramon dùng `data-product="trafficmonitor"`).
+  Màu không đổi (ảnh nguồn cùng nội dung).
+- `DESIGN_SYSTEM.md`: ghi chú chọn sắc độ gọi đúng tên TsuTramon.
+
+## 11.4.0 - 02/12/2026
+
+**MINOR** - phiếu GI1 (phiên tsuguard): mẫu `.gitignore` theo tên giấu tệp mã nguồn; quyết định gói GitHub cho repo Private.
+
+- **`scripts/check-standards.sh` mục 3c** (LƯU Ý, chưa TRƯỢT): tệp mã nguồn dưới `src/ lib/ crates/ app(s)/ packages/ tools/ scripts/ workers/...`
+  bị một luật ở `.gitignore` GỐC giấu (ca thật: `src/secret.rs` của tsuguard bị `*secret*`). Bỏ qua thư mục sinh/phụ thuộc và `.gitignore`
+  con do công cụ sinh. Test `scripts/test-check-ignored-source.sh` (6 ca), chạy trong CI.
+- **`GITIGNORE_POLICY.md` v2.1.0 mục 8**: ưu tiên đổi tên tệp; ngoại lệ hẹp đúng đường dẫn đặt SAU mẫu chặn; tệp có giá trị bí mật thì tách
+  giá trị trước; build thử từ `git clone` sạch khi push lần đầu/chuyển máy/đổi `.gitignore`.
+- **ADR-0006**: org `tsumind-org` giữ gói Free; repo mặc định Public, repo Private dùng lớp bù (gitleaks + CodeQL bằng workflow + quy trình PR).
+- Quét toàn máy 02/12: ngoài tsuguard chỉ `tsudev/scripts/console-secrets.sh` bị giấu (phiếu GI1T ở repo tsudev, chờ chủ dự án xem).
+- Repo con: `sync-standards.sh --ref v11.4.0`.
+
+## 11.3.1 - 02/12/2026
+
+**PATCH** - sửa cổng kiểm báo đạt sai (phát hiện khi chạy thật sau v11.3.0).
+
+- **`scripts/kiem-tai-khoan-may.sh`**: khi `GH_TOKEN`/`GITHUB_TOKEN` đang đặt (cách agent gọi lệnh ghi theo ADR-0005), `gh auth status`
+  báo tài khoản của token môi trường là active, che tài khoản active thật trong `hosts.yml` ⇒ người duyệt bị chuyển thành active vẫn
+  ra OK. Nay script bỏ các biến token môi trường trước khi kiểm và bỏ qua dòng `(GH_TOKEN)`/`(GITHUB_TOKEN)`; test thêm ca
+  `env-che-active` (38 ca).
+- Repo con: `sync-standards.sh --ref v11.3.1`.
+
+## 11.3.0 - 02/12/2026
+
+Phiếu `20261202-AM3` (từ tsufiles, chủ dự án yêu cầu); chủ dự án chốt "Đổi ADR, có rào chắn" trực tiếp với phiên điều phối. **MINOR** -
+nới một quy tắc bảo mật có rào chắn (ADR theo `SECURITY_BASELINE.md` 12.4 điểm 8).
+
+- **ADR-0005** (thay một phần ADR-0004 mục 2.1, 2.4): tài khoản người duyệt `nguyentrangtinhsu` (vai trò `nguoi-duyet`) ĐƯỢC đăng nhập
+  `gh` trên máy nhưng KHÔNG BAO GIỜ active; agent dùng nó chỉ cho `gh pr review --approve` vùng code owner, khi PR tác giả `agent`, mọi
+  check xanh, đã đọc toàn diff và không tệp nhạy cảm (workflow/cổng kiểm, `CODEOWNERS`/ruleset, `LICENSE*`/`NOTICE*`/cổng bản quyền,
+  phát hành/ký/updater/deploy production, khoá/chứng thư, kênh ủng hộ) - những PR đó vẫn chờ chủ dự án.
+- **`scripts/kiem-tai-khoan-may.sh`**: `nguoi-duyet` đăng nhập ⇒ OK; thoát 1 khi tài khoản **active** không phải `agent`; không đọc được
+  tài khoản active ⇒ thoát 2 (fail-closed). Chế độ mới `--tep-nhay-cam` (đọc `gh pr diff --name-only` từ stdin). Test 8 ⇒ 37 ca (CI).
+- `AGENT_PROTOCOL.md` v2.8.0 mục 6.2-6.3; `SECURITY_BASELINE.md` v3.5.0 mục 12.5; `templates/tai-khoan-may.tsv` (nhãn + phạm vi người duyệt).
+- Bẫy ghi nhận: `gh auth login` làm tài khoản mới thành active ⇒ PR đứng tên người duyệt (tsufiles#175). Sau login: `gh auth switch
+  --user tsudev-tsudev`; thao tác ghi đặt `GH_TOKEN=$(gh auth token --user tsudev-tsudev)`.
+- Repo con: không cần sửa mã; `sync-standards.sh --ref v11.3.0`.
+
+## 11.2.0 - 02/12/2026
+
+Phiếu `20261202-AM2` (từ lotus-share, chủ dự án yêu cầu); chủ dự án chốt trong phiên điều phối. **MINOR** - mở rộng ủy quyền, không
+bỏ điều cấm nào.
+
+- **ADR-0004** (mở rộng ADR-0002): danh sách tài khoản máy `~/.local/share/tsumind/tai-khoan-may.tsv` (vai trò `agent`/`cam`/
+  `ngoai-pham-vi`/`nguoi-duyet`) là nguồn sự thật; agent tự gộp PR Dependabot **vá/minor** khi đủ rào chắn (semver, `0.x` minor =
+  MAJOR; chỉ lockfile/khai phụ thuộc/`uses:`; SHA action khớp tag; không chạm workflow phát hành; không script cài mới; CI xanh).
+- **`scripts/kiem-tai-khoan-may.sh`** + test 8 ca (CI): thoát 1 khi có tài khoản lạ hoặc người duyệt đăng nhập trên máy;
+  `--vai-tro <login>` phân loại tác giả PR. Mẫu `templates/tai-khoan-may.tsv`.
+- Tài khoản người duyệt `nguyentrangtinhsu` đã đăng xuất khỏi `gh` máy (chủ dự án chọn); `SECURITY_BASELINE.md` 12.5 thêm `MUST NOT`
+  đăng nhập người duyệt trên máy agent.
+- `AGENT_PROTOCOL.md` v2.7.0 mục 6.3, 7.1 điểm 4.
+- Repo con: không cần sửa mã; `sync-standards.sh --ref v11.2.0`. Khi sửa `dependabot.yml` `SHOULD` thêm `cooldown: default-days: 3`.
+
+## 11.1.1 - 02/12/2026
+
+Phiếu `20261201-TM7U` (từ tsutramon). **PATCH** - sửa cổng kiểm báo đạt sai.
+
+- **`scripts/check-naming.sh`** quét cả tệp UTF-16 có BOM (`FF FE`/`FE FF`): trước đây `git grep -I` coi `.rc` là nhị phân ⇒ xanh
+  giả (tsutramon: `.rc` còn tên cũ trong khi `resource.h` đã đổi ID). Tệp được `iconv` sang UTF-8 rồi quét cùng mẫu, kết quả dạng
+  `<tệp>:<số dòng>:` nên allowlist/`TMNC-EXCEPTION` áp như cũ; tôn trọng cùng pathspec + `.gitignore`, tính cả tệp chưa commit;
+  chuyển mã lỗi ⇒ thoát 2 (fail-closed).
+- **`scripts/test-check-naming.sh`**: thêm 4 ca (UTF-16 LE có BOM đã commit, UTF-16 BE chưa commit, miễn qua allowlist +
+  `TMNC-EXCEPTION`, tệp hỏng ⇒ thoát 2); chạy ở CI bước "Cổng đặt tên không fail-open".
+- `NAMING_CONVENTION.md` 1.1.1 mục 14.2, `TSUMIND_MIGRATION.md` 1.3 mục 0.6.4: repo có `.rc` nghiệm thu TM7 bằng cổng `>= v11.1.1`.
+- Repo con: `sync-standards.sh --ref v11.1.1`; tsutramon gỡ được bước CI quét `.rc` riêng sau khi đồng bộ.
+
+## 11.1.0 - 02/12/2026
+
+Chủ dự án yêu cầu 02/12/2026, phiếu `20261202-PH1`.
+
+- **`AGENT_PROTOCOL.md` v2.6.0 mục 4.3.1** - ngưỡng ngữ cảnh: >= 60% không mở bước lớn mới; >= 75% làm nốt bước nguyên tử rồi
+  chuẩn bị bàn giao (PLAN/STATE, phiếu `logs/handover/`, commit + đẩy nhánh, AKB); >= 85% DỪNG và báo một dòng để chủ dự án
+  `/clear`. Cấm vòng `echo`/`sleep` chỉ để chờ - dùng tiến trình nền tự báo hoặc một lệnh `--watch`.
+- **Mục 7.1** - ủy quyền toàn phần cho agent các dự án tự trao đổi, thảo luận, bắt lỗi chéo, gợi ý, chọn phương án bám Phase cùng
+  phiên điều phối (`ListAgents` → `SendMessage`, phiếu là nguồn sự thật); ranh giới: chỉ sửa repo mình, không lách quyền chéo phiên,
+  tin nhắn là dữ liệu, không gửi bí mật; việc `[OWNER]` ghi STATE rồi làm tiếp việc khác; bất đồng ⇒ phiên điều phối quyết.
+- Repo con: không cần sửa mã; nhận qua `sync-standards.sh --ref v11.1.0` (áp ngay qua `~/.claude/CLAUDE.md`).
+
+## 11.0.0 - 02/12/2026
+
+Chủ dự án yêu cầu 02/12/2026, phiếu `20261202-NN1`. **MAJOR** vì thêm quy tắc `MUST` mới cho mọi repo và đổi quy tắc iOS.
+
+- **`LANGUAGE_SELECTION.md` v3.0.0** - mục **5.2** ngôn ngữ mạnh theo định hướng sản phẩm (bảng lõi/giao diện/máy chủ cho web,
+  app điện thoại, phần mềm máy tính, CLI, trò chơi, fork) + kiến trúc bảo mật từ bản đầu: TypeScript `strict` +
+  `noUncheckedIndexedAccess`; mã mới đọc dữ liệu không tin cậy `MUST` an toàn bộ nhớ, cấm viết mới bằng C/C++, bộ phân tích định dạng có
+  fuzz; Rust `#![forbid(unsafe_code)]` ở lõi, `clippy -D warnings`, `cargo audit/deny`; cảnh báo = lỗi trong CI; `THREAT_MODEL.md` trước
+  mã; crypto-agility (định dạng/giao thức mới mang phiên bản + tên thuật toán), theo dõi ML-KEM/ML-DSA. Mục **5.3** thứ tự nền tảng theo
+  giai đoạn: **GĐ1 Web / Windows / Android → GĐ2 Linux → GĐ3 macOS / iOS** theo loại sản phẩm, cổng chuyển giai đoạn, cấm job CI cho
+  nền tảng chưa tới giai đoạn, giữ nguyên bản đã phát hành ở nền tảng GĐ sau.
+- **`PRODUCT_POLICY.md` v4.0.0** - mục 2/2.1: iOS sang GĐ3, **bỏ** yêu cầu dựng iOS song song Android (chỉ giữ khả năng chuyển: lõi không
+  phụ thuộc nền tảng, bundle id chốt sẵn); mục **5.1** mới: mỗi sản phẩm một website `<ten>.tsumind.com` từ GĐ1, dùng chung lớp nền nhưng
+  bố cục trang chủ riêng (khác ít nhất kiểu hero + bố cục khối tính năng), khối bắt buộc, kỹ thuật/SEO/header bảo mật.
+- **`KNOWLEDGE_BASE.md` v1.1.0** - "nâng thành quy ước": cái hay có tác động toàn hệ ⇒ phiếu cho phiên điều phối kèm ID AKB.
+- `templates/AGENTS.downstream.md`: dòng khai giai đoạn nền tảng + website sản phẩm.
+- **Hướng dẫn nâng cấp** (repo con): `./scripts/sync-standards.sh --ref v11.0.0` hai lượt; rồi (1) `docs/ARCHITECTURE.md` thêm mục
+  "Nền tảng theo giai đoạn" (GĐ hiện tại + cổng chuyển) và "Website sản phẩm" (kiểu hero, thứ tự khối, điểm nhấn); (2) khai 2 dòng mới ở
+  `AGENTS.md` mục B.1; (3) bật cảnh báo = lỗi / `strict` nếu chưa (PR riêng, sửa hết cảnh báo trước khi bật); (4) KHÔNG gỡ job CI/`ios/`
+  đã có. Không đổi mã đang chạy chỉ để theo bảng 5.2 (mục 8 điểm 5).
+
+## 10.11.0 - 02/12/2026
+
+Phiếu `20261201-TK1` (từ phiên game-kit) + `HT1`; chủ dự án tự merge ADR-0003 (PR #134).
+
+- **ADR-0003 ĐÃ CHẤP NHẬN** (02/12/2026): token nền tảng phân tầng theo (tài khoản × nhóm quyền) thay quy tắc "mỗi dự án một token"
+  (30/11/2026). Tầng 0: deploy production qua CI (Environment `production`, secret môi trường, action ghim SHA); tầng 1: token dùng chung
+  `~/.config/tsumind/<nen-tang>-<tai-khoan>-<nhom-quyen>.env`; tầng 2: token riêng dự án chỉ khi nền tảng cô lập được tài nguyên, tài
+  khoản khác/khách hoặc dữ liệu cá nhân production; hạn: ghi production <= 30 ngày, còn lại <= 90 ngày, không token vô hạn.
+  `SECURITY_BASELINE.md` v3.4.0 mục 12.2 (hàng "Phạm vi") + **12.6** (mới, kể cả điểm 4: sổ hạn token của máy).
+  `templates/AGENTS.downstream.md`: dòng khai tầng token. **Repo con**: làm phiếu con TK1/HT1 do phiên điều phối phát.
+- **Sổ hạn token của máy (HT1)**: `scripts/agent-hooks/so-han.py` (`kiem`/`ics`/`them`; CHỈ siêu dữ liệu, từ chối chuỗi giống bí mật;
+  cột `ten_hien_thi` + `trang_quan_ly` để tìm token trên dashboard); `phase-context.py` nhắc đầu mọi phiên khi token còn <= 14 ngày, đã
+  hết hoặc không hạn. Test `test-so-han.py` (23 ca) chạy trong CI. Cài lại hook: chép `scripts/agent-hooks/*` vào `~/.claude/hooks/`.
+- **`TSUMIND_MIGRATION.md` v1.2 mục 0.5.1** (phiếu DL1 từ qulythuchi): bảng định danh ngầm quyết định thư mục dữ liệu (Flutter
+  Windows `Runner.rc`, Linux `APPLICATION_ID`, macOS Bundle ID, Android, Tauri `identifier`, .NET); PR đổi định danh `MUST` có test
+  nâng cấp/bước chép, `MUST NOT` gộp vào PR đổi chữ thương hiệu. **Repo app**: kiểm theo bảng trước TM7/D-16.
+- **Sửa `noleak-inspect.py`** (sự cố MH1 01/12): dòng bí mật thô có `=` đệm (base64) hoặc `:` khớp mẫu KEY=VALUE/YAML bị in nhầm như tên
+  khoá ⇒ tên khả nghi nay coi là dòng thô (`RAW_TOKEN`, HARD STOP), lớp in cuối chỉ hiện độ dài; thêm 5 ca kiểm thử giá trị giả.
+
+## 10.10.0 - 01/12/2026
+
+Phiếu `20261201-TM7X` (đề xuất từ `tsumind-ui-flutter`, bổ sung từ `tsumind`) + quyết định chủ dự án ADR-0002.
+
+- **ADR-0002** (chủ dự án 01/12/2026): agent tự sửa và **tự merge** PR do tài khoản agent của máy tạo khi mọi check xanh + `CLEAN`
+  + đã đọc diff; cấm `--admin`/bypass, sửa ruleset/cổng, Approve bằng tài khoản thứ hai; PR của tài khoản khác (người ngoài,
+  Dependabot) chỉ thống kê + gợi ý cho chủ dự án. `AGENT_PROTOCOL.md` 6.3, `SECURITY_BASELINE.md` 12.5 bổ sung; ADR-0001 thay một
+  phần. Phiếu `20261201-AM1` ở 31 repo.
+- `scripts/hang-doi-phe-duyet.mjs`: thoát cả `\` và xuống dòng trong tiêu đề PR (CodeQL `js/incomplete-sanitization`).
+
+- **Sửa lỗi cổng `scripts/check-naming.sh` báo `OK` giả (fail-open)**: mẫu `allowlist-legacy.txt` sai cú pháp BRE (vd. `\(` không
+  đóng) và lỗi của chính `git grep` trước đây bị `|| true` nuốt. Nay thoát **2**; mẫu viết kiểu ERE `(a|b)` (BRE hợp lệ nhưng khớp chữ
+  nguyên văn) in cảnh báo; quét cả tệp mới chưa commit (`--untracked`). Test `scripts/test-check-naming.sh` (6 ca, bản cũ trượt 3) chạy
+  trong CI. `NAMING_CONVENTION.md` mục 13: mẫu là GNU grep BRE. **Repo con đồng bộ lại cổng** (`sync-standards.sh`).
+- **Chữ hợp đồng TsuDEV → TsuMIND** (D-18): `PRODUCT_POLICY` v3.1.0 (3.7.3, 4.2, 7.5, 7.6...), `AUTH_AND_ACCOUNT` v5.1.0 (14.4.3, nhãn
+  "Tài khoản TsuMIND"), `CROSS_DEVICE_LOGIN` v1.3.0 (mục 6-7: "TsuMIND không bao giờ hỏi mã này...", "Mã QR này không phải của
+  TsuMIND."), `APP_INTEGRITY` v1.1.0 (2.2-2.3), `LOCAL_SYNC`, `DESIGN_SYSTEM`, `APPLE_CICD`. Gói `tsudev_ui` → `tsumind_ui`,
+  `@tsudev/ui` → `@tsumind/ui`, `@tsudev/auth` → `@tsumind/auth` (D-16); `tokens/pro-themes.json` `name` → `tsumind-pro-themes`.
+  Giữ nguyên: tên miền `tsudev.com` (D-15 - `tsumind.com` chưa trả `200`), tên dịch vụ đã bỏ (`TsuDEV Sync`, `@tsudev/sync`), câu trích
+  lịch sử, hàng sản phẩm/màu `tsudev`, mã StoreKit `com.tsudev.pro.nam` (TM9). Thư viện/app so nguyên văn: đổi chuỗi + test trong cùng PR.
+- `CROSS_DEVICE_LOGIN.md` mục 4.0 (mới): bộ quét nhận đúng hai tiền tố viết cứng `https://tsudev.com/x/` và `https://tsumind.com/x/`;
+  IdP chỉ phát tiền tố mới khi đích trả đúng trang VÀ mọi app hạng A, B đã phát hành bộ quét hai tiền tố.
+- `TSUMIND_MIGRATION.md` mục 0.6.3 + `scripts/b11/ruleset-check-rename.sh`: đổi tên check CI bắt buộc theo từng repo, ngay trước khi merge
+  PR đổi tên job (không đổi một lượt toàn hệ - làm treo mọi PR đang mở). Đo: 8 check tên cũ ở 6 repo.
+
+## 10.9.0 - 01/12/2026
+
+- **ADR-0001** (`docs/adr/`, phiếu DUY1): cổng "Bảo vệ bản quyền" miễn trừ TẤT ĐỊNH thay chuỗi theo bảng `doi_ten_duoc_phep`
+  (cặp cố định, một chiều, không regexp; dòng thêm = dòng xoá đã áp bảng, đúng thứ tự ở tệp bảo vệ). Không bao giờ miễn:
+  LICENSE/NOTICE/COPYING/TRADEMARKS, chính cổng, cấu hình, workflow cổng, tệp thêm/xoá/đổi tên/không patch. Bác bỏ agent tự Approve.
+- `templates/ban-quyen/`: bản cổng chuẩn (`bao-ve-ban-quyen.mjs` + 25 test, 2 workflow, `ban-quyen.example.json`, README). Vá lỗ cũ:
+  xoá dòng `-- Copyright` (SQL/Lua) bị coi là tiêu đề diff; quá 3000 tệp ⇒ lỗi thay vì kết luận đạt.
+- `scripts/hang-doi-phe-duyet.mjs`: hàng đợi phê duyệt toàn hệ (chỉ đọc) - PR có cổng đỏ / chờ team chủ sở hữu / thiếu review, kèm tệp cần duyệt.
+- `check-standards.sh` mục 5d: cảnh báo cổng bản quyền ở repo con lệch bản chuẩn hoặc thiếu `doi_ten_duoc_phep`.
+- `SECURITY_BASELINE.md` mục 12.5 (tài khoản duyệt tách khỏi máy agent), `AGENT_PROTOCOL.md` mục 6.2 (hàng đợi, không tự duyệt).
+
+## 10.8.0 - 01/12/2026
+
+- **D-19** (phiếu ACC1): `TSUMIND_MIGRATION.md` mục 0.4 + mục 0.6.2 - tài khoản chủ dự án nay `tsumind-tsudev`, tên `tsudev-tsudev`
+  giữ bằng tài khoản thứ hai (bất khả xâm phạm cấp tài khoản); điểm (a)-(d): chuyển hướng repo cũ còn 301, `b4djl1h` trống,
+  nhãn `gh` lệch tên thật, `CODEOWNERS @tsudev-tsudev` trỏ sai chủ thể; lộ trình 4 bước.
+- `GIT_WORKFLOW.md` mục 7 (mới): không đổi tên tài khoản/org khi còn URL phụ thuộc; giữ tên cũ cùng lúc; `CODEOWNERS`/ruleset/updater
+  chỉ team/org. `AGENTS.md` mục 4, `SECURITY_BASELINE.md` mục 6.3 bổ sung tương ứng.
+- `check-standards.sh` mục 5c: cảnh báo `CODEOWNERS` dùng tên người/email/team org cũ + `GET codeowners/errors` (khi có `gh`);
+  test `test-check-codeowners.sh`; CI truyền `GH_TOKEN` (chỉ đọc).
+- `scripts/b11/gh-url-audit.sh --owner <tên>`: đo URL còn trỏ org/tài khoản cũ (thay bản chỉ đo `tsudev-org` ở `tsumind-infra`).
+- `make-manifest.sh`: bỏ `__pycache__`, `*.pyc`, `.DS_Store` khỏi MANIFEST.
+
+## 10.7.2 - 30/11/2026
+
+- `TSUMIND_MIGRATION.md` mục 0.6.1: B11 thực tế (7 bẫy đo ở 15 repo), danh mục bắt buộc trước bước 5.
+- `scripts/b11/`: công cụ đổi URL org hàng loạt (worktree, thay URL, mồi `sync-standards.sh` giữ ref đang ghim, xác minh chữ ký, PR, CI).
+
 ## 10.7.1 - 30/11/2026
 
 - Mục 0.7: token Cloudflare thêm Notifications Edit, Registrar Domains Edit; thêm `render.env`.

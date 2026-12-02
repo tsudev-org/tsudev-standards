@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# test-check-naming.sh - kiểm check-naming.sh KHÔNG fail-open (phiếu TM7X): mẫu allowlist sai cú pháp => thoát 2,
+# mẫu BRE đúng vẫn miễn được, tệp mới chưa commit vẫn bị quét; tệp UTF-16 có BOM (.rc) vẫn bị quét (phiếu TM7U).
+# Chạy ngoại tuyến trong repo git tạm.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+n_fail=0
+bad='Tsu'' Mind'   # biến thể bị cấm (tách chuỗi để chính tệp này không vi phạm)
+
+mk() { # $1 tên ca, $2 nội dung allowlist (rỗng = không có tệp) -> repo có lib/a.txt chứa vi phạm
+  local d="$tmp/$1"; mkdir -p "$d/lib" "$d/test"
+  git -C "$d" init -q
+  printf '%s\n' "$bad" > "$d/lib/a.txt"; printf '%s\n' "$bad" > "$d/test/b.txt"
+  [[ -n "$2" ]] && printf '%s\n' "$2" > "$d/allowlist-legacy.txt"
+  git -C "$d" add -A >/dev/null; git -C "$d" -c user.name=t -c user.email=t@example.invalid commit -qm init
+  echo "$d"
+}
+expect() { # $1 tên ca, $2 thư mục, $3 mã thoát mong đợi, $4 mẫu mong đợi trong output (grep -E)
+  local rc=0 out
+  out="$(cd "$2" && NAMING_STRICT=1 bash "$here/check-naming.sh" 2>&1)" || rc=$?
+  if [[ $rc -eq $3 ]] && grep -qE "$4" <<<"$out"; then echo "  ĐẠT   $1"
+  else echo "  TRƯỢT $1 - mã $rc (mong $3), output:"; printf '%s\n' "$out"; n_fail=$((n_fail + 1)); fi
+}
+
+expect vi-pham        "$(mk vi-pham '')"                   1 '2 dòng dùng biến thể'
+expect bre-loi        "$(mk bre-loi '^lib/\(')"            2 'lỗi cú pháp'
+expect kieu-ere       "$(mk kieu-ere '^(lib|test)/')"      1 'cảnh báo - mẫu'
+expect bre-dung       "$(mk bre-dung '^\(lib\|test\)/')"   0 'OK'
+expect mot-phan       "$(mk mot-phan '^lib/')"             1 '^test/b.txt'
+d="$(mk chua-commit '^\(lib\|test\)/')"; printf '%s\n' "$bad" > "$d/moi.txt"
+expect chua-commit    "$d"                                 1 '^moi.txt'
+
+u16le() { printf '\xFF\xFE'; printf '%s\r\n' "$@" | iconv -f UTF-8 -t UTF-16LE; }   # UTF-16 LE có BOM, CRLF như .rc
+u16be() { printf '\xFE\xFF'; printf '%s\r\n' "$@" | iconv -f UTF-8 -t UTF-16BE; }
+d="$(mk utf16 '^\(lib\|test\)/')"
+u16le '// app.rc' 'VALUE "ProductName", "'"$bad"'"' > "$d/app.rc"
+git -C "$d" add app.rc; git -C "$d" -c user.name=t -c user.email=t@example.invalid commit -qm rc
+expect utf16-le-bom   "$d"                                 1 '^app.rc:2:VALUE "ProductName"'
+u16be '; x.ini' "$bad" > "$d/x.ini"   # chưa commit, big-endian
+expect utf16-be-bom   "$d"                                 1 '^x.ini:2:'
+d="$(mk utf16-mien '^\(lib\|test\)/
+^app.rc:')"
+u16le "$bad" > "$d/app.rc"; u16le "$bad // TMNC-EXCEPTION: thử" > "$d/ok.rc"
+expect utf16-mien     "$d"                                 0 'OK'
+d="$(mk utf16-hong '^\(lib\|test\)/')"
+printf '\xFF\xFE\x00\xD8' > "$d/hong.rc"   # BOM + nửa cặp surrogate cụt => không chuyển mã được
+expect utf16-hong     "$d"                                 2 'không chuyển mã'
+
+[[ $n_fail -eq 0 ]] && echo "check-naming: mọi ca đạt." || { echo "check-naming: $n_fail ca trượt." >&2; exit 1; }

@@ -170,7 +170,7 @@ const productsCss = pl.join('\n') + '\n';
 const pro = JSON.parse(readFileSync(PRO_JSON_PATH, 'utf8'));
 const xl = [];
 xl.push('/* ============================================================');
-xl.push(`   tsudev-pro-themes v${pro.meta.version} - CHỦ ĐỀ PRO (Q2) - SINH TỰ ĐỘNG, KHÔNG SỬA TAY`);
+xl.push(`   tsumind-pro-themes v${pro.meta.version} - CHỦ ĐỀ PRO (Q2) - SINH TỰ ĐỘNG, KHÔNG SỬA TAY`);
 xl.push('   Nguồn: tokens/pro-themes.json   Sinh lại: node scripts/gen-pro-themes.mjs && node scripts/build-tokens.mjs');
 xl.push('   Cách dùng: nạp SAU products.css; CHỈ khi JWS quyền lợi có Pro mới đặt');
 xl.push('   <html data-pro-theme="<id>">. Tương phản cao của hệ điều hành luôn thắng (khối @media).');
