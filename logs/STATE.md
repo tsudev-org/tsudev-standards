@@ -7,7 +7,8 @@
 > code owner chỉ PR tác giả `agent` + check xanh + đọc toàn diff + `--tep-nhay-cam` thoát 0). `kiem-tai-khoan-may.sh` sửa (active phải
 > `agent`, fail-closed) + `--tep-nhay-cam`, test 37 ca; máy đo: OK (4 tài khoản, active `tsudev-tsudev`). Bản máy `tai-khoan-may.tsv` +
 > `~/.claude/CLAUDE.md` đã cập nhật. [OWNER] "thu hồi OAuth GitHub CLI của `nguyentrangtinhsu`" HẾT hiệu lực (ADR-0005 mục 3).
-> Hẹn 16:11 DS + 16:12 TL3 đã mất sau /clear ⇒ làm tay: DS `verify-public.sh tsumind.com`; TL3 ghi STATE.
+> Đã làm tay (12:14): **DS `tsumind.com` ĐẠT** (`verify-public.sh`: DS ở vùng cha, AD=true, mọi mục đạt); **TL3** đã ghi vào hàng đợi
+> STATE `tsumind-ui-flutter` cùng phiếu NN1 (PR #44 đã gộp). Đã nhắn `tsufiles-d8`, `tsulink-e0` về ADR-0005.
 >
 > > **02/12/2026 (13:00)**: **Phiếu AM3** - chủ dự án xác nhận trực tiếp: "Đổi ADR, có rào chắn" (agent Approve code owner bằng
 > `nguyentrangtinhsu` CHỈ với PR tài khoản agent, check xanh, KHÔNG tệp nhạy cảm; active luôn = agent). Đã `gh auth switch` về
@@ -254,7 +255,7 @@
   1. ~~**Deploy lại website tsufiles**~~ XONG 01/12 (c6ba9dd2, version `19495c29`, kiểm đạt) - giữ lệnh làm mẫu cho lần sau; trước đây chờ `tsumind-org/tsufiles#160` (B9) gộp: worktree sạch từ `origin/main`, `npm ci` trong `website/`,
      `TSUFILES_CF_ENV=~/.config/tsumind/cloudflare.env tools/deploy-website.sh --kiem` rồi chạy lại không `--kiem`; kiểm
      `tsumind-infra/scripts/check-hosts.sh files` + `/phien-ban.json` 200 ở cả hai host.
-  2. **DS `tsumind.com`**: sau 16:08 02/12 chạy `tsumind-infra/scripts/verify-public.sh tsumind.com`; vẫn trượt ⇒ điều tra Registrar (không tắt/bật DNSSEC).
+  2. ~~**DS `tsumind.com`**~~ XONG 02/12 12:14 (verify-public đạt toàn bộ). Ghi cũ: sau 16:08 02/12 chạy `tsumind-infra/scripts/verify-public.sh tsumind.com`; vẫn trượt ⇒ điều tra Registrar (không tắt/bật DNSSEC).
   3. Host Worker do repo tự gắn (cwico, swico, contact, disk, lotus, sound, qulythuchi, compass-api(-stg), phong-nuicam3d, id/TM5) - đo + ghi tracker khi repo báo.
   4. `pkg.tsumind.com`: gắn R2 domain bucket `pkg-tsudev` khi linux-packages sẵn sàng thêm route.
   5. Workflow lệch định kỳ + sao lưu DNS tuần ở tsumind-infra (cần token chỉ-đọc trong GitHub Secrets - Phụ lục A).
