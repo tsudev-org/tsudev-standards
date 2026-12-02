@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.8.0 - 02/12/2026
+
+**MINOR** - phiếu MH1 bước 2: mã hoá tại chỗ khoá PEM bản rõ mà agent không phải đọc khoá.
+
+- **`scripts/agent-hooks/noleak-inspect.py --ma-hoa-pem <BIEN_PASS> <tệp.pem>`**: passphrase từ biến môi trường (không qua argv); PKCS#8
+  AES-256-CBC, PBKDF2-HMAC-SHA256 200000 vòng; so khoá công khai trước/sau và đọc lại tệp tạm, chỉ khi khớp mới `shred` bản rõ; từ chối
+  `/mnt/*`, symlink, passphrase < 20 ký tự; không in phần nào của khoá. `noleak-guard.py` KHÔNG đổi (không nới hook).
+- `test-noleak-guard.py`: 13 ca `--ma-hoa-pem` (Ed25519 + RSA giả) - sửa lỗi test cũ nằm sau `sys.exit` nên chưa từng chạy.
+- Chuỗi nhận diện định dạng PEM trong mã đánh dấu `gitleaks:allow` (dương tính giả).
+
 ## 11.7.0 - 02/12/2026
 
 **MINOR** - phiếu PH2 + AM2 (chủ dự án yêu cầu 02/12): quyền máy cho agent tự gộp/gắn tag/phát hành không cần chủ dự án thao tác.
