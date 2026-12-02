@@ -32,6 +32,21 @@ cases=[
  ("WARN",run("Bash",{"command":"x"},"PostToolUse",{"stdout":"value=ghp_"+"b"*36})),("ok",run("Bash",{"command":"x"},"PostToolUse",{"stdout":"all good"})),
  ("ok",B("python3 - <<'EOF'\nrule='cam printenv, env, set'\nEOF")),("DENY",B("bash <<EOF\nprintenv\nEOF")),
  ("DENY",B("git commit -F - <<'EOF'\nfix key sk-ant-"+"x"*30+"\nEOF")),("ok",B("cat > notes.md <<'EOF'\nkhong dung printenv\nEOF")),
+ # KV1 / ADR-0007: bws chi qua tsu-kv
+ ("DENY",B("bws secret list")),("DENY",B("bws secret get 1234 -o json | python3 x.py")),("DENY",B("bws run -- npm run deploy")),
+ ("DENY",B("bws -t 0.abc project list")),("DENY",B("bws --access-token=x project list")),("DENY",B("bws project create p")),
+ ("ok",B("bws project list")),("ok",B("bws --version")),("ok",B("~/.local/bin/bws config -f c state-opt-out true")),
+ ("ok",B("tsu-kv liet-ke")),("ok",B("tsu-kv nap cloudflare-tsumind-chi-doc --luu ~/.config/tsumind/cloudflare-tsumind-chi-doc.env")),
+ ("ok",B("tsu-kv so-sanh cloudflare-tsumind-chi-doc ~/.config/tsumind/cloudflare-tsumind-chi-doc.env")),
+ ("ok",B("tsu-kv chay cf -- npx wrangler deploy")),("ok",B("tsu-kv chay cf -- bash -c 'curl -sS -H \"Authorization: Bearer $CLOUDFLARE_API_TOKEN\" https://a'")),
+ ("ok",B("python3 scripts/kv/tsu-kv.py nap cf --luu ~/.config/tsumind/cf.env")),
+ ("DENY",B("tsu-kv chay cf -- printenv")),("DENY",B("tsu-kv chay cf -- env")),("DENY",B("tsu-kv chay cf -- bash")),
+ ("DENY",B("tsu-kv chay cf -- bash -c 'echo $CLOUDFLARE_API_TOKEN'")),("DENY",B("tsu-kv chay cf -- cat /proc/self/environ")),
+ ("DENY",B("tsu-kv chay cf -- bash -c 'curl -v -H \"Authorization: Bearer $T\" https://a'")),
+ ("DENY",B("tsu-kv dat-khoa may-agent-doc")),("DENY",B("python3 scripts/kv/tsu-kv.py chay cf -- printenv")),
+ ("ok",B("python3 ~/.claude/hooks/so-han.py them '~/.config/tsumind/cf.env' CLOUDFLARE_API_TOKEN cloudflare chung Read 2026-12-02 2027-03-02")),
+ ("DENY",B("python3 -c 'print(open(\"/home/x/.config/tsumind/cf.env\").read())' so-han.py ~/.config/tsumind/cf.env")),
+ ("WARN",run("Bash",{"command":"x"},"PostToolUse",{"stdout":"0.12345678-1234-1234-1234-123456789abc."+"A"*30+":"+"B"*24+"=="})),
 ]
 bad=[(i,e,g) for i,(e,g) in enumerate(cases) if e!=g]; print(f"{len(cases)-len(bad)}/{len(cases)} dat"); print("SAI:",bad)
 # noleak-inspect: --to-env (doi tep token tho -> KEY=VALUE, khong mat du lieu) + JSON + .b64

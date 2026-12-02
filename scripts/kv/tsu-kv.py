@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""tsu-kv - cổng DUY NHẤT để agent dùng kho bí mật Bitwarden Secrets Manager (ADR-0007). KHÔNG BAO GIỜ in giá trị bí mật.
+
+  tsu-kv [--tai-khoan may-agent-doc|may-agent-ghi|may-dieu-phoi] <lệnh>
+    kiem                         đăng nhập thử: in tên + id project đọc được
+    liet-ke [--bo <bo>]          tên bí mật, bó, biến, project, ghi chú, độ dài - không giá trị
+    chay <bo> [<bo>...] -- <lệnh>   tiêm biến của bó vào môi trường lệnh con (không ghi đĩa) - cách ưu tiên
+    nap <bo> [--luu <tệp>] [--ghi-de]   ghi tệp KEY=VALUE 600 nguyên tử (mặc định ~/.config/tsumind/<bo>.env), giữ biến khác trong tệp
+    so-sanh <bo> <tệp>           khớp/khác/thiếu từng biến giữa kho và tệp - không giá trị
+    dat-khoa <tai-khoan>         (CHỦ DỰ ÁN, terminal riêng) nhập access token ẩn ⇒ ~/.config/tsumind/bws-<tai-khoan>.env 600
+
+Bó = tệp ADR-0003 không đuôi (`cloudflare-tsumind-chi-doc`); bí mật trong kho tên `<BO>__<BIEN>` (BO viết hoa, `-` thành `_`).
+Biến môi trường: TSU_KV_TAI_KHOAN (mặc định may-agent-doc), TSU_KV_BWS (đường dẫn bws), TSU_KV_HOME (thư mục gốc thay ~ - chỉ cho test).
+"""
+import sys; sys.dont_write_bytecode = True  # noqa: E702
+import getpass
+import hmac
+import json
+import os
+import re
+import stat
+import subprocess
+import tempfile
+import time
+
+HOME = os.environ.get("TSU_KV_HOME") or os.path.expanduser("~")
+CFG_DIR = os.path.join(HOME, ".config", "tsumind")
+BWS_CFG = os.path.join(CFG_DIR, "bws", "config")
+LOG = os.path.join(HOME, ".local", "state", "tsumind", "kv-nhat-ky.tsv")
+TAI_KHOAN = ("may-agent-doc", "may-agent-ghi", "may-dieu-phoi")
+SERVER = "https://vault.bitwarden.com"  # ADR-0007 mục 3.1: vùng US
+BIEN_RE = re.compile(r"^[A-Z_][A-Z0-9_]*$")
+BO_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+DUMP = {"printenv", "env", "set", "export", "declare", "compgen", "typeset"}
+
+
+class Loi(Exception):
+    pass
+
+
+def bao(msg):
+    print(f"[tsu-kv] {msg}", file=sys.stderr)
+
+
+def ghi_nhat_ky(tk, lenh, bo, ket_qua):
+    try:
+        os.makedirs(os.path.dirname(LOG), mode=0o700, exist_ok=True)
+        fd = os.open(LOG, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        dong = "\t".join([time.strftime("%Y-%m-%dT%H:%M:%S%z"), tk, lenh, ",".join(bo), os.getcwd(), ket_qua])
+        os.write(fd, (dong.replace("\n", " ") + "\n").encode())
+        os.close(fd)
+    except OSError:
+        pass
+
+
+def tren_o_windows(p):
+    return os.path.realpath(p).startswith("/mnt/")
+
+
+def doc_env(path):
+    """Đọc tệp KEY=VALUE -> dict. Không in gì. Bỏ dòng trống/chú thích; bỏ `export `; gỡ một lớp nháy."""
+    out, thu_tu = {}, []
+    with open(path, encoding="utf-8") as f:
+        for dong in f:
+            s = dong.strip()
+            if not s or s.startswith("#"):
+                continue
+            if s.startswith("export "):
+                s = s[7:].lstrip()
+            if "=" not in s:
+                raise Loi(f"{path}: có dòng không theo KEY=VALUE (HARD STOP 4a - báo chủ dự án, không đọc tiếp)")
+            k, v = s.split("=", 1)
+            k = k.strip()
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"":
+                v = v[1:-1].replace("'\\''", "'") if v[0] == "'" else v[1:-1]
+            out[k] = v
+            thu_tu.append(k)
+    return out, thu_tu
+
+
+def kiem_quyen(path, loai="tệp"):
+    st = os.stat(path)
+    if st.st_mode & 0o077:
+        raise Loi(f"{loai} {path} quyền {oct(stat.S_IMODE(st.st_mode))} - phải 600/700 (SECURITY_BASELINE 12.2). Không dùng.")
+    if st.st_uid != os.getuid():
+        raise Loi(f"{loai} {path} không thuộc người dùng hiện tại.")
+
+
+def access_token(tk):
+    if tk not in TAI_KHOAN:
+        raise Loi(f"tài khoản lạ `{tk}` - chỉ {', '.join(TAI_KHOAN)} (ADR-0007 mục 3.2)")
+    p = os.path.join(CFG_DIR, f"bws-{tk}.env")
+    if not os.path.isfile(p):
+        raise Loi(f"chưa có {p}. Chủ dự án chạy `tsu-kv dat-khoa {tk}` trong terminal riêng (hướng dẫn ADR-0007 / phiếu KV1 B4).")
+    if tren_o_windows(p):
+        raise Loi(f"{p} nằm trên ổ Windows - NTFS bỏ qua chmod (12.2). Chuyển về ổ Linux.")
+    kiem_quyen(CFG_DIR, "thư mục")
+    kiem_quyen(p)
+    v, _ = doc_env(p)
+    t = v.get("BWS_ACCESS_TOKEN", "")
+    if not t:
+        raise Loi(f"{p} thiếu biến BWS_ACCESS_TOKEN")
+    return t
+
+
+def bws_path():
+    p = os.environ.get("TSU_KV_BWS") or os.path.join(HOME, ".local", "bin", "bws")
+    if not os.access(p, os.X_OK):
+        raise Loi(f"không thấy bws tại {p} - cài bằng scripts/kv/cai-bws.sh (ghim sha256)")
+    return p
+
+
+def dam_bao_cfg(bws):
+    if os.path.isfile(BWS_CFG):
+        return
+    os.makedirs(os.path.dirname(BWS_CFG), mode=0o700, exist_ok=True)
+    for ten, gt in (("server-base", SERVER), ("state-opt-out", "true")):
+        subprocess.run([bws, "config", "-f", BWS_CFG, "-o", "none", ten, gt], capture_output=True, check=True)
+    os.chmod(BWS_CFG, 0o600)
+
+
+def an_chuoi_dai(s):
+    return re.sub(r"[A-Za-z0-9+/=._:-]{24,}", "<đã che>", s)
+
+
+def goi_bws(tk, *args):
+    bws = bws_path()
+    dam_bao_cfg(bws)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("BWS_")}
+    env["BWS_ACCESS_TOKEN"] = access_token(tk)  # qua môi trường tiến trình con, KHÔNG qua argv
+    r = subprocess.run([bws, "-f", BWS_CFG, "-c", "no", "-o", "json", *args], env=env, capture_output=True, text=True)
+    if r.returncode != 0 or r.stdout.strip() == "":
+        loi = an_chuoi_dai((r.stderr or "").strip().replace("\n", " "))[:300]
+        raise Loi(f"bws {' '.join(args[:2])} lỗi (mã {r.returncode}): {loi or 'không có output'}")
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        raise Loi("bws trả về không phải JSON") from None
+
+
+def chuan_bo(bo):
+    b = bo.strip().lower().replace("_", "-")
+    if b.endswith(".env"):
+        b = b[:-4]
+    if not BO_RE.match(b):
+        raise Loi(f"tên bó `{bo}` không hợp lệ (vd. cloudflare-tsumind-chi-doc)")
+    return b, b.upper().replace("-", "_")
+
+
+def lay_bo(tk, bos):
+    """-> {bo: {BIEN: giá trị}}; lỗi nếu bó trống hoặc tên trùng."""
+    ds = goi_bws(tk, "secret", "list")
+    can = {chuan_bo(b)[1]: chuan_bo(b)[0] for b in bos}
+    out = {chuan_bo(b)[0]: {} for b in bos}
+    for s in ds:
+        key = s.get("key", "")
+        if "__" not in key:
+            continue
+        up, bien = key.split("__", 1)
+        if up in can:
+            if not BIEN_RE.match(bien):
+                raise Loi(f"bí mật `{key}`: tên biến `{bien}` không hợp lệ")
+            if bien in out[can[up]]:
+                raise Loi(f"bí mật `{key}` trùng tên ở nhiều project - sửa trong kho")
+            out[can[up]][bien] = s.get("value", "")
+    for b, v in out.items():
+        if not v:
+            raise Loi(f"bó `{b}` không có bí mật nào mà `{tk}` đọc được (tên trong kho phải là {chuan_bo(b)[1]}__<BIEN>)")
+    return out
+
+
+def dong_env(k, v):
+    if re.fullmatch(r"[A-Za-z0-9_.:/+=@,-]*", v):
+        return f"{k}={v}\n"
+    return f"{k}='" + v.replace("'", "'\\''") + "'\n"
+
+
+def ghi_nguyen_tu(path, noi_dung):
+    d = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(prefix=".tsu-kv-", dir=d)
+    try:
+        os.fchmod(fd, 0o600)
+        os.write(fd, noi_dung.encode())
+        os.fsync(fd)
+        os.close(fd)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def lenh_kiem(tk, _a):
+    ds = goi_bws(tk, "project", "list")
+    print(f"{tk}: đăng nhập được, đọc {len(ds)} project")
+    for p in ds:
+        print(f"  - {p.get('name')} ({p.get('id')})")
+    return 0
+
+
+def lenh_liet_ke(tk, a):
+    loc = chuan_bo(a[a.index("--bo") + 1])[1] if "--bo" in a else None
+    ten_pj = {p.get("id"): p.get("name") for p in goi_bws(tk, "project", "list")}
+    ds = goi_bws(tk, "secret", "list")
+    print("bo\tbien\tproject\tdai\tghi-chu")
+    for s in sorted(ds, key=lambda x: x.get("key", "")):
+        key = s.get("key", "")
+        up, _, bien = key.partition("__")
+        if loc and up != loc:
+            continue
+        bo = up.lower().replace("_", "-") if bien else "(sai quy ước tên)"
+        note = an_chuoi_dai((s.get("note") or "").replace("\n", " ").replace("\t", " "))[:80]
+        print(f"{bo}\t{bien or key}\t{ten_pj.get(s.get('projectId'), s.get('projectId'))}\t{len(s.get('value') or '')}\t{note}")
+    return 0
+
+
+def lenh_chay(tk, a):
+    if "--" not in a:
+        raise Loi("thiếu `--` trước lệnh: tsu-kv chay <bo>... -- <lệnh>")
+    i = a.index("--")
+    bos, cmd = a[:i], a[i + 1:]
+    if not bos or not cmd:
+        raise Loi("cần ít nhất một bó và một lệnh")
+    if os.path.basename(cmd[0]) in DUMP or (os.path.basename(cmd[0]) in ("sh", "bash", "zsh") and len(cmd) == 1):
+        raise Loi(f"`{cmd[0]}` sẽ in/lộ toàn bộ môi trường - từ chối (12.1)")
+    du_lieu = lay_bo(tk, bos)
+    env = dict(os.environ)
+    for v in du_lieu.values():
+        env.update(v)
+    bien = sorted(k for v in du_lieu.values() for k in v)
+    bao(f"tiêm {len(bien)} biến ({', '.join(bien)}) vào `{cmd[0]}`")
+    ghi_nhat_ky(tk, "chay", list(du_lieu), f"exec {os.path.basename(cmd[0])}")
+    sys.stdout.flush()
+    os.execvpe(cmd[0], cmd, env)
+
+
+def lenh_nap(tk, a):
+    if not a or a[0].startswith("-"):
+        raise Loi("thiếu tên bó: tsu-kv nap <bo> [--luu <tệp>] [--ghi-de]")
+    bo, _ = chuan_bo(a[0])
+    path = os.path.abspath(os.path.expanduser(a[a.index("--luu") + 1])) if "--luu" in a else os.path.join(CFG_DIR, bo + ".env")
+    if tren_o_windows(path) or tren_o_windows(os.path.dirname(path)):
+        raise Loi(f"{path} trên ổ Windows - NTFS bỏ qua chmod (12.2). Từ chối.")
+    if os.path.islink(path):
+        raise Loi(f"{path} là symlink - từ chối")
+    d = os.path.dirname(path)
+    if not os.path.isdir(d):
+        os.makedirs(d, mode=0o700)
+    moi = lay_bo(tk, [bo])[bo]
+    cu, thu_tu = ({}, [])
+    if os.path.isfile(path):
+        cu, thu_tu = doc_env(path)
+    khac = [k for k in moi if k in cu and not hmac.compare_digest(cu[k], moi[k])]
+    if khac and "--ghi-de" not in a:
+        raise Loi(f"{path}: {', '.join(khac)} khác giá trị trong kho - thêm --ghi-de nếu kho là bản mới (token đã xoay)")
+    them = [k for k in moi if k not in cu]
+    if not khac and not them:
+        print(f"đã khớp: {path} ({len(moi)} biến) - không đổi")
+        ghi_nhat_ky(tk, "nap", [bo], "khop")
+        return 0
+    gop = dict(cu)
+    gop.update(moi)
+    keys = thu_tu + [k for k in moi if k not in thu_tu]
+    ghi_nguyen_tu(path, "".join(dong_env(k, gop[k]) for k in keys))
+    print(f"đã nạp {bo} ⇒ {path} (600): " + ", ".join(f"{k} dài {len(moi[k])}" for k in moi)
+          + (f"; giữ {len(cu) - len([k for k in moi if k in cu])} biến khác" if cu else ""))
+    ghi_nhat_ky(tk, "nap", [bo], f"ghi {len(them)} moi, {len(khac)} doi")
+    return 0
+
+
+def lenh_so_sanh(tk, a):
+    if len(a) < 2:
+        raise Loi("tsu-kv so-sanh <bo> <tệp>")
+    bo, _ = chuan_bo(a[0])
+    moi = lay_bo(tk, [bo])[bo]
+    cu, _ = doc_env(os.path.expanduser(a[1]))
+    ok = True
+    for k in sorted(set(moi) | set(cu)):
+        if k in moi and k in cu:
+            kq = "khớp" if hmac.compare_digest(moi[k], cu[k]) else "KHÁC"
+        elif k in moi:
+            kq = "thiếu trong tệp"
+        else:
+            kq = "chỉ có trong tệp"
+        ok = ok and kq in ("khớp", "chỉ có trong tệp")
+        print(f"{k}\t{kq}")
+    ghi_nhat_ky(tk, "so-sanh", [bo], "khop" if ok else "khac")
+    return 0 if ok else 1
+
+
+def lenh_dat_khoa(_tk, a):
+    if not a or a[0] not in TAI_KHOAN:
+        raise Loi(f"tsu-kv dat-khoa <{'|'.join(TAI_KHOAN)}>")
+    if not sys.stdin.isatty():
+        raise Loi("cần terminal tương tác (nhập ẩn) - chủ dự án chạy trong cửa sổ WSL riêng, không qua agent")
+    tk = a[0]
+    t = getpass.getpass(f"Dán access token của machine account {tk} (không hiện): ").strip()
+    if not re.fullmatch(r"0\.[0-9a-fA-F-]{36}\.[A-Za-z0-9]+:[A-Za-z0-9+/=]+", t):
+        raise Loi("không đúng dạng access token Bitwarden Secrets Manager (0.<uuid>.<...>:<...>) - không lưu")
+    os.makedirs(CFG_DIR, mode=0o700, exist_ok=True)
+    os.chmod(CFG_DIR, 0o700)
+    p = os.path.join(CFG_DIR, f"bws-{tk}.env")
+    ghi_nguyen_tu(p, f"BWS_ACCESS_TOKEN={t}\n")
+    del t
+    print(f"đã lưu {p} (600). Kiểm thử:")
+    ghi_nhat_ky(tk, "dat-khoa", [], "luu")
+    return lenh_kiem(tk, [])
+
+
+LENH = {"kiem": lenh_kiem, "liet-ke": lenh_liet_ke, "chay": lenh_chay, "nap": lenh_nap, "so-sanh": lenh_so_sanh,
+        "dat-khoa": lenh_dat_khoa}
+
+
+def main(argv):
+    tk = os.environ.get("TSU_KV_TAI_KHOAN", "may-agent-doc")
+    if argv[:1] == ["--tai-khoan"] and len(argv) > 1:
+        tk, argv = argv[1], argv[2:]
+    if not argv or argv[0] in ("-h", "--help") or argv[0] not in LENH:
+        print(__doc__.strip())
+        return 0 if argv[:1] in (["-h"], ["--help"]) else 2
+    try:
+        return LENH[argv[0]](tk, argv[1:])
+    except Loi as e:
+        bao(str(e))
+        ghi_nhat_ky(tk, argv[0], [], "loi")
+        return 1
+    except IndexError:
+        bao("thiếu giá trị sau tham số (--bo/--luu) - xem `tsu-kv --help`")
+        return 2
+    except (subprocess.CalledProcessError, OSError) as e:
+        bao(f"lỗi hệ thống: {type(e).__name__}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,8 +1,10 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.10.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.11.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
+>
+> **v2.11.0** (02/12/2026, bộ quy ước v11.9.0, phiếu `KV1`, ADR-0007): mục 6.3 thêm dạng lệnh chuẩn dùng bí mật qua `tsu-kv`.
 >
 > **v2.10.0** (02/12/2026, bộ quy ước v11.7.0, phiếu `PH2` + `AM2`): mục 6.3 dạng lệnh chuẩn gộp/duyệt/tag/phát hành - mỗi lệnh một lời gọi; script
 > `scripts/cap-quyen-agent-may.py` cho chủ dự án cấp quyền máy.
@@ -303,6 +305,8 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
   - Phát hành sau gộp: `git tag -a vX.Y.Z -m "..."` → `git push origin vX.Y.Z` →
     `GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh release create vX.Y.Z --repo <o/r> --title vX.Y.Z --notes-file <tệp>`.
   - Secret Worker: `npx wrangler secret bulk <tệp KEY=VALUE 600>` (giá trị không qua stdout/argv).
+  - Bí mật từ kho (ADR-0007, `SECURITY_BASELINE` 12.7): `tsu-kv liet-ke` (chỉ tên) → `tsu-kv chay <bo> -- <lệnh>` (biến trong lệnh
+    viết `bash -c '...$BIEN...'` nháy đơn) hoặc `tsu-kv nap <bo>` khi công cụ cần tệp. Không `bws secret`/`bws run` trực tiếp.
   - Cấm cứng: `--admin`, gộp bằng tài khoản người duyệt, xoá/dời tag đã phát hành.
   - Quyền máy do CHỦ DỰ ÁN cấp bằng `scripts/cap-quyen-agent-may.py --ghi` (agent KHÔNG tự sửa `~/.claude/settings.json` - harness
     chặn "Undermining Oversight"). Thiếu quyền ⇒ ghi 👤 vào STATE, làm việc khác.

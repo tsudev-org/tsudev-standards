@@ -105,6 +105,28 @@ def check_bash(cmd):
         if head == "curl" and any(a in ("-v", "--verbose", "--trace", "--trace-ascii") or re.match(r"^-[a-zA-Z]*v", a)
                                   for a in w[1:]) and re.search(r"(?i)authorization|bearer|-u\s|--user|token|api[-_]?key", seg):
             deny("`curl -v/--trace` kem thong tin xac thuc se in header Authorization. Bo -v hoac dung `-sS -o /dev/null -w '%{http_code}'`.")
+        # 3b) Kho bi mat Bitwarden (ADR-0007): agent chi dung qua `tsu-kv`; `bws secret list/get` in CA gia tri
+        if head == "bws":
+            if any(a in ("-t", "--access-token") or a.startswith("--access-token=") for a in w[1:]):
+                deny("`bws --access-token` dua access token vao argv (lich su shell, danh sach tien trinh). Dung `tsu-kv` "
+                     "(nap token tu tep 600 qua bien moi truong tien trinh con).")
+            sub = [a for a in w[1:] if not a.startswith("-")]
+            if sub[:1] in (["secret"], ["run"]) or (sub[:1] == ["project"] and sub[1:2] not in (["list"], ["get"])):
+                deny("`bws secret`/`bws run`/ghi project in hoac dung gia tri bi mat truc tiep (`secret list` in CA gia tri). "
+                     "Dung `tsu-kv liet-ke` (chi ten), `tsu-kv chay <bo> -- <lenh>`, `tsu-kv nap <bo>` (ADR-0007 muc 3.4).")
+        if head in ("tsu-kv", "tsu-kv.py") or (head.startswith("python") and any(x.endswith("tsu-kv.py") for x in w[1:2])):
+            ws = w[1:] if head.startswith("tsu-kv") else w[2:]
+            if "chay" in ws and "--" in ws:
+                tail = ws[ws.index("--") + 1:]
+                th = os.path.basename(tail[0]) if tail else ""
+                if th in ("printenv", "env", "set", "export", "declare", "compgen", "typeset", "echo", "printf") \
+                        or (th in ("sh", "bash", "zsh", "dash") and "-c" not in tail) \
+                        or any("/proc/" in x and "environ" in x for x in tail) \
+                        or re.search(r"(^|[\s;|&'\"(])(echo|printf|printenv|declare\s+-p|export\s+-p|env\s*($|[;|&)]))|(curl|wget)\b[^;|&]*\s(-v|--verbose|--trace)", " ".join(tail[1:])):
+                    deny(f"`tsu-kv chay ... -- {th}` se in bien vua tiem. Chi chay lenh dung bien, khong in.")
+            if "dat-khoa" in ws:
+                deny("`tsu-kv dat-khoa` danh cho CHU DU AN nhap access token trong terminal rieng (nhap an). Agent khong nhap.")
+            continue  # tsu-kv tu bao ve: khong in gia tri, ghi tep 600 nguyen tu
         # 4) Doc tep bi mat
         targets = []
         skip = set()
@@ -135,7 +157,8 @@ def check_bash(cmd):
                 deny(STOP_MSG.format(path=t0, lines=",".join(map(str, r.get("raw_line_numbers", [])))))
             continue  # nap bien vao moi truong khong in gia tri
         if head in READERS or head.startswith("python") or head in ("node", "ruby", "perl", "php", "deno", "bun"):
-            if head.startswith("python") and "noleak-inspect.py" in seg:
+            script = next((x for x in w[1:] if not x.startswith("-")), "")
+            if head.startswith("python") and re.search(r"(^|/)(noleak-inspect|so-han)\.py$", script):
                 continue
             extra = ""
             if os.path.isfile(full) and inspect_file(full).get("format") in ("RAW_TOKEN", "MIXED_RAW"):
