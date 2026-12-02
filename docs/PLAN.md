@@ -331,7 +331,7 @@ Agent chọn theo đề xuất phiếu (chủ dự án ủy quyền chọn phư�
 
 ## Phase MTA1 - MTA-STS `enforce` (phần A, ĐẾN HẠN 09/12/2026) + rà DMARC hằng tháng (phần B)
 
-- [ ] Phần B tháng 12/2026: phần DoH ĐẠT 02/12; số liệu DMARC chờ 👤 token tầng 3 chỉ đọc (Analytics + Email Routing Read)
+- [x] Phần B tháng 12/2026: DoH + số liệu DMARC 11/2026 ĐẠT (100% pass, 02/12)
 - [ ] ⏰ **09/12/2026 - Phần A** (chủ dự án ủy quyền 02/12 tự làm hết): làm theo mục **00** của phiếu MTA1 (token, DNS qua `tsumind-infra`
   `apply-zone.sh`, Worker, kiểm). Điều kiện A1.1: agent đếm báo cáo, chủ dự án xác nhận một câu nội dung. Thiếu ⇒ lùi 16/12.
 - [ ] `tsumind.com`: lịch enforce riêng >= 15/12/2026 (tsumind-infra), không gộp vào 09/12
