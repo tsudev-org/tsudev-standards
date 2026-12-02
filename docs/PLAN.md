@@ -335,3 +335,23 @@ Agent chọn theo đề xuất phiếu (chủ dự án ủy quyền chọn phư�
 - [ ] ⏰ **09/12/2026 - Phần A** (chủ dự án ủy quyền 02/12 tự làm hết): làm theo mục **00** của phiếu MTA1 (token, DNS qua `tsumind-infra`
   `apply-zone.sh`, Worker, kiểm). Điều kiện A1.1: agent đếm báo cáo, chủ dự án xác nhận một câu nội dung. Thiếu ⇒ lùi 16/12.
 - [ ] `tsumind.com`: lịch enforce riêng >= 15/12/2026 (tsumind-infra), không gộp vào 09/12
+
+## Phase TEN1 - Định danh kỹ thuật tiếng Anh, team `maintainers` (từ phiên tsutmylink, MINOR)
+
+Phiếu `logs/handover/20261202-TEN1_*`. Xem phiếu KV1 mục A5.
+
+- [ ] Đo: đổi tên team GitHub có giữ chuyển hướng `@tsumind-org/chu-so-huu` không; kiểm `codeowners/errors` mọi repo dùng team
+- [ ] `NAMING_CONVENTION.md`: định danh kỹ thuật tiếng Anh kebab-case theo quy ước nền tảng; cổng 5c + cổng bản quyền nhận cả hai tên (chuyển tiếp) + test
+- [ ] Đổi team (chủ dự án/agent admin) + phiếu con các repo; release
+
+## Phase KV1 - Kho bí mật có CLI cho máy agent (Bitwarden Secrets Manager, ADR-0007) - làm bằng Opus
+
+Phiếu `logs/handover/20261202-KV1_kho-bi-mat-cli-va-ban-giao-phien.md` (phần A = việc dở phiên 02/12, phần B = KV1). Chủ dự án yêu cầu 02/12.
+
+- [ ] Phần A trước: A1 token chỉ đọc vào máy, A3 MTA1-B tháng 12; A4 ngày 09/12 (MTA1 phần A)
+- [ ] Chủ dự án chốt công cụ/vùng/gói (B5.1) ⇒ ADR-0007 + `SECURITY_BASELINE` 12.7 + `AGENT_PROTOCOL` + dòng `~/.claude/CLAUDE.md`
+- [ ] `scripts/kv/` (cài `bws` ghim sha256, `nap-bi-mat.py`, test giả) + luật `bws` trong `noleak-guard` + test; đưa `tsu-nhan-bi-mat` + `tsu-clip.ps1` vào git
+- [ ] Cùng chủ dự án làm B4.1-B4.2; agent B4.3; nạp thử token A1 từ kho, thu hồi thử access token
+- [ ] Phiếu con KV1 cho repo có token tầng 2; release MINOR
+
+Nghiệm thu: B5.7 của phiếu.

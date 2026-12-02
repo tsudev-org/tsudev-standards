@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (21:00, tsudev-standards-26 - BÀN GIAO)**: Gộp xong #177 #112 #73 #103 #172 #171 (chủ dự án Approve, agent gộp); phát hành
+> `v11.6.1`, `v11.7.0`, `v11.8.0` (noleak `--ma-hoa-pem` đã cài vào `~/.claude/hooks`). Gỡ worktree `.wt-b11/co-tsumind-standards`.
+> **Mọi việc dở + kế hoạch KV1 (kho bí mật CLI, chủ dự án yêu cầu) gộp ở phiếu `logs/handover/20261202-KV1_*`.** Bước tiếp: "tiếp KV1"
+> (phần A trước: token chỉ đọc chưa lưu - `tsu-nhan-bi-mat` đã sửa; ⏰ 09/12 MTA1 phần A; Phase TEN1).
+
 > **⏰ 09/12/2026 - MTA1 phần A (MTA-STS `tsudev.com` sang `enforce`)**: phiên nào của repo này mở vào/sau 09/12 làm NGAY theo mục **00**
 > phiếu `logs/handover/20261125-MTA1_*` (chủ dự án ủy quyền 02/12 tự làm hết: deploy Worker, DNS qua `tsumind-infra/scripts/apply-zone.sh`,
 > PR + phát hành). Chỉ hỏi chủ dự án MỘT câu xác nhận nội dung báo cáo TLS trong Gmail.
