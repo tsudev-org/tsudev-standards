@@ -3,6 +3,16 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (04:05)**: ĐÃ GỘP #193 (chủ dự án, vào nhánh #192), #192 (tiến trình nền, 20:55 UTC, gộp thường khi GitHub hết chặn), #194
+> (chủ dự án). **Đã tag + release** `v12.1.1` (`4df6ee5`), `v12.2.0` (`da5d606`), `v12.3.0` (`9781e10`, Latest). Phiếu `20261203-KN1` ở
+> tsulink/tsufiles/tsumind: tsumind đã nhận (xếp PLAN), tsulink/tsufiles chưa trả lời. AKB `LES-20261203-0346-05e3`.
+> **Bước tiếp**: 👤 G1 duyệt bản đồ máy `projects-map.tsv` ⇒ "tiếp CT0"; các repo sync `v12.3.0` (bỏ script chờ CI riêng).
+
+> **03/12/2026 (03:50)**: chủ dự án đã Approve #192, nhưng GitHub vẫn `BLOCKED` (sự cố Webhooks/Actions còn `investigating`: check bắt buộc
+> xanh, suite gắn đúng PR, bảng check phía PR chưa cập nhật). Repo tắt auto-merge ⇒ tiến trình nền gộp #192 → #193 → #194 khi hết chặn
+> (trần 3 giờ, không `--admin`). Vá thêm `ci-cho.sh` (bảo vệ nhánh cổ điển + LƯU Ý PR blocked, 22 ca) commit `8c6be1a` trên #194.
+> **Bước tiếp**: gộp xong ⇒ tag + release `v12.1.1`, `v12.2.0`, `v12.3.0`. Hết trần còn chặn ⇒ chạy lại script gộp sau khi githubstatus hết sự cố.
+
 > **03/12/2026 (03:05, phiên `tsudev-standards-87`, Phase CI1b)**: `ci-cho.sh` sửa 2 lỗi phiếu KN4 + đối chiếu check bắt buộc (thoát 5),
 > test 20 ca, cổng đạt, commit `2361452` trên #194. Phiếu KN4 HOÀN THÀNH; phiếu `20261203-KN1` đã gửi tsulink/tsufiles/tsumind + nhắn phiên.
 > **Bước tiếp**: luồng gộp/tag như dòng 02:40 bên dưới (👤 Approve #192 → gộp #192 → #193 → #194; tag `v12.1.1`, `v12.2.0`, `v12.3.0`).
