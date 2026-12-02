@@ -129,5 +129,13 @@ expect 0 "userinfo@ không bị lấy nhầm làm máy chủ" "$d"
 echo 'let d = "https://u:p@ngoai.net/api";' >> "$d/src/a.rs"
 expect 1 "máy chủ sau userinfo@ vẫn bị kiểm" "$d"
 
+d=$(mk rusttest); mkdir -p "$d/src/model"; echo 'let u = "https://ngoai.net/x";' > "$d/src/model/tests.rs"
+printf '%s\n' 'fn f() {}' '#[cfg(test)]' 'mod tests {' '    #[test]' '    fn t() { let u = "https://ngoai.net/a"; if true { } }' '}' > "$d/src/a.rs"
+expect 0 "test Rust: tests.rs + #[cfg(test)] mod nội tuyến" "$d"
+echo 'fn g() { let u = "https://ngoai.net/that"; }' >> "$d/src/a.rs"
+expect 1 "mã sau khối test Rust vẫn bị kiểm" "$d"
+printf '%s\n' '#[cfg(test)]' 'fn h() { let u = "https://ngoai.net/fn"; }' > "$d/src/b.rs"; sed -i '$d' "$d/src/a.rs"
+expect 1 "#[cfg(test)] trên hàm (không phải mod) vẫn bị kiểm" "$d"
+
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]

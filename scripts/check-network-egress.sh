@@ -120,7 +120,9 @@ CODE_EXT = {".dart", ".kt", ".kts", ".java", ".swift", ".m", ".rs", ".ts", ".tsx
 GENERATED = re.compile(r"(\.g\.dart|\.freezed\.dart|\.pb\.\w+|frb_generated[^/]*|\.generated\.\w+|\.min\.js)$")
 COMMENT_LINE = re.compile(r"^\s*(//|#|\*|/\*|<!--|--|;|')")
 XMLNS_BEFORE = re.compile(r"(xmlns(:[\w.-]+)?|[Nn]amespace\w*|_NS|NS_\w*)\s*[=:(,]\s*[\"'@]?$")
-TEST_NAME = re.compile(r"(_test\.|\.test\.|\.spec\.|_spec\.|Tests?\.cs$|Test\.kt$|Test\.java$)")
+TEST_NAME = re.compile(r"(_test\.|\.test\.|\.spec\.|_spec\.|Tests?\.cs$|Test\.kt$|Test\.java$|^tests\.rs$)")
+RUST_TEST_ATTR = re.compile(r"^\s*#\[cfg\(test\)\]\s*$")
+RUST_TEST_MOD = re.compile(r"^\s*(pub(\([\w:]+\))?\s+)?mod\s+\w+\s*\{")
 
 def excluded(rel):
     return any(fnmatch.fnmatch(rel, g) for g in scan_exclude)
@@ -186,7 +188,21 @@ for rel in files():
             viol.append(f"{rel}:{line}: SDK mạng bên thứ ba '{mt.group(1)}' (ADR-0008 2.2)")
 
     if ext in CODE_EXT and not TEST_NAME.search(base) and not GENERATED.search(base) and "/generated/" not in "/" + rel:
+        rs_pending, rs_depth = False, 0  # khối #[cfg(test)] mod x { ... } nội tuyến của Rust: đếm ngoặc, bỏ qua
         for n, ln in enumerate(text.splitlines(), 1):
+            if ext == ".rs":
+                if rs_depth > 0:
+                    rs_depth += ln.count("{") - ln.count("}")
+                    continue
+                if RUST_TEST_ATTR.match(ln):
+                    rs_pending = True
+                    continue
+                if rs_pending and ln.strip() and not ln.lstrip().startswith(("#[", "//")):
+                    rs_pending = False
+                    if RUST_TEST_MOD.match(ln):
+                        rs_depth = ln.count("{") - ln.count("}")
+                        if rs_depth > 0:
+                            continue
             if COMMENT_LINE.match(ln):  # liên kết tài liệu trong chú thích không phải lượt gọi mạng
                 continue
             for mt in URL_RE.finditer(ln):
