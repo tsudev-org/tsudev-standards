@@ -1,7 +1,9 @@
-# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v5.0.0)
+# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v5.1.0)
 
 > Áp dụng cho MỌI phần mềm / tool / app / trò chơi / website sản phẩm của hệ sinh thái TsuMIND, ở mọi giai đoạn xây
 > dựng và phát triển. Quyết định của chủ dự án ngày **19/11/2026**. Tài liệu này nói **sản phẩm phải như thế nào**;
+> **v5.1.0** (02/12/2026, bộ quy ước v12.1.0, phiếu `PH3`): mục 5.1 điểm 7 - website sản phẩm thay đổi ⇒ phiếu `WEB` cho website chính.
+>
 > **v5.0.0** (02/12/2026, bộ quy ước v12.0.0, phiếu `NB1` + `UT1`): **dữ liệu tuyệt đối ở thiết bị** - sản phẩm chỉ dùng mạng để kiểm
 > phiên bản/tải gói đã ký ([ADR-0008](adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md)): bỏ tài khoản, báo lỗi qua mạng, chứng thực gửi máy chủ;
 > Pro qua cửa hàng hoặc mã kích hoạt ngoại tuyến `.tsulic` (mục 3.7.1, 7.2, 7.4, 7.6; 7.7 thành lịch sử). Mục 2 - thứ tự nền tảng TUYỆT ĐỐI
@@ -339,6 +341,10 @@ nội bộ và repo hạ tầng không bắt buộc (giới thiệu trên trang 
 6. **Gọn gàng, tối giản** (v5.0.0, chủ dự án 02/12/2026): ít khối, nhiều khoảng trắng, một hành động chính mỗi màn; giao diện chuyên
    nghiệp, hiện đại, không trùng giao diện/khối tính năng với website khác. Website tĩnh, **không biểu mẫu gửi dữ liệu** (liên hệ bằng
    `mailto:`), không phân tích lưu lượng có cookie hay script bên thứ ba, phông chữ tự lưu trữ (ADR-0008).
+7. **Đưa lên trang chủ hệ sinh thái** (v5.1.0, phiếu `PH3`): mỗi lần website sản phẩm dựng mới, ra mắt, đổi tên/URL/tagline/ảnh
+   đại diện/trạng thái nền tảng hoặc phát hành phiên bản người dùng thấy được, phiên sản phẩm `MUST` gửi phiếu `WEB`
+   (`AGENT_PROTOCOL.md` mục 7.2, mẫu `templates/PHIEU_WEBSITE_CHINH.md`) cho website chính `tsumind-org/tsumind`; phiên website chính
+   cập nhật `tsumind.com/apps` sau khi đối chiếu. Phiên sản phẩm không tự sửa repo website chính.
 
 ## 6. Kiến trúc và bảo mật - mức tối thiểu cho mọi sản phẩm
 

@@ -8,6 +8,25 @@ Mới nhất trên cùng.
 
 ---
 
+## 12.1.0 - 02/12/2026
+
+Phiếu `PH3` (chủ dự án yêu cầu 02/12/2026). MINOR: thêm quy tắc làm việc, không đổi cổng.
+
+- **Tiếng Việt tuyệt đối** - `AGENT_PROTOCOL.md` v2.12.0 mục 6.4: mọi lập trình viên/agent/subagent trao đổi, thảo luận, trả lời chủ
+  dự án bằng tiếng Việt có dấu; tin nhắn giữa phiên, phiếu, STATE/PLAN, ADR, AKB, commit, PR, ghi chú phát hành cũng tiếng Việt;
+  công cụ hay phiên khác dùng tiếng Anh vẫn trả lời tiếng Việt; định danh mã, lệnh, đường dẫn, lỗi trích nguyên văn giữ nguyên.
+- **Phiếu trao đổi liên dự án** - mục 7.2: sự kiện bắt buộc có phiếu ở repo nhận (`WEB` website chính, `KN` kinh nghiệm, `XD`
+  xung đột, `HD` hợp đồng dùng chung, `LO` lỗi ở repo khác); phiên gửi chỉ thêm tệp phiếu + nhắn; vòng đời MỞ → HOÀN THÀNH/KHÔNG
+  LÀM, phiên nhận điền "Kết quả", quá 7 ngày báo phiên điều phối. Mục 2 (mở phiên) đọc phiếu gửi tới mình; mục 5 (đóng phiên)
+  kiểm đã gửi phiếu.
+- **Website chính** - `PRODUCT_POLICY.md` v5.1.0 mục 5.1 điểm 7: website sản phẩm thay đổi ⇒ phiếu `WEB` cho `tsumind-org/tsumind`;
+  phiên website chính đối chiếu rồi cập nhật `tsumind.com/apps`.
+- Mẫu mới `docs/templates/PHIEU_TRAO_DOI.md`, `docs/templates/PHIEU_WEBSITE_CHINH.md`; `AGENTS.md`, `templates/AGENTS.downstream.md`,
+  `docs/00-INDEX.md` trỏ tới quy tắc mới.
+
+**Nâng cấp ở repo con**: sync `v12.1.0`; không có cổng mới. Website chính nhận phiếu `PH3` (đối chiếu sản phẩm hiện có lên
+`tsumind.com/apps`).
+
 ## 12.0.0 - 02/12/2026
 
 **MAJOR** - phiếu NB1 (chủ dự án quyết D-NB1/D-NB5) + yêu cầu trực tiếp của chủ dự án 02/12 (phiếu UT1). Hai quyết định toàn hệ, áp mọi repo.
