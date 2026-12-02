@@ -296,11 +296,11 @@ Nghiệm thu: test đạt, `kiem-tai-khoan-may.sh` OK trên máy, CI xanh, relea
 - [x] Commit 7 phiếu: TM1b, CN1, MTA1, SEC3, GH1, WR1, XK1 (XK1 đã ĐÓNG - chấp nhận rủi ro 26/11); gitleaks sạch
 - [x] Chia backlog thành các Phase dưới đây
 
-## Phase SY1 - Phân phối `kiem-tai-khoan-may.sh` qua gói đồng bộ (`v11.4.1`, PATCH)
+## Phase SY1 - Phân phối `kiem-tai-khoan-may.sh` qua gói đồng bộ + LƯU Ý `app-integrity.json` (PR cổng kiểm, chờ chủ dự án)
 
 Báo từ phiên tsulink 02/12: `~/.claude/CLAUDE.md` gọi `.standards/scripts/kiem-tai-khoan-may.sh` nhưng `SYNC_SCRIPTS` không chép tệp này.
 
-- [ ] Thêm vào `SYNC_SCRIPTS` của `sync-standards.sh`; CHANGELOG 11.4.1; PR riêng (tệp nhạy cảm ⇒ chủ dự án duyệt) ⇒ tag + release
+- [ ] Thêm vào `SYNC_SCRIPTS` của `sync-standards.sh` + `check-standards.sh` LƯU Ý thiếu `app-integrity.json` (CN1 8.1); CHANGELOG; PR riêng (tệp nhạy cảm ⇒ chủ dự án duyệt) ⇒ tag + release
 
 ## Phase TM1b - Tsu Tramon: đường dẫn logo trong bản sắc (`v11.4.1`)
 
@@ -314,13 +314,13 @@ Báo từ phiên tsulink 02/12: `~/.claude/CLAUDE.md` gọi `.standards/scripts/
 - [x] Phiếu con WR1-DISK/CWICO/GUARD/TRAMON ở tsudisk, tsucwico, tsuguard, tsutramon (chưa commit ở repo con) + bảng theo dõi
 - [ ] Nghiệm thu: `check-standards.sh` đạt, CI xanh, release
 
-## Phase CN1 - Bản cũ phải thấy yêu cầu cập nhật: bản kê theo kênh + nền tảng (MINOR)
+## Phase CN1 - Bản cũ phải thấy yêu cầu cập nhật: bản kê theo kênh + nền tảng (`v11.6.0`)
 
 Agent chọn theo đề xuất phiếu (chủ dự án ủy quyền chọn phương án 02/12): GIỮ I2 "khoá ngay", thêm điều kiện theo nền tảng.
 
-- [ ] `APP_INTEGRITY.md`: `latest` theo kênh + nền tảng (tương thích khoá `github` cũ), nền tảng tạm dừng không bị khoá; bản đã phát hành
+- [x] `APP_INTEGRITY.md`: `latest` theo kênh + nền tảng (tương thích khoá `github` cũ), nền tảng tạm dừng không bị khoá; bản đã phát hành
   chưa có cổng (426 / hướng dẫn kênh gói); chuyển tiếp cơ chế riêng; cổng phát hành MUST (bản mới phải có cổng + test)
-- [ ] Checklist phát hành (`AGENTS.md`/`AGENT_PROTOCOL`): "Bản cũ mở lên có thấy yêu cầu cập nhật không?"
+- [x] Checklist phát hành (`GIT_WORKFLOW` 5.7, `PACKAGING` 9): "Bản cũ mở lên có thấy yêu cầu cập nhật không?"
 - [ ] Báo phiên tsufiles (INT1 đợt 2 chờ mục nền tảng); release
 
 ## Phase GH1S - SEC3/GH1 cho chính repo `tsumind-standards`

@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.6.0 - 02/12/2026
+
+**MINOR** - phiếu CN1 (phiên tsufiles, yêu cầu chủ dự án 27/11): mọi bản đã phát hành, khi có bản mới, mở lên phải thấy yêu cầu cập nhật.
+
+- **`APP_INTEGRITY.md` v1.2.0**: mục 2.1.1 `latest` theo kênh + **nền tảng** (`platforms`, `paused`; `latest` cấp kênh = nhỏ nhất để bản
+  cũ không bị khoá oan; `X-Tsu-App` thêm phần nền tảng tuỳ chọn) - lấp lỗ hổng TsuFiles tạm dừng macOS bị khoá mà không có bản; mục 2.4
+  bản đã phát hành chưa có cổng (`426`, kênh tự nâng, thông báo website - không hứa bản cũ tự báo); mục 2.5 chuyển tiếp cơ chế riêng (giữ
+  đường cũ, bản kế tiếp đọc bản kê chung); mục 6 test chốt chặn nền tảng + test "bản cũ thấy yêu cầu cập nhật"; mục 7 hạn chót = bản phát
+  hành kế tiếp; mục 8.1 **cổng phát hành `MUST`** + tệp khai `app-integrity.json`. Giữ Q-I1 "khoá ngay" (không ân hạn).
+- `GIT_WORKFLOW.md` v2.1.0 mục 5 bước 7, `PACKAGING.md` v1.3.0 mục 9: dòng checklist "Bản cũ mở lên có thấy yêu cầu cập nhật không?".
+- Kiểm tự động `app-integrity.json` trong `check-standards.sh`: tách sang PR riêng (tệp cổng kiểm - chủ dự án duyệt), ở mức LƯU Ý trước.
+
 ## 11.5.0 - 02/12/2026
 
 **MINOR** - phiếu WR1 (sự cố hỏng `ext4.vhdx` của WSL 27-28/11/2026): chuẩn mới an toàn ổ đĩa/WSL.
