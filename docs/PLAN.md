@@ -419,7 +419,7 @@ và phân loại org; ủy quyền chọn cách thống nhất tên remote.
 - [x] `scripts/projects-inventory.sh` + `scripts/test-projects-inventory.sh` (33 ca); bản đồ máy `~/.local/share/tsumind/projects-map.tsv` (66 dòng, `de-xuat`)
 - [x] NAMING_CONVENTION 1.2.0 mục 6.2, `00-INDEX`, `AGENTS.md`; phát hành `v12.2.0`
 - [ ] Nối `test-projects-inventory.sh` vào `standards.yml` (PR workflow ⇒ chủ dự án duyệt; gộp cùng PR cổng CT2)
-- [ ] **G1 👤**: chủ dự án duyệt bản đồ máy (các dòng `?`: slug `app-compass`/`app-la-ban`, `kind` repo UBND, clone trùng `ban-do-3d`, `ubnd-app-tong`)
+- [x] **G1** (03/12, chủ dự án ủy quyền agent chọn): bản đồ máy 62 dòng `duyet`, cấp `PRJ-0001`..`PRJ-0040`; `tsumind/app-compass`, `xanuicam/web-ubnd`, `xanuicam/web-quansu`; `ban-do-3d` là symlink (gỡ ở CT6); `ubnd-app-tong` → worktree
 
 Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 
