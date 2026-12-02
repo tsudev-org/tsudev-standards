@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 12.1.1 - 03/12/2026
+
+PATCH - sửa cách đồng bộ và cổng 5g theo phiếu `LO1` (tsuguard) và đề xuất của tsufiles; không thêm quy tắc.
+
+- `sync-standards.sh`: danh sách script chép xuống lấy thêm từ **gói nguồn** `scripts/sync-scripts.list` (tên `*.sh`, không đường dẫn) -
+  cổng mới thêm ở bản sau vẫn được chép dù repo con còn chạy bản sync này. Vẫn không tự ghi đè chính nó (thiết kế cũ giữ nguyên).
+- `check-standards.sh` 5g: workflow CHỈ có `workflow_dispatch` coi là đã tắt (không tự chạy); không đọc được `on:` ⇒ vẫn coi là đang bật.
+
+**Nâng cấp ở repo con - bẫy khi lên v12.x từ bản trước v12.1.1**: `scripts/sync-standards.sh` cũ có danh sách script cố định, không chép
+`check-network-egress.sh` ⇒ cổng 5f trượt "thiếu check-network-egress.sh". Cách làm: `./scripts/sync-standards.sh --ref v12.1.1` →
+`cp .standards/scripts/sync-standards.sh scripts/sync-standards.sh && chmod +x scripts/sync-standards.sh` → chạy sync lại lần nữa.
+
 ## 12.1.0 - 02/12/2026
 
 Phiếu `PH3` (chủ dự án yêu cầu 02/12/2026). MINOR: thêm quy tắc làm việc, không đổi cổng.
