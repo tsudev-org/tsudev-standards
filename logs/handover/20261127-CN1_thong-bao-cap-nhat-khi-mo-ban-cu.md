@@ -1,7 +1,7 @@
 # PHIẾU CN1 - Mở bản cũ phải thấy yêu cầu cập nhật (mọi phần mềm/tool/app đã phát hành)
 
 - **Mã phiếu**: 20261127-CN1 - **Từ**: phiên `agent-tsufiles`, 27/11/2026 - **Gửi**: phiên điều phối TsuDEV /
-  `tsudev-standards` - **Trạng thái**: MỞ
+  `tsudev-standards` - **Trạng thái**: ĐÓNG phần chuẩn (02/12/2026, v11.6.0) - kiểm tự động chờ PR cổng kiểm
 - **Yêu cầu chủ dự án (27/11/2026, nguyên ý)**: bổ sung quy ước chung để agent mọi dự án tuân thủ: mọi phần mềm/tool/app
   đã phát hành phiên bản mới thì khi người dùng mở bản cũ trên thiết bị đã cài **hiển thị thông báo yêu cầu cập nhật
   phiên bản mới**, để công cụ/tính năng được cập nhật đầy đủ.
@@ -49,3 +49,9 @@ INT1 đợt 2: bản phát hành kế tiếp đọc bản kê chung + modal kho�
 ## 5. Kết quả xử lý
 
 - 27/11/2026 - agent-tsufiles: mở phiếu (chưa commit; phiên tsudev-standards tự commit).
+- 02/12/2026 - tsudev-standards-26: commit phiếu (PR #173) + XỬ LÝ ở bộ quy ước **v11.6.0**: `APP_INTEGRITY.md` v1.2.0 - K3 mục 2.1.1
+  (`platforms` + `paused`, `latest` cấp kênh = nhỏ nhất ⇒ bản cũ chỉ đọc `github.latest` không bị khoá oan), K4 mục 2.4, K5 mục 2.5, đề xuất
+  1-2 mục 7 + 8.1 (cổng phát hành MUST + `app-integrity.json`), đề xuất 6: `GIT_WORKFLOW` 5.7 + `PACKAGING` 9. Câu hỏi "khoá ngay hay ân
+  hạn": chủ dự án ủy quyền agent chọn (02/12) ⇒ GIỮ I2 khoá ngay, chỉ thêm điều kiện nền tảng (đúng đề xuất phiếu). Kiểm tự động trong
+  `check-standards.sh` (LƯU Ý khi repo có workflow phát hành mà thiếu `app-integrity.json`): PR riêng cùng SY1, chờ chủ dự án duyệt.
+  Việc của tsufiles (mục 4): INT1 đợt 2 không còn chờ - mục 2.1.1 đã có.
