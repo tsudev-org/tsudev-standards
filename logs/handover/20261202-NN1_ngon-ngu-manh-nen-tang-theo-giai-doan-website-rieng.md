@@ -1,7 +1,7 @@
 # PHIẾU - NN1: ngôn ngữ mạnh + kiến trúc bảo mật + nền tảng theo giai đoạn + website sản phẩm riêng
 
 - **Mã phiếu**: 20261202-NN1 - **Từ**: chủ dự án (yêu cầu trực tiếp, 02/12/2026) - **Đến**: phiên điều phối (bộ quy ước)
-- **Trạng thái**: ĐANG LÀM - phần bộ quy ước xong ở `v11.0.0`; phiếu con cho repo sản phẩm ở ngữ cảnh kế tiếp
+- **Trạng thái**: XONG phần điều phối (02/12/2026) - còn theo dõi repo con qua `logs/NN1_TRACKER.md`
 
 ## 1. Yêu cầu (tóm tắt)
 
@@ -30,4 +30,4 @@
 
 ## 4. Kết quả
 
-- PR #153 merge `de28a4d`, Release `v11.0.0` (02/12/2026). Còn: phiếu con + tracker (mục 3).
+- PR #153 merge `de28a4d`, Release `v11.0.0` (02/12/2026). Phiếu con ĐÃ PHÁT 23 repo (02/12/2026) + `logs/NN1_TRACKER.md`; đã nhắn các phiên đang chạy.

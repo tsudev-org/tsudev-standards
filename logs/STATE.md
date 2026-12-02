@@ -3,6 +3,9 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (05:40)**: NN1 phần điều phối XONG - phiếu con `20261202-NN1_*` đặt ở 23 repo (chưa commit ở repo con) + `logs/NN1_TRACKER.md`.
+> TM7XR-CK4 (tsulink) ĐÓNG: ruleset `main-bao-ve` đổi `Quy ước tsudev` → `Quy ước`. **Bước tiếp: Phase TM7U** (`check-naming.sh` UTF-16).
+>
 > **02/12/2026 (05:10)**: Phase **PH1** - `v11.1.0`: `AGENT_PROTOCOL.md` v2.6.0 mục 4.3.1 (ngưỡng ngữ cảnh 60/75/85% ⇒ bàn giao rồi dừng)
 > + 7.1 (ủy quyền các phiên tự trao đổi/bắt lỗi/chọn phương án cùng phiên điều phối); `~/.claude/CLAUDE.md` khối 🤝. NN1 đã phát hành
 > `v11.0.0` (PR #153). **Bước tiếp** không đổi: "tiếp NN1" (phiếu con + tracker) → TM7U → DS `tsumind.com` sau 16:08.
