@@ -219,6 +219,8 @@ Nghiệm thu: `node --test templates/ban-quyen/bao-ve-ban-quyen.test.mjs` 25/25;
 
 ## Phase TM-L - Làm phẳng thư mục bộ quy ước (D-11)
 
+> 02/12/2026 (D-NB4, phiếu NB1 mục 3.4): chủ dự án chốt làm theo lịch - đã nhắn các phiên; đổi 5 thư mục `~/projects/tsudev*` + symlink tên cũ.
+
 - [ ] CHỈ làm khi cả ba phiên A/B/C đã dừng và không còn nhánh/worktree mở. Kiểm kê đường dẫn cứng (`grep` `~/projects/tsudev-standards`
       trong `~/.claude`, `~/agent-kb`, script cục bộ, repo con, hook, slug `akb`)
 - [ ] Chuyển tệp lạc ở thư mục vỏ (`.claude`, logo, zip, spec AKB) vào `~/projects/_archive/tsudev-standards-vo/`, đưa repo
@@ -355,3 +357,35 @@ Phiếu `logs/handover/20261202-KV1_kho-bi-mat-cli-va-ban-giao-phien.md` (phần
 - [ ] Phiếu con KV1 cho repo có token tầng 2; release MINOR
 
 Nghiệm thu: B5.7 của phiếu.
+
+## Phase NB1 - Dữ liệu tuyệt đối ở thiết bị (ADR-0008, `v12.0.0` MAJOR) - làm bằng Opus
+
+Chủ dự án quyết 02/12/2026 (D-NB1 "tuyệt đối - chỉ kiểm phiên bản"); phiếu `logs/handover/20261202-NB1_*` mục 3.1.
+
+- [ ] ADR-0008: danh sách đường mạng đóng E1-E4; bỏ tài khoản/báo lỗi mạng/chứng thực gửi máy chủ; Pro qua cửa hàng hoặc mã kích hoạt ngoại tuyến
+- [ ] `PRODUCT_POLICY` (N2, 3.7, 7.x), `APP_INTEGRITY` (Q-I4, I3, mục 3-4), `AUTH_AND_ACCOUNT` + `CROSS_DEVICE_LOGIN` (lịch sử), `CONTROL_PLANE`, `SECURITY_BASELINE`, `AGENTS.md` mục 7.2, `templates/AGENTS.downstream.md`
+- [ ] Cổng `scripts/check-network-egress.sh` + `network-egress.json` mẫu + test giả; đưa vào gói đồng bộ
+- [ ] CHANGELOG 12.0.0 + hướng dẫn nâng cấp; phiếu con mọi repo sản phẩm (kiểm kê đường mạng/tài khoản, kế hoạch gỡ, xoá dữ liệu tài khoản theo luật)
+
+Nghiệm thu: `check-standards.sh` đạt; test cổng egress đạt; CI xanh; release `v12.0.0`.
+
+## Phase CN2 - Cập nhật một chạm + vị trí cài đặt chuẩn (`INSTALL_LOCATIONS.md`)
+
+Phiếu NB1 mục 3.2 (D-NB2, D-NB3).
+
+- [ ] `APP_INTEGRITY` mục 2.6 cập nhật ngầm một chạm theo nền tảng (tiến trình trong modal, không UAC/trình cài đặt/trình duyệt)
+- [ ] `docs/INSTALL_LOCATIONS.md`: bảng vị trí chương trình/dữ liệu/bộ đệm/lối tắt Windows/Linux/macOS/Android/iOS; cấm Documents/OneDrive; tắt sao lưu đám mây HĐH
+- [ ] Mục 8.1 cổng phát hành + `app-integrity.json` khai `install_scope: per-user`, `silent_update: true`; test; `00-INDEX`, `AGENTS.md` bảng
+- [ ] Phát hành (gộp vào v12.0.0 nếu cùng đợt) + phiếu con
+
+Nghiệm thu: `check-standards.sh` đạt; test cổng đạt; CI xanh.
+
+## Phase TM12 - Dọn chữ `tsudev` sót trong bộ quy ước
+
+Phiếu NB1 mục 3.3. Đo 02/12: 116 tệp / 804 dòng, ~245 dòng sót thật.
+
+- [ ] Script phân loại (bất biến / sót) + bảng kết quả trong phiếu
+- [ ] Đổi theo lô (tiêu đề, nhãn huy hiệu SVG, tên gói chưa công bố, `tokens/products/tsudev.json`); giữ định danh đã công bố; `check-naming.sh` đạt
+- [ ] Release
+
+Nghiệm thu: số dòng sót = 0 theo script; CI xanh.
