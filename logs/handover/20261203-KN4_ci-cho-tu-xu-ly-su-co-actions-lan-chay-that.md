@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN4 (`KN` kinh nghiệm) - nối tiếp KN2 (tsumind, tsufiles), KN3 (tsulink)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards-87`, Phase CI1) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối hệ sinh thái TsuMIND)
 - **Thời điểm**: 02:50 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa - sửa mục 2 điểm 1-2 TRƯỚC khi gộp #194 / tag `v12.3.0` (sau tag, mọi repo sync sẽ nhận bản lỗi)
 - **AKB**: `LES-20261203-0217-580e` (bài học chờ CI theo SHA), `DEC-20261203-0217-e7c3`
 
@@ -18,25 +18,25 @@ của #194 bằng tiến trình nền (`TRE=300`). Script **tự nhận ra sự 
 
 Sửa `scripts/ci-cho.sh` (bắt buộc trước khi tag `v12.3.0`):
 
-- [ ] **Lỗi 1 - chỉ tính check-run MỚI NHẤT theo tên.** `tom_tat`/`in_loi` hiện đếm MỌI check-run `github-actions` của SHA. Hệ quả:
+- [x] **Lỗi 1 - chỉ tính check-run MỚI NHẤT theo tên.** `tom_tat`/`in_loi` hiện đếm MỌI check-run `github-actions` của SHA. Hệ quả:
       (a) chạy lại job chập chờn trên cùng SHA (`gh run rerun --failed`) thì check-run đỏ cũ vẫn bị đếm ⇒ script báo ĐỎ mãi dù lần chạy
       mới xanh; (b) số check bị nhân đôi khi có run trùng (PR #194: 8 check-run cho 4 job). Ruleset chỉ xét check-run mới nhất theo
       tên. Sửa: nhóm theo `.name`, giữ phần tử có `started_at` lớn nhất (jq `group_by(.name) | map(max_by(.started_at))`), rồi mới
       đếm tổng/chưa xong/đỏ. Thêm ca test "đỏ cũ + xanh mới cùng tên ⇒ XANH" và "xanh cũ + đỏ mới ⇒ ĐỎ" vào `test-ci-cho.sh`.
-- [ ] **Lỗi 2 - run trễ của sự kiện có thể đến SAU khi script đã báo xanh.** PR #194: run dispatch xanh lúc 19:23:52, script thoát 0. Run
+- [x] **Lỗi 2 - run trễ của sự kiện có thể đến SAU khi script đã báo xanh.** PR #194: run dispatch xanh lúc 19:23:52, script thoát 0. Run
       của sự kiện `pull_request` tới trễ lúc 19:25:50 (trễ 8 phút 29 giây so với lúc mở PR). Lần này run trễ cũng xanh. Nhưng nếu nó đỏ
       (job chập chờn), check mới nhất theo tên sẽ đỏ và ruleset chặn gộp dù agent đã nhận "XANH". Đề xuất: khi script ĐÃ dispatch cho SHA
       đó, sau khi xanh thì chờ thêm `CI_CHO_SAU_KICH` giây (mặc định 300). Run trễ xuất hiện ⇒ chờ tiếp tới khi xong rồi mới kết luận theo
       Lỗi 1. In một dòng `ci-cho: đã dispatch - chờ thêm Ns cho run trễ của sự kiện PR`.
-- [ ] (Tuỳ chọn) Kết luận cuối in danh sách check bắt buộc của ruleset (`rules/branches/<base>` → `required_status_checks`) và đối chiếu
+- [x] (Tuỳ chọn) Kết luận cuối in danh sách check bắt buộc của ruleset (`rules/branches/<base>` → `required_status_checks`) và đối chiếu
       tên, để thấy ngay check bắt buộc nào chưa có (trường hợp tsufiles: một workflow chạy, workflow kia thiếu `workflow_dispatch`).
 
 Đưa vào quy ước (sau khi sửa):
 
-- [ ] `GIT_WORKFLOW.md` 4.6 thêm "Bằng chứng đo 03/12/2026" (bảng thời gian mục 3) + câu: chạy lại job trên cùng SHA thì kết luận theo
+- [x] `GIT_WORKFLOW.md` 4.6 thêm "Bằng chứng đo 03/12/2026" (bảng thời gian mục 3) + câu: chạy lại job trên cùng SHA thì kết luận theo
       check-run mới nhất theo tên. `AGENT_PROTOCOL.md` 4.3.2 thêm: `ci-cho.sh` thoát 0 sau dispatch là kết luận tin được (có chờ run trễ).
-- [ ] `CHANGELOG` `12.3.0` ghi lần chạy thật + 2 lỗi đã sửa. `docs/PLAN.md` Phase CI1b đánh `[x]`.
-- [ ] Nhắn tsulink, tsufiles, tsumind (website chính): sau sync `v12.3.0` bỏ script riêng. Bản `scripts/cho-ci.sh` của tsumind có cùng
+- [x] `CHANGELOG` `12.3.0` ghi lần chạy thật + 2 lỗi đã sửa. `docs/PLAN.md` Phase CI1b đánh `[x]`.
+- [x] Nhắn tsulink, tsufiles, tsumind (website chính): sau sync `v12.3.0` bỏ script riêng. Bản `scripts/cho-ci.sh` của tsumind có cùng
       lỗi 1 (đếm mọi check-run). Bản tsulink kết luận bằng `gh pr checks` nên dính hạn chế "no checks reported" lúc sự cố. Bản tsufiles
       chỉ phát hiện + kích, không kết luận.
 
@@ -98,6 +98,10 @@ Quan sát thêm:
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: commit `2361452` trên #194 (Phase CI1b): `ci-cho.sh` nhóm check-run theo tên giữ bản mới nhất; dòng lỗi lấy run id từ
+  `html_url` (bỏ bộ lọc `actions/runs?head_sha=`); `CI_CHO_SAU_KICH` (300s) sau dispatch; đối chiếu `required_status_checks` ⇒ thoát 5.
+  `test-ci-cho.sh` 20 ca. `GIT_WORKFLOW` 4.6 bảng đo, `AGENT_PROTOCOL` 4.3.2, `CHANGELOG` 12.3.0. Phiếu `20261203-KN1` gửi tsulink,
+  tsufiles, tsumind (`~/projects/tsudev`) + nhắn phiên `tsulink-10`, `tsufiles-c8`, `tsudev-18`.
+- **Ngày**: 03/12/2026
+- **Ghi chú cho phiên gửi**: chọn phương án A (sửa trước tag). Run trễ tới SAU khi hết cửa sổ 300s vẫn chưa che được - ruleset sẽ chặn
+  gộp an toàn trong trường hợp đó.

@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (03:05, phiên `tsudev-standards-87`, Phase CI1b)**: `ci-cho.sh` sửa 2 lỗi phiếu KN4 + đối chiếu check bắt buộc (thoát 5),
+> test 20 ca, cổng đạt, commit `2361452` trên #194. Phiếu KN4 HOÀN THÀNH; phiếu `20261203-KN1` đã gửi tsulink/tsufiles/tsumind + nhắn phiên.
+> **Bước tiếp**: luồng gộp/tag như dòng 02:40 bên dưới (👤 Approve #192 → gộp #192 → #193 → #194; tag `v12.1.1`, `v12.2.0`, `v12.3.0`).
+
 > **03/12/2026 (02:50, bổ sung theo yêu cầu chủ dự án)**: lần chạy THẬT `ci-cho.sh 194` lúc sự cố Actions: 300s không có check ⇒ tự dispatch
 > `security.yml` + `standards.yml` ⇒ XANH thoát 0 (run 46951105790/46951115367); sự kiện PR tới trễ 8 phút 29 giây (run trùng
 > 46951750403/510). Lộ 2 lỗi: kết luận chưa lấy check-run mới nhất theo tên; chưa chờ run trễ sau dispatch ⇒ phiếu **`20261203-KN4`** +
