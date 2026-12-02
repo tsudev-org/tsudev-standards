@@ -1,6 +1,6 @@
 # ADR-0009: Thứ tự nền tảng tuyệt đối - Website → Windows → Android; Linux/macOS/iOS dừng, chờ chủ dự án ấn định
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN - 02/12/2026, chủ dự án yêu cầu trực tiếp (phiên "tiếp NB1", phiếu `20261202-UT1`). Bộ quy ước `v12.0.0`
+- **Trạng thái**: ĐÃ CHẤP NHẬN - 02/12/2026, chủ dự án yêu cầu trực tiếp (phiên "tiếp NB1", phiếu `20261202-UT1`). Bộ quy ước `v12.0.0`; bổ sung `v12.1.0` (mục 2.4.1 WSL, mục 4 TsuFiles macOS)
 - **Ngày**: 02/12/2026
 - **Thay thế**: `LANGUAGE_SELECTION.md` v3.0.0 mục 5.3 (GĐ1 Web/Windows/Android → GĐ2 Linux → GĐ3 macOS/iOS) và điểm 3-4 của mục đó
   ("giữ job CI đã có", "sản phẩm đã có bản GĐ sau giữ nguyên"); `PRODUCT_POLICY.md` v4.0.0 mục 2, 2.1
@@ -62,6 +62,23 @@ cổng (trừ khi chủ dự án ấn định khác ở mục 4).
    thời gian bắt đầu cho từng nền tảng; nhận câu trả lời ⇒ ghi ngày vào `docs/PLAN.md` của repo thành Phase có dòng `⏰ <ngày>` + vào
    bảng mục 4 dưới đây (qua phiếu gửi bộ quy ước). Không tự chọn ngày.
 
+### 2.4.1. Sản phẩm Windows có phần chạy trong WSL (bổ sung 02/12/2026, bộ quy ước `v12.1.0`, phiếu `KN1`)
+
+Chủ dự án đồng ý đưa cách làm của tsuguard (ADR-0011 repo đó) thành mẫu chung. Phần chạy **bên trong WSL** của một sản phẩm Windows (cổng
+Git, hook, daemon phục vụ mã nguồn người dùng Windows để trong WSL) là **một phần của bản Windows**, không phải nền tảng Linux, khi đủ:
+
+1. CI (không phải máy dev) dựng tệp chạy Linux **liên kết tĩnh** (`x86_64-unknown-linux-musl` hoặc tương đương), không phụ thuộc glibc của
+   từng bản WSL.
+2. Tệp đó nằm **trong gói Windows đã ký** (`.exe`/winget/Scoop) cùng tệp `SHA256`; bản kê phiên bản (E1) chỉ có mục Windows.
+3. Cài bằng lệnh của app Windows (vd. `<app>.exe wsl install [--distro]`): chép vào thư mục người dùng của WSL (`~/.local/bin`, không sudo,
+   không `/usr`), kiểm SHA-256 sau khi chép rồi mới chạy bước cài trong WSL.
+4. Updater Windows cài xong ⇒ đồng bộ lại mọi bản WSL đã đăng ký; phần trong WSL không tự cập nhật, không dùng mạng (ADR-0008).
+5. Gỡ: gỡ trong từng bản WSL trước, rồi gỡ Windows.
+
+Vẫn tính là **phát hành Linux** (đang dừng theo 2.4): asset `linux-*` riêng trong Release, `.deb`/`.rpm`, kho APT/RPM, AppImage, lệnh
+`curl | sh`. Máy dev tự cài để dùng: `cargo install --locked` (hoặc tương đương) vào thư mục người dùng, KHÔNG trỏ hook vào `target/` của
+repo (`cargo clean` là mất, agent sửa repo là sửa luôn mã đang canh nó).
+
 ### 2.5. Thi hành
 
 - `scripts/check-standards.sh` (repo sản phẩm) mục 5f: workflow có `runs-on: macos-*` hoặc job tên/đích `ios`/`macos`/`apple` ⇒ TRƯỢT,
@@ -82,4 +99,5 @@ cổng (trừ khi chủ dự án ấn định khác ở mục 4).
 | --- | --- | --- | --- |
 | Lotus Share | Linux | 02/12/2026 (song song) | Ngoại lệ trong yêu cầu gốc |
 | TsuFiles | Linux | **DỪNG** (chủ dự án chốt 02/12/2026, thay MAC0 26/11) | Tắt dựng Linux trong `portable.yml`; giữ bản 2.4.x đã phát hành, bản kê `paused: true` |
+| TsuFiles | macOS | **DỪNG - chưa ấn định** (chủ dự án chốt 02/12/2026, bỏ mốc "quý 1/2027" của ADR-0005 repo tsufiles) | Giữ bản 2.4.1 đã phát hành, bản kê `paused`; website ghi "tạm dừng phát triển" |
 | (mọi sản phẩm khác) | Linux, macOS, iOS | chưa ấn định | Hỏi chủ dự án khi Windows + Android đạt cổng |

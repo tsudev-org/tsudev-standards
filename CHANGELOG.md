@@ -21,6 +21,9 @@ Phiếu `PH3` (chủ dự án yêu cầu 02/12/2026). MINOR: thêm quy tắc là
   kiểm đã gửi phiếu.
 - **Website chính** - `PRODUCT_POLICY.md` v5.1.0 mục 5.1 điểm 7: website sản phẩm thay đổi ⇒ phiếu `WEB` cho `tsumind-org/tsumind`;
   phiên website chính đối chiếu rồi cập nhật `tsumind.com/apps`.
+- **ADR-0009 bổ sung** (chủ dự án đồng ý 02/12/2026): mục 2.4.1 - phần chạy trong WSL của sản phẩm Windows là bản Windows khi tệp Linux
+  tĩnh nằm trong gói Windows đã ký, cài bằng lệnh của app vào `~/.local/bin` + kiểm SHA-256 (phiếu `KN1` từ tsuguard); asset `linux-*`,
+  `.deb`/`.rpm`, APT vẫn là phát hành Linux. Mục 4: TsuFiles macOS DỪNG, chưa ấn định (bỏ mốc quý 1/2027).
 - Mẫu mới `docs/templates/PHIEU_TRAO_DOI.md`, `docs/templates/PHIEU_WEBSITE_CHINH.md`; `AGENTS.md`, `templates/AGENTS.downstream.md`,
   `docs/00-INDEX.md` trỏ tới quy tắc mới.
 

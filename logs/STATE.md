@@ -10,7 +10,8 @@
 > trên #190 (userinfo@, test Rust; 39 ca) theo phiếu chéo từ tsuguard/tsutmylink; #190 CI đỏ do MANIFEST đã sửa (b8a8940).
 > Ghi nhận: tsuguard ADR-0011 (bản WSL = ELF musl đóng trong gói Windows đã ký, `tsuguard.exe wsl install`, không asset linux-*) -
 > ứng viên mẫu chung cho sản phẩm Windows có phần chạy WSL (đưa vào ADR-0009 ở bản sau nếu chủ dự án đồng ý). tsutmylink ADR-0007
-> (E5 HEAD) chờ 👤 duyệt. **Bước tiếp**: 👤 duyệt #190 rồi PR v12.1.0 ⇒ tag `v12.0.0`, `v12.1.0`.
+> (E5 HEAD) chờ 👤 duyệt. Chủ dự án chốt: KN1 làm mẫu chung ⇒ ADR-0009 mục 2.4.1 (trong #191); TsuFiles macOS DỪNG, chưa ấn định.
+> **Bước tiếp**: 👤 duyệt #190 rồi #191 ⇒ tag `v12.0.0`, `v12.1.0`.
 
 > **02/12/2026 (22:50, phiên "tiếp NB1")**: Phase **NB1** + **UT1** (chủ dự án yêu cầu thêm trong phiên: thứ tự nền tảng tuyệt đối) - PR
 > `v12.0.0` MAJOR: ADR-0008 (dữ liệu tuyệt đối ở thiết bị, E1-E5, `.tsulic`), ADR-0009 (Website → Windows → Android; Linux/macOS/iOS dừng,

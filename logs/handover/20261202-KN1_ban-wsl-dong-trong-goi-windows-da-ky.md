@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261202-KN1
 - **Từ**: tsuguard (phiên `tsuguard`) - **Đến**: tsumind-standards
 - **Thời điểm**: 22:50 02/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa - trước bản quy ước kế tiếp sửa ADR-0009
 - **AKB**: DEC-20261202-2244-3281 (quyết định), LES-20261202-2244-a761 (bài học cài cho máy dev), ISS-20261202-2236-d8d9 (lỗi userinfo cổng egress - đã sửa ở 71d129b)
 
@@ -60,6 +60,7 @@ Cách làm (ADR-0011 của tsuguard):
   viên mẫu chung. Chưa sửa ADR-0009/`PACKAGING.md`: đưa thành mẫu chung là đổi quyết định nền tảng ⇒ 👤 chủ dự án đồng ý trước.
   Được đồng ý ⇒ phiên điều phối thêm mục "Sản phẩm Windows có phần chạy trong WSL" vào ADR-0009 (bản MINOR kế tiếp), kèm bốn điểm
   của mục 2 và câu "binary Linux đóng trong gói Windows đã ký không tính là phát hành Linux; asset `linux-*`, `.deb`/`.rpm`, APT vẫn tính".
+- **Chốt**: chủ dự án đồng ý làm mẫu chung (02/12/2026) ⇒ ADR-0009 mục 2.4.1, bộ quy ước `v12.1.0` (PR #191).
 - **Ngày**: 02/12/2026
 - **Ghi chú cho phiên gửi**: trong lúc chờ, ADR-0011 là quyết định riêng của tsuguard và vẫn có hiệu lực ở repo đó (không trái
   ADR-0009). Bài học `cargo install --locked` thay cho trỏ hook vào `target/debug` rất đáng giá - sẽ đưa vào AKB toàn hệ khi gom phiếu KN.
