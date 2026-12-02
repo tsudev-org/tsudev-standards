@@ -3,6 +3,15 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **02/12/2026 (22:50, phiên "tiếp NB1")**: Phase **NB1** + **UT1** (chủ dự án yêu cầu thêm trong phiên: thứ tự nền tảng tuyệt đối) - PR
+> `v12.0.0` MAJOR: ADR-0008 (dữ liệu tuyệt đối ở thiết bị, E1-E5, `.tsulic`), ADR-0009 (Website → Windows → Android; Linux/macOS/iOS dừng,
+> chủ dự án ấn định ngày; Lotus Share Linux song song), `PRODUCT_POLICY` v5.0.0, `APP_INTEGRITY` v2.0.0, `LANGUAGE_SELECTION` v4.0.0,
+> `SECURITY_BASELINE` v3.7.0; cổng `check-network-egress.sh` (34 ca test) + `check-standards.sh` 5f/5g. Phiếu con UT1 ở 37 repo, NB1R ở
+> 28 repo hệ TsuMIND (chưa commit ở repo con) + `logs/UT1_TRACKER.md`; `~/.claude/CLAUDE.md` khối 🏗️ đã sửa. PR có tệp nhạy cảm
+> (workflow, `sync-standards.sh`, cổng) ⇒ **👤 chủ dự án duyệt**. Việc KV1 "tệp nhập Secrets Manager" chuyển về Phase KV1.
+> **Bước tiếp**: sau khi PR gộp ⇒ tag + release `v12.0.0`; nhắn phiên repo (UT1 việc NGAY: lotus-share, qulythuchi, sound-db, tsuscan gỡ
+> job macOS/iOS); rồi Phase **CN2** (cập nhật một chạm + `INSTALL_LOCATIONS.md`) → TM12 → TM-L.
+
 > **02/12/2026 (21:10, thảo luận chủ dự án)**: phiếu **NB1** (`logs/handover/20261202-NB1_*`) - chủ dự án chốt: dữ liệu TUYỆT ĐỐI ở thiết bị
 > (chỉ kiểm phiên bản; bỏ tài khoản/báo lỗi mạng/chứng thực máy chủ), cập nhật ngầm một chạm + cài theo người dùng, vị trí cài đặt chuẩn,
 > đổi thư mục máy theo lịch. Thêm Phase **NB1 → CN2 → TM12** (+ TM-L đã có) vào PLAN. **Bước tiếp: /clear rồi "tiếp NB1"** (Opus, MAJOR v12.0.0).

@@ -40,6 +40,9 @@ jobs:
       - name: Cổng đặt tên không fail-open (TM7X)
         run: ./scripts/test-check-naming.sh
 
+      - name: Cổng đường mạng sản phẩm (ADR-0008)
+        run: ./scripts/test-check-network-egress.sh
+
       - name: Danh sách tài khoản máy phân loại đúng (ADR-0004)
         run: ./scripts/test-kiem-tai-khoan-may.sh
 

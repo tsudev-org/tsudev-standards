@@ -8,6 +8,34 @@ Mới nhất trên cùng.
 
 ---
 
+## 12.0.0 - 02/12/2026
+
+**MAJOR** - phiếu NB1 (chủ dự án quyết D-NB1/D-NB5) + yêu cầu trực tiếp của chủ dự án 02/12 (phiếu UT1). Hai quyết định toàn hệ, áp mọi repo.
+
+- **ADR-0008 "Dữ liệu tuyệt đối ở thiết bị"**: sản phẩm chỉ dùng mạng theo danh sách đóng E1 (GET bản kê phiên bản có chữ ký, chỉ header
+  `X-Tsu-App`), E2 (tải gói đã ký), E3 (cơ chế cửa hàng), E4 (mạng nội bộ), E5 (ngoại lệ chức năng chính - ADR repo + chủ dự án duyệt;
+  khuôn tối thiểu theo D-NB5 của Tsu Tmy LINK: chỉ HEAD, đích người dùng nhập, tắt mặc định, chặn IP riêng...). Bỏ tài khoản/đăng nhập,
+  telemetry, báo lỗi qua mạng ("Xuất báo lỗi ra tệp"), chứng thực app gửi máy chủ, SDK bên thứ ba có mạng, phông/CDN lúc chạy. Pro: cửa
+  hàng (kiểm trên thiết bị) hoặc giấy phép ngoại tuyến `.tsulic` (Ed25519, `revoked_lic` trong bản kê); GIỮ SKU `tsudev_pro` đã công bố.
+- **ADR-0009 "Thứ tự nền tảng tuyệt đối"**: website giới thiệu riêng (tối giản, không trùng) → Windows hoàn thiện (`.exe` theo người dùng +
+  `winget`/`scoop`) → Android. **Linux/macOS/iOS dừng ngay**, chỉ làm khi chủ dự án ấn định ngày (ghi ADR-0009 mục 4 + Phase `⏰` ở PLAN
+  repo); riêng **Lotus Share** làm Linux song song. Bản đã phát hành giữ, bản kê `paused: true`.
+- `PRODUCT_POLICY.md` **v5.0.0** (mục 2, 3.3, 3.7, 4, 5.1, 6, 7.1, 7.2, 7.4 + 7.4.1 lịch sử, 7.6, 7.7 lịch sử, 8); sửa lệch báo từ
+  tsufiles-c8: `/og.png` ⇒ `/og-image.png`, bỏ header tài khoản khỏi phần dùng chung của website.
+- `APP_INTEGRITY.md` **v2.0.0** (I1-I5, mục 2.2-2.3, 3 lịch sử, 4 máy chủ tệp tĩnh, 8); `LANGUAGE_SELECTION.md` **v4.0.0** mục 5.3;
+  `SECURITY_BASELINE.md` **v3.7.0** mục 12.8; `AUTH_AND_ACCOUNT.md`, `CROSS_DEVICE_LOGIN.md`, `ECOSYSTEM_IDENTITY.md` 4.3 thành LỊCH SỬ với
+  người dùng sản phẩm; `CONTROL_PLANE.md` ghi chú; `AGENTS.md` 7.2, `templates/AGENTS.downstream.md`, `00-INDEX.md`.
+- **Cổng mới** `scripts/check-network-egress.sh` (URL ngoài danh sách, SDK mạng đã biết trong tệp phụ thuộc, CSP `connect-src`, Android
+  `allowBackup`/cleartext/quyền Wi-Fi; fail-closed) + `templates/network-egress.json` + README + `scripts/test-check-network-egress.sh`
+  34 ca (CI). Vào gói đồng bộ. `check-standards.sh` thêm **5f** (egress: có tệp khai ⇒ TRƯỢT được; repo phát hành chưa khai ⇒ LƯU Ý) và
+  **5g** (job macOS/iOS ⇒ TRƯỢT trừ khi `ARCHITECTURE.md` có `Lịch nền tảng (ADR-0009)` đã tới ngày; đóng gói Linux ⇒ LƯU Ý, miễn Lotus Share).
+
+**Nâng cấp ở repo con** (phiếu `20261202-UT1` mọi repo trên máy, `20261202-NB1R` repo hệ TsuMIND; theo dõi `logs/UT1_TRACKER.md`):
+1. `./scripts/sync-standards.sh --ref v12.0.0`.
+2. Gỡ/tắt job CI macOS/iOS NGAY (cổng 5g TRƯỢT); tắt đóng gói Linux (trừ Lotus Share); bản kê `paused: true` cho nền tảng dừng.
+3. Kiểm kê đường mạng, lập Phase gỡ tài khoản/báo lỗi mạng/chứng thực trước bản phát hành kế tiếp; khai `network-egress.json`.
+4. Website: trạng thái nền tảng đúng, `.exe` + lệnh `winget`/`scoop`, tối giản, `/og-image.png`.
+
 ## 11.9.0 - 02/12/2026
 
 **MINOR** - phiếu KV1 (chủ dự án yêu cầu 02/12): kho bí mật có CLI cho máy agent, thay đường clipboard.

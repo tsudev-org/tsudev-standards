@@ -104,4 +104,6 @@ v12.0.0 + phiếu con mọi repo sản phẩm (kiểm kê đường mạng, tài
 
 ## Kết quả (phiên nhận điền)
 
--
+- 02/12/2026 (phiên "tiếp NB1"): mục 3.1 XONG trong PR `v12.0.0` - ADR-0008 theo đúng thiết kế (thêm: `.tsulic` chi tiết, `revoked_lic` trong
+  bản kê thay kích hoạt trực tuyến, E5 cấm POST, `neutral_hosts`/`scan_exclude` để repo tự khai nhiễu có kiểm soát). Cổng egress đo trên 28
+  repo (bảng `logs/UT1_TRACKER.md`). Chủ dự án thêm yêu cầu thứ tự nền tảng ⇒ ADR-0009 + phiếu UT1 cùng bản. Còn: CN2 (3.2), TM12 (3.3), TM-L (3.4).

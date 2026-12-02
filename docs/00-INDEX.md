@@ -8,6 +8,14 @@
 [`TSUMIND_MIGRATION.md`](TSUMIND_MIGRATION.md) (đặc tả, quyết định D-01..D-12) · [`PLAN.md`](PLAN.md) (Phase TM1-TM11)
 · [`NAMING_CONVENTION.md`](NAMING_CONVENTION.md) (bắt buộc mọi tên mới).
 
+## Quyết định bắt buộc mới nhất (v12.0.0)
+
+- [ADR-0008](adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md) - **dữ liệu tuyệt đối ở thiết bị**: sản phẩm chỉ dùng mạng để kiểm phiên bản/tải gói
+  đã ký (E1-E5); không tài khoản, telemetry, báo lỗi qua mạng; cổng `scripts/check-network-egress.sh` + `templates/network-egress.json`.
+- [ADR-0009](adr/0009-thu-tu-nen-tang-website-windows-android.md) - **thứ tự nền tảng tuyệt đối** Website → Windows → Android;
+  Linux/macOS/iOS dừng, chủ dự án ấn định thời gian (Lotus Share: Linux song song).
+- Các ADR khác: [`adr/`](adr/) (0001-0007).
+
 ## Đọc theo vai trò
 
 **Bạn vừa vào dự án, chưa biết gì:**
@@ -16,7 +24,7 @@
 3. [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) - file mới đặt ở đâu
 
 **Bạn sắp khởi tạo một project mới:**
-1. [`LANGUAGE_SELECTION.md`](LANGUAGE_SELECTION.md) - chọn ngôn ngữ và framework; ngôn ngữ mạnh + kiến trúc bảo mật (5.2); thứ tự nền tảng Web/Windows/Android → Linux → macOS/iOS (5.3)
+1. [`LANGUAGE_SELECTION.md`](LANGUAGE_SELECTION.md) - chọn ngôn ngữ và framework; ngôn ngữ mạnh + kiến trúc bảo mật (5.2); thứ tự nền tảng Website → Windows → Android, Linux/macOS/iOS dừng (5.3, ADR-0009)
 2. [`FREE_TIER_STACK.md`](FREE_TIER_STACK.md) - chọn hạ tầng 0 đồng
 3. [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 10.1 - checklist khởi tạo
 4. [`SYNC.md`](SYNC.md) mục 3 - đồng bộ bộ quy ước
@@ -89,7 +97,7 @@
 | [`VERSIONING.md`](VERSIONING.md) | Ba khuôn phiên bản, thẻ git, tên tệp phát hành | Bất khả xâm phạm |
 | [`SYNC.md`](SYNC.md) | Đồng bộ quy ước xuống repo con | Bất khả xâm phạm |
 | [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) | Cây thư mục chuẩn | Bất khả xâm phạm |
-| [`AUTH_AND_ACCOUNT.md`](AUTH_AND_ACCOUNT.md) | Đăng nhập, đăng ký, xác minh tài khoản | Bất khả xâm phạm |
+| [`AUTH_AND_ACCOUNT.md`](AUTH_AND_ACCOUNT.md) | (LỊCH SỬ từ v12.0.0, ADR-0008) Đăng nhập, đăng ký, xác minh tài khoản - chỉ dùng khi gỡ | Lịch sử |
 | [`CROSS_DEVICE_LOGIN.md`](CROSS_DEVICE_LOGIN.md) | Đăng nhập chéo thiết bị bằng QR + mã khớp | Bất khả xâm phạm |
 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Giao diện, token, component | Bất khả xâm phạm |
 | [`DATA_TABLE.md`](DATA_TABLE.md) | Vùng bản ghi, bộ chọn số bản ghi | Bất khả xâm phạm |
@@ -98,7 +106,7 @@
 | [`ECOSYSTEM_IDENTITY.md`](ECOSYSTEM_IDENTITY.md) | tsudev.com, ảnh đại diện, trang hồ sơ | Bất khả xâm phạm |
 | [`ACCESSIBILITY.md`](ACCESSIBILITY.md) | WCAG 2.1 AA | Bất khả xâm phạm |
 | [`TESTING_QUALITY.md`](TESTING_QUALITY.md) | Kiểm thử và chất lượng mã | Bất khả xâm phạm |
-| [`LANGUAGE_SELECTION.md`](LANGUAGE_SELECTION.md) | Chọn ngôn ngữ theo loại project; ngôn ngữ mạnh, kiến trúc bảo mật, nền tảng theo giai đoạn | Bất khả xâm phạm |
+| [`LANGUAGE_SELECTION.md`](LANGUAGE_SELECTION.md) | Chọn ngôn ngữ theo loại project; ngôn ngữ mạnh, kiến trúc bảo mật, thứ tự nền tảng Website → Windows → Android (ADR-0009) | Bất khả xâm phạm |
 | [`FREE_TIER_STACK.md`](FREE_TIER_STACK.md) | Hạ tầng 0 đồng | Bất khả xâm phạm |
 | [`PACKAGING.md`](PACKAGING.md) | Phân phối, cài bằng lệnh, ký gói | Bất khả xâm phạm |
 | [`DISTRIBUTION_TRUST.md`](DISTRIBUTION_TRUST.md) | Cài không bị chặn: cửa hàng, ký mã, notarize, chống báo nhầm, hồ sơ nền tảng | Bất khả xâm phạm |

@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# test-check-network-egress.sh - test cổng egress (ADR-0008) bằng repo giả. Chạy: ./scripts/test-check-network-egress.sh
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+GATE="$HERE/check-network-egress.sh"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+PASS=0; FAILN=0
+
+mk() { # mk <tên> ; tạo repo giả với tệp khai mặc định
+  local d="$T/$1"; rm -rf "$d"; mkdir -p "$d/src" "$d/docs/adr"
+  cat > "$d/network-egress.json" <<'J'
+{"v":1,"product":"gia","update_hosts":["tsumind.com","github.com"],"local_network":false,
+ "allow_open_in_browser":["gia.tsumind.com"],"exceptions":[],"scan_exclude":[]}
+J
+  echo "$d"
+}
+expect() { # expect <mã mong đợi> <mô tả> <thư mục>
+  local want="$1" name="$2" d="$3" got
+  "$GATE" --root "$d" >/dev/null 2>&1; got=$?
+  if [[ "$got" == "$want" ]]; then PASS=$((PASS+1)); echo "  ok   $name"
+  else FAILN=$((FAILN+1)); echo "  HỎNG $name (mong $want, được $got)"; "$GATE" --root "$d" 2>&1 | tail -3; fi
+}
+
+d=$(mk sach); echo 'const u = "https://tsumind.com/.well-known/tsumind/versions.json";' > "$d/src/a.ts"
+expect 0 "chỉ máy chủ bản kê đã khai" "$d"
+
+d=$(mk mien-con); echo 'fetch("https://objects.github.com/x")' > "$d/src/a.js"
+expect 0 "miền con của miền đã khai" "$d"
+
+d=$(mk la); echo 'fetch("https://api.analytics-la.io/v1/track")' > "$d/src/a.ts"
+expect 1 "máy chủ lạ trong mã" "$d"
+
+d=$(mk ws); echo 'new WebSocket("wss://relay.ngoai.net/s")' > "$d/src/a.js"
+expect 1 "websocket ra ngoài" "$d"
+
+d=$(mk xmlns); printf '<svg xmlns="http://www.w3.org/2000/svg"/>\n<a href="http://schemas.android.com/apk/res/android"/>\n' > "$d/src/a.html"
+expect 0 "không gian tên XML không phải đường mạng" "$d"
+
+d=$(mk vidu); echo '// xem https://example.com/doc' > "$d/src/a.rs"
+expect 0 "tên miền ví dụ RFC 2606" "$d"
+
+d=$(mk bo-docs); mkdir -p "$d/docs"; echo 'https://ngoai.net' > "$d/docs/x.html"; mkdir -p "$d/test"; echo 'fetch("https://ngoai.net")' > "$d/test/a.ts"
+echo 'fetch("https://ngoai.net")' > "$d/src/a.test.ts"
+expect 0 "bỏ qua docs/, test/, *.test.*" "$d"
+
+d=$(mk lan); echo 'connect("http://192.168.1.5:8443/pair")' > "$d/src/a.dart"
+expect 1 "IP nội bộ khi chưa khai local_network" "$d"
+sed -i 's/"local_network":false/"local_network":true/' "$d/network-egress.json"
+expect 0 "IP nội bộ khi đã khai local_network (E4)" "$d"
+
+d=$(mk firebase); echo '{"dependencies":{"react":"18.0.0","firebase":"10.0.0"}}' > "$d/package.json"
+expect 1 "SDK Firebase trong package.json" "$d"
+
+d=$(mk sentry); printf 'dependencies:\n  flutter:\n    sdk: flutter\n  sentry_flutter: ^8.0.0\n' > "$d/pubspec.yaml"
+expect 1 "SDK Sentry trong pubspec.yaml" "$d"
+
+d=$(mk appcenter); echo '<PackageReference Include="Microsoft.AppCenter.Crashes" Version="5.0.0" />' > "$d/src/App.csproj"
+expect 1 "AppCenter trong csproj" "$d"
+
+d=$(mk gradle); echo 'implementation("com.google.firebase:firebase-analytics:22.0.0")' > "$d/src/build.gradle.kts"
+expect 1 "Firebase trong gradle" "$d"
+
+d=$(mk csp-ok); printf '/*\n  Content-Security-Policy: default-src '"'"'self'"'"'; connect-src '"'"'self'"'"' https://tsumind.com\n' > "$d/src/_headers"
+expect 0 "CSP connect-src chỉ miền đã khai" "$d"
+
+d=$(mk csp-tran); printf '/*\n  Content-Security-Policy: connect-src '"'"'self'"'"' https:\n' > "$d/src/_headers"
+expect 1 "CSP connect-src có https: trần" "$d"
+
+d=$(mk csp-la); echo "<meta http-equiv=\"Content-Security-Policy\" content=\"connect-src 'self' https://plausible.io\">" > "$d/src/i.html"
+expect 1 "CSP connect-src miền phân tích lạ" "$d"
+
+d=$(mk android); mkdir -p "$d/app/src/main"
+echo '<manifest><application android:label="x"/></manifest>' > "$d/app/src/main/AndroidManifest.xml"
+expect 1 "Android thiếu allowBackup=false" "$d"
+echo '<manifest><application android:allowBackup="false"/></manifest>' > "$d/app/src/main/AndroidManifest.xml"
+expect 0 "Android allowBackup=false" "$d"
+echo '<manifest><uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/><application android:allowBackup="false"/></manifest>' > "$d/app/src/main/AndroidManifest.xml"
+expect 1 "quyền multicast Wi-Fi khi không khai E4" "$d"
+
+d=$(mk e5); echo '# ADR E5' > "$d/docs/adr/0001-kiem-truy-cap.md"
+cat > "$d/network-egress.json" <<'J'
+{"v":1,"product":"gia","update_hosts":["tsumind.com"],"exceptions":[{"adr":"docs/adr/0001-kiem-truy-cap.md","methods":["HEAD"],"hosts":["dichvu.gov.vn"]}]}
+J
+echo 'head("https://dichvu.gov.vn/")' > "$d/src/a.kt"
+expect 0 "ngoại lệ E5 có ADR" "$d"
+sed -i 's#0001-kiem-truy-cap.md","methods#khong-co.md","methods#' "$d/network-egress.json"
+expect 2 "ngoại lệ E5 trỏ ADR không tồn tại ⇒ fail-closed" "$d"
+
+d=$(mk post); cat > "$d/network-egress.json" <<'J'
+{"v":1,"product":"gia","update_hosts":["tsumind.com"],"exceptions":[{"adr":"docs/adr/x.md","methods":["POST"],"hosts":"user-provided"}]}
+J
+echo x > "$d/docs/adr/x.md"
+expect 2 "E5 không cho POST" "$d"
+
+d=$(mk hong); echo '{"v":1,' > "$d/network-egress.json"
+expect 2 "JSON hỏng ⇒ thoát 2" "$d"
+
+d=$(mk thieu); rm "$d/network-egress.json"
+expect 2 "thiếu tệp khai ⇒ thoát 2" "$d"
+
+d=$(mk rong); echo '{"v":1,"product":"gia","update_hosts":[]}' > "$d/network-egress.json"
+expect 2 "update_hosts rỗng ⇒ thoát 2" "$d"
+
+d=$(mk scheme); echo '{"v":1,"product":"gia","update_hosts":["https://tsumind.com"]}' > "$d/network-egress.json"
+expect 2 "tên miền kèm scheme ⇒ thoát 2" "$d"
+
+d=$(mk chuthich); printf '// Tài liệu: https://developer.apple.com/x\n/// xem https://ngoai.net\nconst ns = "x";\n' > "$d/src/a.dart"
+expect 0 "liên kết trong dòng chú thích bỏ qua" "$d"
+echo 'final u = Uri.parse("https://ngoai.net/api"); // gọi thật' >> "$d/src/a.dart"
+expect 1 "URL thật kèm chú thích cuối dòng vẫn bắt" "$d"
+
+d=$(mk sinhma); echo 'fetch("https://ngoai.net")' > "$d/src/frb_generated.dart"; echo 'x("https://ngoai.net")' > "$d/src/m.g.dart"
+expect 0 "bỏ qua tệp sinh mã" "$d"
+
+d=$(mk nsrieng); echo 'const OPF_NS = "http://www.idpf.org/2007/opf";' > "$d/src/a.rs"; echo 'let x = r#"<a xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph">"#;' >> "$d/src/a.rs"
+expect 0 "hằng/xmlns không gian tên" "$d"
+echo 'let u = "https://www.idpf.org/feed";' >> "$d/src/a.rs"
+expect 1 "cùng máy chủ nhưng là lượt gọi thật" "$d"
+sed -i 's/"scan_exclude":\[\]}/"scan_exclude":[],"neutral_hosts":["www.idpf.org"]}/' "$d/network-egress.json"
+expect 0 "neutral_hosts khai tường minh" "$d"
+
+d=$(mk csp-ma); echo 'const h = `connect-src ${'"'"'self'"'"'} ${x}`; const f = (a) => a === b;' > "$d/src/h.ts"
+expect 0 "connect-src trong mã JS không bị đọc nhầm" "$d"
+echo "const csp = \"connect-src 'self' https://plausible.io\";" >> "$d/src/h.ts"
+expect 1 "connect-src thật trong mã JS vẫn bắt" "$d"
+
+echo "Kết quả: $PASS đạt, $FAILN hỏng"
+[[ $FAILN == 0 ]]

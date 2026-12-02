@@ -17,7 +17,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Token nền tảng, deploy production (tầng 0-3) | `.standards/docs/SECURITY_BASELINE.md` mục 12.6, `.standards/docs/adr/0003-*.md` |
 | Quy tắc `.gitignore` | `.standards/docs/GITIGNORE_POLICY.md` |
 | Nhánh, commit, PR, phát hành | `.standards/docs/GIT_WORKFLOW.md` |
-| Đăng nhập, đăng ký, xác minh tài khoản | `.standards/docs/AUTH_AND_ACCOUNT.md` |
+| Đường mạng của sản phẩm (không tài khoản) | `.standards/docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md` |
 | Giao diện và token | `.standards/docs/DESIGN_SYSTEM.md` |
 | Bảng bản ghi, bộ chọn số bản ghi | `.standards/docs/DATA_TABLE.md` |
 | Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
@@ -41,7 +41,9 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 - **Loại**: <website | app di động | phần mềm desktop | thư viện | dịch vụ>
 - **Stack**: <ghi ngắn, chi tiết ở `docs/ARCHITECTURE.md`; ngôn ngữ mạnh theo `LANGUAGE_SELECTION.md` 5.2>
-- **Nền tảng theo giai đoạn** (`LANGUAGE_SELECTION.md` 5.3): GĐ1 <Web | Windows | Android> → GĐ2 <Linux> → GĐ3 <macOS/iOS>; đang ở <GĐ>
+- **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): Website → Windows (`.exe` + winget/Scoop) → Android; Linux/macOS/iOS
+  <dừng - chưa có lịch | Lịch nền tảng (ADR-0009): <nền tảng> từ DD/MM/YYYY>; đang ở <Website | Windows | Android>
+- **Đường mạng** (ADR-0008): chỉ E1-E5, khai ở `network-egress.json`; không tài khoản/telemetry/báo lỗi qua mạng
 - **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): <`<ten>.tsumind.com` | không áp dụng (thư viện/hạ tầng)>; bố cục khai ở `docs/ARCHITECTURE.md`
 - **Mức phân loại dữ liệu cao nhất**: <D0 | D1 | D2 | D3>
 - **Người liên hệ khi có sự cố**: <tên>
