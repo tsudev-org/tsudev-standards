@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 11.3.1 - 02/12/2026
+
+**PATCH** - sửa cổng kiểm báo đạt sai (phát hiện khi chạy thật sau v11.3.0).
+
+- **`scripts/kiem-tai-khoan-may.sh`**: khi `GH_TOKEN`/`GITHUB_TOKEN` đang đặt (cách agent gọi lệnh ghi theo ADR-0005), `gh auth status`
+  báo tài khoản của token môi trường là active, che tài khoản active thật trong `hosts.yml` ⇒ người duyệt bị chuyển thành active vẫn
+  ra OK. Nay script bỏ các biến token môi trường trước khi kiểm và bỏ qua dòng `(GH_TOKEN)`/`(GITHUB_TOKEN)`; test thêm ca
+  `env-che-active` (38 ca).
+- Repo con: `sync-standards.sh --ref v11.3.1`.
+
 ## 11.3.0 - 02/12/2026
 
 Phiếu `20261202-AM3` (từ tsufiles, chủ dự án yêu cầu); chủ dự án chốt "Đổi ADR, có rào chắn" trực tiếp với phiên điều phối. **MINOR** -
