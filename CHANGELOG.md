@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 12.3.1 - 03/12/2026
+
+Phase **CT0** (kiểm kê sâu + sao lưu `~/projects`, chỉ đọc) - phần agent xong; cổng G0 chờ phiên từng repo.
+
+- **`docs/PROJECTS_MIGRATION.md` v1.0.1** (bài học khi chạy thật CT0, mục 2 dòng CT0): `git -C <repo> bundle verify` (ngoài repo báo
+  "need a repository"); lấy repo/worktree từ `git worktree list --porcelain` (worktree lồng `.claude/worktrees/` bị `find -maxdepth` bỏ sót);
+  bundle không chứa tệp chưa commit ⇒ chụp thêm WIP + `~/.claude/projects` thành tệp `.tar.age`; mã hoá `age -r` bằng khoá nhận của máy (thay
+  `age -p` cần nhập mật khẩu); kiểm bản trên `/mnt/<ổ>` qua `dd bs=64k` (drvfs/USB báo "Cannot allocate memory" với khối 1 MiB); phiếu G0
+  `<ngày>-CT0_g0-*.md` cho từng repo.
+- Kết quả CT0 03/12 (chỉ số, chi tiết ở máy `~/.local/state/tsumind/migration/`): 40 bundle verify 40/40, giải mã bản ổ ngoài `sha256sum -c`
+  40/40; 37 repo nhận phiếu G0. AKB `LES-20261203-0437-16f5`, `LES-20261203-0437-6e86`.
+
 ## 12.3.0 - 03/12/2026
 
 Phase **CI1** - sự cố GitHub Actions 02-03/12/2026 + lối thư viện cho cổng egress (phiếu 03/12 KN1 tsumind, KN2 tsumind, KN2 tsufiles,
