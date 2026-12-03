@@ -8,7 +8,9 @@
 > duyệt nhận cả hai tên; phiếu `DP-0002` + 7 phiếu con. Đo: 5 repo CODEOWNERS trỏ team, không ruleset bypass bằng team. Hook `quyen-guard`
 > chặn agent tạo team (`gh api` ghi quyền) - không lách. HD-0001 ĐÓNG (phiên tsutmylink báo CLAUDE.md máy đã thêm mục 🧭).
 > 👤 [OWNER]: chạy lệnh tạo team `maintainers` (ở tin nhắn phiên: tạo, thêm `nguyentrangtinhsu`, gỡ `tsumind-tsudev`, cấp `push` 12 repo);
-> Approve PR (chạm mẫu cổng bản quyền ⇒ có thể nhóm DỪNG). **Bước tiếp**: sau khi có team ⇒ PR đổi CODEOWNERS bộ quy ước + dòng `!` đổi
+> PR #248 đã tự duyệt (làn B) + gộp ⇒ tag + release `v13.20.0`. Phiếu mới chờ: `HD-0002` (tsudev-f4, ưu tiên cao: tự trọn vòng đời PR +
+> script `ap-quyen-claude.py`), gợi ý tsuguard cho `TESTING_QUALITY` (bẫy ETXTBSY khi `fs::write` rồi exec ngay - AKB ISS-20261204-0113-78c3).
+> **Bước tiếp**: "tiếp HD-0002" trước Q7; sau khi có team ⇒ PR đổi CODEOWNERS bộ quy ước + dòng `!` đổi
 > tên ruleset `main-protection`; theo dõi DP-0002 ở Q4; /clear rồi "tiếp hàng đợi" ⇒ Q7 CN2 (Opus).
 
 > **04/12/2026 01:10 (13.18.1 + 13.19.0)**: phiếu LO-0001 (tsu-phieu `--repo` theo tên/origin, `--xem-truoc`; bản `~/.local/bin` đã cài lại),
