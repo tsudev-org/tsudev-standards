@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1 (`KN` kinh nghiệm + yêu cầu chủ dự án)
 - **Từ**: `tsumind-org/tsudisk` (phiên `tsudisk-83`, agent-tsudisk) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 03:10 03/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ (xếp Phase RQ1 trong `docs/PLAN.md`, 03/12/2026)
+- **Trạng thái**: ĐANG XỬ LÝ - phần bộ quy ước xong (v13.0.0), chờ 39 phiếu con báo về + áp ruleset (Phase RQ1)
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026
 - **AKB**: `tsudisk#LES-20261203-0154` (Actions outage, bẫy `gh pr create`)
 
@@ -83,8 +83,11 @@ Dependabot mở > 7 ngày, workflow nhánh mặc định đỏ.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: bộ quy ước `v13.0.0` (nhánh `rq1-ra-quet-sau-bao-mat`): `scripts/gh-ra-quet.sh` (mẫu tsudisk + audit theo stack, gitleaks ghim
+  sha256 binary, tsuguard, `--tom-tat`/`--cong`, test 17 ca) đồng bộ xuống repo con; ADR-0011 (quyết định mục 5 + chi phí 0); `SECURITY_BASELINE.md`
+  4.5 "Dọn sạch cảnh báo" + 11.1; ADR-0002 (kiểu gộp repo chỉ squash) + ADR-0004 (gom Dependabot). Phát 39 phiếu con `20261203-RQ1-<repo>`
+  kèm số "trước"; theo dõi `logs/RQ1_TRACKER.md`. Cổng định kỳ: tuần, do điều phối chạy (workflow lịch cần token đọc chéo ⇒ 👤).
+- **Ngày**: 03/12/2026
 - **Ghi chú cho phiên gửi**: chủ dự án CHỐT 03/12/2026 - (1) mục 5: BẬT bắt buộc người duyệt trên `main` mọi repo (1 người duyệt,
   tài khoản ADR-0005; ADR sẽ ghi chi tiết); (2) KHÔNG mua GitHub Secret Protection - toàn hệ chi phí 0 đồng, dùng công cụ bảo mật miễn phí
   (`gitleaks`, `tsuguard scan`, CodeQL/Scorecard/Dependabot).

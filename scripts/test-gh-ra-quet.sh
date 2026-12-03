@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# test-gh-ra-quet.sh - test scripts/gh-ra-quet.sh bằng `gh`/`gitleaks`/`tsuguard` giả (không gọi mạng). Chạy: ./scripts/test-gh-ra-quet.sh
+# Ca: repo sạch (thoát 0, dòng TSV đúng cột), workflow đỏ, secret scanning (chỉ đếm, không in giá trị), Dependabot cao cũ/mới,
+# PR Dependabot quá hạn, code scanning 403 ⇒ "-" không tính vi phạm, ruleset (số người duyệt, bypass), --sau: gitleaks sai sha256
+# ⇒ không chạy, tsuguard đếm `.report.findings`, npm audit đếm `metadata.vulnerabilities.total`.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+SCRIPT="$HERE/gh-ra-quet.sh"
+command -v jq >/dev/null 2>&1 || { echo "BỎ QUA: cần jq"; exit 0; }
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+PASS=0; FAILN=0
+mkdir -p "$T/bin" "$T/fx" "$T/repo"
+
+cat > "$T/bin/gh" <<'G'
+#!/usr/bin/env bash
+FX="$FX_DIR"
+case "$1 $2" in
+  "auth status") exit 0 ;;
+  "repo view") echo org/gia; exit 0 ;;
+  "run list") cat "$FX/run.json"; exit 0 ;;
+  "pr list") cat "$FX/pr.json"; exit 0 ;;
+esac
+if [[ "$1" == api ]]; then
+  url="$2"; shift 2; q="."
+  while [[ $# -gt 0 ]]; do [[ "$1" == --jq ]] && q="$2"; shift; done
+  case "$url" in
+    user) echo agent; exit 0 ;;
+    */code-scanning/*) f=cs ;; */dependabot/*) f=db ;; */secret-scanning/*) f=ss ;;
+    */rules/branches/*) f=rules ;; */rulesets/*) f="rs-${url##*/}" ;; */rulesets*) f=rulesets ;;
+    repos/*/*) f=repo ;;
+    *) echo "HTTP 404" >&2; exit 1 ;;
+  esac
+  [[ -f "$FX/$f.403" ]] && { echo "gh: Forbidden (HTTP 403)" >&2; exit 1; }
+  [[ -f "$FX/$f.json" ]] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }
+  jq -r "$q" "$FX/$f.json"; exit 0
+fi
+exit 0
+G
+# gitleaks giả: sha256 sẽ KHÔNG khớp ghim ⇒ script phải từ chối chạy (nếu chạy sẽ để lại dấu vết).
+printf '#!/usr/bin/env bash\ntouch "$FX_DIR/gitleaks-da-chay"; echo "[]" > /dev/null\n' > "$T/bin/gitleaks"
+cat > "$T/bin/tsuguard" <<'TG'
+#!/usr/bin/env bash
+cat "$FX_DIR/tg.json"
+TG
+cat > "$T/bin/npm" <<'N'
+#!/usr/bin/env bash
+echo '{"metadata":{"vulnerabilities":{"total":3}}}'
+N
+chmod +x "$T/bin/"*
+git -C "$T/repo" init -q 2>/dev/null
+
+ISO() { date -u -d "$1 days ago" +%Y-%m-%dT%H:%M:%SZ; }
+lam_sach() {
+  rm -f "$T/fx/"*
+  echo '{"default_branch":"main","security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"},"dependabot_security_updates":{"status":"enabled"}}}' > "$T/fx/repo.json"
+  echo '[{"workflowName":"CI","status":"completed","conclusion":"success","databaseId":1},{"workflowName":"CI","status":"completed","conclusion":"failure","databaseId":0}]' > "$T/fx/run.json"
+  echo '[]' > "$T/fx/cs.json"; echo '[]' > "$T/fx/db.json"; echo '[]' > "$T/fx/ss.json"; echo '[]' > "$T/fx/pr.json"
+  echo '[{"type":"pull_request","parameters":{"required_approving_review_count":1}},{"type":"deletion"}]' > "$T/fx/rules.json"
+  echo '[{"id":7,"target":"branch"},{"id":8,"target":"tag"}]' > "$T/fx/rulesets.json"
+  echo '{"bypass_actors":[]}' > "$T/fx/rs-7.json"
+  echo '{"report":{"findings":[]}}' > "$T/fx/tg.json"
+}
+run() { (cd "$T/repo" && PATH="$T/bin:$PATH" FX_DIR="$T/fx" "$SCRIPT" "$@" 2>&1) ; }
+expect() { # expect <mã> <mô tả> <mẫu grep phải có ("" = bỏ qua)> <mẫu KHÔNG được có ("" = bỏ qua)> -- <đối số...>
+  local ma="$1" mt="$2" co="$3" khong="$4"; shift 5
+  local out rc; out="$(run "$@")"; rc=$?
+  if [[ "$rc" == "$ma" ]] && { [[ -z "$co" ]] || grep -qE -- "$co" <<<"$out"; } && { [[ -z "$khong" ]] || ! grep -qE -- "$khong" <<<"$out"; }; then
+    PASS=$((PASS + 1)); echo "ĐẠT  $mt"
+  else
+    FAILN=$((FAILN + 1)); echo "TRƯỢT $mt (thoát $rc, mong $ma)"; printf '%s\n' "$out" | sed 's/^/    | /' | tail -25
+  fi
+}
+TAB=$'\t'
+
+lam_sach
+expect 0 "repo sạch: --cong thoát 0, TSV đủ 13 cột, duyệt 1, bypass 0" \
+  "^org/gia${TAB}0${TAB}0${TAB}0${TAB}0${TAB}0\(0\)${TAB}1${TAB}0${TAB}-${TAB}-${TAB}-${TAB}0$" "" -- --tom-tat --cong
+expect 0 "repo sạch: báo cáo đầy đủ không vi phạm" "Không vi phạm ngưỡng RQ1" "" -- org/gia
+
+lam_sach
+echo '[{"workflowName":"CI","status":"completed","conclusion":"failure","databaseId":2},{"workflowName":"CI","status":"in_progress","conclusion":"","databaseId":3}]' > "$T/fx/run.json"
+expect 4 "workflow đỏ (bỏ qua lượt đang chạy) ⇒ thoát 4" "workflow đỏ trên main: 1" "" -- --cong
+expect 0 "không --cong thì vi phạm vẫn thoát 0" "VI PHẠM NGƯỠNG \(1\)" "" -- org/gia
+
+lam_sach
+echo '[{"number":1,"secret":"GIA-BI-MAT-KHONG-THAT","secret_type":"x"}]' > "$T/fx/ss.json"
+expect 4 "secret scanning mở ⇒ vi phạm HARD STOP, KHÔNG in giá trị" "secret scanning mở: 1 \(HARD STOP" "GIA-BI-MAT" -- --cong
+
+lam_sach
+echo "[{\"number\":5,\"created_at\":\"$(ISO 10)\",\"security_advisory\":{\"severity\":\"high\",\"ghsa_id\":\"GHSA-x\"},\"dependency\":{\"package\":{\"name\":\"ws\"},\"manifest_path\":\"package-lock.json\"}},
+{\"number\":6,\"created_at\":\"$(ISO 1)\",\"security_advisory\":{\"severity\":\"critical\",\"ghsa_id\":\"GHSA-y\"},\"dependency\":{\"package\":{\"name\":\"a\"},\"manifest_path\":\"p\"}},
+{\"number\":7,\"created_at\":\"$(ISO 30)\",\"security_advisory\":{\"severity\":\"low\",\"ghsa_id\":\"GHSA-z\"},\"dependency\":{\"package\":{\"name\":\"b\"},\"manifest_path\":\"p\"}}]" > "$T/fx/db.json"
+expect 4 "Dependabot: chỉ cảnh báo cao cũ > 7 ngày tính vi phạm (1/3)" "Dependabot cao/nghiêm trọng mở > 7 ngày: 1" "" -- --cong
+NGAY_TRAN=0 expect 4 "NGAY_TRAN=0 ⇒ cả cảnh báo cao mới tính (2)" "mở > 0 ngày: 2" "" -- --cong
+expect 4 "báo cáo đầy đủ liệt kê GHSA" "5 high ws package-lock.json GHSA-x" "" -- --cong
+
+lam_sach
+echo "[{\"number\":11,\"title\":\"bump ws\",\"author\":{\"login\":\"app/dependabot\"},\"createdAt\":\"$(ISO 9)\"},{\"number\":12,\"title\":\"feat\",\"author\":{\"login\":\"tsumind-tsudev\"},\"createdAt\":\"$(ISO 30)\"}]" > "$T/fx/pr.json"
+expect 4 "PR Dependabot quá hạn ⇒ vi phạm; PR agent cũ không tính" "PR Dependabot mở > 7 ngày: 1" "" -- --cong
+expect 4 "TSV cột PR Dependabot = 1(1)" "${TAB}1\(1\)${TAB}" "" -- --tom-tat --cong
+
+lam_sach
+touch "$T/fx/cs.403"; rm -f "$T/fx/cs.json"
+echo '[{"type":"pull_request","parameters":{"required_approving_review_count":0}}]' > "$T/fx/rules.json"
+echo '{"bypass_actors":[{"actor_id":5}]}' > "$T/fx/rs-7.json"
+expect 0 "code scanning 403 ⇒ '-' không vi phạm; ruleset 0 người duyệt, bypass 1 được báo" \
+  "Code scanning mở: - .*tắt/không quyền|số người duyệt bắt buộc = 0 .*bypass_actors = 1" "" -- --cong
+echo '{"name":"khong-co-bypass"}' > "$T/fx/rs-7.json"
+expect 0 "không đủ quyền đọc bypass_actors ⇒ '?'" "bypass_actors = \?" "" -- org/gia
+
+lam_sach
+echo '{"report":{"findings":[{"rule":"a"},{"rule":"b"}]}}' > "$T/fx/tg.json"
+echo '{}' > "$T/repo/package-lock.json"
+expect 4 "--sau: gitleaks sai sha256 KHÔNG chạy; tsuguard đếm .report.findings = 2; npm audit = 3" \
+  "KHÔNG khớp sha256 ghim" "" -- --sau --cong
+if [[ -f "$T/fx/gitleaks-da-chay" ]]; then FAILN=$((FAILN + 1)); echo "TRƯỢT gitleaks sai sha256 vẫn bị chạy"; else PASS=$((PASS + 1)); echo "ĐẠT  gitleaks sai sha256 không bị chạy"; fi
+expect 4 "--sau: dòng TSV có audit 3, gitleaks sai-sha, tsuguard 2, vi phạm 2" "${TAB}3${TAB}sai-sha${TAB}2${TAB}2$" "" -- --sau --tom-tat --cong
+expect 4 "--sau: tsuguard vi phạm HARD STOP" "tsuguard: 2 phát hiện" "" -- --sau --cong
+
+expect 1 "tuỳ chọn lạ ⇒ thoát 1" "Tuỳ chọn lạ" "" -- --khong-co
+
+echo "---- $PASS đạt, $FAILN trượt"
+[[ "$FAILN" == 0 ]]

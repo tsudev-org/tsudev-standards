@@ -1,0 +1,54 @@
+# RQ1_TRACKER - rà sâu + dọn sạch cảnh báo bảo mật MỌI repo (Phase RQ1, ADR-0011)
+
+> Nguồn: `scripts/gh-ra-quet.sh --tom-tat` (chỉ đọc, từ xa, tài khoản agent) lúc phát phiếu 03/12/2026 10:44. Cột "sau" điền khi repo báo
+> về ("Kết quả" phiếu con `20261203-RQ1-<repo>`). `-` = không đọc được (tắt / không quyền / Private không GHAS); `?` = không đủ quyền đọc
+> `bypass_actors`. Cổng tuần: `gh-ra-quet.sh --tom-tat --cong` cho mọi repo (`SECURITY_BASELINE.md` 4.5). Ruleset: cột "áp ADR-0011".
+
+| Thư mục | Repo | WF đỏ | Code scanning | Dependabot | Secret | PR Dependabot (> 7 ngày) | Người duyệt | Bypass | Vi phạm | Báo về / sau | Áp ADR-0011 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tsudev-standards` | `tsumind-org/tsumind-standards` | 0 | 6 | 0 | 0 | 0(0) | 0 | 1 (DeployKey) | 1 | PR RQ1: sửa `ci-cho.sh` Pinned-Dependencies, `THREAT_MODEL.md` | thí điểm sau gộp |
+| `app-la-ban` | `tsumind-tsudev/app-la-ban` | 1 | 8 | 1 | - | 5(2) | 0 | ? | 3 | phiếu MỞ | chờ |
+| `b4djl1h-cmdb` | `b4djl1h/b4djl1h-cmdb` | 1 | - | 1 | - | 4(2) | - | - | 2 | phiếu MỞ | chờ |
+| `homebrew-tap` | `tsumind-org/homebrew-tap` | 0 | 6 | 0 | - | 1(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `linux-packages` | `tsumind-org/linux-packages` | 1 | 7 | 0 | - | 1(1) | 0 | ? | 3 | phiếu MỞ | chờ |
+| `lotus-share` | `tsumind-org/lotus-share` | 0 | 8 | 0 | - | 2(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `mieubathuong` | (tài khoản khách - không đọc được) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
+| `quansu-xanuicam` | (tài khoản khách - không đọc được) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
+| `qulythuchi` | `tsumind-org/qulythuchi` | 2 | 5 | 0 | - | 4(0) | 0 | ? | 2 | phiếu MỞ | chờ |
+| `scoop-bucket` | `tsumind-org/scoop-bucket` | 1 | 6 | 0 | - | 1(0) | 0 | ? | 2 | phiếu MỞ | chờ |
+| `sound-db` | `tsumind-org/sound-db` | 0 | 5 | 0 | - | 2(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsu2015` | (không remote) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
+| `tsucontact` | `tsumind-org/tsucontact` | 0 | 4 | 0 | - | 3(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsucwico` | `tsumind-org/tsucwico` | 0 | 6 | 0 | - | 12(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsudev` | `tsumind-org/tsumind` | 1 | 12 | 5 | - | 7(2) | 0 | ? | 3 | phiếu MỞ | chờ |
+| `tsudev-org-dotgithub` | `tsumind-org/.github` | 0 | 7 | 0 | - | 2(1) | 0 | ? | 2 | phiếu MỞ | chờ |
+| `tsudev-ui-flutter` | `tsumind-org/tsumind-ui-flutter` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `tsudisk` | `tsumind-org/tsudisk` | 0 | 0 | 0 | - | 0(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `tsufiles` | `tsumind-org/tsufiles` | 0 | 7 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-chu-chim-vo-canh` | `TsuGameLabs/tsumind-chu-chim-vo-canh` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-game-kit` | `TsuGameLabs/tsumind-game-kit` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-lat-manh-ghep` | `TsuGameLabs/tsumind-lat-manh-ghep` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-luyen-go-phim` | `TsuGameLabs/tsumind-luyen-go-phim` | 0 | - | 1 | - | 7(4) | - | - | 1 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-noi-hinh-giong-nhau` | `TsuGameLabs/tsumind-noi-hinh-giong-nhau` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-nuicam3d` | `TsuGameLabs/tsumind-nuicam3d` | 0 | - | 28 | - | 9(8) | - | - | 2 | phiếu MỞ | chờ |
+| `tsugamelabs/tsudev-xin-chao-nui-cam` | `TsuGameLabs/tsumind-xin-chao-nui-cam` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsuguard` | `tsumind-org/tsuguard` | 0 | - | - | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsulink` | `tsumind-org/tsulink` | 0 | - | - | - | 0(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `tsumind-infra` | `tsumind-org/tsumind-infra` | 0 | - | - | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsuscan` | `tsumind-org/tsuscan` | 2 | - | - | - | 2(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsuswico` | `tsumind-org/tsuswico` | 0 | 5 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsusync` | `tsumind-org/tsusync` | 0 | - | - | - | 0(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `tsutmylink` | `TsuTmyLINK/tsutmylink` | 2 | 0 | 0 | 0 | 0(0) | 0 | 1 | 1 | phiếu MỞ | chờ |
+| `tsutramon` | `tsumind-org/tsutramon` | 0 | 8 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `ubnd` | `xanuicam/ubnd` | 0 | - | 19 | - | 4(0) | - | - | 0 | phiếu MỞ | chờ |
+| `ubnd-ap-an-hoa` | (tài khoản khách - không đọc được) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
+| `ubnd-app` | `xanuicam/ubnd-app` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `ubnd-app-tong` | `xanuicam/ubnd-app` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `ubnd-ttpvhcc-qr` | `dieuhanhcongviecxanuicam/ubnd-ttpvhcc-qr` | 2 | - | - | - | 4(2) | 0 | 0 | 2 | phiếu MỞ | chờ |
+| `wedding-sumy` | `tsudev-tsudev/sumy-wedding` | 0 | - | 2 | - | 5(5) | - | - | 2 | phiếu MỞ | chờ |
+
+## Ghi chú
+
+- `ubnd-app` và `ubnd-app-tong` cùng remote `xanuicam/ubnd-app` (CT0: `-tong` là worktree) - một repo, hai phiếu; tính một dòng khi gộp số.
+- `tsudisk` đã dọn trước (phiếu mẹ mục 3) và đã dismiss Code-Review/Branch-Protection - ADR-0011 yêu cầu mở lại hai cảnh báo đó (sửa bằng ruleset).
+- Secret scanning `-` ở hầu hết repo org: tài khoản agent không đủ quyền đọc API cảnh báo bí mật; repo tự đo bằng `--sau` (gitleaks + tsuguard).

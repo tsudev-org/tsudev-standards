@@ -46,6 +46,9 @@ jobs:
       - name: Script chờ CI theo SHA + tự dispatch khi sự cố (GIT_WORKFLOW 4.6)
         run: ./scripts/test-ci-cho.sh
 
+      - name: Rà quét bảo mật chỉ đọc, chỉ đếm bí mật (RQ1)
+        run: ./scripts/test-gh-ra-quet.sh
+
       - name: Kiểm kê ~/projects chỉ đọc, không lộ thông tin đăng nhập (ADR-0010)
         run: ./scripts/test-projects-inventory.sh
 
