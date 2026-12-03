@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.10.1 - 03/12/2026
+
+PATCH (phiếu `20261203-LO5` từ tsuguard): sync `v13.10.0` bỏ sót cổng 5j ở MỌI repo con.
+
+- Cổng 5j chuyển thành **vỏ `scripts/check-kien-truc-phu.sh` nhúng Python** (logic + mã thoát giữ nguyên, 24 ca test đạt); xoá
+  `check-kien-truc-phu.py`. Lý do: `sync-standards.sh` v12.1.1-v13.10.0 nằm ở repo con chỉ chép tên `*.sh` trong `sync-scripts.list`, và
+  sync không tự cập nhật chính nó ⇒ chỉ vỏ `.sh` tới được repo con ngay lần đồng bộ đầu (đã thử đầu-cuối bằng bản sync `v13.10.0`).
+- `sync-standards.sh`: bộ lọc nhận `\.(sh|py)$`; `--check` đối chiếu cả script trong `sync-scripts.list` - thiếu ở bản sao khi đã ghim đúng
+  phiên bản trung tâm ⇒ LỆCH (trước đây báo OK).
+- `check-standards.sh` 5j: bản ghim >= 13.10.1 mà thiếu cổng ⇒ TRƯỢT (sync hỏng), bản cũ hơn ⇒ LƯU Ý; vẫn chạy được bản `.py` nếu có.
+- ADR-0011 2.5 điểm 4: ruleset thuộc nhóm DỪNG ADR-0014 - phiên điều phối soạn JSON, chủ dự án chạy.
+
 ## 13.10.0 - 03/12/2026
 
 Phase **KN5** (phiếu `20261203-KN5` từ tsufiles, chủ dự án yêu cầu MUST). MINOR: thêm quy tắc + cổng mới (TRƯỢT với vi phạm Windows ARM64).

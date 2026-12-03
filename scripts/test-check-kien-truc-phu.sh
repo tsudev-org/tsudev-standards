@@ -3,7 +3,7 @@
 # Chạy: ./scripts/test-check-kien-truc-phu.sh
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-GATE="$HERE/check-kien-truc-phu.py"
+GATE="$HERE/check-kien-truc-phu.sh"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 PASS=0; FAILN=0
 
@@ -14,9 +14,9 @@ mk() { # mk <tên> ; đọc workflow từ stdin vào ci.yml
 }
 expect() { # expect <mã mong đợi> <mô tả> <thư mục>
   local want="$1" name="$2" d="$3" got
-  python3 -I "$GATE" --root "$d" >/dev/null 2>&1; got=$?
+  bash "$GATE" --root "$d" >/dev/null 2>&1; got=$?
   if [[ "$got" == "$want" ]]; then PASS=$((PASS+1)); echo "  ok   $name"
-  else FAILN=$((FAILN+1)); echo "  HỎNG $name (mong $want, được $got)"; python3 -I "$GATE" --root "$d" 2>&1 | tail -3; fi
+  else FAILN=$((FAILN+1)); echo "  HỎNG $name (mong $want, được $got)"; bash "$GATE" --root "$d" 2>&1 | tail -3; fi
 }
 
 d=$(mk x64 <<'Y'

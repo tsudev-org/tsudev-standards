@@ -1,5 +1,14 @@
-#!/usr/bin/env python3
-"""check-kien-truc-phu.py - cổng 5j: kiến trúc phụ trong CI chỉ chạy tay (ADR-0009 mục 2.2.1, phiếu KN5 03/12/2026).
+#!/usr/bin/env bash
+# check-kien-truc-phu.sh - cổng 5j (ADR-0009 mục 2.2.1): kiến trúc phụ trong CI chỉ chạy tay. Logic Python nhúng bên dưới.
+#
+# Vì sao vỏ .sh (phiếu 20261203-LO5): bản sync-standards.sh v12.1.1-v13.10.0 đang nằm ở repo con chỉ chép tên `*.sh` trong
+# scripts/sync-scripts.list, và sync KHÔNG tự cập nhật chính nó ⇒ cổng dạng .py không bao giờ tới repo con. Vỏ .sh đi qua được
+# mọi bản sync từ v12.1.1 ngay lần đồng bộ đầu. Mã thoát giữ nguyên bản Python (0 đạt, 1 TRƯỢT, 2 không kiểm được, 3 chỉ LƯU Ý).
+# Chạy: bash scripts/check-kien-truc-phu.sh [--root DIR]
+set -u
+command -v python3 >/dev/null 2>&1 || { echo "LƯU Ý: thiếu python3 - bỏ qua cổng 5j"; exit 2; }
+exec python3 -I - "$@" <<'PY'
+"""check-kien-truc-phu.sh - cổng 5j: kiến trúc phụ trong CI chỉ chạy tay (ADR-0009 mục 2.2.1, phiếu KN5 03/12/2026).
 
 Job dựng/chạy trên kiến trúc phụ (runner ARM: `windows-11-arm`, `*-arm`, `*-arm64`; đích Windows ARM64: `win-arm64`,
 `aarch64-pc-windows-msvc`, `/p:Platform=ARM64`, `-A ARM64`) mà tự chạy theo sự kiện (push, pull_request, schedule, tag...)
@@ -20,7 +29,7 @@ Runner ARM không phải Windows (vd. `ubuntu-24.04-arm` của sản phẩm Linu
 
 Mã thoát: 0 đạt, 1 có job Windows ARM vi phạm, 2 không kiểm được (thiếu PyYAML / YAML hỏng), 3 chỉ có LƯU Ý
 (runner ARM không phải Windows) - check-standards.sh coi 2 và 3 là LƯU Ý.
-Chạy: python3 -I scripts/check-kien-truc-phu.py [--root DIR]
+Chạy: python3 -I scripts/check-kien-truc-phu.sh [--root DIR]
 """
 from __future__ import annotations
 
@@ -242,3 +251,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+PY
