@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.22.1 - 04/12/2026
+
+PATCH (phiếu HD-0003 từ tsuguard): **mẫu quyền phủ kiểu gộp squash**.
+
+- `templates/claude-permissions.json`: `allow` thêm 6 biến thể `gh pr merge <n> --squash` (đơn, `--delete-branch`, `--match-head-commit`,
+  `--match-head-commit ... --delete-branch`, `--auto`, `--auto --delete-branch`) với nhãn `tsumind-tsudev`. Đo 04/12/2026: 22 repo org đều
+  cho squash, 5 repo CHỈ cho squash (qulythuchi, tsudisk, tsuguard, tsuscan, tsutramon), không repo nào chỉ cho rebase ⇒ không thêm
+  `--rebase`. `deny` sẵn có (`--admin`, nhãn người duyệt, đẩy `main`, ép đẩy) vẫn thắng.
+- `SECURITY_BASELINE.md` v3.14.1 mục 12.9 điểm 2b: mẫu `MUST` phủ mọi kiểu gộp repo cho phép.
+- Không thêm `gh release create` vào `allow`: phát hành thuộc nhóm tệp/thao tác nhạy cảm ở repo app (ký, updater) - vẫn qua bộ phân loại.
+
 ## 13.22.0 - 04/12/2026
 
 MINOR (phiếu NB1 mục 3.2, chủ dự án chốt D-NB2 + D-NB3 ngày 02/12/2026, Phase CN2): **cập nhật một chạm + vị trí cài đặt chuẩn**.
