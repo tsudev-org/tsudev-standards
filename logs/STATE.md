@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Q1 rà PLAN - XONG)**: đánh `[x]` đã kiểm chứng: WR1 (tag `v11.5.0`), HD4 (#211 MERGED, `v13.5.0`), AG1 (`v13.9.0`),
+> HD5 (`actionlint` 1.7.12 + `zizmor` 1.33.1 trên máy khớp sha256 bản chính thức - mã băm ghi ở PLAN); XD4 tuỳ chọn ⇒ quyết không làm;
+> mục theo dõi NN1/UT1 chuyển sang Q4. Còn 👤 không đổi (KN9/AG1/KN10 cài hook + `ap-mau-quyen.py`). **Bước tiếp**: /clear rồi
+> "tiếp hàng đợi" ⇒ Q2/Q3 chưa tới hẹn ⇒ Q4 theo dõi nhanh rồi Q5 TM12.
+
 > **03/12/2026 (UQ-1 - chủ dự án ủy quyền toàn phần)**: agent điều phối tự thực hiện MỌI task/Phase còn mở để hoàn thiện project, theo
 > hàng đợi Q1-Q15 ở đầu `docs/PLAN.md` mục "Ủy quyền toàn phần + hàng đợi hoàn thiện" (kèm 5 giới hạn không mở rộng được và danh sách chờ
 > chủ dự án). **Bước tiếp**: /clear rồi "tiếp hàng đợi" (bắt đầu Q1 rà PLAN; Q2 MTA1 đúng 09/12; Q3 RQ1 sau 05/12 10:44).
