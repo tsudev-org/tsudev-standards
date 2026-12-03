@@ -150,5 +150,44 @@ expect 1 "kind library vẫn kiểm máy chủ lạ" "$d"
 sed -i 's/"kind":"library"/"kind":"plugin"/' "$d/network-egress.json"
 expect 2 "kind lạ ⇒ thoát 2" "$d"
 
+# Thành phần HĐH - WebView2 (ADR-0008 mục 2.7, phiếu KN6)
+os_khai() { # os_khai <thư mục> <json mảng os_components>
+  python3 -I - "$1/network-egress.json" "$2" <<'P'
+import json, sys
+p = sys.argv[1]; m = json.load(open(p)); m["os_components"] = json.loads(sys.argv[2]); json.dump(m, open(p, "w"))
+P
+}
+OK_WV='[{"name":"webview2","when":"window-open","adr":"docs/adr/0014-webview.md","disclosed_in":"PRIVACY.md"}]'
+CO='"additionalBrowserArgs":"--disable-background-networking --no-pings"'
+d=$(mk tauri-thieu-khai); mkdir -p "$d/src-tauri"; echo "{\"app\":{\"windows\":[{\"create\":false,$CO}]}}" > "$d/src-tauri/tauri.conf.json"
+expect 1 "Tauri dùng WebView2 mà không khai os_components" "$d"
+echo '# adr' > "$d/docs/adr/0014-webview.md"; echo '# privacy' > "$d/PRIVACY.md"; os_khai "$d" "$OK_WV"
+expect 0 "Tauri + os_components webview2 + cờ làm cứng" "$d"
+echo '{"app":{"windows":[{"create":false}]}}' > "$d/src-tauri/tauri.conf.json"
+expect 1 "Tauri thiếu cờ --disable-background-networking" "$d"
+mkdir -p "$d/src-tauri/src"; echo 'b.additional_browser_args("--disable-background-networking");' > "$d/src-tauri/src/main.rs"
+expect 0 "cờ làm cứng đặt trong mã Rust" "$d"
+os_khai "$d" '[{"name":"webview2","when":"window-open","adr":"docs/adr/khong-co.md","disclosed_in":"PRIVACY.md"}]'
+expect 2 "os_components.adr trỏ tệp không có ⇒ thoát 2" "$d"
+os_khai "$d" '[{"name":"webview2","when":"luon-luon","adr":"docs/adr/0014-webview.md","disclosed_in":"PRIVACY.md"}]'
+expect 2 "os_components.when lạ ⇒ thoát 2" "$d"
+os_khai "$d" '[{"name":"chrome","when":"window-open","adr":"docs/adr/0014-webview.md","disclosed_in":"PRIVACY.md"}]'
+expect 2 "os_components.name lạ ⇒ thoát 2" "$d"
+os_khai "$d" '[{"name":"webview2","when":"window-open","adr":"docs/adr/0014-webview.md"}]'
+expect 2 "thiếu disclosed_in ⇒ thoát 2" "$d"
+os_khai "$d" '{"name":"webview2"}'
+expect 2 "os_components không phải danh sách ⇒ thoát 2" "$d"
+
+d=$(mk csproj-wv2); echo '<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />' > "$d/src/App.csproj"
+expect 1 "WinUI/WPF Microsoft.Web.WebView2 mà không khai" "$d"
+echo '# adr' > "$d/docs/adr/0014-webview.md"; echo '# privacy' > "$d/PRIVACY.md"; os_khai "$d" "$OK_WV"
+expect 0 "csproj WebView2 đã khai (không phải Tauri ⇒ không đòi cờ Tauri)" "$d"
+
+d=$(mk flutter-wv2); printf 'dependencies:\n  webview_windows: ^0.4.0\n' > "$d/pubspec.yaml"
+expect 1 "Flutter webview_windows mà không khai" "$d"
+
+d=$(mk wry); printf '[dependencies]\nwry = "0.47"\n' > "$d/Cargo.toml"
+expect 1 "Rust wry mà không khai" "$d"
+
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]
