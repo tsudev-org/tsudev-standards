@@ -55,6 +55,9 @@ jobs:
       - name: Danh sách tài khoản máy phân loại đúng (ADR-0004)
         run: ./scripts/test-kiem-tai-khoan-may.sh
 
+      - name: Phân làn tệp nhạy cảm theo nội dung diff (ADR-0013)
+        run: ./scripts/test-kiem-lan-a.sh
+
       - name: Cổng kiểm quy ước
         run: ./scripts/check-standards.sh
         env:

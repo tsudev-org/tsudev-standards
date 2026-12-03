@@ -154,11 +154,12 @@ for (const p of products) {
     process.exit(1);
   }
   pl.push('');
-  pl.push(`/* ${p.name} - ${p.repo} | bố cục ${p.layout} | bo góc ${p.shape} | hoạ tiết ${p.motif} */`);
+  pl.push(`/* ${p.name} - ${p.repo} | bố cục ${p.layout} | bo góc ${p.shape} | hoạ tiết ${p.motif} | font mã ${p.fontMono} */`);
   pl.push(`:root[data-product="${p.id}"] {`);
   for (const [k, v] of Object.entries(p.colors.light)) pl.push(`  --${k}: ${v};`);
   for (const [k, v] of Object.entries(shape)) pl.push(`  --radius-${k}: ${v};`);
   pl.push(`  --font-display: '${p.fontDisplay}', var(--font-family);`);
+  if (p.fontMono !== 'JetBrains Mono') pl.push(`  --font-mono: '${p.fontMono}', ${t.typography['font-mono']};`);
   pl.push('}');
   pl.push(`:root[data-product="${p.id}"][data-theme="dark"] {`);
   for (const [k, v] of Object.entries(p.colors.dark)) pl.push(`  --${k}: ${v};`);

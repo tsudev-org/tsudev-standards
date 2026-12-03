@@ -68,6 +68,10 @@ người duyệt (đã đóng, mở lại #176 bằng tài khoản agent). Đi�
 
 Danh sách tất định này là lớp lọc đầu (thoát 1 ⇒ chắc chắn chờ người); thoát 0 không thay việc đọc diff (điều kiện 2.2.5).
 
+> **Sửa bởi ADR-0013 (03/12/2026, bộ quy ước v13.6.0)**: tệp nhạy cảm chia làn A (tự duyệt có điều kiện - workflow chỉ đổi hiệu
+> năng, `docs/*.md` khớp vì tên, `.gitleaksignore` chỉ thêm luật chung; quyết bằng `scripts/kiem-lan-a.py`) và làn B (giữ nguyên mục
+> này). Điều kiện 2.2.5 đọc theo ADR-0013 mục 2.3.
+
 ### 2.4. Giữ nguyên
 
 Cấm `--admin`/bypass; cấm sửa ruleset/`CODEOWNERS`/cổng/team để PR của mình qua; cấm Approve bằng tài khoản `cam`/`ngoai-pham-vi`;

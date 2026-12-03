@@ -8,6 +8,33 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.7.0 - 03/12/2026
+
+Phase **KN9** (phiếu `20261203-KN-tsutmylink` từ tsutmylink, P6 giám sát HEAD). MINOR: thêm quy định, không đổi cổng.
+
+- `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4 MỚI - lõi Rust + Flutter trên Android: `reqwest` 0.13 + rustls KHÔNG dựa vào
+  `rustls-platform-verifier` mặc định trên Android (cần JNI + AAR) ⇒ `webpki-root-certs` + `tls_certs_only` dưới `cfg(target_os = "android")`,
+  Windows giữ kho hệ điều hành; bắt buộc chạy thật trên Android; tên API FFI không trùng từ khoá Dart (`flutter_rust_bridge` đổi `on` ⇒ `on_`);
+  kiểm manifest đã gộp, gỡ quyền plugin tự chèn (`workmanager` ⇒ `FOREGROUND_SERVICE*`) bằng `tools:node="remove"`. Checklist mục 9 thêm dòng.
+- ADR-0008 mục 2.3 điểm 3 + `PRODUCT_POLICY.md` v5.3.0 mục 7.1 N2: dữ liệu nhập từ ngoài (gói cấu hình kể cả đã ký, danh bạ, tệp, QR, liên
+  kết sâu) chỉ **gợi ý** bật tính năng có mạng; cờ thật do người dùng chọn (ô mặc định không chọn), bộ nhập đặt lại cờ, có test.
+
+## 13.6.0 - 03/12/2026
+
+- **KN7 - làn tự duyệt tệp nhạy cảm rủi ro thấp (ADR-0013, sửa ADR-0005 2.3)**: tệp nhạy cảm chia làn A (workflow chỉ đổi hiệu năng,
+  `docs/*.md` khớp vì tên, `.gitleaksignore` chỉ thêm luật chung) và làn B (giữ chờ chủ dự án). `scripts/kiem-lan-a.py` so base↔head
+  theo YAML: khoá quyền/bí mật/`on`/`environment` cố định, `uses:` phải đã có ở base + ghim SHA, chuỗi nguy hiểm không tăng, `actionlint`
+  + `zizmor` đạt; fail-closed (thoát 2). `test-kiem-lan-a.sh` 45 ca (7 mẫu làn A, mọi mẫu nguy hiểm rơi làn B). Rào chắn bù: lần chạy thật,
+  subagent opus rà độc lập + bình luận PR, hậu kiểm STATE. `--tep-nhay-cam` chạy không cần `tai-khoan-may.tsv`. `AGENT_PROTOCOL.md`
+  v2.17.0, `GIT_WORKFLOW.md` v2.4.0 (4.5 làn A, 4.7 khuôn "CI PR <= 10 phút"). Có hiệu lực khi chủ dự án duyệt PR này.
+- **Phông mã `fontMono` (chủ dự án chốt 03/12/2026)**: Chivo Mono (số 0 trơn) cho `tsumind.com` và sản phẩm phần mềm/công cụ phù hợp;
+  trường `fontMono` bắt buộc trong `tokens/products/*.json`, `products.css` ghi đè `--font-mono`; `DESIGN_SYSTEM.md` v4.4.0 mục 4.1,
+  `BRAND_GUIDELINES.md` v1.3.0 mục 6 (đóng lệch Chivo Mono). Chivo Mono: tsumind, guard, disk, files, swico, sounddb, compass; JetBrains
+  Mono: contact, cwico, lotus, qulythuchi, trafficmonitor, tsudev.
+- **KN8 - lớp bản sắc Tsu Guard** `tokens/products/guard.json`: logo đo `#1E7CCB` (hue 249,5° trùng TsuMIND) ⇒ chàm 273°, `cong-cu`/`sac`/
+  `cham-luoi`, Be Vietnam Pro + Chivo Mono. `check-products`: lớp đã có kế nhiệm (`tsudev`) chỉ còn kiểm ΔE + layout/shape.
+- **HD5**: `PACKAGING.md` v1.4.0 - tên kho Scoop cục bộ `tsumind` (`scoop install tsumind/<ten>`), mục 1.1 script cài nhận kho theo URL.
+
 ## 13.5.0 - 03/12/2026
 
 Phase **HD4** (chi phí 0 trong chương trình huy hiệu, phiếu `20261203-HD4` từ tsufiles) + **XD4** (sổ tay nhận diện TSUMIND 1.0 ↔ bộ quy
