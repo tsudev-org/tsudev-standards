@@ -74,7 +74,7 @@ touch logs/handover/.gitkeep
 
 # 6. Commit toàn bộ
 git add .standards .standards-version .gitignore logs scripts
-git commit -m "chore(standards): đồng bộ bộ quy ước tsudev v3.1.0"
+git commit -m "chore(standards): đồng bộ bộ quy ước TsuMIND v3.1.0"
 ```
 
 Sau bước này, repo con `MUST` có `AGENTS.md` ở gốc trỏ về `.standards/AGENTS.md`
@@ -140,7 +140,7 @@ trước khi merge.
 > trả lời **câu thứ hai** trong khi đứng ở vị trí cổng chặn merge. Hệ quả: mỗi
 > lần trung tâm phát hành, CI trên `main` của **mọi** repo con đỏ ngay lập tức
 > dù chúng không làm gì sai, và việc ghim theo nhãn ở mục 7 trở thành vô nghĩa.
-> Chuyện này xảy ra thật ngày 25/08/2026 với repo `tsudev`.
+> Chuyện này xảy ra thật ngày 25/08/2026 với repo `tsudev` (nay `tsumind`).
 >
 > Từ `v3.1.0`, `--check` **mặc định đối chiếu với đúng nhãn ghi trong
 > `.standards-version`**. Muốn hỏi câu thứ hai thì truyền tay `--ref main`.

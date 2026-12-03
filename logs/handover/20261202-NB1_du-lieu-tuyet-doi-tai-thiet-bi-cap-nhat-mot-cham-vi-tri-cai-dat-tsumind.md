@@ -91,6 +91,15 @@
   công bố, SKU `tsudev_pro` nếu đã lên Play, chuỗi băm `tsudev-pro|`, đường dẫn trong log/handover/CHANGELOG, tên repo `tsudev-lotus`.
   Phương án: bảng phân loại từng dòng (script liệt kê `git grep -in tsudev` trừ mẫu bất biến) → đổi theo lô có kiểm `check-naming.sh`.
 
+**Kết quả TM12 (03/12/2026, `v13.16.0`)** - `python3 scripts/phan-loai-tsudev.py --tong`:
+
+| Nhóm | Trước | Sau |
+| --- | --- | --- |
+| sot | 272 dòng / 76 tệp | 0 |
+| cho-chu (LICENSE, `scorecard.yml`) | - | 2 dòng / 2 tệp (chủ dự án quyết) |
+| bat-bien | 613 | 642 |
+| lich-su | 1284 | 1455 |
+
 ### 3.4. Phase TM-L (đã có trong PLAN) - đổi thư mục máy
 
 Thứ tự: nhắn mọi phiên (đã nhắn 02/12) → chờ dừng → kiểm kê đường dẫn cứng (`~/.claude/CLAUDE.md`, hook, `~/.claude/projects/<đường

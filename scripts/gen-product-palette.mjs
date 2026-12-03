@@ -12,7 +12,7 @@
  *   node scripts/gen-product-palette.mjs --check    # chỉ đối chiếu, không ghi (CI)
  *
  * Sản phẩm "locked": true giữ nguyên bảng màu đã được chủ dự án chốt tay
- * (TsuDEV, TsuFiles) - script bỏ qua, cổng kiểm vẫn đo đủ.
+ * (lớp cũ `tsudev`, TsuFiles) - script bỏ qua, cổng kiểm vẫn đo đủ.
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

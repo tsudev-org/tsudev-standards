@@ -40,7 +40,7 @@ pass() { printf '  ĐẠT   %s\n' "$1"; }
 fail() { printf '  TRƯỢT %s\n' "$1" >&2; FAIL=$((FAIL + 1)); }
 warn() { printf '  LƯU Ý %s\n' "$1" >&2; WARN=$((WARN + 1)); }
 
-echo "Cổng kiểm quy ước tsudev - $( [[ $IS_CENTRAL == 1 ]] && echo 'repo trung tâm' || echo 'repo con' )"
+echo "Cổng kiểm quy ước TsuMIND - $( [[ $IS_CENTRAL == 1 ]] && echo 'repo trung tâm' || echo 'repo con' )"
 echo
 
 # ------------------------------------------------------------------

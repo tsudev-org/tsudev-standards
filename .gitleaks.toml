@@ -3,7 +3,7 @@
 # Chạy trên diễn biến của PR: xem .github/workflows/security-scan.yml
 # Quy ước đầy đủ: docs/SECURITY_BASELINE.md mục 4.
 
-title = "tsudev secret scanning"
+title = "TsuMIND secret scanning"
 
 [extend]
 useDefault = true

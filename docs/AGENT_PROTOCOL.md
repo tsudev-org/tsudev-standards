@@ -310,7 +310,7 @@ Và `MUST`:
 
 ### 6.1. Sản phẩm đứng tên chủ dự án (MUST - chủ dự án 20/11/2026)
 
-Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và quản lý; agent là công cụ. Mọi thứ agent tạo ra cho dự án
+Mọi dự án trong hệ TsuMIND do chủ dự án xây dựng, sở hữu và quản lý; agent là công cụ. Mọi thứ agent tạo ra cho dự án
 `MUST NOT` ghi "do AI thực hiện" hay tương đương:
 
 - Nội dung và dữ liệu sản phẩm: README, tài liệu, giao diện, mô tả, ghi chú phát hành, website, hồ sơ cửa hàng - tác

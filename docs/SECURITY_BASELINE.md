@@ -1,4 +1,4 @@
-# CHUẨN BẢO MẬT BẮT BUỘC - mọi project/tool/phần mềm tsudev (v3.12.1)
+# CHUẨN BẢO MẬT BẮT BUỘC - mọi project/tool/phần mềm TsuMIND (v3.12.1)
 
 > **Bất khả xâm phạm.** File này là chuẩn tối thiểu, không phải danh sách gợi ý.
 >
@@ -299,7 +299,7 @@ Phần lớn mã chạy trong sản phẩm là mã của người khác. Đối 
 
 ### 7.1. Đối chiếu OWASP Top 10 (2021)
 
-| Mã | Rủi ro | Biện pháp bắt buộc trong hệ sinh thái tsudev |
+| Mã | Rủi ro | Biện pháp bắt buộc trong hệ sinh thái TsuMIND |
 | --- | --- | --- |
 | A01 | Hỏng kiểm soát truy cập | Mục 6.3. Có test tự động cho ít nhất một ca IDOR |
 | A02 | Hỏng mật mã | TLS 1.2+ bắt buộc, băm mật khẩu theo 6.1, mã hóa D2/D3 khi lưu |
@@ -492,7 +492,7 @@ cho bảo mật; đề xuất bảo mật chỉ dùng tính năng/công cụ mi�
 ## 12. Yêu cầu riêng cho agent AI
 
 Agent AI (Claude, Copilot, Cursor, hay agent tự động khác) khi làm việc trên bất
-kỳ repo tsudev nào `MUST`:
+kỳ repo TsuMIND nào `MUST`:
 
 1. **Đọc file này trước khi viết dòng mã đầu tiên** đụng tới xác thực, phân
    quyền, tải file lên, truy vấn database, hay xử lý dữ liệu người dùng.
