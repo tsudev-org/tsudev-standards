@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (TEN1 team)**: chủ dự án tạo team `maintainers` (1 thành viên người duyệt, `push` 12 repo) + đổi ruleset bộ quy ước ⇒
+> `main-protection`. CODEOWNERS bộ quy ước ⇒ `@tsumind-org/maintainers` (PR nhóm DỪNG ⇒ dòng `!`). Q6 XONG; DP-0002 theo dõi ở Q4.
+> HD9R tsumind: HOÀN THÀNH (không áp dụng - website không service worker); đề nghị `APP_INTEGRITY` 2.6 ghi dòng Web/PWA chỉ áp khi có
+> service worker đệm trang (làm cùng PATCH kế với bẫy ETXTBSY). **Bước tiếp**: /clear rồi "tiếp HD-0002".
+
 > **04/12/2026 (Q6 TEN1, mã XONG - nhánh `docs/ten1-maintainers-dinh-danh-tieng-anh`, bộ quy ước `13.20.0`)**: `NAMING_CONVENTION` v1.4.0
 > mục 20 (định danh kỹ thuật tiếng Anh, bảng tên chuẩn, chuyển tiếp `chu-so-huu` ⇒ `maintainers`); cổng 5c, cổng bản quyền, hàng đợi phê
 > duyệt nhận cả hai tên; phiếu `DP-0002` + 7 phiếu con. Đo: 5 repo CODEOWNERS trỏ team, không ruleset bypass bằng team. Hook `quyen-guard`
