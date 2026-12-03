@@ -43,7 +43,7 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 | Q2 | MTA1 phần A | ⏰ **09/12/2026**: MTA-STS `enforce` theo mục 00 phiếu MTA1; `tsumind.com` lịch riêng >= 15/12 | hạ tầng | Không làm trước ngày |
 | Q3 | RQ1 | ⏰ sau 05/12 10:44: soạn ruleset repo chưa báo ⇒ dòng `!`; đo lại tracker | bảo mật | `logs/RQ1_TRACKER.md` |
 | Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
-| Q5 ✅ | TM12 (mã XONG 03/12/2026, `v13.16.0`) | Dọn chữ `tsudev` sót trong bộ quy ước: script phân loại bất biến/sót, đổi theo lô, release | vừa | Giữ định danh đã công bố |
+| Q5 ✅ | TM12 (XONG 03/12/2026, PR #235, release `v13.16.0`) | Dọn chữ `tsudev` sót trong bộ quy ước: script phân loại bất biến/sót, đổi theo lô, release | vừa | Giữ định danh đã công bố |
 | Q6 | TEN1 | Định danh kỹ thuật tiếng Anh, team `maintainers`: đo chuyển hướng tên team, sửa `NAMING_CONVENTION`, cổng 5c nhận hai tên, đổi team, phiếu con | vừa | Đổi team bằng `tsumind-tsudev` (admin); CODEOWNERS ⇒ nhóm DỪNG |
 | Q7 | CN2 | Cập nhật một chạm + `INSTALL_LOCATIONS.md`, cổng 8.1 `install_scope`/`silent_update`, phiếu con | lớn | Opus |
 | Q8 | KV1 | Công cụ tạo tệp nhập Secrets Manager + `tsu-kv so-sanh`, phiếu con repo token tầng 2 | bảo mật | Opus; không đọc giá trị bí mật |
@@ -471,7 +471,7 @@ Phiếu NB1 mục 3.3. Đo 02/12: 116 tệp / 804 dòng, ~245 dòng sót thật.
 - [x] Script phân loại `scripts/phan-loai-tsudev.py` (lich-su / bat-bien / cho-chu / sot) + bảng kết quả trong phiếu NB1 mục 3.3
 - [x] Đổi theo lô (tiêu đề, nhãn huy hiệu SVG, `ECOSYSTEM_IDENTITY` v4.3.0, `BRAND_ASSETS` v4.6.0, token, script); giữ định danh đã công bố và `tokens/products/tsudev.json` (lớp cũ tới TM6); sót 272 ⇒ 0; `check-naming.sh` không tăng (2 dòng cũ ở PLAN)
 - [ ] 👤 nhóm `cho-chu` (8 dòng / 4 tệp): `LICENSE` (chủ thể bản quyền), chú thích `scorecard.yml`, script/mẫu ký Apple - chủ dự án quyết
-- [ ] Release
+- [x] Release: PR #235 (chủ dự án Approve, `duyet-pr.py` làn B bị bộ phân loại chặn) ⇒ gộp `7531be5` ⇒ tag + release `v13.16.0`
 
 Nghiệm thu: số dòng sót = 0 theo script; CI xanh.
 

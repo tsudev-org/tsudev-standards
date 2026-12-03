@@ -3,6 +3,9 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (TM12 phát hành)**: chủ dự án Approve #235 (dòng `!`; `duyet-pr.py` làn B bị bộ phân loại chặn `[Undermining Oversight]`,
+> không lách), agent gộp `7531be5` ⇒ tag + release `v13.16.0`. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q6 TEN1.
+
 > **03/12/2026 23:30 (Q4 + Q5 TM12, mã XONG - nhánh `tm12-don-chu-tsudev`, bộ quy ước `13.16.0`)**: Q4 theo dõi nhanh: chưa phiếu con
 > nào quá hạn (DP-0001/KN5R hạn 10/12; HD9R 1 báo nhận, HD9B đang xử lý; NN1/UT1 phần lớn còn MỞ). TM12: `scripts/phan-loai-tsudev.py`
 > (lich-su/bat-bien/cho-chu/sot), sót 272 ⇒ 0; `ECOSYSTEM_IDENTITY` v4.3.0 (tên hiển thị/og:site_name/bản quyền ⇒ TsuMIND),
