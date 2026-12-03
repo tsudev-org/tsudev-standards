@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# setup_apple_signing.sh - TsuDEV Apple CI/CD bootstrap (Ubuntu / WSL2, không cần Mac)
+# setup_apple_signing.sh - TsuMIND Apple CI/CD bootstrap (Ubuntu / WSL2, không cần Mac)
 # Chuẩn: tsudev-standards docs/APPLE_CICD.md mục 7. Không in giá trị bí mật ra màn hình.
 #
 # Lệnh (chạy theo thứ tự lần đầu):
@@ -176,7 +176,7 @@ make_p12() {
   ensure_password
   # OpenSSL 3 mặc định AES-256/PBKDF2: macOS `security import` có thể báo "MAC verification failed".
   # Ép 3DES + SHA1 (đọc được trên mọi macOS runner).
-  openssl pkcs12 -export -inkey "$KEYS/$n.key" -in "$KEYS/$n.pem" -name "TsuDEV $n" \
+  openssl pkcs12 -export -inkey "$KEYS/$n.key" -in "$KEYS/$n.pem" -name "TsuMIND $n" \
     -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
     -passout "file:$PW_FILE" -out "$KEYS/$n.p12"
   openssl pkcs12 -in "$KEYS/$n.p12" -passin "file:$PW_FILE" -noout 2>/dev/null \
@@ -199,7 +199,7 @@ cmd_cert_dist() {
   local n
   n=$(asc GET "/v1/certificates?filter[certificateType]=DISTRIBUTION&limit=200" | json 'len(d["data"])') || n="?"
   log "Apple Distribution hiện có: $n (Apple giới hạn số lượng; đầy thì 👤 thu hồi cái không dùng - cần đồng ý)"
-  new_key_csr distribution "TsuDEV Apple Distribution"
+  new_key_csr distribution "TsuMIND Apple Distribution"
   local body="$KEYS/.req.json" resp
   python3 -I -c 'import json,sys; print(json.dumps({"data":{"type":"certificates","attributes":{"certificateType":"DISTRIBUTION","csrContent":open(sys.argv[1]).read()}}}))' \
     "$KEYS/distribution.csr" > "$body"
@@ -213,7 +213,7 @@ cmd_cert_dist() {
 cmd_csr_devid() {
   ensure_keys_dir
   [[ -f $KEYS/developer-id.key ]] && die "Đã có developer-id.key - xoá tay nếu thật sự muốn tạo lại"
-  new_key_csr developer-id "TsuDEV Developer ID"
+  new_key_csr developer-id "TsuMIND Developer ID"
   log "Đã tạo $KEYS/developer-id.csr"
   log "👤 developer.apple.com > Certificates > + > Developer ID Application (G2 Sub-CA) > tải CSR này lên > tải .cer về"
   log "rồi chạy: $0 import-devid --cer <đường-dẫn>.cer   (chỉ Account Holder tạo được Developer ID; khoá API không làm được)"
@@ -257,7 +257,7 @@ cmd_register_bundles() {
       if [[ $n != 0 ]]; then log "✔ $id đã đăng ký"; continue; fi
       body=$(mktemp)
       python3 -I -c 'import json,sys; print(json.dumps({"data":{"type":"bundleIds","attributes":{"identifier":sys.argv[1],"name":sys.argv[2],"platform":"IOS"}}}))' \
-        "$id" "TsuDEV ${id##*.}" > "$body"
+        "$id" "TsuMIND ${id##*.}" > "$body"
       if asc POST /v1/bundleIds "$body" >/dev/null; then log "＋ đã đăng ký $id"; else warn "đăng ký $id thất bại"; fi
       rm -f "$body"
     done
