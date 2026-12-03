@@ -96,7 +96,7 @@
 | Nhóm | Trước | Sau |
 | --- | --- | --- |
 | sot | 272 dòng / 76 tệp | 0 |
-| cho-chu (LICENSE, `scorecard.yml`) | - | 2 dòng / 2 tệp (chủ dự án quyết) |
+| cho-chu (LICENSE, `scorecard.yml`, script/mẫu ký Apple) | - | 8 dòng / 4 tệp (chủ dự án quyết) |
 | bat-bien | 613 | 642 |
 | lich-su | 1284 | 1455 |
 

@@ -50,6 +50,8 @@ CHO_CHU = [
     r"^LICENSE$",
     r"^\.github/workflows/",
     r"^scripts/agent-hooks/",
+    r"^scripts/apple/",  # ký phát hành (ADR-0014 2.3 nhóm DỪNG)
+    r"^templates/apple/",
 ]
 
 # Mẫu bất biến (không phân biệt hoa/thường). Thứ tự: mẫu dài trước.

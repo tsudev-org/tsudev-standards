@@ -21,7 +21,8 @@ MINOR (Phase TM12, phiếu NB1 mục 3.3): **dọn chữ `tsudev` sót trong b�
 - `BRAND_ASSETS.md` v4.6.0: ghi chú mục 1-5 là bộ logo cũ; khuôn tên tệp mới `tsumind-<loại>...`; logo thương hiệu mẹ là TsuMIND.
 - Chữ hiển thị `TsuDEV`/`tsudev` ⇒ `TsuMIND` ở tiêu đề và câu mô tả của mọi tài liệu, nhãn huy hiệu ủng hộ SVG, `.gitleaks.toml` (chỉ
   `title`), lược đồ token, script (`check-standards.sh`, `sync-standards.sh`...). Màu xanh hue 233 ghi đúng là "lớp cũ `tsudev`".
-- Còn lại cho chủ dự án: `LICENSE` (chủ thể bản quyền) và chú thích `.github/workflows/scorecard.yml`.
+- Còn lại cho chủ dự án (nhóm `cho-chu`, 8 dòng / 4 tệp): `LICENSE` (chủ thể bản quyền), chú thích `.github/workflows/scorecard.yml`,
+  `scripts/apple/setup_apple_signing.sh` + `templates/apple/apple-ios-testflight.reusable.yml` (ký phát hành; Apple đang dừng, ADR-0009).
 
 ## 13.15.0 - 03/12/2026
 

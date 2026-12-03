@@ -470,7 +470,7 @@ Phiếu NB1 mục 3.3. Đo 02/12: 116 tệp / 804 dòng, ~245 dòng sót thật.
 
 - [x] Script phân loại `scripts/phan-loai-tsudev.py` (lich-su / bat-bien / cho-chu / sot) + bảng kết quả trong phiếu NB1 mục 3.3
 - [x] Đổi theo lô (tiêu đề, nhãn huy hiệu SVG, `ECOSYSTEM_IDENTITY` v4.3.0, `BRAND_ASSETS` v4.6.0, token, script); giữ định danh đã công bố và `tokens/products/tsudev.json` (lớp cũ tới TM6); sót 272 ⇒ 0; `check-naming.sh` không tăng (2 dòng cũ ở PLAN)
-- [ ] 👤 `LICENSE` (chủ thể bản quyền) + chú thích `scorecard.yml`: nhóm `cho-chu`, chủ dự án quyết
+- [ ] 👤 nhóm `cho-chu` (8 dòng / 4 tệp): `LICENSE` (chủ thể bản quyền), chú thích `scorecard.yml`, script/mẫu ký Apple - chủ dự án quyết
 - [ ] Release
 
 Nghiệm thu: số dòng sót = 0 theo script; CI xanh.

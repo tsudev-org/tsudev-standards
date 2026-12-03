@@ -6,7 +6,7 @@
 > **03/12/2026 23:30 (Q4 + Q5 TM12, mã XONG - nhánh `tm12-don-chu-tsudev`, bộ quy ước `13.16.0`)**: Q4 theo dõi nhanh: chưa phiếu con
 > nào quá hạn (DP-0001/KN5R hạn 10/12; HD9R 1 báo nhận, HD9B đang xử lý; NN1/UT1 phần lớn còn MỞ). TM12: `scripts/phan-loai-tsudev.py`
 > (lich-su/bat-bien/cho-chu/sot), sót 272 ⇒ 0; `ECOSYSTEM_IDENTITY` v4.3.0 (tên hiển thị/og:site_name/bản quyền ⇒ TsuMIND),
-> `BRAND_ASSETS` v4.6.0. 👤 `cho-chu`: `LICENSE` + chú thích `scorecard.yml`. **Bước tiếp**: PR ⇒ duyệt/gộp ⇒ tag + release `v13.16.0`;
+> `BRAND_ASSETS` v4.6.0. 👤 `cho-chu` (8 dòng): `LICENSE`, chú thích `scorecard.yml`, script/mẫu ký Apple. **Bước tiếp**: PR ⇒ duyệt/gộp ⇒ tag + release `v13.16.0`;
 > rồi /clear + "tiếp hàng đợi" ⇒ Q6 TEN1 (Q2 09/12, Q3 sau 05/12 10:44).
 
 > **03/12/2026 (Q1 rà PLAN - XONG)**: đánh `[x]` đã kiểm chứng: WR1 (tag `v11.5.0`), HD4 (#211 MERGED, `v13.5.0`), AG1 (`v13.9.0`),
