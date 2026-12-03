@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (11:30) ⛔ CHẶN - tài khoản máy KHÔNG ĐẠT** (tsuguard-11 báo, điều phối kiểm lại): nhãn `gh` `tsudev-tsudev` (ACTIVE) nay là login
+> `tsudev-tsudev` vai trò `cam`; tài khoản agent `tsumind-tsudev` KHÔNG còn đăng nhập. `kiem-tai-khoan-may.sh` thoát 1. Hệ quả: PR #198 + push nhánh
+> `rq1-ra-quet-sau-bao-mat` đứng tên tài khoản `cam` (trái ADR-0002 mục 3) - KHÔNG gộp bằng tài khoản này. Dừng mọi thao tác ghi GitHub (push, gộp,
+> Approve, áp ruleset ADR-0011) toàn máy tới khi 👤 chủ dự án: `gh auth login` tài khoản `tsumind-tsudev` ⇒ `gh auth switch` sang nó ⇒ chạy lại
+> `kiem-tai-khoan-may.sh`; xem Security log của `tsudev-tsudev` (đăng nhập đổi ngoài ý muốn có thể là dấu hiệu bị chiếm - 12.3); quyết định PR #198:
+> giữ (chủ dự án duyệt + gộp) hay đóng và mở lại bằng tài khoản agent. Lệnh `GH_TOKEN=$(gh auth token --user tsudev-tsudev)` trong CLAUDE.md nay trỏ
+> vào tài khoản `cam` - cần sửa nhãn.
+
 > **03/12/2026 (11:10, Phase RQ1 - phần bộ quy ước XONG, phiên `tsudev-standards-87`)**: nhánh `rq1-ra-quet-sau-bao-mat`, bộ quy ước `13.0.0`:
 > `scripts/gh-ra-quet.sh` (+ test 17 ca, CI), ADR-0011 (1 người duyệt mọi repo, 0 bypass; chi phí 0), `SECURITY_BASELINE.md` v3.8.0 (4.5 Dọn sạch
 > cảnh báo, 11.1), ADR-0002/0004 sửa, `AGENT_PROTOCOL.md` v2.14.0, `docs/THREAT_MODEL.md`, `ci-cho.sh` bỏ `curl | python`; LO3 (`APP_INTEGRITY.md`
