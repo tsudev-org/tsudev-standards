@@ -18,4 +18,4 @@ Tương phản chữ/nền (WCAG 2.1, đo 20/11/2026): `PRO` 6.12:1 (điểm t�
   vẽ chữ thật (không nhúng SVG chữ) để đọc màn hình và phóng chữ hoạt động.
 - Chuyển động (shimmer của Pro mỗi 6-8 giây, tim Ủng hộ đập nhẹ khi rê/chạm) do component làm, KHÔNG nằm trong SVG;
   tắt khi giảm chuyển động.
-- Nhãn đọc màn hình: `Tài khoản Pro` / `Đã ủng hộ TsuDEV` (en: `Pro account` / `Supported TsuDEV`).
+- Nhãn đọc màn hình: `Tài khoản Pro` / `Đã ủng hộ TsuMIND` (en: `Pro account` / `Supported TsuMIND`).

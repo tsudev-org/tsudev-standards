@@ -1,4 +1,4 @@
-# AGENTS.md - Bộ quy ước dùng chung tsudev (v10.7.0)
+# AGENTS.md - Bộ quy ước dùng chung TsuMIND (v10.7.0)
 
 > **ĐÂY LÀ NGUỒN CHÂN LÝ.** Bộ quy ước được biên tập tại repo
 > `tsumind-org/tsumind-standards`. Repo con mang một BẢN SAO CHỈ-ĐỌC tại

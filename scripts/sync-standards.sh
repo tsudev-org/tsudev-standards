@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# sync-standards.sh - đồng bộ bộ quy ước trung tâm tsudev về repo con.
+# sync-standards.sh - đồng bộ bộ quy ước trung tâm TsuMIND về repo con.
 #
 # Repo nguồn là PUBLIC nên script này KHÔNG cần token, không cần đăng nhập.
 #

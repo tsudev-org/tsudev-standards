@@ -1,4 +1,4 @@
-# BẢN ĐỒ BỘ QUY ƯỚC TSUDEV (v3.1.0)
+# BẢN ĐỒ BỘ QUY ƯỚC TSUMIND (v3.1.0)
 
 > Đọc theo nhu cầu, không cần đọc tuần tự. Bắt đầu từ
 > [`../AGENTS.md`](../AGENTS.md) - đó là điểm vào bắt buộc của mọi phiên.

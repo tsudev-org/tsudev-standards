@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.16.0 - 03/12/2026
+
+MINOR (Phase TM12, phiếu NB1 mục 3.3): **dọn chữ `tsudev` sót trong bộ quy ước** theo D-18.
+
+- `scripts/phan-loai-tsudev.py`: xếp mọi dòng chứa `tsudev` vào `lich-su` (logs, CHANGELOG, ADR, PLAN, tài liệu định nghĩa cuộc đổi
+  tên), `bat-bien` (tên repo/org/tài khoản cũ, tên miền cũ 301, `com.tsudev.*`, mã winget/gói, khoá localStorage, nhãn HKDF, id luật
+  gitleaks, đường dẫn máy, lớp màu cũ `tsudev`), `cho-chu` (LICENSE, workflow, hook - chỉ chủ dự án duyệt) và `sot`; thoát 1 khi còn sót.
+  Đo trước: 272 dòng / 76 tệp sót ⇒ sau: **0**.
+- `ECOSYSTEM_IDENTITY.md` v4.3.0: tên hiển thị, `og:site_name`, `<title>`, dòng bản quyền, nhãn `topics`, nhà phát hành ⇒ `TsuMIND`;
+  định danh máy đọc mới `tsumind-*`/`com.tsumind.*`, định danh cũ đã công bố giữ theo cầu nối. Liên kết vẫn trỏ `tsudev.com` tới TM10.
+- `BRAND_ASSETS.md` v4.6.0: ghi chú mục 1-5 là bộ logo cũ; khuôn tên tệp mới `tsumind-<loại>...`; logo thương hiệu mẹ là TsuMIND.
+- Chữ hiển thị `TsuDEV`/`tsudev` ⇒ `TsuMIND` ở tiêu đề và câu mô tả của mọi tài liệu, nhãn huy hiệu ủng hộ SVG, `.gitleaks.toml` (chỉ
+  `title`), lược đồ token, script (`check-standards.sh`, `sync-standards.sh`...). Màu xanh hue 233 ghi đúng là "lớp cũ `tsudev`".
+- Còn lại cho chủ dự án (nhóm `cho-chu`, 8 dòng / 4 tệp): `LICENSE` (chủ thể bản quyền), chú thích `.github/workflows/scorecard.yml`,
+  `scripts/apple/setup_apple_signing.sh` + `templates/apple/apple-ios-testflight.reusable.yml` (ký phát hành; Apple đang dừng, ADR-0009).
+
 ## 13.15.0 - 03/12/2026
 
 MINOR (Phase ID1, chủ dự án chốt 03/12/2026 sau sự cố `HD7`): **sổ đăng ký định danh** - ADR-0017.

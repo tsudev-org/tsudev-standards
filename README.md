@@ -3,13 +3,13 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17429/badge)](https://www.bestpractices.dev/projects/17429)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/tsumind-standards/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind-standards)
 
-**Nguồn chân lý** của hệ sinh thái [tsudev](https://tsudev.com): quy ước, tài
+**Nguồn chân lý** của hệ sinh thái [TsuMIND](https://tsudev.com): quy ước, tài
 liệu chuẩn, design token và script đồng bộ dùng chung cho mọi project, tool, và
 phần mềm.
 
-Một sản phẩm của [tsudev](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsudev.com).
 
-Mọi repo con (`tsudev`, `tsuswico`, ...) mang một **bản sao chỉ-đọc** tại
+Mọi repo con (`tsumind`, `tsuswico`, ...) mang một **bản sao chỉ-đọc** tại
 `.standards/` và đồng bộ xuống từ đây. Không sửa ngược.
 
 > **Bắt đầu ở đâu:** đọc [`AGENTS.md`](AGENTS.md) trước. Đó là điểm vào bắt buộc
