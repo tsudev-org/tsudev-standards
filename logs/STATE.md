@@ -12,7 +12,8 @@
 > Phiếu `20261203-RQ1` (tsudisk, chủ dự án yêu cầu: rà sâu + dọn sạch cảnh báo bảo mật mọi repo) ⇒ Phase **RQ1** ưu tiên CAO;
 > **Chủ dự án CHỐT 03/12**: BẬT bắt buộc người duyệt trên `main` MỌI repo (1 người duyệt - tài khoản ADR-0005), tuân thủ tuyệt đối;
 > KHÔNG mua GitHub Secret Protection - toàn hệ mã nguồn mở, chi phí 0 đồng, ưu tiên bảo mật miễn phí.
-> **Bước tiếp**: "tiếp RQ1" (ưu tiên), rồi CI1c, CT2; G0 theo dõi "Kết quả" phiếu CT0 ở từng repo (sau 24 giờ không trả lời ⇒ lô sau).
+> Phiếu `20261203-KN5` (tsufiles, chủ dự án yêu cầu MUST: một target Windows x64, kiến trúc phụ chạy tay, Debug x64, độ chính xác) ⇒ Phase **KN5**.
+> **Bước tiếp**: "tiếp RQ1" (ưu tiên), rồi KN5, CI1c, CT2; G0 theo dõi "Kết quả" phiếu CT0 ở từng repo (sau 24 giờ không trả lời ⇒ lô sau).
 
 > **03/12/2026 (04:20, G1 XONG - chủ dự án ủy quyền agent tự chọn)**: bản đồ `~/.local/share/tsumind/projects-map.tsv` (bản trước G1: `.bak-20261203-truoc-G1`)
 > 62 dòng `duyet`, cấp `PRJ-0001`..`PRJ-0040` cho 39 repo + 1 chua-repo. Quyết định: `app-la-ban` ⇒ `tsumind/app-compass` (khớp
