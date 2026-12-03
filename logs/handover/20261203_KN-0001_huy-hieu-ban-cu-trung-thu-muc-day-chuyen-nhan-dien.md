@@ -3,7 +3,7 @@
 - **Mã phiếu**: KN-0001
 - **Từ**: tsuguard (phiên PK3) - **Đến**: tsumind-standards
 - **Thời điểm**: 23:40 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ (03/12/2026, bộ quy ước `v13.17.2`)
 - **Ưu tiên / hạn**: thấp - trước khi repo khác áp HD9 (`templates/update-badge/`)
 - **AKB**: `LES-20261203-2308-bdbb` (tsuguard)
 
@@ -15,10 +15,10 @@ BỘ `src-tauri/icons/` và bắt mọi tệp không do nó sinh. Sửa: chuyể
 
 ## 2. Đề xuất
 
-- [ ] `templates/update-badge/README.md` mục "Ghép vào biểu tượng app": thêm một dòng - KHÔNG đặt `--ra` trong thư mục do dây chuyền nhận
+- [x] `templates/update-badge/README.md` mục "Ghép vào biểu tượng app": thêm một dòng - KHÔNG đặt `--ra` trong thư mục do dây chuyền nhận
       diện sở hữu (`OWNED_DIRS` của `build-brand`, vd. `src-tauri/icons/`, `assets/brand/app/`); dùng thư mục riêng (vd. `src-tauri/badges/`).
-- [ ] (tuỳ chọn) Cho `build-brand.mjs` sinh luôn bộ huy hiệu ghép (một nguồn, không trùng chủ sở hữu).
-- [ ] Ghi chú cho app Tauri: `WebviewWindow::set_overlay_icon` không nhận chuỗi mô tả của `ITaskbarList3::SetOverlayIcon` ⇒ nhãn trợ
+- [ ] (tuỳ chọn, QUYẾT không làm lúc này) Cho `build-brand.mjs` sinh luôn bộ huy hiệu ghép (một nguồn, không trùng chủ sở hữu).
+- [x] Ghi chú cho app Tauri: `WebviewWindow::set_overlay_icon` không nhận chuỗi mô tả của `ITaskbarList3::SetOverlayIcon` ⇒ nhãn trợ
       năng overlay đặt ở tiêu đề cửa sổ (tsuguard ADR-0015 mục 5.5); cần ngoại lệ ghi rõ trong 2.6 nếu bộ quy ước bắt buộc chuỗi mô tả.
 
 ## 3. Bằng chứng
@@ -33,5 +33,7 @@ BỘ `src-tauri/icons/` và bắt mọi tệp không do nó sinh. Sửa: chuyể
 
 ## 5. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: README `update-badge` thêm cảnh báo không đặt `--ra` trong `OWNED_DIRS`; `APP_INTEGRITY.md` v2.1.1 mục 2.6 thêm ngoại lệ
+  Tauri (nhãn trợ năng ở tiêu đề cửa sổ + tooltip khay). Mục tuỳ chọn `build-brand` sinh luôn huy hiệu: không làm lúc này (ADR-0018 tự
+  quyết) - mới một repo áp HD9, cảnh báo đủ; xét lại khi repo thứ hai áp.
+- **Ngày**: 03/12/2026

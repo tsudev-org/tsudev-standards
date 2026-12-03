@@ -8,6 +8,14 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.17.2 - 03/12/2026
+
+PATCH (phiếu KN-0001 từ tsuguard): huy hiệu "bản cũ".
+
+- `templates/update-badge/README.md`: KHÔNG đặt đầu ra `ghep-huy-hieu.mjs` trong thư mục dây chuyền nhận diện sở hữu (`src-tauri/icons/`,
+  `assets/brand/app/`) - cổng `--check` báo tệp thừa; dùng thư mục riêng (`src-tauri/badges/`).
+- `APP_INTEGRITY.md` v2.1.1 mục 2.6: ngoại lệ Tauri - `set_overlay_icon` không nhận chuỗi mô tả ⇒ nhãn trợ năng ở tiêu đề cửa sổ + tooltip khay.
+
 ## 13.17.1 - 03/12/2026
 
 PATCH (TM12 phần `cho-chu`, quyết theo ADR-0018 mục 4): 8 dòng `tsudev` cuối cùng trong 4 tệp nhạy cảm ⇒ `phan-loai-tsudev.py`: sót 0, chờ chủ 0.
