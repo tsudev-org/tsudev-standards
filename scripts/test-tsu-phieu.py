@@ -150,6 +150,9 @@ def main() -> int:
         phieu(e, "20260901-KN3_cu-mo.md", "KN3", "MỞ")
         phieu(e, "20260901-KN4_dong-mot-phan.md", "KN4", "ĐÓNG phần bộ quy ước")
         phieu(e, "20260901_KN-0100_moi-dong.md", "KN-0100", "ĐÓNG")
+        phieu(e, "20260901-KN6_xong-chua-phat-hanh.md", "KN6", "NỘI DUNG XONG, CHƯA PHÁT HÀNH")
+        phieu(e, "20260901-07_dong-duoc-mo-nhac.md", None, "HOÀN THÀNH")
+        phieu(e, "20260901-KN8_mo-nhac-phieu-khac.md", "KN8", "ĐANG XỬ LÝ", "xem phiếu `20260901-07`")
         (e / "logs/STATE.md").write_text("# STATE\n\n> xem 20260901-KN2_cu-dong-duoc-nhac\n", encoding="utf-8")
         old = dict(env, GIT_AUTHOR_DATE="2026-09-01T10:00:00", GIT_COMMITTER_DATE="2026-09-01T10:00:00")
         git(e, "add", "-A", env=old); git(e, "commit", "-qm", "cu", env=old)
@@ -161,6 +164,8 @@ def main() -> int:
         ca("don --kiem bỏ phiếu được STATE nhắc", "KN2_" not in o, o)
         ca("don --kiem bỏ phiếu MỞ + đóng một phần", "KN3_" not in o and "KN4_" not in o, o)
         ca("don --kiem bỏ phiếu đóng < 30 ngày", "KN5_" not in o, o)
+        ca("don --kiem bỏ 'XONG, CHƯA PHÁT HÀNH'", "KN6_" not in o, o)
+        ca("don --kiem bỏ phiếu khuôn cũ được phiếu mở nhắc bằng <ngày>-<mã>", "20260901-07_" not in o, o)
         ca("don --kiem không xoá gì", (e / "logs/handover/20260901-KN1_cu-dong.md").exists())
         ca("don --ngay < 30 bị từ chối", run(env, "don", "--kiem", "--ngay", "7", "--root", str(e)).returncode == 1)
         rx = run(env, "don", "--xoa", "--root", str(e))
@@ -171,6 +176,9 @@ def main() -> int:
         show = subprocess.run(["git", "-C", str(e), "show", f"{sha}:logs/handover/20260901-KN1_cu-dong.md"],
                               capture_output=True, text=True)
         ca("đọc lại phiếu đã dọn bằng git show <sha>:<đường dẫn>", "HOÀN THÀNH" in show.stdout, show.stderr)
+        ca("DA-DON ghi mã khuôn cũ kèm ngày", "20260901-KN1\t" in idx.read_text(), idx.read_text())
+        rt0 = run(env, "tra", "20260901-KN1")
+        ca("tra mã khuôn cũ đã dọn", rt0.returncode == 0 and "show" in rt0.stdout, rt0.stdout + rt0.stderr)
         rt = run(env, "tra", "KN-0100")
         ca("tra mã đã dọn ⇒ in lệnh git show", "git -C" in rt.stdout and "show" in rt.stdout, rt.stdout)
 

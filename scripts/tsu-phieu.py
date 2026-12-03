@@ -251,7 +251,7 @@ def trang_thai(txt: str) -> str:
     dau = tt[:25]
     if any(x in dau for x in MO):
         return "MO"
-    if "PHẦN" in dau or "CHỜ" in dau:  # "ĐÓNG phần bộ quy ước", "ĐÃ XỬ LÝ (chờ ...)" ⇒ chưa đóng hẳn, không dọn
+    if "PHẦN" in dau or "CHỜ" in dau or "CHƯA" in tt[:40]:  # "ĐÓNG phần...", "ĐÃ XỬ LÝ (chờ ...)", "XONG, CHƯA PHÁT HÀNH" ⇒ chưa đóng hẳn
         return ""
     if any(x in dau for x in DONG):
         return "DONG"
@@ -398,7 +398,8 @@ def lenh_tra(a: argparse.Namespace) -> int:
         loi(f"chưa có sổ {p}", 2)
     with So() as so:
         rows = so.dong()
-    hit = [r for r in rows if r["ma"] == q or r["ma"].startswith(q + ".") or r["ghi_chu"] == f"thay {q}"]
+    hit = [r for r in rows if r["ma"] == q or r["ma"].startswith(q + ".") or r["ghi_chu"] == f"thay {q}"
+           or (len(q) >= 6 and q in r["duong_dan"])]
     if not hit:
         print(f"không có '{q}' trong sổ")
         return 1
@@ -539,14 +540,11 @@ def lenh_don(a: argparse.Namespace) -> int:
         if not ct or int(ct) > han:
             continue
         m = TEN_MOI_RE.match(f.name) or TEN_CU_RE.match(f.name)
-        ma = m.group("ma") if m else f.stem
+        # khuôn cũ: mã ngắn ("01", "LO1") chỉ có nghĩa khi kèm ngày ⇒ ghi "<ngày>-<mã>"
+        ma = (m.group("ma") if TEN_MOI_RE.match(f.name) else f"{m.group('ngay')}-{m.group('ma')}") if m else f.stem
         stem = f.stem
         # tham chiếu bằng tên tệp, hoặc bằng mã đứng riêng (mã cũ ngắn như "LO1" chỉ tính khi đi kèm ngày)
-        keys = [stem, f.name]
-        if m and TEN_MOI_RE.match(f.name):
-            keys.append(ma)
-        elif m:
-            keys.append(f"{m.group('ngay')}-{ma}")
+        keys = [stem, f.name, ma]  # ma đã là "<ngày>-<mã>" với khuôn cũ
         if any(k in song for k in keys):
             continue
         sha = git(root, "log", "-1", "--format=%H", "--", rel).strip()
