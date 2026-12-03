@@ -3,8 +3,11 @@
 - **Mã phiếu**: LO-0001
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối, ADR-0017)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ (04/12/2026, bộ quy ước `v13.18.1`)
 - **Ưu tiên**: vừa - mã mất và tệp lạc chỗ là im lặng, phiên nhận không thấy phiếu
+
+> Ghi chú phiên điều phối: tệp gốc đã lỡ vào commit của nhánh PR #245 (`git add -A`) nên rời cây làm việc khi chuyển nhánh; bản này dựng
+> lại từ nội dung đã đọc, mục 1-4 giữ nguyên văn phiên gửi, khớp bản gốc khi gộp.
 
 ## 1. Lỗi
 
@@ -34,4 +37,14 @@
 
 ## 5. Kết quả
 
-<!-- Phiên điều phối điền. -->
+- **Nguyên nhân gốc**: `--repo` vốn chỉ nhận THƯ MỤC; truyền tên `tsumind` ⇒ `Path("tsumind").resolve()` = `<cwd>/tsumind` (không tồn tại,
+  không phải git) ⇒ công cụ dùng luôn đường dẫn đó và `--tao` `mkdir` ra thư mục lạc. Không phải ghép theo tên D-18.
+- **Đã làm** (`scripts/tsu-phieu.py`, `v13.18.1`):
+  - `--repo` nhận thư mục HOẶC tên repo: tên ⇒ tra mọi work tree trong `~/projects` (sâu 3 mức) có `origin` khớp tên (thư mục máy tên cũ
+    vẫn tìm đúng); 0 hoặc > 1 kết quả ⇒ dừng. Thư mục ngoài work tree git ⇒ dừng. Mọi lỗi xảy ra TRƯỚC khi ghi sổ (không mất số).
+  - `--xem-truoc`: in mã kế + đường dẫn tuyệt đối, KHÔNG ghi sổ. Giữ nghĩa cũ của `moi` (cấp = giữ số, có phiên tạo tệp tay sau) nhưng in
+    `LƯU Ý: đã GHI SỔ ... chưa tạo tệp` khi thiếu `--tao`.
+  - 7 ca test mới (55/55 đạt): xem trước không ghi sổ, tên theo origin với thư mục tên cũ, không sinh thư mục lạc, tên không có / thư mục
+    ngoài git ⇒ lỗi và sổ không đổi, cảnh báo khi chưa tạo tệp.
+- `WEB-0001` bỏ trống: không cần huỷ - cổng 5k chỉ kiểm tệp có trong cây, không đòi mã nào cũng có tệp.
+- **Ngày**: 04/12/2026

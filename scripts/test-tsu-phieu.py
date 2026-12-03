@@ -201,6 +201,28 @@ def main() -> int:
         ca("tam in mã tạm hợp lệ, không tạo sổ", rt.stdout.strip().startswith("KN-T") and len(rt.stdout.strip()) == 8
            and not (base / "khong-co").exists(), rt.stdout)
 
+        # 11. phiếu LO-0001: --repo theo tên (origin), thư mục máy còn tên cũ; --xem-truoc không ghi sổ
+        g = repo_moi(proj / "nhom-cu", "tsudev-x")
+        git(g, "remote", "add", "origin", "https://github.com/o/tsumind-x.git")
+        x1 = run(env, "moi", "BG", "xem-thu", "--repo", "tsumind-x", "--xem-truoc", cwd=proj)
+        x2 = run(env, "moi", "BG", "xem-thu", "--repo", "tsumind-x", "--xem-truoc", cwd=proj)
+        ma_x = x1.stdout.splitlines()[:1]
+        ca("--xem-truoc hai lần cùng mã (không ghi sổ)", x1.returncode == 0 and ma_x == x2.stdout.splitlines()[:1], x1.stdout + x1.stderr)
+        rn = run(env, "moi", "BG", "theo-ten", "--repo", "tsumind-x", "--tao", cwd=proj)
+        ca("moi --tao sau xem trước nhận đúng mã đã xem", rn.stdout.splitlines()[:1] == ma_x, rn.stdout + rn.stderr)
+        ca("--repo theo tên tạo tệp ở repo thật (origin khớp, thư mục tên cũ)",
+           len(list((g / "logs/handover").glob("*_theo-ten.md"))) == 1, rn.stdout + rn.stderr)
+        ca("không sinh thư mục lạc theo tên mới", not (proj / "tsumind-x").exists() and not (proj / "nhom-cu" / "tsumind-x").exists())
+        so_truoc = (base / "so" / "so-phieu.tsv").read_text(encoding="utf-8")
+        rk2 = run(env, "moi", "BG", "khong-ton-tai", "--repo", "khong-co-repo", "--tao", cwd=proj)
+        ca("--repo tên không có ⇒ lỗi, không ghi sổ", rk2.returncode == 1
+           and (base / "so" / "so-phieu.tsv").read_text(encoding="utf-8") == so_truoc, rk2.stdout + rk2.stderr)
+        rk3 = run(env, "moi", "BG", "ngoai-git", "--repo", str(base / "so"), "--tao")
+        ca("--repo thư mục ngoài git ⇒ lỗi, không tạo logs/", rk3.returncode == 1 and not (base / "so" / "logs").exists(),
+           rk3.stdout + rk3.stderr)
+        rw = run(env, "moi", "BG", "chua-tao", "--repo", str(g))
+        ca("moi không --tao ⇒ cảnh báo đã ghi sổ", "LƯU Ý: đã GHI SỔ" in rw.stderr, rw.stderr)
+
     print(f"tsu-phieu: {OK} ca đạt, {FAIL} ca trượt")
     return 1 if FAIL else 0
 
