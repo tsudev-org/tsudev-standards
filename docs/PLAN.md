@@ -476,10 +476,16 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 - [ ] Mục "Dọn sạch cảnh báo" (`SECURITY_BASELINE.md` hoặc `GITHUB_REPO.md`): quy trình 7 bước phiếu RQ1 mục 2.1 (gom PR Dependabot bằng
       `cherry-pick -x`, `overrides` cho lỗ hổng bắc cầu, dismiss chỉ khi có lý do trong `THREAT_MODEL.md`, secret ⇒ HARD STOP 4(c))
 - [ ] Sửa ADR-0002 điểm 4 cho repo chỉ cho squash (bài học RQ1 mục 4)
-- [ ] Quyết định mục 5 (bắt buộc người duyệt trên `main`): ADR mới + 👤 chủ dự án duyệt (thay đổi tư thế bảo mật toàn hệ)
+- [x] **Chủ dự án CHỐT 03/12/2026**: BẬT bắt buộc người duyệt trên ruleset `main` của MỌI repo; mọi lập trình viên/agent tuân thủ tuyệt đối,
+      bảo mật tối đa. Số người duyệt = 1 (máy chỉ có một tài khoản duyệt khác tác giả, ADR-0005 - 2 người duyệt sẽ khoá mọi PR)
+- [ ] ADR ghi quyết định trên: ruleset mẫu (`required_approving_review_count: 1`, bỏ duyệt cũ khi có push mới, người duyệt khác người push
+      cuối, 0 bypass), duyệt PR agent qua tài khoản ADR-0005, tệp nhạy cảm chờ chủ dự án; sửa ADR-0002 (tự gộp) cho khớp; lộ trình áp từng repo
 - [ ] Phát phiếu con `20261203-RQ1-<repo>` cho mọi repo trong `~/projects` (kể cả `ubnd*`, `wedding-sumy` - chỉ phần repo) + nhắn phiên đang chạy
 - [ ] Bảng tiến độ `logs/RQ1_TRACKER.md` (repo × cảnh báo trước/sau); cổng định kỳ tuần (mục 2.2) - workflow ⇒ 👤 duyệt
-- [ ] 👤 GitHub Secret Protection (trả phí) cho `non_provider_patterns`/`validity_checks`: chủ dự án quyết
+- [x] **Chủ dự án CHỐT 03/12/2026**: KHÔNG dùng GitHub Secret Protection (trả phí). Định hướng toàn hệ: mã nguồn mở, chi phí 0 đồng ⇒ ưu tiên
+      nền tảng/tính năng/cấu hình bảo mật MIỄN PHÍ. Thay `non_provider_patterns`/`validity_checks` bằng `gitleaks` (ghim sha256) toàn lịch sử +
+      pre-commit, `tsuguard scan`, push protection/secret scanning miễn phí (repo công khai), CodeQL/Scorecard/Dependabot miễn phí
+- [ ] Ghi nguyên tắc "bảo mật chi phí 0" vào `SECURITY_BASELINE.md` (bảng thay thế tính năng trả phí bằng công cụ miễn phí)
 
 Nghiệm thu: mọi repo có phiếu con và báo về 0 cảnh báo chưa có lý do; `check-standards.sh` đạt; CI xanh.
 

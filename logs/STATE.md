@@ -10,7 +10,8 @@
 > `logs/lanes/README.md` (rỗng, 28/11, chưa theo dõi) là sót cũ - giữ, chuyển `~/archive/` ở lô B. `PROJECTS_MIGRATION.md` v1.0.1, phát hành `12.3.1`.
 > Phiếu mới `20261203-LO1` (tsufiles, `ci-cho.sh` ở fork) ⇒ Phase **CI1c**. AKB `LES-20261203-0437-16f5`, `LES-20261203-0437-6e86`.
 > Phiếu `20261203-RQ1` (tsudisk, chủ dự án yêu cầu: rà sâu + dọn sạch cảnh báo bảo mật mọi repo) ⇒ Phase **RQ1** ưu tiên CAO;
-> mục 5 (bắt buộc người duyệt trên `main`) chờ 👤.
+> **Chủ dự án CHỐT 03/12**: BẬT bắt buộc người duyệt trên `main` MỌI repo (1 người duyệt - tài khoản ADR-0005), tuân thủ tuyệt đối;
+> KHÔNG mua GitHub Secret Protection - toàn hệ mã nguồn mở, chi phí 0 đồng, ưu tiên bảo mật miễn phí.
 > **Bước tiếp**: "tiếp RQ1" (ưu tiên), rồi CI1c, CT2; G0 theo dõi "Kết quả" phiếu CT0 ở từng repo (sau 24 giờ không trả lời ⇒ lô sau).
 
 > **03/12/2026 (04:20, G1 XONG - chủ dự án ủy quyền agent tự chọn)**: bản đồ `~/.local/share/tsumind/projects-map.tsv` (bản trước G1: `.bak-20261203-truoc-G1`)

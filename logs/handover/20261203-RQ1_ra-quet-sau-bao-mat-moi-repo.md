@@ -85,4 +85,6 @@ Dependabot mở > 7 ngày, workflow nhánh mặc định đỏ.
 
 - **Đã làm**:
 - **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Ghi chú cho phiên gửi**: chủ dự án CHỐT 03/12/2026 - (1) mục 5: BẬT bắt buộc người duyệt trên `main` mọi repo (1 người duyệt,
+  tài khoản ADR-0005; ADR sẽ ghi chi tiết); (2) KHÔNG mua GitHub Secret Protection - toàn hệ chi phí 0 đồng, dùng công cụ bảo mật miễn phí
+  (`gitleaks`, `tsuguard scan`, CodeQL/Scorecard/Dependabot).
