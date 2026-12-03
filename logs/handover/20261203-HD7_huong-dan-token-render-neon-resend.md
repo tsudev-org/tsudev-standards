@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261203-HD7 (hướng dẫn từng bước cho chủ dự án; nguồn: phiếu `20261203-HT1T` + sổ hạn `so-han.py kiem`)
 - **Từ / Đến**: phiên điều phối → phiên điều phối kế + chủ dự án
-- **Thời điểm**: 03/12/2026 - **Trạng thái**: MỞ - **Ưu tiên**: vừa (2 token KHÔNG HẠN, 1 khoá thừa)
+- **Thời điểm**: 03/12/2026 - **Trạng thái**: ĐÓNG (03/12/2026) - **Ưu tiên**: vừa (2 token KHÔNG HẠN, 1 khoá thừa)
 - **Chuẩn**: `SECURITY_BASELINE.md` 12.1 (không xem giá trị), 12.2 (tệp 600/thư mục 700), 12.6 + ADR-0003 (agent không tự tạo/xoay token;
   gộp: chuyển chỗ dùng + kiểm chứng TRƯỚC, thu hồi SAU)
 
@@ -38,7 +38,7 @@ Render và Neon KHÔNG cho đặt ngày hết hạn ⇒ "có hạn" thực hiệ
 
 1. **Agent làm trước**: hỏi chủ dự án chuỗi `NEON_DATABASE_URL` thuộc project Neon nào / dự án TsuMIND nào còn dùng (theo ADR-0008 sản phẩm
    không có máy chủ dữ liệu người dùng - có thể là DB cũ). Không ai dùng ⇒ sang bước 5 (xoá), không xoay.
-2. Chủ dự án mở https://console.neon.tech → chọn project → **Branches** → nhánh `main` (production) → tab **Roles**.
+2. Chủ dự án mở https://console.neon.tech → chọn project → **Branches** → nhánh `production` (Default; project `tsudev` KHÔNG có nhánh `main`) → tab **Roles & Databases**.
 3. Ở dòng role trong chuỗi kết nối (phần trước dấu `:` sau `postgresql://`) bấm **⋯ → Reset password** → **Reset**. Neon hiện mật khẩu
    mới MỘT lần; bấm **Connection details** (Dashboard) để lấy chuỗi kết nối mới, chọn **Pooled connection** nếu dự án dùng pool.
 4. Ghi chuỗi mới: terminal WSL riêng, `nano ~/.config/tsumind/neon-<du-an>.env`, một dòng `NEON_DATABASE_URL=<dán chuỗi>`, lưu, rồi
@@ -72,4 +72,16 @@ Render và Neon KHÔNG cho đặt ngày hết hạn ⇒ "có hạn" thực hiệ
 ## 7. Kết quả (phiên nhận điền)
 
 - **Đã làm**:
-- **Ngày**:
+  - Render: chủ dự án tạo key `tsumind-may-agent-20261203` (Full-Access - Render chưa có key giới hạn), nhập bằng
+    `tsumind-infra/scripts/nhap-render-token.sh` → `~/.config/tsumind/render.env` (600); xoá key cũ trên Render; agent xoá
+    `~/.config/tsudev/render.env`, sổ hạn mới hạn 2027-03-03 (xoay 90 ngày). Không mã nào đọc tệp cũ.
+  - Neon: chuỗi cũ = CSDL production website chính (project `tsudev`, nhánh `production`, role DUY NHẤT `neondb_owner`, backend Render
+    `tsudev-backend` dùng chung). Chủ dự án chọn làm ngay: reset mật khẩu → cập nhật `DATABASE_URL` Render + deploy live 18:40 → backend kết
+    nối lại 18:40:05; mật khẩu cũ bị từ chối. Tệp mới `~/.config/tsumind/neon-tsumind.env` qua script nhập ẩn `~/.local/bin/nhap-neon-url.sh`
+    (lần 1 ghi không nháy ⇒ `&channel_binding=require` làm biến rỗng khi `. tệp`; sửa script ghi nháy đơn + nạp thử, nhập lại). Sổ hạn 2027-03-03.
+  - Resend: team chỉ còn `tsumind-sending` + `wedding-sumy`; khoá cũ (`tsudev/resend.env`) API trả `validation_error` = đã thu hồi từ trước.
+    Khoá mới gửi thư thử tới hộp thư chủ dự án (HTTP 200, id `01a23bba-2700-7b11-9aa1-929363490a94`). Xoá tệp cũ + dòng sổ. XK3 tsuswico đã ĐÓNG 01/12 - khớp.
+  - Tiêu chí 4: `so-han.py kiem` mã 0 "khong co token nao can nhac"; `~/.config/tsudev/` hết `render.env`/`neon.env`/`resend.env`.
+  - Phiếu đi: app-la-ban `20261203-HD7R` (ghi chú đường dẫn Resend trong `docs/store/antivirus.md`); website chính `20261203-HD7W`
+    (bảng token AGENTS.md + Neon Personal API key `20261105-api-key-neon` của Worker `canh-site-cron` chưa có hạn - KHÔNG xoá, cần xoay/ghi sổ).
+- **Ngày**: 03/12/2026

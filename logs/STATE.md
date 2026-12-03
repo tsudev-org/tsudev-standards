@@ -9,7 +9,14 @@
 > hướng dẫn Render/Neon/Resend. #215 gộp (`0e71a82`) = lần tự Approve + gộp ĐẦU TIÊN không cần chủ dự án (quy tắc hẹp mới).
 > 👤 [OWNER]: `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py` rồi thêm `--ghi`; cài lại
 > `kiem-tai-khoan-may.sh` vào thư mục hook máy sau khi gộp.
-> **Bước tiếp**: "tiếp HD7" = hướng dẫn chủ dự án từng bước theo phiếu HD7; "tiếp RQ1" sau 05/12 10:44.
+> **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44.
+> **HD7 XONG (03/12/2026)**, phiếu ĐÓNG: Render key mới `tsumind-may-agent-20261203` (`~/.config/tsumind/render.env`), key cũ xoá; Neon reset
+> `neondb_owner` (CSDL production website chính, role duy nhất, dùng chung với Render `tsudev-backend`) + Render `DATABASE_URL` live 18:40,
+> tệp `~/.config/tsumind/neon-tsumind.env` (nháy đơn - chuỗi có `&`); Resend cũ đã thu hồi từ trước, khoá mới gửi thử HTTP 200. Xoá 3 tệp
+> `~/.config/tsudev/{render,neon,resend}.env`; `so-han.py kiem` sạch (hạn Render/Neon 2027-03-03). Phiếu đi: app-la-ban `HD7R`, website chính
+> `HD7W` (tsudev-f4 nhận, làm ở ngữ cảnh kế; gồm Neon API key `canh-site-cron` không hạn - KHÔNG xoá).
+> tsuguard báo (03/12): KN9R, FM1, HD4R XONG (PR #21 gộp `f7f61c5`, v13.8.0, lớp products guard, STATE có "## Chờ chủ dự án");
+> `gh pr review --approve` vẫn bị bộ phân loại chặn như ADR-0014 2.4 (chủ dự án chạy dòng `!`), `gh pr merge` bằng agent qua được.
 
 > **03/12/2026 (Phase KN9 phát hành)**: chủ dự án duyệt; #213 gộp (`a7d4409`, kéo theo 13.6.0 của #212 - #212 đóng vì thừa), #214 gộp
 > (`df8e4c6`). Tag + release `v13.5.0`, `v13.6.0`, `v13.7.0`, `v13.8.0`. 38 phiếu con `KN9R-<repo>` (hạn 10/12). Phiếu HD6 (tsuguard) gộp vào
