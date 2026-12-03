@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 01:10 (13.18.1 + 13.19.0)**: phiếu LO-0001 (tsu-phieu `--repo` theo tên/origin, `--xem-truoc`; bản `~/.local/bin` đã cài lại),
+> KN-0003 (`update_clients`, cổng phải thử âm), HD-0001 (đóng phần agent) ⇒ #246 `v13.18.1`. Công cụ `kiem-quyen-claude.py` (12.9 điểm 2a)
+> ⇒ #245 `v13.19.0` (chủ dự án Approve; làn B `--da-ra` bị bộ phân loại chặn). Chủ dự án đã chạy `--sua`: gỡ quy tắc sai khuôn trong cấu
+> hình quyền cấp dự án. Sự cố nhỏ ghi AKB: `git add -A` gom phiếu phiên khác; tự điền SHA khi gộp. 👤 còn: thêm một dòng CLAUDE.md máy
+> trỏ `AGENT_PROTOCOL` 6.5 + 6.6. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q6 TEN1.
+
 > **04/12/2026 00:30 (phát hành chuỗi)**: chủ dự án Approve #240 (dòng `!`) + tự áp 39 quy tắc allow vào cấu hình máy (sao lưu
 > `settings.json.bak-20261204-002012`). Agent gộp + tag + release: #240 `v13.17.1`, #241 `v13.17.2` (KN-0001), #242 `v13.17.3` (KN-0002,
 > `duyet-pr.py` đạt không cần làn B), #243 `v13.18.0` (mục 6.6). Sự cố nhỏ: `gh pr checks --watch` lỗi GraphQL tạm thời ⇒ chạy lại đạt.
