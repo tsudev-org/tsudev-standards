@@ -71,6 +71,8 @@ def tu(doan):
 
 def bo_gan_bien(ws):
     i = 0
+    while i < len(ws) and ws[i] in ("do", "then", "else", "elif", "if", "while", "until", "!", "{", "(", "time"):
+        i += 1  # từ khoá shell: `for f in ...; do python3 ...` ⇒ lệnh thật là `python3`
     while i < len(ws) and re.match(r'^[A-Za-z_][A-Za-z0-9_]*=', ws[i]):
         i += 1
     while i < len(ws) and ws[i] in ("sudo", "env", "command", "exec", "nohup", "time"):
