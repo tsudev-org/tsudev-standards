@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (HD-0003, bộ quy ước `13.22.1`, nhánh `feat/hd-0003-mau-quyen-squash`)**: mẫu quyền thêm 6 biến thể `gh pr merge --squash`
+> (5 repo chỉ cho squash); `SECURITY_BASELINE` v3.14.1. Phiếu HD-0003 ĐÃ XỬ LÝ. 👤 [OWNER] sau khi gộp:
+> `! python3 -I ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`. **Bước tiếp**: hàng đợi ⇒ Q4 nhanh, Q8 KV1.
+
 > **04/12/2026 (Q7 CN2, bộ quy ước `13.22.0`, nhánh `feat/cn2-cap-nhat-mot-cham`)**: `APP_INTEGRITY` v2.2.0 mục 2.7 cập nhật một chạm;
 > `docs/INSTALL_LOCATIONS.md` v1.0.0; cổng 5e `install_scope`/`silent_update` (test 17 ca); `TESTING_QUALITY` v2.3.0 bẫy ETXTBSY; 2.6 Web/PWA
 > chỉ khi có service worker. Phiếu `DP-0003` + 23 phiếu con (tracker `logs/CN2_TRACKER.md`, hạn sync 11/12). Q4 04/12: DP-0001 tsuguard ĐÃ
