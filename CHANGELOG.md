@@ -8,6 +8,20 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.21.0 - 04/12/2026
+
+MINOR (phiếu HD-0002 từ tsumind, chủ dự án 04/12/2026): **trọn vòng đời PR bằng một công cụ áp quyền có kiểm khuôn**.
+
+- `kiem-quyen-claude.py`: thêm mã `QUA-RONG` (`allow` trọn công cụ có tác dụng: `Bash`, `Bash(*)`, `Bash(:*)`, `Edit(**)`...); `--sua` và
+  `--quy-tac` bắt luôn mã này. Test thêm 15 ca.
+- `ap-mau-quyen.py` (thay cho đề xuất `ap-quyen-claude.py` - không nhân đôi công cụ): kiểm mẫu trước khi gộp (mẫu lỗi ⇒ từ chối, thoát 2),
+  dọn quy tắc lỗi sẵn có của máy khi `--ghi`, `--kiem` chỉ đọc cho cổng/agent (thoát 1 + đúng một dòng `!`), ghi quyền 600, mã thoát rõ.
+  Test mới `scripts/agent-hooks/test-ap-mau-quyen.py` (14 ca, tệp giả qua `CLAUDE_SETTINGS`), nối vào cổng 6d.
+- `templates/claude-permissions.json`: `allow` vòng PR đủ cách agent gọi - `gh pr merge --auto`, `--match-head-commit ... --delete-branch`,
+  `gh pr ready|edit|comment`, `gh workflow run`, `git push origin <nhánh>`, bản không tiền tố `GH_TOKEN` của `gh pr create|update-branch`,
+  `gh run rerun`, và `ci-cho.sh`. `deny` sẵn có (`--admin`, đẩy `main`, ép đẩy, xoá tag) vẫn thắng.
+- `SECURITY_BASELINE.md` v3.14.0 mục 12.9 điểm 2b: uỷ quyền bằng lời không mở lớp quyền máy; thiếu quyền ⇒ sửa mẫu qua PR + một dòng `!`.
+
 ## 13.20.0 - 04/12/2026
 
 MINOR (phiếu TEN1 từ tsutmylink, yêu cầu chủ dự án 02/12/2026): **định danh kỹ thuật tiếng Anh, team `maintainers`**.

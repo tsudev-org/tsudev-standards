@@ -43,6 +43,16 @@ loi = kq.kiem_perm(perm)
 ma = sorted(m for m, _, _ in loi)
 ca("kiem_perm bắt đủ CHET, MO-HO, SAI-KHUON, TRUNG", ma == ["CHET", "MO-HO", "SAI-KHUON", "TRUNG"])
 
+# HD-0002: allow trọn công cụ có tác dụng ⇒ QUA-RONG; chỉ định hẹp hoặc công cụ chỉ đọc ⇒ không.
+for r in ("Bash", "Bash(*)", "Bash(:*)", "Bash( * )", "Edit", "Write(**)", "Edit(~/**)"):
+    ca(f"QUA-RONG bắt {r}", kq.qua_rong(r))
+for r in ("Bash(git push)", "Bash(gh pr view *)", "Read", "Edit(docs/**)", "WebSearch"):
+    ca(f"QUA-RONG không bắt {r}", not kq.qua_rong(r))
+ca("QUA-RONG chỉ xét allow (deny rộng là hợp lệ)", [m for m, k, _ in kq.kiem_perm({"allow": [], "deny": ["Bash(*)"]})] == [])
+p3 = {"allow": ["Bash", "Bash(ls)"]}
+kq.sua_perm(p3)
+ca("sua_perm gỡ allow QUA-RONG", p3["allow"] == ["Bash(ls)"])
+
 with tempfile.TemporaryDirectory() as d:
     p = os.path.join(d, "settings.json")
     json.dump({"env": {"X": "1"}, "permissions": perm}, open(p, "w"))
@@ -61,6 +71,8 @@ with tempfile.TemporaryDirectory() as d:
     ca("--quy-tac báo sai khuôn", r.returncode == 1)
     r = subprocess.run([sys.executable, TOOL, "--quy-tac", f"Bash({A} gh pr list *)"], capture_output=True, text=True)
     ca("--quy-tac báo đúng", r.returncode == 0)
+    r = subprocess.run([sys.executable, TOOL, "--quy-tac", "Bash(*)"], capture_output=True, text=True)
+    ca("--quy-tac báo QUA-RONG", r.returncode == 1 and "QUA-RONG" in r.stdout)
     q = os.path.join(d, "hong.json")
     open(q, "w").write("{hỏng")
     r = subprocess.run([sys.executable, TOOL, "--tep", q], capture_output=True, text=True)

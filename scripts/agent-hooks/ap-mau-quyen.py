@@ -4,14 +4,19 @@
 Agent KHÔNG chạy công cụ này (hook `quyen-guard.py` chặn mọi lệnh chạm tệp cấu hình quyền). Chủ dự án gõ trong phiên:
     ! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py           # xem trước, không ghi
     ! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi     # sao lưu rồi ghi
+    python3 .../ap-mau-quyen.py --kiem    # CHỈ ĐỌC (agent/cổng chạy được): thoát 0 khi máy đã khớp mẫu và không quy tắc lỗi
+Uỷ quyền bằng lời KHÔNG mở được lớp quyền máy (HD-0002): agent đưa đúng một dòng `!` trên cho chủ dự án, không tự đề xuất từng dòng.
 
 Làm gì:
   1. Thêm mọi quy tắc `allow`/`ask`/`deny` của `templates/claude-permissions.json` còn thiếu (không trùng lặp).
   2. Gỡ quy tắc `allow` RỘNG đã được mẫu thay thế (danh sách BO bên dưới).
   3. Gỡ khỏi `allow` mọi quy tắc trùng y hệt một quy tắc `deny`/`ask` của mẫu (tránh mâu thuẫn).
   4. Đăng ký hook `quyen-guard.py` CHỈ KHI tệp đã cài ở ~/.claude/hooks/ (đăng ký trước khi cài ⇒ mọi lệnh lỗi - bẫy 03/12/2026).
+  5. Kiểm khuôn bằng `scripts/kiem-quyen-claude.py` (HD-0002): mẫu có quy tắc lỗi ⇒ TỪ CHỐI (thoát 2, không ghi); cấu hình máy sau gộp
+     được dọn SAI-KHUON/TRUNG/CHET/QUA-RONG (allow trọn công cụ như `Bash(*)`); MO-HO (cùng quy tắc ở allow + ask) chỉ báo.
 Sao lưu: <tệp>.bak-<YYYYMMDD-HHMMSS> cạnh tệp gốc, quyền 600. Không đọc/in bí mật (tệp cấu hình quyền không chứa token).
 """
+import importlib.util
 import json
 import os
 import shutil
@@ -32,9 +37,29 @@ BO = [
 ]
 
 
+def nap_kiem():
+    """Nạp scripts/kiem-quyen-claude.py (tên có gạch ngang) làm module."""
+    p = os.path.join(GOC, "scripts", "kiem-quyen-claude.py")
+    spec = importlib.util.spec_from_file_location("kiem_quyen_claude", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def main():
-    ghi = "--ghi" in sys.argv[1:]
+    args = sys.argv[1:]
+    ghi, kiem = "--ghi" in args, "--kiem" in args
+    if ghi and kiem:
+        print("--ghi và --kiem loại trừ nhau")
+        return 4
+    kq = nap_kiem()
     mau = json.load(open(MAU, encoding="utf-8"))["permissions"]
+    loi_mau = kq.kiem_perm(mau)
+    if loi_mau:
+        print("TỪ CHỐI: mẫu %s có quy tắc lỗi - sửa mẫu trước:" % MAU)
+        for ma, k, r in loi_mau:
+            print("  %-9s [%s] %s" % (ma, k, r))
+        return 2
     d = json.load(open(CAU_HINH, encoding="utf-8")) if os.path.exists(CAU_HINH) else {}
     perm = d.setdefault("permissions", {})
     doi = []
@@ -63,15 +88,30 @@ def main():
             doi.append("+ hook   quyen-guard.py (PreToolUse)")
         else:
             doi.append("! hook   quyen-guard.py CHƯA cài ở ~/.claude/hooks/ - cài tệp trước (README), rồi chạy lại")
+    loi = kq.kiem_perm(perm)
+    for ma, k, r in loi:
+        if ma == "MO-HO":
+            doi.append("! MO-HO  %s (ở cả allow và ask - chủ dự án tự quyết giữ bên nào)" % r)
+        else:
+            doi.append("- %-6s %s  [%s]" % (k, r, ma))
+    if [x for x in loi if x[0] != "MO-HO"]:
+        kq.sua_perm(perm)
     if perm.get("defaultMode") == "bypassPermissions":
         doi.append("! defaultMode=bypassPermissions - trái 12.9 điểm 4, đổi tay về 'auto' hoặc 'default'")
     print("Tệp: %s" % CAU_HINH)
     print("\n".join(doi) if doi else "Không có gì cần đổi - đã khớp mẫu.")
+    can_doi = [x for x in doi if x[0] in "+-"]
+    if kiem:
+        if can_doi:
+            print("\nLỆCH MẪU: %d thay đổi chờ áp. Chủ dự án chạy (một dòng):" % len(can_doi))
+            print("  ! python3 %s --ghi" % os.path.abspath(__file__))
+            return 1
+        return 0
     if not ghi:
         print("\n(xem trước - chưa ghi; thêm --ghi để sao lưu rồi ghi)")
-        return
-    if not [x for x in doi if x[0] in "+-"]:
-        return
+        return 0
+    if not can_doi:
+        return 0
     if os.path.exists(CAU_HINH):
         bak = "%s.bak-%s" % (CAU_HINH, time.strftime("%Y%m%d-%H%M%S"))
         shutil.copy2(CAU_HINH, bak)
@@ -83,8 +123,10 @@ def main():
         f.write("\n")
     json.load(open(tam, encoding="utf-8"))  # kiểm JSON hợp lệ trước khi thay
     os.replace(tam, CAU_HINH)
+    os.chmod(CAU_HINH, 0o600)
     print("Đã ghi. allow %d, ask %d, deny %d." % (len(perm["allow"]), len(perm["ask"]), len(perm["deny"])))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
