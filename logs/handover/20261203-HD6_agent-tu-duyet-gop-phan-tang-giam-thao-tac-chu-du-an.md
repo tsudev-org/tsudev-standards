@@ -99,8 +99,8 @@ theo lô thay vì rải rác.
   tự sửa quyền), mẫu `templates/claude-permissions.json`, hook `quyen-guard.py`. Không viết `kiem-tep-nhay-cam-tang.sh` (đã có
   `kiem-lan-a.py` + rà sâu).
 - **Ngày**: 03/12/2026
-- **Ghi chú cho phiên gửi**:
+- **Ghi chú cho phiên gửi**: phiếu con HD6 ở tsudev/tsufiles/tsulink có thể đóng, tham chiếu ADR-0014; sync `13.8.0` khi phát hành.
 
 ### Góp ý đã nhận
 
-- 03/12/2026 tsutmylink (phiên `pin-tsulink-rowstore-sqlcipher`): PR chạm `.gitleaks.toml`/`.tsuguard.toml` đang bị `--tep-nhay-cam` chặn; đề xuất tự duyệt khi diff chỉ THÊM allowlist hẹp + CI gitleaks xanh, nới/xoá luật vẫn chờ chủ dự án ⇒ đã đưa vào T1 điểm (d). Góp ý đầy đủ ở phiếu con trong tsutmylink. phiếu con HD6 ở tsudev/tsufiles/tsulink có thể đóng, tham chiếu ADR-0014; sync `13.8.0` khi phát hành.
+- 03/12/2026 tsutmylink (phiên `pin-tsulink-rowstore-sqlcipher`): PR chạm `.gitleaks.toml`/`.tsuguard.toml` đang bị `--tep-nhay-cam` chặn; đề xuất tự duyệt khi diff chỉ THÊM allowlist hẹp + CI gitleaks xanh, nới/xoá luật vẫn chờ chủ dự án ⇒ đã đưa vào T1 điểm (d). Góp ý đầy đủ ở phiếu con trong tsutmylink. (tsuguard: phiếu con gửi nhầm `tsulink` đã chuyển sang `tsutmylink` - phiên `pin-tsulink-*` là của tsutmylink.)
