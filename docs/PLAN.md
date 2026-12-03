@@ -487,7 +487,7 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
       pre-commit, `tsuguard scan`, push protection/secret scanning miễn phí (repo công khai), CodeQL/Scorecard/Dependabot miễn phí
 - [x] Ghi nguyên tắc "bảo mật chi phí 0" vào `SECURITY_BASELINE.md` (bảng thay thế tính năng trả phí bằng công cụ miễn phí)
 
-- [ ] Gộp PR RQ1 + tag/release `v13.0.0` (👤 duyệt: PR chạm workflow `standards.yml` + script cổng)
+- [x] Gộp PR RQ1 (#198, chủ dự án) + tag/release `v13.0.0` (👤 duyệt: PR chạm workflow `standards.yml` + script cổng)
 - [ ] Thí điểm ADR-0011 trên repo này sau gộp: ruleset 1 người duyệt + 3 cờ, gỡ bypass `DeployKey`, branch protection cổ điển
       `required_approving_review_count: 1`; đo `gh-ra-quet.sh`; dismiss Fuzzing/CII/SAST theo `docs/THREAT_MODEL.md` mục 3.2
 - [ ] Cổng kiểm: mọi tham chiếu "mục X.Y" trong `docs/*.md` trỏ tới tiêu đề có thật (bài học LO3)

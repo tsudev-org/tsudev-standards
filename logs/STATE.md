@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (12:20)**: chủ dự án đăng nhập lại `tsumind-tsudev` ⇒ `kiem-tai-khoan-may.sh` OK (điều phối tự kiểm). Đã gắn tag có chú thích +
+> release `v13.0.0` (Latest, `63c4415`). Token agent KHÔNG có scope `workflow` ⇒ PR sửa `.github/workflows` cần chủ dự án. Chặn ghi GitHub dưới đây
+> ĐÃ GỠ; các thao tác bằng tài khoản `cam` (dưới) vẫn chờ 👤 xem Security log + quyết định tsudisk #110/#111.
+> **Bước tiếp**: "tiếp RQ1" = thí điểm ADR-0011 trên repo này (ruleset 1 người duyệt, gỡ bypass `DeployKey`), dismiss có lý do theo
+> `THREAT_MODEL.md` 3.2, theo dõi 39 phiếu con; rồi HH1.
+
 > **03/12/2026 (12:00)**: chủ dự án đã duyệt + gộp #198 (`63c4415`, gộp bởi `nguyentrangtinhsu`). Tag `v13.0.0` CHƯA gắn: tài khoản máy vẫn
 > KHÔNG ĐẠT (active = `cam`) ⇒ không ghi GitHub; tag phải là tag có chú thích (`VERSIONING.md`) ⇒ gắn bằng git sau khi sửa tài khoản, ghi chú phát
 > hành = mục 13.0.0 CHANGELOG. Yêu cầu mới của chủ dự án ⇒ **Phase HH1** (huy hiệu/chứng nhận + đăng ký OpenSSF Best Practices); phiên không có
