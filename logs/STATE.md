@@ -3,10 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase HD3 phát hành)**: chủ dự án duyệt + gộp #207 (`1bd32bb`) ⇒ tag có chú thích + release `v13.3.0` xong. Commit ghi nhận
+> `cap-quyen-agent-may --ghi` đẩy sau lúc gộp ⇒ đưa vào PR tài liệu `hd3-state-v13-3-0`. 42 phiếu con `HD3-<repo>` sync `13.3.0` (hạn 10/12).
+> **Bước tiếp**: "tiếp KN6" / "tiếp HD4" / "tiếp XD4"; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase HD3 XONG)**: nhánh `hd3-tu-duyet-tai-khoan-may`, bộ quy ước `13.3.0`: `AGENT_PROTOCOL.md` v2.16.0 6.3.1 ủy quyền
 > thường trực tự PR/duyệt/gộp/deploy việc của tài khoản trên máy, ngoài máy báo NGAY; cờ `kiem-tai-khoan-may.sh --pr` (+13 ca test); ADR-0011
 > 2.2 điểm 5; `GIT_WORKFLOW.md` v2.3.0. Phiếu HD3 ĐÓNG (giữ phương án A: tệp nhạy cảm vẫn 👤). 42 phiếu con `HD3-<repo>`. Tag + release
-> `v13.2.1` (#206 đã gộp) xong. 👤: duyệt PR 13.3.0 (chạm `scripts/kiem-*` = tệp nhạy cảm) ⇒ tag `v13.3.0`. Phiếu MỞ: HD4, XD4, KN-tsutmylink, KN6.
+> `v13.2.1` (#206 đã gộp) xong. 👤: duyệt PR #207 (chạm `scripts/kiem-*` = tệp nhạy cảm) ⇒ tag `v13.3.0`; `cap-quyen-agent-may.py --ghi` chủ dự án đã chạy 14:17. Phiếu MỞ: HD4, XD4, KN-tsutmylink, KN6.
 > **Bước tiếp**: "tiếp KN6" / "tiếp HD4"; "tiếp RQ1" sau 05/12 10:44.
 
 > **03/12/2026 (Phase VA1, mã XONG)**: nhánh `va-13-2-1-lo4-ci1c` (xếp trên #205), bộ quy ước `13.2.1`: LO4 `gh-ra-quet.sh --sau` bẫy pipefail
