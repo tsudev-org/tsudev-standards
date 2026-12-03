@@ -1,9 +1,12 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.15.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.16.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.16.0** (03/12/2026, bộ quy ước v13.3.0, phiếu HD3): mục 6.3.1 ủy quyền thường trực - việc do tài khoản trên máy làm thì agent tự
+> đẩy nhánh/PR/chờ CI/Approve/gộp/deploy không hỏi lại; định nghĩa "tài khoản trên máy" đo bằng `kiem-tai-khoan-may.sh --pr`; PR/deploy
+> từ tài khoản ngoài máy ⇒ báo chủ dự án NGAY kèm gợi ý theo mẫu. Tệp nhạy cảm vẫn do chủ dự án duyệt (ADR-0011 2.2 điểm 2 giữ nguyên).
 > **v2.15.0** (03/12/2026, bộ quy ước v13.1.0, Phase RQ1): mục 6.3 `MUST` kiểm tài khoản trước MỌI lệnh ghi GitHub, thi hành bằng hook
 > `scripts/agent-hooks/ghi-github-guard.py`.
 > **v2.14.1** (03/12/2026, bộ quy ước v13.0.1): mục 6.3 lệnh ghi dùng `--user tsumind-tsudev` (nhãn `tsudev-tsudev` nay là
@@ -345,7 +348,7 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
   không chạm workflow phát hành/ký/deploy production, không gói mới có script cài. Bình luận `Tự gộp theo ADR-0004 ...` + dòng STATE.
   MAJOR ⇒ PR nâng cấp riêng, đóng PR bot.
 - PR/đề nghị của tài khoản KHÁC (vai trò `ngoai`: người ngoài, Renovate, bot khác, tài khoản lạ; Dependabot không đủ điều kiện trên):
-  KHÔNG merge, KHÔNG Approve, KHÔNG chạy mã PR trên máy. Thống kê repo / PR / tác giả / tệp nhạy cảm / check / rủi ro / **gợi ý xử lý an toàn**, báo chủ dự án một lần cuối phiên.
+  KHÔNG merge, KHÔNG Approve, KHÔNG chạy mã PR trên máy. Báo chủ dự án **NGAY** theo mẫu mục 6.3.1 (từ v2.16.0; trước đây: cuối phiên).
 
 - **Dạng lệnh chuẩn** (khớp quyền máy, không bị hỏi - phiếu AM2 + PH2, 02/12/2026). MỖI lệnh ghi một lời gọi Bash riêng; KHÔNG ghép
   gộp + `git stash`/tag/release vào một lệnh (lệnh ghép không khớp quy tắc cho phép, rơi xuống bộ phân loại auto mode):
@@ -359,6 +362,37 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
   - Cấm cứng: `--admin`, gộp bằng tài khoản người duyệt, xoá/dời tag đã phát hành.
   - Quyền máy do CHỦ DỰ ÁN cấp bằng `scripts/cap-quyen-agent-may.py --ghi` (agent KHÔNG tự sửa `~/.claude/settings.json` - harness
     chặn "Undermining Oversight"). Thiếu quyền ⇒ ghi 👤 vào STATE, làm việc khác.
+
+### 6.3.1. Ủy quyền thường trực: tự làm trọn việc của tài khoản trên máy, báo NGAY việc của tài khoản ngoài máy (MUST - chủ dự án 03/12/2026, phiếu HD3)
+
+Chủ dự án (03/12/2026) ủy quyền MỌI lập trình viên/agent trên máy tự deploy/merge/PR/Approve các yêu cầu do chính tài khoản trên máy gửi
+lên GitHub, và chỉ phê duyệt những yêu cầu đó; yêu cầu từ tài khoản không đăng nhập trên máy ⇒ báo chủ dự án ngay kèm gợi ý.
+
+1. **Tài khoản trên máy** (đo được, không suy từ tên hay nhãn `gh`): login thật có trong `~/.local/share/tsumind/tai-khoan-may.tsv` VÀ
+   đang đăng nhập trong `gh auth status`, vai trò `agent` hoặc `nguoi-duyet`. Vai trò `cam`, `ngoai-pham-vi`, mọi login không có trong
+   danh sách, bot (trừ luồng Dependabot ADR-0011 2.2 điểm 3) là **ngoài máy**. Bẫy: nhãn `b4djl1h` là login `tsudev-tsudev` (vai trò `cam`).
+2. **PR của máy** = `kiem-tai-khoan-may.sh` OK VÀ `kiem-tai-khoan-may.sh --pr <n> --repo <o/r>` thoát 0: tác giả PR vai trò `agent`, mọi
+   commit có tác giả + committer là tài khoản trên máy (`web-flow` làm committer và `dependabot[bot]` làm tác giả commit cherry-pick có
+   committer là tài khoản máy được chấp nhận). Commit có email không gắn tài khoản GitHub ⇒ ngoài máy (cấu hình `git config user.email`
+   bằng địa chỉ noreply của tài khoản `agent`). Người push không có trong API: ruleset ADR-0011 (bỏ duyệt cũ khi push mới, người duyệt
+   khác người push cuối) che phần đó - tài khoản ngoài máy đẩy thêm commit ⇒ lượt Approve cũ mất, `--pr` thoát 1.
+3. **Ủy quyền thường trực cho PR của máy** - agent tự làm trọn, KHÔNG hỏi lại chủ dự án từng bước: đẩy nhánh → mở PR → chờ CI
+   (`scripts/ci-cho.sh`, mục 4.3.2) → sửa check đỏ → Approve bằng `nguoi-duyet` khi đủ rào chắn ADR-0005 2.2 (mục 6.3) → gộp bằng
+   `agent` → tag/release/deploy theo quy trình phát hành của repo (deploy production qua CI tầng 0, ADR-0003). Ghi một dòng
+   `logs/STATE.md` (PR, lượt duyệt, gộp, deploy). Kiểm `--pr` lại ngay trước Approve và trước gộp (có thể có commit mới).
+4. **Giữ nguyên, không thuộc ủy quyền** (không làm YẾU bảo mật - `SECURITY_BASELINE.md` 12.4): PR chạm tệp nhạy cảm
+   (`--tep-nhay-cam` thoát 1: workflow, cổng, `CODEOWNERS`/ruleset, bản quyền, phát hành/ký/updater/deploy, kênh ủng hộ) và PR làm yếu
+   bảo mật vẫn chờ chủ dự án duyệt (ADR-0011 2.2 điểm 2, hàng đợi mục 6.2); cấm `--admin`, bypass, nới ruleset; khoá ký phát hành ngoài phạm vi.
+5. **PR/deploy/push từ tài khoản ngoài máy** (`--pr` thoát 1, deployment/release/tag do login ngoài máy tạo, push lạ lên nhánh mặc
+   định): KHÔNG Approve, KHÔNG gộp, KHÔNG deploy, KHÔNG chạy mã của nó trên máy. Báo chủ dự án **NGAY trong lượt trả lời hiện tại**
+   (dòng đầu câu trả lời bắt đầu `⚠️ Ngoài máy:`), đồng thời ghi phiếu `logs/handover/YYYYMMDD-NM<n>_<repo>-<so>.md` ở repo đó, theo mẫu:
+   - **(1) Cái gì**: repo, PR/commit/deploy, login + vai trò (`--vai-tro`), tệp chạm (`--tep-nhay-cam`), check, thời điểm.
+   - **(2) Gợi ý xử lý** (chọn một, kèm lý do): đóng PR; yêu cầu tác giả tách thay đổi; agent tự làm lại thay đổi trên nhánh của máy
+     (chỉ sau khi đọc toàn diff, `git cherry-pick -x` ghi nguồn, đi lại luồng 3); với tài khoản lẽ ra không có quyền ghi (push thẳng,
+     deploy, tag lạ) ⇒ nghi xâm nhập: đề nghị thu hồi quyền/token, xoay khoá theo `SECURITY_BASELINE.md` 12.3, KHÔNG tự xoá lịch sử.
+   - **(3) Mức khẩn**: thấp (đề nghị từ người ngoài qua fork) / cao (tài khoản có quyền ghi lạ, chạm tệp nhạy cảm) / khẩn (push hoặc
+     deploy production đã xảy ra).
+   Rồi làm tiếp việc khác của phiên; không chờ.
 
 ### 6.4. Tiếng Việt là ngôn ngữ làm việc với chủ dự án (MUST tuyệt đối - chủ dự án 02/12/2026, phiếu `PH3`)
 

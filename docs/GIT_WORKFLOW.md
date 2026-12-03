@@ -1,5 +1,7 @@
-# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.2.0)
+# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.3.0)
 
+> **v2.3.0** (03/12/2026, bộ quy ước v13.3.0, phiếu HD3): mục 4.5 ủy quyền thường trực - PR của tài khoản trên máy agent tự làm
+> trọn PR → CI → Approve → gộp → deploy; PR ngoài máy báo chủ dự án ngay (`AGENT_PROTOCOL.md` 6.3.1).
 > **v2.2.0** (03/12/2026, bộ quy ước v12.3.0, phiếu KN1/KN2/KN3 03/12): mục 4.1 test theo đồ thị phụ thuộc + chạy đủ test sau
 > sync đổi nguyên văn; mục 4.6 CI và sự cố GitHub (`workflow_dispatch` bắt buộc cho workflow PR, `scripts/ci-cho.sh`); mục 6 cấm lách
 > ruleset khi sự cố.
@@ -138,6 +140,10 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
 - **Squash and merge** là mặc định. Lịch sử `main` sạch, mỗi PR một commit.
 - **Rebase and merge** khi chuỗi commit thực sự có ý nghĩa riêng và đã được dọn.
 - **Merge commit**: chỉ cho nhánh phát hành.
+- **Ai bấm gộp** (hệ TsuMIND, `AGENT_PROTOCOL.md` 6.3.1, phiếu HD3): PR của tài khoản trên máy (`kiem-tai-khoan-may.sh --pr <n>`
+  thoát 0) ⇒ agent tự làm trọn: đẩy nhánh, mở PR, chờ CI, Approve bằng `nguoi-duyet` khi đủ rào chắn ADR-0005 2.2, gộp bằng `agent`,
+  tag/release/deploy theo quy trình repo - không hỏi lại chủ dự án. PR chạm tệp nhạy cảm hoặc làm yếu bảo mật ⇒ chủ dự án duyệt.
+  PR/deploy của tài khoản ngoài máy (`--pr` thoát 1) ⇒ không Approve/gộp/deploy, báo chủ dự án NGAY kèm gợi ý theo mẫu 6.3.1 điểm 5.
 
 ### 4.6. CI và sự cố GitHub (`MUST`, v2.2.0 - phiếu KN2/KN3 03/12/2026)
 

@@ -8,6 +8,24 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.3.0 - 03/12/2026
+
+Phase **HD3** - ủy quyền thường trực tự PR/duyệt/gộp/deploy việc của tài khoản trên máy; tài khoản ngoài máy ⇒ báo ngay (phiếu
+`20261203-HD3` từ tsumind, chủ dự án yêu cầu 03/12/2026). MINOR: thêm quy định + cờ script, không bỏ quy định cũ.
+
+- **`AGENT_PROTOCOL.md` v2.16.0 mục 6.3.1**: định nghĩa "tài khoản trên máy" đo được (danh sách `tai-khoan-may.tsv` + `gh auth status`,
+  vai trò `agent`/`nguoi-duyet`); PR của máy ⇒ agent tự làm trọn đẩy nhánh → PR → CI → Approve (rào chắn ADR-0005 2.2) → gộp →
+  tag/release/deploy, không hỏi lại; PR/deploy/push của tài khoản ngoài máy ⇒ không Approve/gộp/deploy, báo chủ dự án NGAY (dòng
+  `⚠️ Ngoài máy:` + phiếu `NM<n>`) theo mẫu 3 phần cái gì / gợi ý xử lý / mức khẩn. Mục 6.3 ý "PR tài khoản khác" đổi từ "báo cuối phiên"
+  sang "báo ngay".
+- **Giữ nguyên** (phương án A của phiếu): tệp nhạy cảm và PR làm yếu bảo mật vẫn do chủ dự án duyệt (ADR-0011 2.2 điểm 2,
+  `SECURITY_BASELINE.md` 12.4).
+- **`kiem-tai-khoan-may.sh --pr <n> [--repo <o/r>]`**: thoát 0 khi tác giả PR vai trò `agent` và mọi commit có tác giả + committer là tài
+  khoản trên máy (`web-flow` committer; `dependabot[bot]` tác giả commit gom bằng cherry-pick); 1 = PR ngoài máy; 2 = không đọc được
+  (fail-closed); 3 = PR Dependabot. Chỉ đọc. `test-kiem-tai-khoan-may.sh` thêm 13 ca; chạy thật #204-#206 thoát 0.
+- **ADR-0011** mục 2.2 điểm 5 (bổ sung), **`GIT_WORKFLOW.md`** v2.3.0 mục 4.5 "Ai bấm gộp".
+- Phiếu con `20261203-HD3-<repo>` cho mọi repo (sync bộ quy ước + chép cờ `--pr` vào quy trình gộp).
+
 ## 13.2.1 - 03/12/2026
 
 Phase **VA1** - bản vá script (phiếu `20261203-LO4` từ tsumind, `20261203-LO1` từ tsufiles = Phase CI1c). PATCH: sửa lỗi, không đổi quy định.
