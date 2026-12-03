@@ -8,9 +8,25 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.8.0 - 03/12/2026
+
+Phase **KN9** (chủ dự án ủy quyền trực tiếp 03/12/2026 + phiếu `20261203-KN9` từ tsufiles). MINOR: đổi quy trình duyệt, không đổi cổng.
+
+- **ADR-0014** - ủy quyền toàn phần: mọi agent trên máy tự Approve (nhãn `nguoi-duyet`) + gộp PR của máy, kể cả tệp nhạy cảm/làn B, với
+  rào chắn bù (check xanh, không `--admin`, đọc toàn diff + rà sâu ghi ở PR, hậu kiểm STATE). Giữ **nhóm DỪNG tối thiểu** (phương án A
+  của phiếu KN9): ký/updater; workflow thêm/nới `permissions`/bí mật/`environment`/`pull_request_target`/`workflow_run`; action bên thứ ba
+  mới; `CODEOWNERS`/ruleset; làm yếu bảo mật chưa có ADR; hành động không đảo ngược ngoài PR. Lớp quyền Claude Code (`[Undermining
+  Oversight]`) do chủ dự án tự mở bằng quy tắc hẹp; dự phòng `! <lệnh>`.
+- Sửa ADR-0005 2.3, ADR-0013 (ghi chú); `AGENT_PROTOCOL.md` v2.18.0 mục 6.3.1 điểm 4 + 4a; `GIT_WORKFLOW.md` v2.5.0 mục 4.5.
+- **Quyền agent (chủ dự án yêu cầu 03/12/2026)**: `SECURITY_BASELINE.md` v3.9.0 mục 12.9 - agent `MUST NOT` tự sửa quyền (tệp settings
+  người dùng/dự án, hooks, `claude config`/`mcp add`, `claude` lồng nới quyền, nhờ phiên khác); chủ dự án tự cấp theo mẫu hẹp nhất
+  `templates/claude-permissions.json` (`allow` chỉ `gh pr review <n> --approve` + `gh pr merge <n> --merge`, `deny` mọi `--admin`...).
+  Hook mới `scripts/agent-hooks/quyen-guard.py` (+50 ca test, cổng 6d) chặn tất định tự sửa quyền + nhóm DỪNG máy nhận diện được.
+- Đổi tên Phase của phiếu `KN-tsutmylink` (13.7.0) thành `KNT` để không trùng mã phiếu KN9.
+
 ## 13.7.0 - 03/12/2026
 
-Phase **KN9** (phiếu `20261203-KN-tsutmylink` từ tsutmylink, P6 giám sát HEAD). MINOR: thêm quy định, không đổi cổng.
+Phase **KNT** (phiếu `20261203-KN-tsutmylink` từ tsutmylink, P6 giám sát HEAD). MINOR: thêm quy định, không đổi cổng.
 
 - `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4 MỚI - lõi Rust + Flutter trên Android: `reqwest` 0.13 + rustls KHÔNG dựa vào
   `rustls-platform-verifier` mặc định trên Android (cần JNI + AAR) ⇒ `webpki-root-certs` + `tls_certs_only` dưới `cfg(target_os = "android")`,

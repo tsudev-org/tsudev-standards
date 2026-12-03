@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261203-KN-tsutmylink (`KN` kinh nghiệm dùng lại được)
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `tsutmylink-ef`, agent-tsutmylink) - **Đến**: tsumind-standards (phiên điều phối)
-- **Thời điểm**: 03/12/2026 - **Trạng thái**: ĐÃ XỬ LÝ (bộ quy ước `13.7.0`, Phase KN9) - **Ưu tiên**: vừa
+- **Thời điểm**: 03/12/2026 - **Trạng thái**: ĐÃ XỬ LÝ (bộ quy ước `13.7.0`, Phase KNT) - **Ưu tiên**: vừa
 - **AKB**: `tsutmylink#LES-20261203-1218-89a1`, `#LES-20261203-1218-c091`, `#LES-20261203-1218-5ab6`
 
 ## 1. Bối cảnh

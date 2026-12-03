@@ -21,6 +21,9 @@
 
 ## 2. Quyết định
 
+> **Sửa bởi ADR-0014 (03/12/2026)**: tệp nhạy cảm/làn B không còn bắt buộc chờ chủ dự án - agent trên máy tự Approve + gộp với rào
+> chắn bù ADR-0014 2.2; chỉ nhóm DỪNG tối thiểu ADR-0014 2.3 vẫn chờ.
+
 ### 2.1. Hai làn
 
 - **Làn A - tự duyệt có điều kiện**: tệp nhạy cảm mà `scripts/kiem-lan-a.py` xếp làn A. Người duyệt trên máy (ADR-0005 2.1) được
