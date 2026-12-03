@@ -12,7 +12,9 @@
 3. **Hồ sơ là tệp trong repo** (MUST): `docs/certification/<kenh>.md` (+ `<kenh>.json` khi có công cụ điền). Trang web chỉ là bản chép.
 4. **Đứng tên chủ dự án**: không câu chữ "do AI thực hiện"; câu hỏi về tính năng AI thật của app trả lời đúng mã
    (`STORE_SUBMISSION.md` mục 0.1).
-5. **Chi phí 0**: chỉ chương trình miễn phí; có phí ⇒ chủ dự án duyệt trước, ghi số tiền + lý do vào kế hoạch.
+5. **Chi phí 0 tuyệt đối** (chủ dự án 03/12/2026, phiếu `20261203-KN-tsuguard`): mục tiêu mọi dự án là 0 đồng - chỉ lập hồ sơ khi đăng
+   ký/duyệt HOÀN TOÀN miễn phí, không dùng nền tảng tính phí trong quy trình. Mục có phí (C6 nhánh Certum, C10, C11, mọi lệ phí) mặc định
+   `không áp dụng: có phí`; chỉ lập khi có đường miễn phí. Ngoại lệ duy nhất: khoản đã trả trước ngày này (tài khoản Google Play, C8).
 6. **Thứ tự nền tảng** (ADR-0009): chỉ lập hồ sơ cho website, Windows, Android; Apple/Linux đang DỪNG.
 
 ## 2. Danh mục theo loại sản phẩm
@@ -24,12 +26,12 @@
 | C3 | Chữ ký + chứng thực bản phát hành (Sigstore, attestation, SBOM) | repo có Release | 0 | agent (CI) | mọi tệp phát hành |
 | C4 | Microsoft Partner Center (Store) + xếp hạng IARC | app Windows | 0 | 👤 tài khoản, agent soạn + điền hồ sơ | đã duyệt trên Store |
 | C5 | winget-pkgs / Scoop | app Windows | 0 | agent (CI) | gói mỗi bản |
-| C6 | Ký mã Windows (SignPath Foundation / Certum OSS) | `.exe` tải trực tiếp | 0 / có phí | 👤 | khi đủ điều kiện |
+| C6 | Ký mã Windows (SignPath Foundation; Certum OSS có phí ⇒ không áp dụng) | `.exe` tải trực tiếp | 0 | 👤 | khi đủ điều kiện SignPath |
 | C7 | Microsoft Security Intelligence (WDSI) báo nhầm | tệp Windows bị gắn cờ | 0 | agent soạn + điền, 👤 đăng nhập | 0 engine gắn cờ |
 | C8 | Google Play Console (An toàn dữ liệu, IARC, quyền truy cập app) | app Android | đã trả | 👤 tài khoản, agent soạn + điền | đã duyệt |
 | C9 | Google Search Console + Bing Webmaster (tên miền) | website sản phẩm | 0 | 👤 xác minh DNS, agent theo dõi | không cảnh báo Safe Browsing |
-| C10 | Nhãn hiệu (Cục SHTT Việt Nam, nhóm 9/42/35) | thương hiệu TsuMIND + tên sản phẩm chủ lực | có phí | 👤 nộp, agent soạn hồ sơ | văn bằng (dùng ™ tới khi có) |
-| C11 | Quyền tác giả phần mềm/logo (Cục Bản quyền tác giả) | sản phẩm chủ lực, logo | có phí | 👤 nộp, agent soạn hồ sơ | giấy chứng nhận |
+| C10 | Nhãn hiệu (Cục SHTT Việt Nam, nhóm 9/42/35) | thương hiệu TsuMIND + tên sản phẩm chủ lực | có phí ⇒ mặc định không áp dụng | 👤 nộp, agent soạn hồ sơ | dùng ™; nộp chỉ khi có đường miễn phí |
+| C11 | Quyền tác giả phần mềm/logo (Cục Bản quyền tác giả) | sản phẩm chủ lực, logo | có phí ⇒ mặc định không áp dụng | 👤 nộp, agent soạn hồ sơ | giữ bằng chứng nguồn gốc (git, `MANIFEST`); nộp chỉ khi miễn phí |
 
 Website sản phẩm: C1-C2 (repo), C9. App Windows: C1-C7. App Android: C1-C3, C8. Thư viện/công cụ/bộ quy ước: C1-C3.
 
@@ -44,7 +46,7 @@ Website sản phẩm: C1-C2 (repo), C9. App Windows: C1-C7. App Android: C1-C3, 
 | C4 | Microsoft Store | chưa | `docs/certification/microsoft-store.md` | sau bản 1.0 | 👤 + agent |
 ```
 
-Trạng thái: `chưa` / `đang soạn` / `đã nộp <ngày>` / `đạt <mức> (<id>)` / `không áp dụng: <lý do>`.
+Trạng thái: `chưa` / `đang soạn` / `đã nộp <ngày>` / `đạt <mức> (<id>)` / `không áp dụng: <lý do>` (vd. `không áp dụng: có phí`).
 
 ## 4. Quy trình một hồ sơ
 

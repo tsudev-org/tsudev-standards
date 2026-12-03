@@ -32,7 +32,8 @@
    duyệt; chỉ dùng tài khoản đang sở hữu hồ sơ (`CERTIFICATION.md` mục 6), do 👤 đăng nhập.
 5. **Ai bấm nộp**: agent được bấm nộp khi (a) hồ sơ tự chứng nhận miễn phí, sửa lại được (OpenSSF Best Practices) và chủ dự án đã ủy quyền
    cho đúng repo/kênh, hoặc (b) chủ dự án đã xem bản nháp trong phiên. Mọi tuyên bố pháp lý, nộp có phí, xác minh danh tính, nộp đơn nhãn
-   hiệu/bản quyền ⇒ 👤 bấm. Phí > 0 đồng ⇒ chủ dự án duyệt trước (ADR-0006, chi phí 0).
+   hiệu/bản quyền ⇒ 👤 bấm. **Chi phí 0 tuyệt đối** (chủ dự án 03/12/2026): chỉ hồ sơ đăng ký/duyệt hoàn toàn miễn phí; mục có phí
+   mặc định `không áp dụng: có phí` (`CERTIFICATION.md` mục 1 điểm 5).
 6. **Sổ hồ sơ toàn hệ**: bảng ID hồ sơ ↔ repo ở `CERTIFICATION.md` mục 6; đổi tên org/repo/tên miền ⇒ sửa `repo_url`/`homepage_url` các
    hồ sơ trong cùng đợt đổi tên.
 7. **Phạm vi nền tảng**: chỉ hồ sơ của nền tảng đang làm theo ADR-0009 (website, Windows, Android); Apple/Linux đã DỪNG ⇒ không lập hồ sơ mới.

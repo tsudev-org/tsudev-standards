@@ -16,7 +16,8 @@ Phase **HH1** - chương trình huy hiệu/chứng nhận cho mọi sản phẩm
   Practices/Scorecard, chữ ký bản phát hành, Microsoft Store/winget/ký mã/WDSI, Google Play, Search Console, nhãn hiệu, quyền tác giả);
   `MUST` mục `## Kế hoạch huy hiệu` trong `docs/PLAN.md` mỗi repo; hồ sơ lưu ở `docs/certification/<kenh>.{md,json}`; trả lời trung thực
   kèm bằng chứng; rào chắn trình duyệt (👤 đăng nhập/2FA, agent không nhập mật khẩu/2FA/thanh toán/giấy tờ, không dùng tài khoản
-  `nguoi-duyet`/`cam`); ai được bấm nộp; sổ 12 hồ sơ OpenSSF của hệ.
+  `nguoi-duyet`/`cam`); ai được bấm nộp; sổ 12 hồ sơ OpenSSF của hệ; **chi phí 0 tuyệt đối** - mục có phí (Certum, nhãn hiệu, bản quyền)
+  mặc định `không áp dụng: có phí` (chủ dự án 03/12/2026, phiếu `20261203-KN-tsuguard`).
 - Hồ sơ OpenSSF Best Practices **17429** cho repo này: `docs/certification/openssf-best-practices.{json,md}` (60 Met, 6 N/A, 1 Unmet gợi
   ý `dynamic_analysis`). Làm cho đạt trước khi khai: phần **English** ở `README.md`, `CONTRIBUTING.md`, `SECURITY.md`; mẫu Issue
   `bug.yml` song ngữ; chính sách kiểm thử trong `CONTRIBUTING.md`; bảng phiên bản hỗ trợ `SECURITY.md` sửa `2.x` ⇒ `13.x`.
