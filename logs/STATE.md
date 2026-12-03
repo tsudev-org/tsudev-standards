@@ -3,6 +3,30 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (12:20)**: chủ dự án đăng nhập lại `tsumind-tsudev` ⇒ `kiem-tai-khoan-may.sh` OK (điều phối tự kiểm). Đã gắn tag có chú thích +
+> release `v13.0.0` (Latest, `63c4415`). Token agent KHÔNG có scope `workflow` ⇒ PR sửa `.github/workflows` cần chủ dự án. Chặn ghi GitHub dưới đây
+> ĐÃ GỠ; các thao tác bằng tài khoản `cam` (dưới) vẫn chờ 👤 xem Security log + quyết định tsudisk #110/#111.
+> **Bước tiếp**: "tiếp RQ1" = thí điểm ADR-0011 trên repo này (ruleset 1 người duyệt, gỡ bypass `DeployKey`), dismiss có lý do theo
+> `THREAT_MODEL.md` 3.2, theo dõi 39 phiếu con; rồi HH1.
+
+> **03/12/2026 (12:00)**: chủ dự án đã duyệt + gộp #198 (`63c4415`, gộp bởi `nguyentrangtinhsu`). Tag `v13.0.0` CHƯA gắn: tài khoản máy vẫn
+> KHÔNG ĐẠT (active = `cam`) ⇒ không ghi GitHub; tag phải là tag có chú thích (`VERSIONING.md`) ⇒ gắn bằng git sau khi sửa tài khoản, ghi chú phát
+> hành = mục 13.0.0 CHANGELOG. Yêu cầu mới của chủ dự án ⇒ **Phase HH1** (huy hiệu/chứng nhận + đăng ký OpenSSF Best Practices); phiên không có
+> công cụ trình duyệt. **Bước tiếp**: 👤 sửa tài khoản ⇒ "tiếp RQ1" (tag + release `v13.0.0`, thí điểm ADR-0011) ⇒ "tiếp HH1".
+
+> **03/12/2026 (11:30) ⛔ CHẶN - tài khoản máy KHÔNG ĐẠT** (tsuguard-11 báo, điều phối kiểm lại): nhãn `gh` `tsudev-tsudev` (ACTIVE) nay là login
+> `tsudev-tsudev` vai trò `cam`; tài khoản agent `tsumind-tsudev` KHÔNG còn đăng nhập. `kiem-tai-khoan-may.sh` thoát 1. Hệ quả: PR #198 + push nhánh
+> `rq1-ra-quet-sau-bao-mat` đứng tên tài khoản `cam` (trái ADR-0002 mục 3) - KHÔNG gộp bằng tài khoản này. Dừng mọi thao tác ghi GitHub (push, gộp,
+> Approve, áp ruleset ADR-0011) toàn máy tới khi 👤 chủ dự án: `gh auth login` tài khoản `tsumind-tsudev` ⇒ `gh auth switch` sang nó ⇒ chạy lại
+> `kiem-tai-khoan-may.sh`; xem Security log của `tsudev-tsudev` (đăng nhập đổi ngoài ý muốn có thể là dấu hiệu bị chiếm - 12.3); quyết định PR #198:
+> giữ (chủ dự án duyệt + gộp) hay đóng và mở lại bằng tài khoản agent. Lệnh `GH_TOKEN=$(gh auth token --user tsudev-tsudev)` trong CLAUDE.md nay trỏ
+> vào tài khoản `cam` - cần sửa nhãn.
+> Đã ghi bằng tài khoản `cam` trước khi phát hiện (để chủ dự án đối chiếu Security log): tsumind-standards PR #198 + nhánh `rq1-ra-quet-sau-bao-mat`
+> (commit `4ecc547`); tsufiles 2 commit `04bd5358`, `14635ab3` trên nhánh `ci/tg2-mot-target-x64` (PR #200 do `tsumind-tsudev` tạo, chưa gộp/duyệt)
+> + bình luận `#issuecomment-7366952160`. tsuguard: chưa đẩy được (403). **tsudisk: GỘP vào `main` bằng `cam`** - PR #110 (tác giả
+> `tsumind-tsudev`) lúc 03:40Z, PR #111 (chỉ STATE) TẠO + GỘP lúc 03:53Z; CI 9/9 xanh, không tệp ký/updater, đã deploy - không tự hoàn tác,
+> 👤 chủ dự án quyết. Mọi phiên đã dừng ghi.
+
 > **03/12/2026 (11:10, Phase RQ1 - phần bộ quy ước XONG, phiên `tsudev-standards-87`)**: nhánh `rq1-ra-quet-sau-bao-mat`, bộ quy ước `13.0.0`:
 > `scripts/gh-ra-quet.sh` (+ test 17 ca, CI), ADR-0011 (1 người duyệt mọi repo, 0 bypass; chi phí 0), `SECURITY_BASELINE.md` v3.8.0 (4.5 Dọn sạch
 > cảnh báo, 11.1), ADR-0002/0004 sửa, `AGENT_PROTOCOL.md` v2.14.0, `docs/THREAT_MODEL.md`, `ci-cho.sh` bỏ `curl | python`; LO3 (`APP_INTEGRITY.md`
