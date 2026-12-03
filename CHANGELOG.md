@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.11.0 - 03/12/2026
+
+MINOR (phiếu `20261203-KN10` từ website chính, chủ dự án yêu cầu trực tiếp): mẫu quyền phủ cả vòng đời PR để chủ dự án không phải dán tay.
+
+- `templates/claude-permissions.json`: `allow` thêm `git push` / `-u origin *` / `--force-with-lease origin *` (cả dạng tiền tố
+  `GH_TOKEN=$(gh auth token --user tsumind-tsudev)`), `gh pr create|update-branch`, `gh run rerun`, `gh pr merge * --merge --delete-branch`,
+  `npm --workspace apps/* run deploy [-- --kiem]`; `deny` đẩy thẳng `main` (`origin main`, `* main`, `HEAD:main`, `*:main`) và ép đẩy trần
+  (`--force`, `-f`, refspec `+`). Mẫu nay 19 allow, 50 deny. Chủ dự án áp bằng `scripts/agent-hooks/ap-mau-quyen.py`.
+- ADR-0014 2.4 điểm 2 + mục mới **2.4.1** thứ tự gộp khi check ghim lượt duyệt theo head SHA (PR cần duyệt gộp CUỐI).
+- `AGENT_PROTOCOL.md` v2.19.0 (6.3.1 điểm 4a, 4b), `SECURITY_BASELINE.md` v3.11.0 (12.9 điểm 2), `GIT_WORKFLOW.md` v2.6.0 (4.1 hook
+  `pre-push` đối chiếu ref được đẩy với `HEAD`; 4.5 thứ tự gộp).
+
 ## 13.10.1 - 03/12/2026
 
 PATCH (phiếu `20261203-LO5` từ tsuguard): sync `v13.10.0` bỏ sót cổng 5j ở MỌI repo con.
