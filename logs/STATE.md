@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase KN10, mã XONG)**: nhánh `kn10-mau-quyen-vong-doi-pr` (xếp sau #220), bộ quy ước `13.11.0`: mẫu quyền phủ cả vòng đời PR
+> (đẩy nhánh, `--force-with-lease`, mở PR, `update-branch`, `run rerun`, gộp `--delete-branch`, deploy `npm --workspace apps/* run deploy`),
+> deny đẩy `main` + ép đẩy trần; ADR-0014 2.4.1 thứ tự gộp khi check ghim duyệt theo head SHA. Phiếu KN10 ĐÃ XỬ LÝ.
+> #220 (13.10.1): CI 6/6 xanh, đã rà làn B, Approve bị bộ phân loại chặn `[Undermining Oversight]` (ADR-0014 2.4) - không lách.
+> 👤 [OWNER]: Approve #220 rồi gộp; sau đó Approve PR KN10; áp mẫu quyền mới bằng `ap-mau-quyen.py` (khi có quy tắc allow, agent tự làm).
+> **Bước tiếp**: gộp #220 ⇒ tag/release `v13.10.1` ⇒ nhắn tsuguard + 15 repo KN5R; gộp KN10 ⇒ `v13.11.0`.
+
 > **03/12/2026 (Phase LO5, mã XONG)**: nhánh `rq1-theo-doi-bao-ve`, bộ quy ước `13.10.1`: cổng 5j thành vỏ `.sh` nhúng Python (sync cũ
 > chỉ chép `*.sh` ⇒ bản `.py` 13.10.0 không tới repo con nào), `--check` bắt tệp thiếu, 5j TRƯỢT khi sync hỏng; thử đầu-cuối bằng sync
 > `v13.10.0` đạt. Phiếu LO5 ĐÃ XỬ LÝ. **Bước tiếp**: PR ⇒ gộp ⇒ tag + release `v13.10.1` ⇒ nhắn tsuguard + 15 repo KN5R sync 13.10.1.

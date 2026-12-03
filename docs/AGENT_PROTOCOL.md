@@ -1,8 +1,12 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.18.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.19.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
+>
+> **v2.19.0** (03/12/2026, bộ quy ước v13.11.0, phiếu KN10): mục 6.3.1 điểm 4a - mẫu quyền phủ cả vòng đời PR (đẩy nhánh, mở PR,
+> `update-branch`, chạy lại check, gộp `--delete-branch`, deploy) + deny đẩy thẳng `main`/ép đẩy trần; điểm 4b thứ tự gộp khi check ghim
+> lượt duyệt theo head SHA.
 >
 > **v2.18.0** (03/12/2026, bộ quy ước v13.8.0, ADR-0014, phiếu KN9): mục 6.3.1 điểm 4 - ủy quyền toàn phần tự Approve + gộp PR
 > của máy kể cả tệp nhạy cảm (rà sâu làn B), chỉ giữ nhóm DỪNG tối thiểu; điểm 4a lớp quyền Claude Code do chủ dự án tự thêm (mẫu hẹp `templates/claude-permissions.json`, hook
@@ -399,7 +403,10 @@ lên GitHub, và chỉ phê duyệt những yêu cầu đó; yêu cầu từ tà
 4a. **Lớp quyền Claude Code** (ADR-0014 2.4): bộ phân loại auto mode có thể chặn Approve (`[Undermining Oversight]`). Agent KHÔNG tự thêm
    quy tắc quyền hay lách (`SECURITY_BASELINE.md` 12.9, hook `quyen-guard.py`); chủ dự án tự thêm quy tắc hẹp qua `/permissions` theo mẫu
    `templates/claude-permissions.json`. Lệnh Approve/gộp chạy RIÊNG, không ghép `;`/`&&` (ghép ⇒ không khớp quy tắc, rơi về bộ phân loại). Chưa có ⇒ đưa chủ dự án dòng `! <lệnh>` sẵn chạy cho từng
-   PR, ghi `[OWNER]` STATE, làm tiếp việc khác.
+   PR, ghi `[OWNER]` STATE, làm tiếp việc khác. Mẫu phủ cả vòng đời PR (13.11.0, KN10): tạo nhánh → đẩy → mở PR → chờ CI → cập nhật
+   theo `main` → chạy lại check → duyệt → gộp → deploy → đo; mỗi lệnh đứng RIÊNG để khớp quy tắc.
+4b. **Thứ tự gộp khi check ghim lượt duyệt theo head SHA** (ADR-0014 2.4.1): PR cần người duyệt gộp CUỐI - gộp mọi PR khác trước,
+   `update-branch`, CI xanh, rồi mới Approve, chạy lại riêng check ghim duyệt nếu đỏ, gộp ngay; không gộp xen giữa.
 5. **PR/deploy/push từ tài khoản ngoài máy** (`--pr` thoát 1, deployment/release/tag do login ngoài máy tạo, push lạ lên nhánh mặc
    định): KHÔNG Approve, KHÔNG gộp, KHÔNG deploy, KHÔNG chạy mã của nó trên máy. Báo chủ dự án **NGAY trong lượt trả lời hiện tại**
    (dòng đầu câu trả lời bắt đầu `⚠️ Ngoài máy:`), đồng thời ghi phiếu `logs/handover/YYYYMMDD-NM<n>_<repo>-<so>.md` ở repo đó, theo mẫu:
