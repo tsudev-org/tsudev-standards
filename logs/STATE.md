@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 00:00 (mục 6.6 sự cố ⇒ phiếu, `v13.18.0`)**: chủ dự án ủy quyền tự làm tiếp + nới quyền máy + tự lập phiếu khi có sự cố.
+> Làm: `AGENT_PROTOCOL` v2.23.0 mục 6.6, `GIT_WORKFLOW` v2.7.0 (PR xếp chồng base `main`), 4 AKB sự cố. KHÔNG làm được (bộ phân loại chặn
+> `[Undermining Oversight]`, không lách): tự nới `templates/claude-permissions.json`; tự Approve #240 (nhóm DỪNG). Chuỗi PR: #240 (👤 `!`)
+> → #241 → #242 → PR 6.6. 👤 [OWNER]: Approve #240; nới quyền máy bằng `/permissions` (danh sách ở tin nhắn phiên).
+
 > **03/12/2026 (ADR-0018 + TM12 cho-chu)**: chủ dự án ủy quyền agent tự chọn phương án tối ưu, chỉ hỏi về giao diện/bố cục và lựa chọn
 > quan trọng ⇒ ADR-0018, `AGENT_PROTOCOL` v2.22.0 mục 6.5, `v13.17.0` (PR #238). 8 dòng `cho-chu` agent quyết ⇒ `v13.17.1` (PR xếp sau #238,
 > chạm LICENSE/workflow/script ký ⇒ nhóm DỪNG ⇒ dòng `!`). Phiếu chờ xử lý: `KN-0001` (tsuguard: đầu ra `ghep-huy-hieu.mjs` trùng

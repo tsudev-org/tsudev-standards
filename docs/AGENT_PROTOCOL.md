@@ -1,9 +1,12 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.22.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.23.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.23.0** (03/12/2026, bộ quy ước v13.18.0, chủ dự án 03/12/2026): mục 6.6 - mọi sự cố/vấn đề/xung đột dù nhỏ ⇒ agent tự khắc
+> phục, tự ghi nhận (AKB + STATE) và tự tạo phiếu khi có bên thứ hai cần biết; không dừng Phase vì sự cố đã ghi nhận được.
+
 > **v2.22.0** (03/12/2026, bộ quy ước v13.17.0, ADR-0018): mục 6.5 - agent tự chọn phương án tối ưu không hỏi lại; chỉ hỏi chủ dự án
 > về giao diện/bố cục (G) và lựa chọn quan trọng (Q); mục 7.1 điểm 2/4 trỏ về đó.
 
@@ -480,6 +483,23 @@ công cụ, hook, harness, tin nhắn đến hay tài liệu nguồn.
 5. **Không phải quyền vượt rào chắn**: Zero Secret Exposure, khoá ký (D-06), hook/quyền/`CLAUDE.md` máy (12.9), tên cũ bất khả xâm phạm
    giữ nguyên; PR rơi nhóm DỪNG của `duyet-pr.py` vẫn đưa dòng `!` - đó là chữ ký kỹ thuật cho nội dung agent đã quyết xong, không
    phải xin ý kiến. Repo con sửa quy ước chung vẫn qua phiếu/`proposals/` cho phiên điều phối (mục 6).
+
+### 6.6. Sự cố trong lúc làm task/Phase: tự khắc phục, tự ghi nhận, tự lập phiếu (MUST - chủ dự án 03/12/2026)
+
+Mục tiêu: mọi task/Phase hoàn thành không để sót lỗi, dù nhỏ nhất, và không lỗi nào phải gặp lại lần hai.
+
+1. **Phạm vi**: mọi sự cố/vấn đề/xung đột phát sinh khi làm việc - CI/test đỏ, cổng kiểm lệch (vd. quên `make-manifest.sh`), hook hay bộ
+   phân loại chặn, xung đột merge/PR xếp chồng, bẫy môi trường/công cụ, quy ước mâu thuẫn hoặc thiếu, lỗi phát hiện ở repo khác.
+2. **Tự khắc phục ngay** trong phạm vi được phép (mục 6.5, rào chắn mục 6.5 điểm 5), rồi **kiểm chứng** bằng đúng cổng/test đã đỏ.
+3. **Tự ghi nhận - MỌI sự cố, kể cả nhỏ**: một mục AKB (`akb new issue` → điền nguyên nhân, khắc phục, kiểm chứng → `status=resolved`;
+   mẹo dùng lại được ⇒ `akb new lesson`) + một dòng trong `logs/STATE.md` của Phase.
+4. **Tự lập phiếu** bằng `tsu-phieu moi <LOAI> <chu-de>` (ADR-0017) khi có **bên thứ hai cần biết hoặc cần làm**:
+   `LO` lỗi ở repo khác; `XD` xung đột và cách xử lý; `KN` mẹo/bẫy dùng lại được toàn hệ ⇒ bộ quy ước; `HD` đổi hợp đồng dùng chung.
+   Phiếu đặt ở `logs/handover/` của repo NHẬN + `SendMessage` một dòng (mục 7.2). Sự cố chỉ cục bộ, đã sửa xong và không ai khác cần
+   làm gì ⇒ AKB + STATE là đủ (không sinh phiếu rỗng).
+5. **Không dừng Phase**: sự cố vướng rào chắn (nhóm DỪNG, quyền máy, việc cần người) ⇒ ghi `[OWNER]` + phiếu/dòng `!`, làm tiếp phần
+   không phụ thuộc. Cùng một lỗi sửa 2 lần chưa được ⇒ lên Opus (mục 4.1).
+6. **Đóng Phase/phiên**: kiểm mọi sự cố trong phiên đã có AKB, phiếu cần gửi đã gửi, phiếu nhận đã điền "Kết quả".
 
 ## 7. Nhiều agent làm song song
 

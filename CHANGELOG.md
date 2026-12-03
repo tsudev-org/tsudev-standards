@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.18.0 - 03/12/2026
+
+MINOR (chủ dự án 03/12/2026): **sự cố ⇒ tự khắc phục, tự ghi nhận, tự lập phiếu**.
+
+- `AGENT_PROTOCOL.md` v2.23.0 mục 6.6: mọi sự cố/vấn đề/xung đột dù nhỏ trong task/Phase ⇒ tự sửa + kiểm chứng; MỌI sự cố có mục AKB +
+  dòng STATE; phiếu `LO`/`XD`/`KN`/`HD` (`tsu-phieu moi`) khi bên thứ hai cần biết/làm; vướng rào chắn ⇒ `[OWNER]` rồi làm tiếp; đóng
+  Phase kiểm đủ AKB/phiếu. `AGENTS.md` mục 2.
+- `GIT_WORKFLOW.md` v2.7.0 mục 4.5: PR xếp chồng luôn đặt base `main` (sự cố #239 bị GitHub đóng khi nhánh base xoá).
+- Áp ngay cho phiên: 4 sự cố ghi AKB và đóng (`ISS-20261203-2356-*`).
+- Mở rộng mẫu quyền `templates/claude-permissions.json` cho thao tác thường ngày: KHÔNG làm trong bản này - bộ phân loại auto mode chặn
+  agent tự nới quyền của chính mình (`[Undermining Oversight]`); việc của chủ dự án.
+
 ## 13.17.3 - 03/12/2026
 
 PATCH (phiếu KN-0002 từ tsumind): đồng bộ làm lệch artifact sinh từ token.

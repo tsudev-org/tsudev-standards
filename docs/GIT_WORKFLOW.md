@@ -1,4 +1,6 @@
-# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.6.0)
+# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.7.0)
+
+> **v2.7.0** (03/12/2026, bộ quy ước v13.18.0, sự cố #239): mục 4.5 PR xếp chồng luôn đặt base `main`.
 
 > **v2.6.0** (03/12/2026, bộ quy ước v13.11.0, phiếu KN10): mục 4.5 thứ tự gộp khi check ghim lượt duyệt theo head SHA; mục 4.1 hook
 > pre-push chạy test theo tệp đổi phải đối chiếu ref được đẩy với `HEAD`.
@@ -159,6 +161,9 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
   PR/deploy của tài khoản ngoài máy (`--pr` thoát 1) ⇒ không Approve/gộp/deploy, báo chủ dự án NGAY kèm gợi ý theo mẫu 6.3.1 điểm 5.
 - **Thứ tự gộp** (v2.6.0, ADR-0014 2.4.1): repo có check ghim lượt duyệt theo head SHA + nhánh `strict` ⇒ PR cần người duyệt gộp CUỐI:
   gộp mọi PR khác → `gh pr update-branch` → CI xanh → Approve → chạy lại riêng check ghim duyệt nếu đỏ → gộp ngay, không gộp xen giữa.
+- **PR xếp chồng** (v2.7.0): nhánh làm tiếp trên nhánh của PR chưa gộp ⇒ mở PR với base **`main`** (ghi "Xếp sau #n" trong mô tả), KHÔNG
+  đặt base là nhánh của PR dưới - gộp PR dưới bằng `--delete-branch` làm GitHub **đóng** PR trên (đo 03/12/2026: #239 đóng, phải mở lại
+  #240). PR dưới gộp xong ⇒ `gh pr update-branch` PR trên ngay, rồi mới chờ CI/duyệt.
 
 ### 4.6. CI và sự cố GitHub (`MUST`, v2.2.0 - phiếu KN2/KN3 03/12/2026)
 
