@@ -19,7 +19,7 @@ P = os.path.expanduser("~/.claude/settings.json")
 ALLOW = [
     "Bash(gh pr checks:*)", "Bash(gh run watch:*)", "Bash(gh run view:*)", "Bash(gh pr view:*)",
     "Bash(git tag -a v*)", "Bash(git push origin v*)", "Bash(git push -q origin v*)",
-    "Bash(GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh release create:*)",
+    "Bash(GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh release create:*)",
     "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review:*)",
     "Bash(npx wrangler secret bulk:*)", "Bash(npx wrangler secret put:*)", "Bash(npx wrangler secret list:*)",
 ]

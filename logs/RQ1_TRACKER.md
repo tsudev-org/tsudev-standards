@@ -6,7 +6,7 @@
 
 | Thư mục | Repo | WF đỏ | Code scanning | Dependabot | Secret | PR Dependabot (> 7 ngày) | Người duyệt | Bypass | Vi phạm | Báo về / sau | Áp ADR-0011 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `tsudev-standards` | `tsumind-org/tsumind-standards` | 0 | 6 | 0 | 0 | 0(0) | 0 | 1 (DeployKey) | 1 | PR RQ1: sửa `ci-cho.sh` Pinned-Dependencies, `THREAT_MODEL.md` | thí điểm sau gộp |
+| `tsudev-standards` | `tsumind-org/tsumind-standards` | 0 | 6 | 0 | 0 | 0(0) | 0 | 0 | 1 | XONG (#198); dismiss Fuzzing/CII, chờ Scorecard đóng Code-Review/Branch-Protection | ÁP 03/12 11:05 (1 duyệt, 0 bypass) |
 | `app-la-ban` | `tsumind-tsudev/app-la-ban` | 1 | 8 | 1 | - | 5(2) | 0 | ? | 3 | phiếu MỞ | chờ |
 | `b4djl1h-cmdb` | `b4djl1h/b4djl1h-cmdb` | 1 | - | 1 | - | 4(2) | - | - | 2 | phiếu MỞ | chờ |
 | `homebrew-tap` | `tsumind-org/homebrew-tap` | 0 | 6 | 0 | - | 1(0) | 0 | ? | 1 | phiếu MỞ | chờ |
@@ -23,7 +23,7 @@
 | `tsudev` | `tsumind-org/tsumind` | 1 | 12 | 5 | - | 7(2) | 0 | ? | 3 | phiếu MỞ | chờ |
 | `tsudev-org-dotgithub` | `tsumind-org/.github` | 0 | 7 | 0 | - | 2(1) | 0 | ? | 2 | phiếu MỞ | chờ |
 | `tsudev-ui-flutter` | `tsumind-org/tsumind-ui-flutter` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
-| `tsudisk` | `tsumind-org/tsudisk` | 0 | 0 | 0 | - | 0(0) | 0 | ? | 0 | phiếu MỞ | chờ |
+| `tsudisk` | `tsumind-org/tsudisk` | 0 | 0 | 0 | - | 0(0) | 0 | ? | 0 | XONG (PR #112) | ÁP 03/12 11:10 (1 duyệt, 0 bypass) |
 | `tsufiles` | `tsumind-org/tsufiles` | 0 | 7 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-chu-chim-vo-canh` | `TsuGameLabs/tsumind-chu-chim-vo-canh` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-game-kit` | `TsuGameLabs/tsumind-game-kit` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
