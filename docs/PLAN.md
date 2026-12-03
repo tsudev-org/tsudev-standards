@@ -18,9 +18,11 @@ Theo [`CERTIFICATION.md`](CERTIFICATION.md) mục 3 (ADR-0012). Loại repo: b�
 
 | Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
 | --- | --- | --- | --- | --- | --- |
-| C1 | OpenSSF Best Practices | đang nộp (id 17429; chạy thử 100%) ⇒ silver sau | `docs/certification/openssf-best-practices.md` | passing 05/12/2026, silver 31/01/2027 | agent |
+| C1 | OpenSSF Best Practices | đạt passing (17429, 03/12/2026) ⇒ silver | `docs/certification/openssf-best-practices.md` | silver 31/01/2027 | agent |
 | C2 | OpenSSF Scorecard | đang chạy (`scorecard.yml`); còn Code-Review/Branch-Protection theo ADR-0011 | `docs/THREAT_MODEL.md` mục 3 | 31/12/2026 | agent |
 | C3 | Chữ ký/chứng thực bản phát hành | không áp dụng: bản phát hành là tag git có chú thích + `MANIFEST.sha256`, không có tệp nhị phân | - | - | - |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
 
 ## Phase TM1 - Nền móng: quy ước đặt tên, kế hoạch, bộ logo
 
@@ -608,4 +610,26 @@ Nghiệm thu: `check-standards.sh` đạt; `test-kiem-tai-khoan-may.sh` mọi ca
 - [ ] PR (chạm `scripts/check-*` = tệp nhạy cảm) ⇒ 👤 chủ dự án duyệt + gộp ⇒ tag + release `v13.4.0`
 
 Nghiệm thu: `check-standards.sh` đạt; `test-check-network-egress.sh` mọi ca đạt; phiếu KN6 điền mục 7.
+
+## Phase HD4 - Chi phí 0 trong chương trình huy hiệu: C4, C9, C10, C11 (phiếu `20261203-HD4` từ tsufiles) - mã XONG 03/12/2026
+
+- [x] `CERTIFICATION.md` v1.1.0 mục 1.5, 2, 2.1 (C4), 2.2 (C9), mẫu mục 3; ADR-0012 mục 2.8
+- [x] `DISTRIBUTION_TRUST.md` v1.5.0, `STORE_SUBMISSION.md` v1.3.2, `PRODUCT_POLICY.md` v5.2.1: Search Console theo `tsumind.com`, bỏ Certum
+- [x] Cổng `check-standards.sh` 5i (thử 4 ca: thiếu mục, đúng, C10/C11 sai, không có PLAN)
+- [x] Kế hoạch huy hiệu repo này: C1 passing, thêm C10/C11 `không áp dụng`
+- [x] 39 phiếu con `HD4R-<repo>` (repo website chính thêm việc C9 xác minh Domain `tsumind.com`)
+- [ ] PR (chạm `scripts/check-*` = tệp nhạy cảm, xếp trên #209) ⇒ 👤 duyệt + gộp ⇒ tag + release `v13.5.0`
+
+Nghiệm thu: `check-standards.sh` đạt; phiếu HD4 điền mục 7; phiếu con đã phát.
+
+## Phase XD4 - Sổ tay nhận diện TSUMIND 1.0 ↔ bộ quy ước (phiếu `20261203-XD4` từ website chính) - mã XONG 03/12/2026
+
+- [x] `BRAND_GUIDELINES.md` v1.2.0 mục 0 (bảng đối chiếu, nguồn sự thật); mục 5 + 10 sửa vai trò Midnight Navy / `theme-color`
+- [x] Đo Exo 2: 30 chữ hoa hai dấu nét 600 đúng vị trí, không chạm (trình duyệt Chromium, so Be Vietnam Pro)
+- [x] `build.mjs` sinh `theme-color` theo `bg-base` hai chế độ; `MANIFEST.json` sinh lại, ảnh không đổi
+- [x] Con trỏ `BRAND_ASSETS.md` v4.5.1 mục 16.2, `ECOSYSTEM_IDENTITY.md` v4.2.1 mục 4.2
+- [x] Phiếu `20261203-XD4R` cho website chính (chuyển lớp `tsumind` ở TM7b; câu 👤 số 0 trơn)
+- [ ] 👤 chủ dự án: số 0 trơn (Chivo Mono) áp riêng tsumind.com hay toàn hệ; sổ tay bản 1.1 trỏ về bộ quy ước (tuỳ chọn)
+
+Nghiệm thu: không còn hai nguồn mâu thuẫn trong bộ quy ước (BRAND_GUIDELINES ↔ token); phiếu XD4 điền mục 7.
 
