@@ -488,8 +488,12 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 - [x] Ghi nguyên tắc "bảo mật chi phí 0" vào `SECURITY_BASELINE.md` (bảng thay thế tính năng trả phí bằng công cụ miễn phí)
 
 - [x] Gộp PR RQ1 (#198, chủ dự án) + tag/release `v13.0.0` (👤 duyệt: PR chạm workflow `standards.yml` + script cổng)
-- [ ] Thí điểm ADR-0011 trên repo này sau gộp: ruleset 1 người duyệt + 3 cờ, gỡ bypass `DeployKey`, branch protection cổ điển
+- [x] Thí điểm ADR-0011 trên repo này sau gộp: ruleset 1 người duyệt + 3 cờ, gỡ bypass `DeployKey`, branch protection cổ điển
       `required_approving_review_count: 1`; đo `gh-ra-quet.sh`; dismiss Fuzzing/CII/SAST theo `docs/THREAT_MODEL.md` mục 3.2
+      (03/12 11:10: ruleset 27450984 + branch protection áp xong, `gh-ra-quet.sh` báo 1 người duyệt/0 bypass; dismiss #1 Fuzzing, #4 CII;
+      #3 Code-Review, #5 Branch-Protection chờ Scorecard chạy lại. Kèm: tsudisk báo phiếu con xong ⇒ áp ruleset 27380272)
+- [x] Sửa lệnh mẫu `--user tsudev-tsudev` ⇒ `--user tsumind-tsudev` (nhãn nay là tài khoản `cam`), bộ quy ước 13.0.1
+- [ ] `gh-ra-quet.sh --sau`: audit npm khi `package-lock.json` ở thư mục con (vd. `website/`) - tsudisk đề xuất 03/12
 - [ ] Cổng kiểm: mọi tham chiếu "mục X.Y" trong `docs/*.md` trỏ tới tiêu đề có thật (bài học LO3)
 - [ ] Chặn tất định thao tác ghi GitHub khi tài khoản sai (sự cố 03/12: 4 phiên ghi bằng tài khoản `cam`, 2 PR gộp vào `main` tsudisk): hook
       PreToolUse chạy `kiem-tai-khoan-may.sh` (có đệm vài phút) trước `git push`/`gh pr create|merge|review|comment`/`gh api -X` ⇒ thoát 1 thì

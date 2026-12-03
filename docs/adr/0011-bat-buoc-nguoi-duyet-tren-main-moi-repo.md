@@ -61,7 +61,7 @@ Branch protection cổ điển (nếu repo còn dùng) `required_approving_revie
 ### 2.5. Lộ trình áp
 
 1. **Thí điểm** `tsumind-org/tsumind-standards` ngay sau khi PR chứa ADR này được gộp: phiên điều phối áp ruleset mẫu bằng tài khoản admin
-   (`GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh api -X PUT repos/<r>/rulesets/<id> --input <json>`), gỡ bypass `DeployKey`,
+   (`GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh api -X PUT repos/<r>/rulesets/<id> --input <json>`), gỡ bypass `DeployKey`,
    đo bằng `scripts/gh-ra-quet.sh` (dòng "Ruleset": số người duyệt 1, bypass 0).
 2. **Từng repo** qua phiếu con `20261203-RQ1-<repo>` mục 6: agent repo kiểm điều kiện 2.4 và đường gộp PR đang mở, báo về; phiên điều phối
    áp ruleset (thao tác cấu hình là hướng siết, nên làm một lần cho cả hệ - agent repo con KHÔNG tự sửa ruleset), ghi

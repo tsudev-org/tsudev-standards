@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (11:15, Phase RQ1, phiên `tsudev-standards`)**: thí điểm ADR-0011 XONG trên repo này (ruleset 27450984: 1 người duyệt, 3 cờ,
+> 0 bypass - gỡ `DeployKey`; branch protection cổ điển 1 người duyệt + `require_last_push_approval`); dismiss Scorecard #1 Fuzzing, #4 CII
+> theo `THREAT_MODEL.md` 3.2; chạy lại Scorecard (run 47033178365) để đóng #3/#5. tsudisk báo phiếu con xong ⇒ áp ruleset 27380272.
+> **SỰ CỐ**: PR tsudisk #113 (11:09) do tài khoản `cam` tạo (+ #112 tạo và GỘP bằng `cam` khoảng 11:05, trước khi áp ruleset; #113 bị ruleset chặn gộp, còn OPEN) - nguyên nhân gốc: nhãn `gh` `tsudev-tsudev` nay = tài khoản `cam`, mà lệnh mẫu
+> (bộ quy ước + `~/.claude/CLAUDE.md` mục 53, mục ADR-0005) vẫn `--user tsudev-tsudev`. Sửa bộ quy ước ⇒ 13.0.1 (nhánh
+> `rq1-sua-nhan-tai-khoan-ghi`, chạm `scripts/` ⇒ 👤 duyệt). 👤 sửa `~/.claude/CLAUDE.md` + chạy lại `scripts/cap-quyen-agent-may.py`.
+> **Bước tiếp**: 👤 duyệt PR 13.0.1 ⇒ tag; theo dõi 38 phiếu con còn lại; `gh-ra-quet.sh --sau` npm thư mục con; rồi HH1.
+
 > **03/12/2026 (12:20)**: chủ dự án đăng nhập lại `tsumind-tsudev` ⇒ `kiem-tai-khoan-may.sh` OK (điều phối tự kiểm). Đã gắn tag có chú thích +
 > release `v13.0.0` (Latest, `63c4415`). Token agent KHÔNG có scope `workflow` ⇒ PR sửa `.github/workflows` cần chủ dự án. Chặn ghi GitHub dưới đây
 > ĐÃ GỠ; các thao tác bằng tài khoản `cam` (dưới) vẫn chờ 👤 xem Security log + quyết định tsudisk #110/#111.

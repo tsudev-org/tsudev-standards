@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.0.1 - 03/12/2026
+
+Phase **RQ1** - sửa lệnh mẫu ghi GitHub (sự cố tài khoản `cam` 03/12/2026). PATCH: sửa chỉ dẫn sai, không thêm quy tắc mới.
+
+- Từ khi chủ dự án đăng nhập lại (03/12), nhãn `gh` `tsudev-tsudev` trả token tài khoản giữ tên (vai trò `cam`), không còn là agent
+  `tsumind-tsudev`. Mọi lệnh mẫu `GH_TOKEN=$(gh auth token --user tsudev-tsudev)` / `gh auth switch --user tsudev-tsudev` ⇒
+  `--user tsumind-tsudev`: `AGENT_PROTOCOL.md` 6.3 (v2.14.1), ADR-0011 mục 2.5, `scripts/cap-quyen-agent-may.py`, `scripts/b11/*.sh`;
+  ghi chú cập nhật trong ADR-0005; `TSUMIND_MIGRATION.md` mục (c) ghi trạng thái nhãn mới.
+- Thí điểm ADR-0011 trên `tsumind-org/tsumind-standards`: ruleset `main` 1 người duyệt, 0 bypass (gỡ `DeployKey`), branch protection cổ
+  điển 1 người duyệt + `require_last_push_approval`; dismiss Scorecard Fuzzing/CII theo `THREAT_MODEL.md` 3.2.
+
 ## 13.0.0 - 03/12/2026
 
 Phase **RQ1** (phiếu `20261203-RQ1` từ tsudisk, chủ dự án yêu cầu trực tiếp): rà sâu + dọn sạch cảnh báo bảo mật MỌI repo; hai quyết định
