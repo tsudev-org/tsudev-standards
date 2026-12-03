@@ -42,11 +42,11 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 | Q1 ✅ | Rà PLAN (XONG 03/12/2026) | Đánh `[x]` mục đã xong mà quên đánh: HD4 (`v13.5.0`), AG1 (`v13.9.0`), WR1, HD5 (`actionlint`/`zizmor` đã có ở `~/.local/bin` - đối chiếu sha256 ghim), XD4 (tuỳ chọn ⇒ quyết làm/không), NN1, UT1 (đối chiếu tracker) | nhỏ | Kiểm bằng tag/release/`gh` trước khi đánh; mục nào chưa xong ghi rõ còn gì |
 | Q2 | MTA1 phần A | ⏰ **09/12/2026**: MTA-STS `enforce` theo mục 00 phiếu MTA1; `tsumind.com` lịch riêng >= 15/12 | hạ tầng | Không làm trước ngày |
 | Q3 | RQ1 | ⏰ sau 05/12 10:44: soạn ruleset repo chưa báo ⇒ dòng `!`; đo lại tracker | bảo mật | `logs/RQ1_TRACKER.md` |
-| Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), DP-0002 (TEN1, hạn 11/12), DP-0003 (CN2, hạn 11/12, `logs/CN2_TRACKER.md`), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
+| Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), DP-0002 (TEN1, hạn 11/12), DP-0003 (CN2, hạn 11/12, `logs/CN2_TRACKER.md`), DP-0004 (KV1, không hạn), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
 | Q5 ✅ | TM12 (XONG 03/12/2026, PR #235, release `v13.16.0`) | Dọn chữ `tsudev` sót trong bộ quy ước: script phân loại bất biến/sót, đổi theo lô, release | vừa | Giữ định danh đã công bố |
 | Q6 ✅ | TEN1 (XONG 04/12/2026, `v13.20.0`; còn theo dõi DP-0002 ở Q4) | Định danh kỹ thuật tiếng Anh, team `maintainers`: đo chuyển hướng tên team, sửa `NAMING_CONVENTION`, cổng 5c nhận hai tên, đổi team, phiếu con | vừa | Đổi team bằng `tsumind-tsudev` (admin); CODEOWNERS ⇒ nhóm DỪNG |
 | Q7 ✅ | CN2 (XONG 04/12/2026, `v13.22.0`; theo dõi DP-0003 ở Q4) | Cập nhật một chạm + `INSTALL_LOCATIONS.md`, cổng 8.1 `install_scope`/`silent_update`, phiếu con | lớn | Opus |
-| Q8 | KV1 | Công cụ tạo tệp nhập Secrets Manager + `tsu-kv so-sanh`, phiếu con repo token tầng 2 | bảo mật | Opus; không đọc giá trị bí mật |
+| Q8 ✅ | KV1 (XONG 04/12/2026, `v13.23.0`; theo dõi DP-0004 ở Q4) | Công cụ tạo tệp nhập Secrets Manager + `tsu-kv so-sanh`, phiếu con repo token tầng 2 | bảo mật | Opus; không đọc giá trị bí mật |
 | Q9 | TM4 phần A | DS lên vùng cha, workflow lệch DNS định kỳ + sao lưu tuần, trang giữ chỗ `tsumind.com` | hạ tầng | Cần secret chỉ-đọc ở repo ⇒ nếu thiếu ghi `[OWNER]` |
 | Q10 | TM5 → TM6 → TM9 → TM10 | `id.tsumind.com` đa issuer; website gốc; tuyên bố liên tục khoá ký + winget/Scoop `tsumind-*`; redirect `tsudev.com` | lớn, tuần tự | KHÔNG xoay khoá (D-06); OAuth redirect URI mới có thể cần `[OWNER]` |
 | Q11 | ACC1 bước 3 | Đo lại `gh-url-audit.sh --owner tsudev-tsudev`; chuyển `app-la-ban` vào org bằng tài khoản admin + bật lại bảo mật, đối chiếu trước/sau | vừa | Quy trình `logs/handover/20261109-03_*` (repo tsudev) |
@@ -426,8 +426,8 @@ Phiếu `logs/handover/20261202-KV1_kho-bi-mat-cli-va-ban-giao-phien.md` (phần
 - [x] Chốt công cụ/vùng/gói (B5.1: chủ dự án ủy quyền agent chọn, 0 đồng, 50+ dự án, vùng US) ⇒ ADR-0007 + `SECURITY_BASELINE` 12.7 + `AGENT_PROTOCOL` v2.11.0 + dòng `~/.claude/CLAUDE.md`
 - [x] `scripts/kv/` (`cai-kv.sh` + `bws.sha256` ghim, `tsu-kv.py` thay `nap-bi-mat.py`, test 21 ca) + luật `bws`/`tsu-kv` trong `noleak-guard` + test 68 ca; `tsu-nhan-bi-mat` + `tsu-clip.ps1` vào git (PR v11.9.0)
 - [x] Cùng chủ dự án làm B4.1-B4.2; agent B4.3; nạp thử token A1 từ kho (6/6 khớp, HTTP 200); thu hồi thử đạt (`400 invalid_client` ngay sau Revoke)
-- [ ] Phiếu con KV1 cho repo có token tầng 2; release MINOR
-- [ ] (từ NB1) công cụ tạo tệp nhập Secrets Manager vào `scripts/kv/` + test + README 1.2 bước 3; ghi đè tệp nhập khi chủ dự án báo đã nhập; `tsu-kv so-sanh`
+- [x] Phiếu con KV1 cho repo có token tầng 2 (`DP-0004` + 4 con: qulythuchi, tsu2015, tsuswico, tsutramon); release MINOR `13.23.0`
+- [x] (từ NB1) `tsu-kv tao-tep-nhap` + `xoa-tep-nhap` (ghi đè số 0 + xoá) + test 31 ca + README 1.2 bước 3; `tsu-kv so-sanh` đã có từ v11.9.0; tệp nhập 02/12 đã xoá ngay hôm đó
 
 Nghiệm thu: B5.7 của phiếu.
 
@@ -439,7 +439,7 @@ Chủ dự án quyết 02/12/2026 (D-NB1 "tuyệt đối - chỉ kiểm phiên b
 - [x] `PRODUCT_POLICY` (N2, 3.7, 7.x), `APP_INTEGRITY` (Q-I4, I3, mục 3-4), `AUTH_AND_ACCOUNT` + `CROSS_DEVICE_LOGIN` (lịch sử), `CONTROL_PLANE`, `SECURITY_BASELINE`, `AGENTS.md` mục 7.2, `templates/AGENTS.downstream.md`
 - [x] Cổng `scripts/check-network-egress.sh` + `network-egress.json` mẫu + test giả; đưa vào gói đồng bộ
 - [x] Sửa lệch (báo từ tsufiles-c8 02/12): `PRODUCT_POLICY` 5.1 điểm 4-5 `/og.png` ⇒ `/og-image.png` (chốt theo `BRAND_ASSETS` 12 MUST + `ECOSYSTEM_IDENTITY` 2.2/5); 5.1 điểm 2 bỏ "header tài khoản" khỏi phần dùng chung (NB1: không tài khoản) - `ECOSYSTEM_IDENTITY` 4.3 thành lịch sử; `logs/NN1_TRACKER.md` tsufiles: đủ /privacy/, /terms/, FAQ, khối GĐ nền tảng, JSON-LD, hreflang vi (chưa en), check:perf chờ duyệt PR tsufiles#189
-- [ ] (CHUYỂN về Phase KV1 - việc kho bí mật, đụng hook + giá trị bí mật, làm ngữ cảnh riêng) KV1 nối tiếp: đưa công cụ tạo tệp nhập Secrets Manager (`Import data` JSON, đã chạy tay 02/12 ⇒ `~/.config/tsumind/bws/nhap-kho-20261202.json`, 6 bí mật) vào `scripts/kv/` + test + README 1.2 bước 3; XOÁ (ghi đè) tệp nhập khi chủ dự án báo đã nhập; `tsu-kv so-sanh`
+- [x] (CHUYỂN về Phase KV1, XONG 04/12/2026 `13.23.0` - việc kho bí mật, đụng hook + giá trị bí mật, làm ngữ cảnh riêng) KV1 nối tiếp: đưa công cụ tạo tệp nhập Secrets Manager (`Import data` JSON, đã chạy tay 02/12 ⇒ `~/.config/tsumind/bws/nhap-kho-20261202.json`, 6 bí mật) vào `scripts/kv/` + test + README 1.2 bước 3; XOÁ (ghi đè) tệp nhập khi chủ dự án báo đã nhập; `tsu-kv so-sanh`
 - [x] CHANGELOG 12.0.0 + hướng dẫn nâng cấp; phiếu con mọi repo sản phẩm (kiểm kê đường mạng/tài khoản, kế hoạch gỡ, xoá dữ liệu tài khoản theo luật)
 
 Nghiệm thu: `check-standards.sh` đạt; test cổng egress đạt; CI xanh; release `v12.0.0`.

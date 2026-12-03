@@ -5,7 +5,7 @@ Bitwarden Secrets Manager (gói Free, máy chủ US) giữ token nền tảng; a
 
 | Tệp | Vai trò |
 | --- | --- |
-| `tsu-kv.py` | Cổng duy nhất của agent vào kho: `kiem`, `liet-ke`, `chay`, `nap`, `so-sanh` (không bao giờ in giá trị); `dat-khoa` cho chủ dự án |
+| `tsu-kv.py` | Cổng duy nhất của agent vào kho: `kiem`, `liet-ke`, `chay`, `nap`, `so-sanh` (không bao giờ in giá trị); `dat-khoa` cho chủ dự án; `tao-tep-nhap`/`xoa-tep-nhap` đưa tệp `.env` máy vào kho bằng Import data |
 | `bws.sha256` | Ghim phiên bản + SHA-256 của `bws` (đối chiếu 3 nguồn khi đổi) |
 | `cai-kv.sh` | Cài `bws` (tải bằng `gh release download`, kiểm mã băm ghim + checksum bản phát hành), `tsu-kv`, `tsu-nhan-bi-mat`, cấu hình `bws` (US, không cache phiên) |
 | `tsu-nhan-bi-mat`, `tsu-clip.ps1` | Đường dự phòng qua clipboard Windows (nhận access token lần đầu); trước đây nằm ngoài git và từng mất sau cài lại máy |
@@ -32,6 +32,24 @@ Bitwarden Secrets Manager (gói Free, máy chủ US) giữ token nền tảng; a
    - Value: dán token TRỰC TIẾP từ trang nền tảng (không qua chat/terminal)
    - Notes: quyền tóm tắt + `han=YYYY-MM-DD` (không chứa giá trị)
    - Project: đúng tầng (tầng 3 chỉ đọc ⇒ `tsumind-doc`; tầng 1/2 ⇒ `tsumind-ghi`; DNS/WAF/Access/ruleset ⇒ `tsumind-dieu-phoi`)
+
+   **Cách nhanh khi token đã nằm trong tệp `.env` máy** (KV1, đã dùng lần đầu 02/12/2026 cho 6 bí mật): agent tạo tệp nhập, chủ dự án nhập
+   bằng giao diện web, agent xoá ngay - giá trị không qua chat/terminal/clipboard:
+
+   ```bash
+   tsu-kv tao-tep-nhap --ra ~/.config/tsumind/bws/nhap-kho-$(date +%Y%m%d).json \
+       cloudflare-tsumind-chi-doc=tsumind-doc cloudflare-tsumind-pages=tsumind-ghi   # <bo>=<project>; bó = ~/.config/tsumind/<bo>.env
+   # chủ dự án: Secrets Manager › Settings › Import data › chọn tệp trên (\\wsl$\... từ Windows) › Import
+   tsu-kv xoa-tep-nhap ~/.config/tsumind/bws/nhap-kho-YYYYMMDD.json             # NGAY sau khi chủ dự án báo đã nhập
+   tsu-kv so-sanh cloudflare-tsumind-chi-doc ~/.config/tsumind/cloudflare-tsumind-chi-doc.env   # kiểm lại: mọi biến "khớp"
+   ```
+
+   - Tệp nhập theo khuôn xuất/nhập của Secrets Manager (`projects[{id,name}]`, `secrets[{id,key,value,note,projectIds}]`), quyền 600, chỉ
+     trên ổ Linux; công cụ chỉ in tên bí mật + độ dài. Agent KHÔNG mở tệp này bằng bất kỳ công cụ nào (12.1); ghi chú mỗi bí mật có
+     `han=<điền>` - chủ dự án sửa trên web sau khi nhập.
+   - Import luôn TẠO project theo tệp: kho đã có project cùng tên ⇒ sau khi nhập, chuyển bí mật mới sang project cũ (chọn bí mật › Edit ›
+     Project) rồi xoá project thừa vừa tạo; machine account chỉ đọc project đã cấp nên bí mật nằm ở project thừa sẽ không đọc được.
+   - Import thất bại vì Bitwarden đổi khuôn ⇒ xoá tệp ngay (`xoa-tep-nhap`), báo agent sửa công cụ; không sửa tệp bằng tay.
 4. **Machine accounts** → tạo 3 tài khoản và cấp quyền **Can read** (KHÔNG chọn "Can read, write"):
    - `may-agent-doc` → `tsumind-doc`
    - `may-agent-ghi` → `tsumind-doc`, `tsumind-ghi`

@@ -1,7 +1,7 @@
 # PHIẾU BÀN GIAO - KV1: kho bí mật có CLI cho toàn hệ + việc dở của phiên 02/12/2026 (tsudev-standards-26)
 
 - **Mã phiếu**: 20261202-KV1 - **Từ**: phiên điều phối `tsudev-standards-26` - **Đến**: phiên điều phối kế tiếp của repo này
-- **Trạng thái**: MỞ - **Mức**: CAO (bảo mật bí mật toàn máy ⇒ làm bằng Opus, ADR + chủ dự án duyệt theo `SECURITY_BASELINE.md` 12.4)
+- **Trạng thái**: ĐÃ XỬ LÝ (04/12/2026, `13.23.0`) - **Mức**: CAO (bảo mật bí mật toàn máy ⇒ làm bằng Opus, ADR + chủ dự án duyệt theo `SECURITY_BASELINE.md` 12.4)
 - **Yêu cầu chủ dự án (02/12/2026, nguyên ý)**: soạn phiếu chuẩn hoá cách agent nhận bí mật bằng trình quản lý mật khẩu có CLI cho toàn hệ;
   bảo đảm tuyệt đối an toàn bảo mật cho cả máy và mọi dự án; hướng dẫn chi tiết tải/cài/dùng công cụ chuyên nghiệp và bảo mật nhất; bổ
   sung vào bộ quy ước. Phiên quá dài ⇒ gộp mọi việc dở vào phiếu này.
@@ -145,5 +145,7 @@ CI tầng 0: KHÔNG dùng kho này cho token ghi production (giữ Environment s
   tách quyền đạt (`may-agent-doc` không đọc bó `tsumind-ghi`); `tsu-kv chay cloudflare-tsumind-chi-doc -- ...tokens/verify` HTTP 200; nhật ký
   ghi đủ; sổ hạn 3 dòng `bws-*.env` hết 02/03/2027 (nhắc 16/02) + `.ics`. **CÒN**: 👤 thử thu hồi (README mục 3, dùng token tạm, không đụng 3
   token chính); B5.6 phiếu con; công cụ tạo tệp nhập vào `scripts/kv/` (PLAN NB1); lỗi nhỏ: nhật ký dòng lỗi không ghi tên bó.
+- 04/12/2026 - phiên điều phối (Q8): **B5.6 + phần NB1 XONG**, `13.23.0`: `tsu-kv tao-tep-nhap`/`xoa-tep-nhap` (test 31/31), README 1.2
+  bước 3, sửa nhật ký lỗi thiếu tên bó; phiếu `DP-0004` + 4 con (qulythuchi, tsu2015, tsuswico, tsutramon). Phase KV1 hoàn tất.
 - 02/12/2026 22:05 - **Thu hồi thử ĐẠT** (chủ dự án): token tạm `thu-thu-hoi-20261202` của `may-agent-doc` đăng nhập được ⇒ Revoke trên web ⇒
   cùng token bị máy chủ từ chối ngay (`400 invalid_client`); token chính `may-agent-doc` vẫn đăng nhập được. Nghiệm thu B5.7 về kho: đạt.

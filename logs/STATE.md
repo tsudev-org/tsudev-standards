@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q8 KV1 XONG, bộ quy ước `13.23.0`, nhánh `feat/kv1-tep-nhap-kho`)**: `tsu-kv tao-tep-nhap`/`xoa-tep-nhap` + test 31 ca +
+> README kv 1.2 bước 3; nhật ký lỗi ghi tên bó; phiếu `DP-0004` + 4 con tầng 2 (theo dõi Q4). HD-0003: đã gộp #253, release `v13.22.1`,
+> chủ dự án đã chạy `ap-mau-quyen.py --ghi`, đã nhắn tsuguard. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q9 TM4 phần A (Q2 09/12, Q3 sau 05/12 10:44).
+
 > **04/12/2026 (HD-0003, bộ quy ước `13.22.1`, nhánh `feat/hd-0003-mau-quyen-squash`)**: mẫu quyền thêm 6 biến thể `gh pr merge --squash`
 > (5 repo chỉ cho squash); `SECURITY_BASELINE` v3.14.1. Phiếu HD-0003 ĐÃ XỬ LÝ. 👤 [OWNER] sau khi gộp:
 > `! python3 -I ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`. **Bước tiếp**: hàng đợi ⇒ Q4 nhanh, Q8 KV1.
