@@ -1,4 +1,4 @@
-# ĐỒNG BỘ BỘ QUY ƯỚC - repo con luôn ở trạng thái mới nhất (v3.1.2)
+# ĐỒNG BỘ BỘ QUY ƯỚC - repo con luôn ở trạng thái mới nhất (v3.2.0)
 
 > Quy ước chỉ có giá trị khi mọi repo thực sự đang chạy cùng một bản. Tài liệu
 > này mô tả cơ chế bắt buộc để repo con biết mình đang ở bản nào, và biết ngay
@@ -209,6 +209,18 @@ jobs:
           commit-message: 'chore(standards): đồng bộ bộ quy ước'
           delete-branch: true
 ```
+
+### 5.3. Sau mỗi lần đồng bộ: checklist trước khi commit (MUST - v3.2.0, phiếu KN-0002)
+
+1. **Artifact sinh từ `.standards/tokens`** (bảng màu sản phẩm, CSS biến, `*.generated.ts`...) `MUST` được sinh lại rồi chạy cổng token của
+   repo **trước** khi commit - chúng lệch im lặng khi bản sao đổi, và cổng thường chỉ chạy ở CI. `sync-standards.sh` (từ 13.17.3) in
+   `LƯU Ý: ./.standards/tokens đã đổi` kèm script npm có vẻ liên quan khi phát hiện đổi. Repo có artifact như vậy `SHOULD` đưa cổng token
+   vào pre-push.
+2. Chạy `./scripts/check-standards.sh` và mọi cổng CI chạy được cục bộ (lint, test, cổng sinh `--check`).
+3. `sync-standards.sh` in `CẢNH BÁO: scripts/sync-standards.sh khác bản trung tâm` ⇒ chép bản mới (`cp` theo dòng in ra) rồi **chạy sync lần
+   nữa**: script cố ý không tự ghi đè chính nó, nên bản sync rất cũ (< 13.10.1) chỉ chép cổng `.py` (vd. `tsu-phieu.py`) ở lần chạy thứ hai.
+4. Commit `.standards/`, `.standards-version`, `scripts/check-standards.sh`, `scripts/sync-standards.sh` (nếu đổi) và artifact vừa sinh
+   trong **cùng một PR**.
 
 ## 6. Bảo đảm toàn vẹn
 

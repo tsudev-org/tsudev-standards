@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.17.3 - 03/12/2026
+
+PATCH (phiếu KN-0002 từ tsumind): đồng bộ làm lệch artifact sinh từ token.
+
+- `sync-standards.sh`: đo `tokens/` trước khi thay bản sao; có đổi ⇒ in `LƯU Ý` sinh lại artifact token/màu + cổng token trước khi commit,
+  kèm script npm có vẻ liên quan trong `package.json`. Giữ thiết kế không tự ghi đè chính nó.
+- `SYNC.md` v3.2.0 mục 5.3: checklist sau đồng bộ (sinh lại artifact token, chạy cổng cục bộ, chạy sync lần hai khi script được cập nhật,
+  commit chung một PR).
+
 ## 13.17.2 - 03/12/2026
 
 PATCH (phiếu KN-0001 từ tsuguard): huy hiệu "bản cũ".
