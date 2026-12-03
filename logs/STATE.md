@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase AG1, mã XONG)**: chủ dự án ủy quyền chọn phương án. Nhánh `ag1-hook-nhay-cam-wrangler`, bộ quy ước `13.9.0`:
+> 12.9 ba mức quyền lệnh hạ tầng (wrangler: allow đọc/cục bộ, ask `--remote`/time-travel/import, deny mọi lệnh xoá); `ap-mau-quyen.py`
+> (chủ dự án chạy - agent bị hook chặn sửa quyền, đúng thiết kế); hook agent + cấu hình quyền trong repo thành tệp nhạy cảm; phiếu HD7
+> hướng dẫn Render/Neon/Resend. #215 gộp (`0e71a82`) = lần tự Approve + gộp ĐẦU TIÊN không cần chủ dự án (quy tắc hẹp mới).
+> 👤 [OWNER]: `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py` rồi thêm `--ghi`; cài lại
+> `kiem-tai-khoan-may.sh` vào thư mục hook máy sau khi gộp.
+> **Bước tiếp**: "tiếp HD7" = hướng dẫn chủ dự án từng bước theo phiếu HD7; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase KN9 phát hành)**: chủ dự án duyệt; #213 gộp (`a7d4409`, kéo theo 13.6.0 của #212 - #212 đóng vì thừa), #214 gộp
 > (`df8e4c6`). Tag + release `v13.5.0`, `v13.6.0`, `v13.7.0`, `v13.8.0`. 38 phiếu con `KN9R-<repo>` (hạn 10/12). Phiếu HD6 (tsuguard) gộp vào
 > ADR-0014 2.5-2.6. Bài học: PR xếp chồng ⇒ lượt Approve bị huỷ "merge-base changed" khi `main` đổi ⇒ `gh pr update-branch` trước rồi duyệt;

@@ -36,7 +36,9 @@ expect tep-trong       2 'không có tệp'     nc ''
 for t in .github/workflows/ci.yml .github/CODEOWNERS docs/CODEOWNERS .github/rulesets/main.json LICENSE NOTICE.md \
          config/ban-quyen.json scripts/bao-ve-ban-quyen.mjs scripts/check-naming.sh .gitleaks.toml .github/dependabot.yml \
          wrangler.toml src-tauri/tauri.conf.json src/ForkConfig.h android/key.properties android/app/upload.jks keys/updater.pub \
-         .github/FUNDING.yml web/src/pages/ung-ho.astro scripts/release.sh tools/sign.ps1 build/codesign-windows.ps1; do
+         .github/FUNDING.yml web/src/pages/ung-ho.astro scripts/release.sh tools/sign.ps1 build/codesign-windows.ps1 \
+         scripts/agent-hooks/quyen-guard.py scripts/agent-hooks/README.md .claude/settings.json app/.claude/settings.local.json \
+         .claude/hooks/x.py; do
   expect "nhay-cam:$t" 1 'NHẠY CẢM'       nc src/ok.ts "$t"
 done
 # --pr (HD3, AGENT_PROTOCOL 6.3.1) - dữ liệu PR giả qua KIEM_PR_DATA
