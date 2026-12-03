@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase ID1 phát hành)**: chủ dự án Approve #231 (dòng `!`; `duyet-pr.py --thu` thoát 3 vì chạm hook `phase-context.py`), agent
+> gộp `909b45f` ⇒ tag + release `v13.15.0`. Còn 👤 [OWNER]: sửa 2 câu CLAUDE.md máy (dọn phiếu theo ADR-0017 2.4; tên phiếu XK khuôn mới) +
+> cài lại hook `phase-context.py`. Lưu ý: `duyet-pr.py` trong repo không chạy được tại chỗ (cần `kiem-tai-khoan-may.sh` cạnh nó) - dùng
+> bản đã cài ở thư mục hook máy.
+> **Bước tiếp**: theo dõi 32 phiếu con `DP-0001` (`logs/ID1_TRACKER.md`, hạn sync 10/12); "tiếp RQ1" sau 05/12 10:44; KN5R hạn 10/12.
+
 > **03/12/2026 22:10 (Phase ID1, mã XONG - nhánh `id1-so-dang-ky-dinh-danh`, bộ quy ước `13.15.0`)**: ADR-0017 sổ đăng ký định danh:
 > mã phiếu `<LOAI>-<NNNN>` cấp phát toàn hệ (`scripts/tsu-phieu.py`, sổ `~/.local/share/tsumind/so-phieu.tsv` + `flock`, đã cài
 > `~/.local/bin/tsu-phieu`), cổng 5k `check-phieu.sh`, `NAMING_CONVENTION.md` v1.3.0 mục 19 (mọi không gian định danh),
