@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.19.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, sự cố quy tắc quyền sai khuôn): **kiểm khuôn quy tắc quyền Claude Code**.
+
+- `scripts/kiem-quyen-claude.py` (đi theo đồng bộ): bắt quy tắc SAI-KHUON (không có dạng `Tool(...)`, tên công cụ lạ, ngoặc lệch, chỉ định
+  rỗng, `:*` giữa chuỗi), TRUNG, CHET (`allow`/`ask` trùng `deny`), MO-HO (`allow` + `ask`); `--quy-tac` kiểm một quy tắc trước khi thêm;
+  `--sua` (chỉ chủ dự án) sao lưu rồi gỡ lỗi, chỉ đụng khoá `permissions`. 24 ca test (`test-kiem-quyen-claude.py`, nối cổng 6d) + cổng
+  kiểm luôn `templates/claude-permissions.json`.
+- `SECURITY_BASELINE.md` v3.13.0 mục 12.9 điểm 2a: khuôn quy tắc; agent đề xuất quy tắc nào cũng phải qua `--quy-tac`.
+
 ## 13.18.0 - 03/12/2026
 
 MINOR (chủ dự án 03/12/2026): **sự cố ⇒ tự khắc phục, tự ghi nhận, tự lập phiếu**.
