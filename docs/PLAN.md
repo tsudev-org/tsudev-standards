@@ -539,7 +539,8 @@ Chủ dự án (03/12/2026, nguyên ý): bổ sung bộ quy ước bắt buộc 
       (03/12: hồ sơ 17429 tạo, `docs/certification/openssf-best-practices.*` 60 Met/6 N/A/1 Unmet gợi ý, chạy thử 100%; làm cho đạt trước:
       shellcheck 0 cảnh báo + cổng 6e, phần tiếng Anh README/CONTRIBUTING/SECURITY, mẫu Issue báo lỗi, chính sách test, bảng phiên bản hỗ trợ
       SECURITY. Còn: NỘP sau khi PR 13.2.0 gộp vào `main` - bằng chứng phải có trên `main`)
-- [ ] Phiếu con `HH1` cho mọi repo: lập "Kế hoạch huy hiệu" theo ADR-0012
+- [x] Phiếu con `HH1` cho mọi repo: lập "Kế hoạch huy hiệu" theo ADR-0012 (03/12: 39 phiếu `20261203-HH1-<repo>` trong
+      `logs/handover/` từng repo, hạn kế hoạch 10/12/2026; danh sách repo = `logs/RQ1_TRACKER.md`)
 
 Nghiệm thu: ADR-0012 + tài liệu có trong bộ quy ước; hồ sơ OpenSSF `tsumind-standards` nộp và được cấp (hoặc danh sách tiêu chí còn thiếu có hạn);
 `check-standards.sh` đạt.
