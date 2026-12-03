@@ -98,6 +98,12 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
   và cách xử lý (`XD`), đổi hợp đồng dùng chung (`HD`), lỗi ở repo khác (`LO`) ⇒ phiếu ở repo nhận + tin nhắn. Chỉ nhắn mà không
   có phiếu = chưa gửi. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.2, mẫu `docs/templates/PHIEU_TRAO_DOI.md`, `PHIEU_WEBSITE_CHINH.md`.
 
+- **Tự chọn phương án tối ưu** (từ `v13.17.0`, [ADR-0018](docs/adr/0018-agent-tu-chon-phuong-an-toi-uu.md), chủ dự án 03/12/2026): mọi
+  agent tự chọn và làm phương án chuyên nghiệp, hiện đại, mạnh mẽ, tối ưu nhất mà không hỏi lại; CHỈ hỏi chủ dự án về **giao diện/bố
+  cục** người dùng thấy và **lựa chọn quan trọng** (tốn tiền, pháp lý, hạ bảo mật, không đảo ngược được, phạm vi sản phẩm, công khai
+  lần đầu, đảo quyết định đã chốt). Tự quyết thì ghi một dòng lý do. Rào chắn máy (bí mật, khoá ký, hook, nhóm DỪNG) không đổi.
+  Chi tiết: `docs/AGENT_PROTOCOL.md` mục 6.5.
+
 - **Hệ sinh thái đổi tên thành TsuMIND** (từ `v10.0.0`, chủ dự án 27/11/2026): tên miền chính `tsumind.com`, mọi tên
   mới `MUST` theo [`docs/NAMING_CONVENTION.md`](docs/NAMING_CONVENTION.md) (hiển thị `TsuMIND`, sản phẩm viết liền
   `TsuCwico`; định danh code `TsuMind`/`tsuMind`/`tsu_mind`/`TSUMIND_`). Từ `v10.5.0` (D-15..D-17, 30/11/2026):
