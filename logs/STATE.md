@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q9 XONG)**: chủ dự án tạo token Cloudflare chỉ đọc cho CI + biến `DNS_BACKUP_AGE_RECIPIENT`; agent bổ sung quyền thiếu vào
+> runbook (infra #21). `lech-dns.yml` run 47197038609: 0 thay đổi/0 cảnh báo/0 lỗi cả `tsumind` + `tsudev`, artifact chỉ bản `age`.
+> 👤 ghi sổ hạn token `tsumind-infra-ci-chi-doc` (`so-han.py them`, hạn theo lúc tạo). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q10 TM5.
+
 > **04/12/2026 (Q9 TM4 phần A)**: DS `tsumind.com` đã lên vùng cha (`verify-public.sh` 10/10); trang giữ chỗ không cần (website gốc đã
 > lên). Workflow lệch DNS + sao lưu tuần: `tsumind-infra` PR #20 CI xanh. `duyet-pr.py` trượt vì `tsumind-infra` chưa sync bộ quy ước có
 > `kiem-tai-khoan-may.sh` (cần sync - phiên infra); PR chạm workflow ⇒ 👤 Approve (dòng `!`) + tạo token Cloudflare chỉ đọc cho CI theo
