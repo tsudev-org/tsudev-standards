@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (11:45)**: chủ dự án duyệt + gộp #200 (`e91dd8e`, trên web bằng tài khoản `tsudev-tsudev`). Đã gắn tag có chú thích + release
+> `v13.0.1` (tài khoản agent). Còn RQ1: 👤 gỡ 2 quy tắc cũ `--user tsudev-tsudev` trong `~/.claude/settings.json`; tsudisk làm phiếu XD1;
+> theo dõi 38 phiếu con + áp ruleset; `gh-ra-quet.sh --sau` npm thư mục con; cổng tham chiếu "mục X.Y"; hook chặn ghi sai tài khoản.
+> **Bước tiếp**: "tiếp RQ1" (các mục trên) rồi HH1.
+
 > **03/12/2026 (11:30)**: chủ dự án switch active về `tsumind-tsudev`, ủy quyền sửa `~/.claude/CLAUDE.md` (đã sửa 2 mục, bản sao lưu ở
 > scratchpad phiên) + chạy `cap-quyen-agent-may.py --ghi` (đã chạy; thêm quy tắc `--user tsumind-tsudev`). Hai quy tắc cũ
 > `Bash(GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh pr merge|release create:*)` còn trong `~/.claude/settings.json` - auto mode chặn
