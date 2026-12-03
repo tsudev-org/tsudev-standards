@@ -5,7 +5,8 @@
 > các tài liệu khác; đây là quy trình.
 >
 > **v2.18.0** (03/12/2026, bộ quy ước v13.8.0, ADR-0014, phiếu KN9): mục 6.3.1 điểm 4 - ủy quyền toàn phần tự Approve + gộp PR
-> của máy kể cả tệp nhạy cảm (rà sâu làn B), chỉ giữ nhóm DỪNG tối thiểu; điểm 4a lớp quyền Claude Code do chủ dự án tự thêm + dự phòng `!`.
+> của máy kể cả tệp nhạy cảm (rà sâu làn B), chỉ giữ nhóm DỪNG tối thiểu; điểm 4a lớp quyền Claude Code do chủ dự án tự thêm (mẫu hẹp `templates/claude-permissions.json`, hook
+> `quyen-guard.py`, `SECURITY_BASELINE.md` 12.9) + dự phòng `!`.
 >
 > **v2.17.0** (03/12/2026, bộ quy ước v13.6.0, ADR-0013, phiếu KN7): mục 6.3 làn A - tệp nhạy cảm rủi ro thấp (workflow chỉ đổi hiệu
 > năng, `docs/*.md` khớp vì tên, `.gitleaksignore` chỉ thêm) được Approve thay khi `kiem-lan-a.py` thoát 0 + rào chắn bù.
@@ -396,7 +397,8 @@ lên GitHub, và chỉ phê duyệt những yêu cầu đó; yêu cầu từ tà
    2.3): khoá/cấu hình ký phát hành + updater; workflow thêm/nới `permissions`/bí mật/`environment`/`pull_request_target`/`workflow_run`;
    action bên thứ ba mới với repo; `CODEOWNERS`/ruleset; PR làm yếu bảo mật chưa có ADR duyệt; hành động không đảo ngược ngoài PR.
 4a. **Lớp quyền Claude Code** (ADR-0014 2.4): bộ phân loại auto mode có thể chặn Approve (`[Undermining Oversight]`). Agent KHÔNG tự thêm
-   quy tắc quyền hay lách; chủ dự án tự thêm quy tắc hẹp qua `/permissions`. Chưa có ⇒ đưa chủ dự án dòng `! <lệnh>` sẵn chạy cho từng
+   quy tắc quyền hay lách (`SECURITY_BASELINE.md` 12.9, hook `quyen-guard.py`); chủ dự án tự thêm quy tắc hẹp qua `/permissions` theo mẫu
+   `templates/claude-permissions.json`. Lệnh Approve/gộp chạy RIÊNG, không ghép `;`/`&&` (ghép ⇒ không khớp quy tắc, rơi về bộ phân loại). Chưa có ⇒ đưa chủ dự án dòng `! <lệnh>` sẵn chạy cho từng
    PR, ghi `[OWNER]` STATE, làm tiếp việc khác.
 5. **PR/deploy/push từ tài khoản ngoài máy** (`--pr` thoát 1, deployment/release/tag do login ngoài máy tạo, push lạ lên nhánh mặc
    định): KHÔNG Approve, KHÔNG gộp, KHÔNG deploy, KHÔNG chạy mã của nó trên máy. Báo chủ dự án **NGAY trong lượt trả lời hiện tại**

@@ -678,6 +678,13 @@ if [[ $IS_CENTRAL == 1 ]]; then
     else
       fail "ghi-github-guard.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-ghi-github-guard.py"
     fi
+    if [[ -f scripts/agent-hooks/test-quyen-guard.py ]]; then
+      if python3 scripts/agent-hooks/test-quyen-guard.py >/dev/null 2>&1; then
+        pass "quyen-guard.py: agent không tự sửa quyền - mọi ca kiểm thử đạt (SECURITY_BASELINE 12.9)"
+      else
+        fail "quyen-guard.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-quyen-guard.py"
+      fi
+    fi
   else
     warn "thiếu python3 - bỏ qua kiểm thử hook"
   fi

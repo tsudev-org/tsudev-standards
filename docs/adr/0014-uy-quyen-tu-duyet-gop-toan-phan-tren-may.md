@@ -48,10 +48,11 @@ Bộ phân loại quyền của Claude Code (auto mode) chặn `gh pr review --a
 `[Undermining Oversight]` (đo 03/12/2026 ở tsufiles và phiên điều phối) - ADR này KHÔNG mở được lớp đó.
 
 1. Agent `MUST NOT` tự thêm quy tắc `allow`, sửa `~/.claude/settings.json` hay tìm cách lách (đổi lệnh, script, subagent).
-2. Chủ dự án tự thêm (qua `/permissions`), hẹp nhất có thể, KHÔNG cho `--admin`:
-   `Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review * --approve*)` và
-   `Bash(GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh pr merge * --merge*)`. Cảnh báo: quy tắc này tắt lớp "Undermining Oversight"
-   cho đúng hai lệnh đó trên MỌI phiên của máy; hook `ghi-github-guard.py` + `deny` `gh pr merge * --admin*` vẫn chạy.
+2. Chủ dự án tự thêm (qua `/permissions`), theo mẫu hẹp nhất `templates/claude-permissions.json` (`SECURITY_BASELINE.md` 12.9): `allow`
+   chỉ `gh pr review <n> --approve [--body ...]` bằng nhãn `nguyentrangtinhsu` và `gh pr merge <n> --merge [--match-head-commit <sha>]`
+   bằng nhãn `tsumind-tsudev`; `deny` mọi dạng `--admin`. Cảnh báo: quy tắc `allow` tắt lớp "Undermining Oversight" cho đúng các lệnh
+   đó trên MỌI phiên của máy; hook `quyen-guard.py`, `ghi-github-guard.py` và `deny` vẫn chạy. Lệnh phải đứng RIÊNG (không ghép `;`/`&&`
+   với lệnh khác), nếu không sẽ không khớp quy tắc và rơi về bộ phân loại.
 3. Dự phòng khi chưa có quy tắc: agent đưa chủ dự án một dòng `! <lệnh>` sẵn chạy cho mỗi PR (Approve rồi gộp), làm tiếp việc khác -
    không dừng cả phiên.
 

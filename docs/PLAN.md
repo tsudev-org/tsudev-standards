@@ -663,7 +663,8 @@ Nghiệm thu: `check-standards.sh` đạt (kể cả 6c tham chiếu mục); MAN
 
 - [x] ADR-0014 (rào chắn bù, nhóm DỪNG tối thiểu, lớp quyền Claude Code + dự phòng `!`); ghi chú ADR-0005 2.3, ADR-0013
 - [x] `AGENT_PROTOCOL.md` v2.18.0 6.3.1 điểm 4 + 4a; `GIT_WORKFLOW.md` v2.5.0 4.5; bộ quy ước `13.8.0`; phiếu KN9 điền mục 7
-- [ ] 👤 thêm quy tắc quyền hẹp qua `/permissions` (ADR-0014 2.4) - tới lúc đó dùng dòng `! <lệnh>`
+- [x] `SECURITY_BASELINE.md` v3.9.0 mục 12.9 + `templates/claude-permissions.json` + hook `quyen-guard.py` (50 ca, cổng 6d); rà quyền máy
+- [ ] 👤 cài `quyen-guard.py`, gộp mẫu quyền, thu hẹp/gỡ quy tắc rộng (danh sách ở STATE) - tới lúc đó dùng dòng `! <lệnh>`
 - [ ] Gộp #212 → #213 → PR này; tag + release `v13.6.0`, `v13.7.0`, `v13.8.0`; phiếu con `KN9R-<repo>` sync 13.8.0
 
 Nghiệm thu: `check-standards.sh` đạt; ADR-0014 tham chiếu mục đúng (6c).
