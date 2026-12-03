@@ -594,7 +594,7 @@ Nghiệm thu: `test-gh-ra-quet.sh` 22/22, `test-ci-cho.sh` 27/27, `check-standar
 - [x] Luồng ngoài máy: báo NGAY + phiếu `NM<n>` + mẫu gợi ý 3 phần
 - [x] Điểm cần chủ dự án xác nhận (tệp nhạy cảm): giữ phương án A mặc định (không hạ bảo mật); muốn mở rộng ⇒ ADR mới + chủ dự án duyệt
 - [x] Bộ quy ước `13.3.0`, phiếu con `20261203-HD3-<repo>` mọi repo
-- [ ] PR theo chính luồng 6.3.1 (PR chạm `scripts/kiem-*` = tệp nhạy cảm ⇒ 👤 duyệt) ⇒ tag + release `v13.3.0`
+- [x] PR #207 (chạm `scripts/kiem-*` = tệp nhạy cảm) chủ dự án duyệt + gộp (`1bd32bb`) ⇒ tag có chú thích + release `v13.3.0` (03/12)
 
 Nghiệm thu: `check-standards.sh` đạt; `test-kiem-tai-khoan-may.sh` mọi ca đạt; phiếu HD3 điền mục 7.
 
