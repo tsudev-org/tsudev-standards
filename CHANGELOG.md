@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.22.0 - 04/12/2026
+
+MINOR (phiếu NB1 mục 3.2, chủ dự án chốt D-NB2 + D-NB3 ngày 02/12/2026, Phase CN2): **cập nhật một chạm + vị trí cài đặt chuẩn**.
+
+- `APP_INTEGRITY.md` v2.2.0 mục 2.7: bấm "Cập nhật ngay" ⇒ tải (phần trăm, huỷ được) ⇒ kiểm SHA-256 + chữ ký + phiên bản tăng ⇒ cài
+  ngầm ⇒ tự mở lại đúng màn hình, trong chính modal; `MUST NOT` trình duyệt/trình cài đặt/UAC. Bảng theo kênh (Tauri NSIS `currentUser`
+  + updater `quiet`, Velopack, MSIX/Store, winget/Scoop gọi ngầm, Android, PWA; Linux/macOS/iOS ⏸ ADR-0009). Test năm ca. Mục 2.2 nút
+  "Cập nhật ngay" trỏ 2.7; mục 2.6 dòng Web/PWA chỉ áp khi có service worker (HD9R tsumind); DoD mục 8 thêm dòng 2.7.
+- `docs/INSTALL_LOCATIONS.md` v1.0.0 (mới): cài theo người dùng; bảng chương trình/dữ liệu/bộ đệm/lối tắt theo nền tảng (`TsuMIND\<Sp>`);
+  theo công cụ đóng gói (Tauri, Velopack, MSIX, winget, Scoop, Flutter, .NET); cấm Documents/Desktop/OneDrive, HKLM, thư mục chương trình
+  cho dữ liệu; quyền thư mục + kho khoá HĐH + tắt sao lưu đám mây; đổi vị trí app đã phát hành (chép lần chạy đầu + test).
+- `app-integrity.json` (8.1) thêm `install_scope` (`per-user`/`sandbox`) + `silent_update` (`true`/`{"na"}`); cổng 5e kiểm (LƯU Ý), test
+  `test-check-app-integrity.sh` 17 ca (thêm 7).
+- `TESTING_QUALITY.md` v2.3.0 mục 5: bẫy `ETXTBSY` khi ghi tệp thực thi giả rồi chạy ngay trong bộ test đa luồng (tsuguard).
+- `00-INDEX.md`, `AGENTS.md` thêm `INSTALL_LOCATIONS.md`. Phiếu `DP-0003` + 23 phiếu con, tracker `logs/CN2_TRACKER.md`.
+
 ## 13.21.0 - 04/12/2026
 
 MINOR (phiếu HD-0002 từ tsumind, chủ dự án 04/12/2026): **trọn vòng đời PR bằng một công cụ áp quyền có kiểm khuôn**.
