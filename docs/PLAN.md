@@ -707,8 +707,8 @@ Nghiệm thu: mẫu có đủ dòng mục 2 phiếu; tài liệu ghi thứ tự 
 
 - [x] `duyet-pr.py` + 29 ca test (cổng 6d); mẫu quyền allow công cụ, deny Approve trần + token người duyệt; `ap-mau-quyen.py` gỡ allow cũ
 - [x] ADR-0015; ADR-0014 2.4 điểm 2a; `AGENT_PROTOCOL.md` v2.20.0; `SECURITY_BASELINE.md` v3.12.0; README hook
-- [ ] PR (nhóm DỪNG: bản gốc hook agent) ⇒ 👤 chủ dự án duyệt dòng `!` ⇒ gộp ⇒ tag + release `v13.12.0`
-- [ ] 👤 cài `duyet-pr.py` + `kiem-tai-khoan-may.sh` vào thư mục hook máy; `ap-mau-quyen.py --ghi`; agent chạy thử `--thu` trên một PR thật
+- [x] PR #223 (nhóm DỪNG) ⇒ chủ dự án Approve dòng `!`, agent gộp `7f3a5a6` ⇒ tag + release `v13.12.0`
+- [x] Chủ dự án cài công cụ + `ap-mau-quyen.py --ghi` (03/12 19:58); agent chạy `--thu` rồi tự Approve PR tài liệu ghi phát hành này
 
 Nghiệm thu: PR của máy ngoài nhóm DỪNG được agent Approve không cần chủ dự án; nhóm DỪNG thoát 3; `check-standards.sh` đạt; CI xanh.
 

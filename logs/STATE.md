@@ -3,6 +3,9 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase AD15 phát hành)**: #223 gộp (`7f3a5a6`) ⇒ `v13.12.0`; chủ dự án cài `duyet-pr.py` + áp mẫu quyền. PR ghi phát hành này
+> là lần đầu agent tự Approve qua `duyet-pr.py` (không dòng `!`). **Bước tiếp**: "tiếp HD7-tmylink"; "tiếp RQ1" sau 05/12 10:44; KN5R.
+
 > **03/12/2026 (Phase AD15, mã XONG)**: chủ dự án ủy quyền agent tự Approve không cần thao tác ⇒ ADR-0015, bộ quy ước `13.12.0`: công cụ
 > `duyet-pr.py` (rào chắn tất định, 29 ca test), mẫu quyền allow đúng công cụ + deny Approve trần. Nhánh `ad15-tu-approve-qua-duyet-pr`. PR
 > chạm bản gốc hook ⇒ nhóm DỪNG ⇒ chủ dự án Approve PR này. Phiếu mới chờ: `20261203-HD7` (tsutmylink: lớp bản sắc `tmylink` + DNS; trùng
