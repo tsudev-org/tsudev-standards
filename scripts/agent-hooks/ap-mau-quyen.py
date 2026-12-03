@@ -26,6 +26,9 @@ BO = [
     "Bash(gh pr merge:*)",
     "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review:*)",
     "Bash(gh repo create tsudev-org/:*)",
+    # ADR-0015: Approve trần bằng token người duyệt thay bằng duyet-pr.py (rào chắn tất định) - gỡ allow cũ.
+    "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review * --approve)",
+    "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review * --approve --body *)",
 ]
 
 

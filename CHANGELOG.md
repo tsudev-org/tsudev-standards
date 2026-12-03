@@ -8,6 +8,19 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.12.0 - 03/12/2026
+
+MINOR (chủ dự án ủy quyền trực tiếp 03/12/2026): **ADR-0015** - agent tự Approve PR của máy, không cần chủ dự án thao tác, qua công cụ rào
+chắn tất định.
+
+- `scripts/agent-hooks/duyet-pr.py` (29 ca test `test-duyet-pr.py`, cổng 6d): kiểm PR của máy, check xanh trên head SHA (ngoại lệ chỉ check
+  khai ở `.github/check-ghim-duyet.txt` của nhánh mặc định), nhóm DỪNG ADR-0014 2.3 ⇒ thoát 3 (ruleset, CODEOWNERS, khoá/ký/updater/deploy,
+  quyền/hook Claude Code, bản gốc hook; workflow thêm `permissions`/`secrets.`/`environment`/`pull_request_target`/`workflow_run`/action mới),
+  làn B bắt `--da-ra` >= 40 ký tự; Approve gắn `commit_id` = head SHA; nhật ký kiểm toán; `--thu` chỉ kiểm.
+- `templates/claude-permissions.json`: `allow` chạy `duyet-pr.py` ở thư mục hook máy; bỏ `allow` Approve trần; `deny` mọi lệnh dùng token
+  người duyệt + mọi `gh pr review * --approve`. `ap-mau-quyen.py` gỡ hai `allow` Approve trần cũ.
+- ADR-0014 2.4 điểm 2a, `AGENT_PROTOCOL.md` v2.20.0 (6.3.1 điểm 4a), `SECURITY_BASELINE.md` v3.12.0 (12.9 điểm 2), README hook.
+
 ## 13.11.0 - 03/12/2026
 
 MINOR (phiếu `20261203-KN10` từ website chính, chủ dự án yêu cầu trực tiếp): mẫu quyền phủ cả vòng đời PR để chủ dự án không phải dán tay.

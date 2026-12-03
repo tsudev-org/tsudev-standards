@@ -12,8 +12,9 @@ Bản gốc của các hook cài trên máy phát triển tại `~/.claude/hooks
 | `ghi-github-guard.py` | Hook `PreToolUse` (Bash): chặn tất định thao tác ghi GitHub (`git push`, `gh pr/issue/release/repo ...` ghi, `gh api` khác GET, `gh auth switch`) khi tài khoản sai - `kiem-tai-khoan-may.sh` không đạt (đệm 300 giây khi đạt, `~/.cache/tsumind/ghi-github-guard.json`, chỉ nhãn + vai trò), `--user` nhãn `cam`/lạ, nhãn `nguoi-duyet` ngoài `gh pr review --approve`. Không tìm thấy script ⇒ chặn (fail-closed) | `AGENT_PROTOCOL.md` 6.3, ADR-0004/0005 |
 | `quyen-guard.py` | Hook `PreToolUse` (Bash, Write, Edit, MultiEdit, NotebookEdit): agent KHÔNG tự sửa quyền - chặn ghi cấu hình quyền/hook của Claude Code (tệp settings người dùng + dự án, thư mục hooks, `.claude.json`, managed settings), `claude config`/`mcp add`, `claude` lồng nới quyền; chặn nhóm DỪNG máy nhận diện được (`--admin`, ghi ruleset/bảo vệ nhánh, xoá/đổi tên/đổi visibility repo, tạo/fork vào org/tên cũ). Mẫu quyền hẹp: `templates/claude-permissions.json` | `SECURITY_BASELINE.md` 12.9, ADR-0014 |
 | `ap-mau-quyen.py` | Công cụ cho CHỦ DỰ ÁN (agent bị `quyen-guard.py` chặn): gộp mẫu `templates/claude-permissions.json` vào cấu hình máy - thêm `allow`/`ask`/`deny` thiếu, gỡ `allow` rộng đã thay thế; mặc định chỉ xem trước, `--ghi` sao lưu + kiểm JSON; đăng ký hook chỉ khi tệp hook đã cài | `SECURITY_BASELINE.md` 12.9 |
+| `duyet-pr.py` | Công cụ cho AGENT tự Approve PR của máy qua rào chắn tất định (ADR-0015): PR của máy, check xanh (trừ check ghim duyệt khai ở nhánh mặc định), nhóm DỪNG ⇒ thoát 3, làn B bắt `--da-ra`, Approve gắn head SHA, nhật ký `~/.local/share/tsumind/duyet-pr.log`. Cài ngoài tầm ghi của agent; gọi `kiem-tai-khoan-may.sh` cạnh nó | ADR-0015 |
 | `statusline.py` | Status line: mô hình, repo@nhánh, `ctx %` theo `autoCompactWindow` (vàng 70%, đỏ 90%) | `AGENT_PROTOCOL.md` 4.3 |
-| `test-noleak-guard.py`, `test-so-han.py`, `test-ghi-github-guard.py`, `test-quyen-guard.py` | Kiểm thử bằng dữ liệu giả | - |
+| `test-noleak-guard.py`, `test-so-han.py`, `test-ghi-github-guard.py`, `test-quyen-guard.py`, `test-duyet-pr.py` | Kiểm thử bằng dữ liệu giả | - |
 
 ## Cài đặt
 
@@ -22,6 +23,7 @@ python3 scripts/agent-hooks/test-noleak-guard.py          # phải in "N/N dat"
 python3 scripts/agent-hooks/test-so-han.py
 python3 scripts/agent-hooks/test-ghi-github-guard.py
 python3 scripts/agent-hooks/test-quyen-guard.py
+python3 scripts/agent-hooks/test-duyet-pr.py          # ADR-0015
 install -d ~/.claude/hooks
 install -m 755 scripts/agent-hooks/*.py ~/.claude/hooks/
 install -m 755 scripts/kiem-tai-khoan-may.sh ~/.claude/hooks/   # ghi-github-guard.py gọi bản này

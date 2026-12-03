@@ -1,8 +1,11 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.19.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.20.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
+>
+> **v2.20.0** (03/12/2026, bộ quy ước v13.12.0, ADR-0015): mục 6.3.1 điểm 4a - agent tự Approve PR của máy CHỈ qua công cụ rào chắn
+> `duyet-pr.py` (chủ dự án ủy quyền 03/12/2026); `--thu` để phát hiện sớm vấn đề trước khi gộp.
 >
 > **v2.19.0** (03/12/2026, bộ quy ước v13.11.0, phiếu KN10): mục 6.3.1 điểm 4a - mẫu quyền phủ cả vòng đời PR (đẩy nhánh, mở PR,
 > `update-branch`, chạy lại check, gộp `--delete-branch`, deploy) + deny đẩy thẳng `main`/ép đẩy trần; điểm 4b thứ tự gộp khi check ghim
@@ -405,6 +408,10 @@ lên GitHub, và chỉ phê duyệt những yêu cầu đó; yêu cầu từ tà
    `templates/claude-permissions.json`. Lệnh Approve/gộp chạy RIÊNG, không ghép `;`/`&&` (ghép ⇒ không khớp quy tắc, rơi về bộ phân loại). Chưa có ⇒ đưa chủ dự án dòng `! <lệnh>` sẵn chạy cho từng
    PR, ghi `[OWNER]` STATE, làm tiếp việc khác. Mẫu phủ cả vòng đời PR (13.11.0, KN10): tạo nhánh → đẩy → mở PR → chờ CI → cập nhật
    theo `main` → chạy lại check → duyệt → gộp → deploy → đo; mỗi lệnh đứng RIÊNG để khớp quy tắc.
+   **Từ v2.20.0 (ADR-0015)**: Approve PR của máy = `python3 <thư mục hook máy>/duyet-pr.py --repo <o/r> --pr <n> [--da-ra "<kết luận rà
+   sâu>"]` (chạy RIÊNG một lệnh) - công cụ tự kiểm PR của máy, check xanh, nhóm DỪNG (thoát 3 ⇒ `[OWNER]`), bắt `--da-ra` khi làn B, gắn
+   đúng head SHA, ghi nhật ký. Trượt (thoát 1) ⇒ sửa nguyên nhân (CI đỏ, xung đột, thiếu `update-branch`) rồi chạy lại - KHÔNG tìm đường
+   Approve khác. Dùng `--thu` trước khi xin gộp để bắt sớm vấn đề. Chưa cài công cụ ⇒ dự phòng dòng `!` như trên.
 4b. **Thứ tự gộp khi check ghim lượt duyệt theo head SHA** (ADR-0014 2.4.1): PR cần người duyệt gộp CUỐI - gộp mọi PR khác trước,
    `update-branch`, CI xanh, rồi mới Approve, chạy lại riêng check ghim duyệt nếu đỏ, gộp ngay; không gộp xen giữa.
 5. **PR/deploy/push từ tài khoản ngoài máy** (`--pr` thoát 1, deployment/release/tag do login ngoài máy tạo, push lạ lên nhánh mặc

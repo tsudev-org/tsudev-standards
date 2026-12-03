@@ -722,6 +722,13 @@ if [[ $IS_CENTRAL == 1 ]]; then
         fail "quyen-guard.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-quyen-guard.py"
       fi
     fi
+    if [[ -f scripts/agent-hooks/test-duyet-pr.py ]]; then
+      if python3 scripts/agent-hooks/test-duyet-pr.py >/dev/null 2>&1; then
+        pass "duyet-pr.py: rào chắn tự Approve (ADR-0015) - mọi ca kiểm thử đạt"
+      else
+        fail "duyet-pr.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-duyet-pr.py"
+      fi
+    fi
   else
     warn "thiếu python3 - bỏ qua kiểm thử hook"
   fi
