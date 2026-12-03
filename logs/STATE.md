@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (12:00)**: chủ dự án đã duyệt + gộp #198 (`63c4415`, gộp bởi `nguyentrangtinhsu`). Tag `v13.0.0` CHƯA gắn: tài khoản máy vẫn
+> KHÔNG ĐẠT (active = `cam`) ⇒ không ghi GitHub; tag phải là tag có chú thích (`VERSIONING.md`) ⇒ gắn bằng git sau khi sửa tài khoản, ghi chú phát
+> hành = mục 13.0.0 CHANGELOG. Yêu cầu mới của chủ dự án ⇒ **Phase HH1** (huy hiệu/chứng nhận + đăng ký OpenSSF Best Practices); phiên không có
+> công cụ trình duyệt. **Bước tiếp**: 👤 sửa tài khoản ⇒ "tiếp RQ1" (tag + release `v13.0.0`, thí điểm ADR-0011) ⇒ "tiếp HH1".
+
 > **03/12/2026 (11:30) ⛔ CHẶN - tài khoản máy KHÔNG ĐẠT** (tsuguard-11 báo, điều phối kiểm lại): nhãn `gh` `tsudev-tsudev` (ACTIVE) nay là login
 > `tsudev-tsudev` vai trò `cam`; tài khoản agent `tsumind-tsudev` KHÔNG còn đăng nhập. `kiem-tai-khoan-may.sh` thoát 1. Hệ quả: PR #198 + push nhánh
 > `rq1-ra-quet-sau-bao-mat` đứng tên tài khoản `cam` (trái ADR-0002 mục 3) - KHÔNG gộp bằng tài khoản này. Dừng mọi thao tác ghi GitHub (push, gộp,
