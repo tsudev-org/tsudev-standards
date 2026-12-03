@@ -43,6 +43,9 @@ jobs:
       - name: Cổng đường mạng sản phẩm (ADR-0008)
         run: ./scripts/test-check-network-egress.sh
 
+      - name: Cổng kiến trúc phụ chỉ chạy tay (ADR-0009 2.2.1, cổng 5j)
+        run: ./scripts/test-check-kien-truc-phu.sh
+
       - name: Script chờ CI theo SHA + tự dispatch khi sự cố (GIT_WORKFLOW 4.6)
         run: ./scripts/test-ci-cho.sh
 

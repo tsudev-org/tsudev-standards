@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN5 (`KN` kinh nghiệm ⇒ chuẩn hoá bộ quy ước)
 - **Từ**: `tsumind-org/tsufiles` (phiên NB1R/TG2) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ (xếp Phase KN5 trong `docs/PLAN.md`, 03/12/2026)
+- **Trạng thái**: ĐÃ XỬ LÝ (bộ quy ước `v13.10.0`, 03/12/2026)
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu đưa thành quy tắc BẮT BUỘC cho mọi lập trình viên/agent, mọi dự án
 - **AKB**: không (sẽ ghi DEC khi bộ quy ước chốt)
 
@@ -20,7 +20,7 @@ TsuMIND. Mục tiêu là ưu tiên tuyệt đối thời gian xây dựng/phát 
 
 ## 2. Đề xuất đưa vào bộ quy ước (MUST, áp mọi dự án)
 
-- [ ] **Một target phát hành cho máy tính Windows: `x64`** (đề xuất ghi vào `PRODUCT_POLICY.md` mục nền tảng hoặc ADR-0009 phần
+- [x] **Một target phát hành cho máy tính Windows: `x64`** (đề xuất ghi vào `PRODUCT_POLICY.md` mục nền tảng hoặc ADR-0009 phần
       Windows; `LANGUAGE_SELECTION.md` cho từng stack). Bản ARM64 phát hành **chỉ** khi rơi vào ngoại lệ, kèm ADR repo và chủ dự án
       duyệt:
   - (a) có driver chế độ nhân (kernel-mode driver) hoặc driver máy in. Lớp giả lập không chạy driver x64 trên máy ARM
@@ -32,14 +32,14 @@ TsuMIND. Mục tiêu là ưu tiên tuyệt đối thời gian xây dựng/phát 
 
   tsufiles bổ sung (b) sau khi thực tế gặp: bản x64 mất menu chuột phải Explorer trên máy ARM. Đây là đánh đổi phải ghi vào ADR
   khi chọn x64.
-- [ ] **Kiến trúc/nền tảng phụ trong CI chỉ chạy tay**, qua `workflow_dispatch` có ô chọn, mặc định tắt. Không chạy trên PR hay lần
+- [x] **Kiến trúc/nền tảng phụ trong CI chỉ chạy tay**, qua `workflow_dispatch` có ô chọn, mặc định tắt. Không chạy trên PR hay lần
       gộp `main` khi không ra sản phẩm phát hành. Đề xuất thêm cổng `check-standards.sh`: job `runs-on: *-arm` hoặc `windows-11-arm`
       có trigger `push`/`pull_request` mà không khai ngoại lệ ⇒ TRƯỢT. Mở rộng tinh thần cổng 5g: "không job dài chạy mỗi lần gộp mà
       không ra sản phẩm".
-- [ ] **Workflow của nền tảng đã dừng: xoá**, không giữ dạng "chỉ chạy tay". Tệp đã dựng nằm trên Release bất biến, ghim SHA-256.
+- [x] **Workflow của nền tảng đã dừng: xoá**, không giữ dạng "chỉ chạy tay". Tệp đã dựng nằm trên Release bất biến, ghim SHA-256.
       Ghi lệnh khôi phục `git show <commit>:<đường dẫn>` vào ADR của repo. Mã nền tảng (thư mục `Platform.*`, nhánh script) giữ theo
       ADR-0009.
-- [ ] **Vòng lập trình hằng ngày: cấu hình Debug, tiến trình x64**, kể cả trên máy Windows ARM. Ghi vào `TESTING_QUALITY.md` hoặc
+- [x] **Vòng lập trình hằng ngày: cấu hình Debug, tiến trình x64**, kể cả trên máy Windows ARM. Ghi vào `TESTING_QUALITY.md` hoặc
       mục hướng dẫn phát triển, kèm cách làm theo từng stack:
   - .NET: build Debug không RID (IL trung lập), chạy bằng host x64 `C:\Program Files\dotnet\x64\dotnet.exe <app>.dll`.
     **Không** `-r`/`-a x64` tại chỗ, vì làm lệch `packages.lock.json` với CI `--locked-mode`;
@@ -47,13 +47,13 @@ TsuMIND. Mục tiêu là ưu tiên tuyệt đối thời gian xây dựng/phát 
   - Flutter: phiên điều phối bổ sung.
 
   Mỗi repo có `docs/vi/PHAT-TRIEN.md`: vòng lặp nhanh, cách chạy tay kiến trúc phụ, ngoại lệ.
-- [ ] **Ưu tiên độ chính xác chuyển đổi** cho sản phẩm có chuyển đổi/xuất định dạng (đề xuất `TESTING_QUALITY.md` +
+- [x] **Ưu tiên độ chính xác chuyển đổi** cho sản phẩm có chuyển đổi/xuất định dạng (đề xuất `TESTING_QUALITY.md` +
       `PRODUCT_POLICY.md`):
   - giữ đúng chữ, đường kẻ, hình và bố cục như tệp gốc;
   - mọi tối ưu build/gói (trimming, AOT, bỏ engine, đổi thư viện) phải chạy bộ so sánh trước/sau trên tệp mẫu thật. Kết quả đổi ⇒
     không gộp;
   - tinh gọn không được đánh đổi độ chính xác lấy thời gian build.
-- [ ] **Nguyên tắc tinh gọn (kinh nghiệm phiếu TG1 tsufiles)**:
+- [x] **Nguyên tắc tinh gọn (kinh nghiệm phiếu TG1 tsufiles)**:
   - mỗi cặp định dạng chỉ MỘT đường chuyển chính, vì hai engine cho cùng việc cho kết quả khác nhau theo máy;
   - bỏ tính năng ngoài đối tượng mục tiêu của sản phẩm;
   - đo build/CI/gói trước và sau, ghi số vào PLAN;
@@ -82,6 +82,15 @@ TsuMIND. Mục tiêu là ưu tiên tuyệt đối thời gian xây dựng/phát 
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: ADR-0009 mục 2.2.1 (MUST một target `x64`; ngoại lệ (a)/(b)/(c) + ADR repo + chủ dự án duyệt + dòng `Ngoại lệ ARM64:` trong
+  `docs/ARCHITECTURE.md`; THÊM điểm 2: bỏ ARM64 đã phát hành ⇒ bản kê trỏ bản cài ARM64 sang gói x64 để updater không gãy; CI chạy tay
+  qua `inputs.arm64` trong chính `ci.yml`; workflow nền tảng đã dừng: XOÁ + lệnh `git show`). Cổng 5j `scripts/check-kien-truc-phu.py`
+  (24 ca test, CI): job Windows ARM64 tự chạy mà không khai ngoại lệ ⇒ TRƯỢT, runner ARM khác ⇒ LƯU Ý; hiểu `if:` chạy tay, `needs`,
+  ma trận/`runs-on` động theo input. Cổng 5g: workflow macOS chỉ-dispatch ⇒ LƯU Ý "xoá". `TESTING_QUALITY.md` v2.1.0 mục 9 (Debug x64:
+  .NET theo đúng đề xuất; Rust/Tauri `--target x86_64-pc-windows-msvc`; Flutter chưa có cờ ổn định khác kiến trúc ⇒ chạy bản gốc máy,
+  thử gói x64 của CI trước phát hành), mục 10 độ chính xác, mục 11 tinh gọn; `PRODUCT_POLICY.md` v5.4.0 mục 2 + 2.2; `LANGUAGE_SELECTION.md`
+  v4.2.0 5.3 điểm 7; mẫu `docs/templates/PHAT-TRIEN.md`. Phiếu con `20261203-KN5R-<repo>` cho 15 bản sao có bản Windows.
+- **Ngày**: 03/12/2026
+- **Ghi chú cho phiên gửi**: chạy thử cổng 5j trên bản sao `main` của tsufiles: TRƯỢT ở `windows-arm64-native.yml` (còn trigger
+  `pull_request` theo `paths`) - bỏ trigger đó nếu PR `ci/tg2-mot-target-x64` chưa làm. Nếu tsufiles giữ ARM64 cho thành phần (b) sau này,
+  khai dòng `Ngoại lệ ARM64:` để cổng đạt.
