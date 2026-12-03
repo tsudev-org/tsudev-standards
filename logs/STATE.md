@@ -3,6 +3,16 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase LO5, mã XONG)**: nhánh `rq1-theo-doi-bao-ve`, bộ quy ước `13.10.1`: cổng 5j thành vỏ `.sh` nhúng Python (sync cũ
+> chỉ chép `*.sh` ⇒ bản `.py` 13.10.0 không tới repo con nào), `--check` bắt tệp thiếu, 5j TRƯỢT khi sync hỏng; thử đầu-cuối bằng sync
+> `v13.10.0` đạt. Phiếu LO5 ĐÃ XỬ LÝ. **Bước tiếp**: PR ⇒ gộp ⇒ tag + release `v13.10.1` ⇒ nhắn tsuguard + 15 repo KN5R sync 13.10.1.
+
+> **03/12/2026 19:40 (RQ1 theo dõi)**: phiếu con báo về: tsumind (ĐÓNG #467), tsufiles (XONG #201), tsuguard (Private Free - không áp được
+> ruleset), tsutmylink (repo khách). Áp ruleset ADR-0011 cho tsumind + tsufiles bị hook chặn (ADR-0014 2.3 điểm 4) ⇒ ghi chú ADR-0011 2.5
+> điểm 4: chủ dự án chạy dòng `!`. Phiếu HT1T ĐÃ XỬ LÝ. JSON soạn ở scratchpad phiên (`rs-<repo>-moi.json`, ảnh chụp `rs-<repo>-truoc.json`).
+> 👤 [OWNER]: áp ruleset 1 người duyệt/0 bypass cho `tsumind-org/tsumind` (27323681) và `tsumind-org/tsufiles` (26937532, gỡ bypass admin).
+> **Bước tiếp**: đối chiếu sau khi chủ dự án áp (`gh-ra-quet.sh --tom-tat`); "tiếp RQ1" sau 05/12 10:44 (áp nốt repo chưa báo).
+
 > **03/12/2026 (Phase KN5 phát hành)**: chủ dự án duyệt #218 (Approve tự động bị bộ phân loại chặn như ADR-0014 2.4), agent gộp
 > (`b3eaeca`) ⇒ tag + release `v13.10.0`; đã nhắn tsuguard sync (KN5R tsuguard: mục 1-3, 5 xong).
 > **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; theo dõi 15 phiếu con KN5R (hạn 10/12).

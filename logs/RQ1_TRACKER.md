@@ -20,11 +20,11 @@
 | `tsu2015` | (không remote) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
 | `tsucontact` | `tsumind-org/tsucontact` | 0 | 4 | 0 | - | 3(0) | 0 | ? | 1 | phiếu MỞ | chờ |
 | `tsucwico` | `tsumind-org/tsucwico` | 0 | 6 | 0 | - | 12(0) | 0 | ? | 1 | phiếu MỞ | chờ |
-| `tsudev` | `tsumind-org/tsumind` | 1 | 12 | 5 | - | 7(2) | 0 | ? | 3 | phiếu MỞ | chờ |
+| `tsudev` | `tsumind-org/tsumind` | 1 | 12 | 5 | - | 7(2) | 0 | ? | 3 | ĐÓNG (#467): code scanning 12 → 1 | 👤 chờ chủ dự án (JSON soạn 03/12 19:40; hook chặn agent sửa ruleset - ADR-0014 2.3 điểm 4) |
 | `tsudev-org-dotgithub` | `tsumind-org/.github` | 0 | 7 | 0 | - | 2(1) | 0 | ? | 2 | phiếu MỞ | chờ |
 | `tsudev-ui-flutter` | `tsumind-org/tsumind-ui-flutter` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
 | `tsudisk` | `tsumind-org/tsudisk` | 0 | 0 | 0 | - | 0(0) | 0 | ? | 0 | XONG (PR #112) | ÁP 03/12 11:10 (1 duyệt, 0 bypass) |
-| `tsufiles` | `tsumind-org/tsufiles` | 0 | 7 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
+| `tsufiles` | `tsumind-org/tsufiles` | 0 | 7 | 0 | - | 0(0) | 0 | ? | 1 | XONG (#201): còn Code-Review/Branch-Protection chờ ruleset | 👤 chờ chủ dự án (JSON soạn 03/12 19:40; gỡ bypass vai trò admin) |
 | `tsugamelabs/tsudev-chu-chim-vo-canh` | `TsuGameLabs/tsumind-chu-chim-vo-canh` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-game-kit` | `TsuGameLabs/tsumind-game-kit` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-lat-manh-ghep` | `TsuGameLabs/tsumind-lat-manh-ghep` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
@@ -32,13 +32,13 @@
 | `tsugamelabs/tsudev-noi-hinh-giong-nhau` | `TsuGameLabs/tsumind-noi-hinh-giong-nhau` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-nuicam3d` | `TsuGameLabs/tsumind-nuicam3d` | 0 | - | 28 | - | 9(8) | - | - | 2 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-xin-chao-nui-cam` | `TsuGameLabs/tsumind-xin-chao-nui-cam` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
-| `tsuguard` | `tsumind-org/tsuguard` | 0 | - | - | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
+| `tsuguard` | `tsumind-org/tsuguard` | 0 | - | - | - | 0(0) | - | - | 0 | HOÀN THÀNH | không áp được: Private gói Free (ruleset trả 403) - chờ Public/ADR-0006 |
 | `tsulink` | `tsumind-org/tsulink` | 0 | - | - | - | 0(0) | 0 | ? | 0 | phiếu MỞ | chờ |
 | `tsumind-infra` | `tsumind-org/tsumind-infra` | 0 | - | - | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsuscan` | `tsumind-org/tsuscan` | 2 | - | - | - | 2(0) | 0 | ? | 1 | phiếu MỞ | chờ |
 | `tsuswico` | `tsumind-org/tsuswico` | 0 | 5 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
 | `tsusync` | `tsumind-org/tsusync` | 0 | - | - | - | 0(0) | 0 | ? | 0 | phiếu MỞ | chờ |
-| `tsutmylink` | `TsuTmyLINK/tsutmylink` | 2 | 0 | 0 | 0 | 0(0) | 0 | 1 | 1 | phiếu MỞ | chờ |
+| `tsutmylink` | `TsuTmyLINK/tsutmylink` | 2 | 0 | 0 | 0 | 0(0) | 0 | 1 | 1 | XONG phần repo | chủ tài khoản `TsuTmyLINK` quyết (repo khách, ADR-0011 2.4) |
 | `tsutramon` | `tsumind-org/tsutramon` | 0 | 8 | 0 | - | 0(0) | 0 | ? | 1 | phiếu MỞ | chờ |
 | `ubnd` | `xanuicam/ubnd` | 0 | - | 19 | - | 4(0) | - | - | 0 | phiếu MỞ | chờ |
 | `ubnd-ap-an-hoa` | (tài khoản khách - không đọc được) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
@@ -48,6 +48,9 @@
 | `wedding-sumy` | `tsudev-tsudev/sumy-wedding` | 0 | - | 2 | - | 5(5) | - | - | 2 | phiếu MỞ | chờ |
 
 ## Ghi chú
+
+- 03/12/2026 19:40: hook `quyen-guard.py` chặn agent `gh api -X PUT .../rulesets/...` (ADR-0014 2.3 điểm 4 - ruleset thuộc nhóm DỪNG) ⇒ từ nay
+  chủ dự án áp ruleset bằng dòng `!` phiên điều phối soạn sẵn; ADR-0011 2.5 điểm 2 ("phiên điều phối áp") cần sửa cho khớp.
 
 - `ubnd-app` và `ubnd-app-tong` cùng remote `xanuicam/ubnd-app` (CT0: `-tong` là worktree) - một repo, hai phiếu; tính một dòng khi gộp số.
 - `tsudisk` đã dọn trước (phiếu mẹ mục 3) và đã dismiss Code-Review/Branch-Protection - ADR-0011 yêu cầu mở lại hai cảnh báo đó (sửa bằng ruleset).

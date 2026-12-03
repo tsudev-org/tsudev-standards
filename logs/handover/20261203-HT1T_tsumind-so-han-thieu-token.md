@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HT1T (`KN` + báo phiên điều phối theo phiếu `20261202-TK1-ADR3` mục 2-3)
 - **Từ**: `tsumind-org/tsumind` (`~/projects/tsudev`, Phase TK2, PR #470) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ (03/12/2026; token Render/Neon/Resend xoay xong qua phiếu HD7)
 - **Ưu tiên / hạn**: thấp
 
 ## 1. Bối cảnh
