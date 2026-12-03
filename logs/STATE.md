@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase KN5 phát hành)**: chủ dự án duyệt #218 (Approve tự động bị bộ phân loại chặn như ADR-0014 2.4), agent gộp
+> (`b3eaeca`) ⇒ tag + release `v13.10.0`; đã nhắn tsuguard sync (KN5R tsuguard: mục 1-3, 5 xong).
+> **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; theo dõi 15 phiếu con KN5R (hạn 10/12).
+
 > **03/12/2026 (Phase KN5, mã XONG)**: nhánh `kn5-mot-target-x64`, bộ quy ước `13.10.0`: ADR-0009 mục 2.2.1 (một target Windows `x64`,
 > ARM64 chỉ ngoại lệ a/b/c, bỏ ARM64 đã phát hành ⇒ bản kê trỏ x64, CI kiến trúc phụ chạy tay, xoá workflow nền tảng dừng); cổng 5j
 > `check-kien-truc-phu.py` (24 ca test) + 5g LƯU Ý "xoá"; `TESTING_QUALITY.md` v2.1.0 mục 9-11, `PRODUCT_POLICY.md` v5.4.0,
