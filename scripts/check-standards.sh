@@ -590,6 +590,36 @@ if compgen -G ".github/workflows/*.y*ml" >/dev/null; then
   fi
 fi
 
+# 5k. Mã phiếu cấp phát toàn hệ (ADR-0017, NAMING_CONVENTION.md mục 19, Phase ID1 03/12/2026): phiếu đặt ngày >= 20261204 theo
+#     khuôn `YYYYMMDD_<LOAI>-<NNNN>_<chu-de>.md`, dòng "Mã phiếu" = tên tệp, không trùng mã trong repo, chủ đề an toàn (repo public
+#     ⇒ tên phiếu công khai), ADR không trùng số. Phiếu cũ không đổi tên; cũ còn MỞ trùng mã ⇒ LƯU Ý. Logic + test:
+#     scripts/tsu-phieu.py, test-tsu-phieu.py; vỏ check-phieu.sh. Bản ghim >= 13.15.0 mà thiếu cổng = sync hỏng ⇒ TRƯỢT.
+if [[ -d logs/handover || -d docs/adr ]]; then
+  echo
+  echo "5k. Mã phiếu cấp phát toàn hệ (ADR-0017)"
+  PH_GATE="$STD_DIR/scripts/check-phieu.sh"
+  ph_ver="$(tr -d '[:space:]' < "$STD_DIR/VERSION" 2>/dev/null || true)"
+  if [[ ! -f "$PH_GATE" || ! -f "$STD_DIR/scripts/tsu-phieu.py" ]]; then
+    if [[ -n "$ph_ver" && "$(printf '%s\n%s\n' 13.15.0 "$ph_ver" | sort -V | head -n1)" == "13.15.0" ]]; then
+      fail "thiếu $STD_DIR/scripts/check-phieu.sh hoặc tsu-phieu.py dù bộ quy ước ghim $ph_ver - sync hỏng; chạy lại ./scripts/sync-standards.sh"
+    else
+      warn "thiếu cổng mã phiếu ($STD_DIR/scripts/check-phieu.sh) - chạy ./scripts/sync-standards.sh (bộ quy ước >= 13.15.0)"
+    fi
+  else
+    ph_out="$(bash "$PH_GATE" --root "$ROOT" 2>&1)"; ph_rc=$?
+    case "$ph_rc" in
+      0) pass "$(printf '%s' "$ph_out" | sed -n 's/^ĐẠT: //p' | head -n1)" ;;
+      1) while IFS= read -r ln; do
+           case "$ln" in
+             TRƯỢT:*) fail "${ln#TRƯỢT: }" ;;
+             LƯU\ Ý:*) warn "${ln#LƯU Ý: }" ;;
+           esac
+         done <<< "$ph_out" ;;
+      *) while IFS= read -r ln; do [[ -n "$ln" ]] && warn "${ln#LƯU Ý: }"; done <<< "$ph_out" ;;
+    esac
+  fi
+fi
+
 # 5c. CODEOWNERS chỉ team org, không tên người (GIT_WORKFLOW.md mục 7, D-19). Mức LƯU Ý.
 #     Kiểm tĩnh luôn chạy; kiểm GitHub (`codeowners/errors`) chạy khi có `gh` + token (CI: GH_TOKEN=github.token),
 #     không có mạng/token thì bỏ qua - không đổi kết quả cổng.
@@ -733,6 +763,13 @@ if [[ $IS_CENTRAL == 1 ]]; then
         pass "quyen-guard.py: agent không tự sửa quyền - mọi ca kiểm thử đạt (SECURITY_BASELINE 12.9)"
       else
         fail "quyen-guard.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-quyen-guard.py"
+      fi
+    fi
+    if [[ -f scripts/test-tsu-phieu.py ]]; then
+      if python3 -I scripts/test-tsu-phieu.py >/dev/null 2>&1; then
+        pass "tsu-phieu.py: cấp mã phiếu (đồng thời, đối chiếu, cổng 5k, dọn) - mọi ca kiểm thử đạt (ADR-0017)"
+      else
+        fail "tsu-phieu.py trượt kiểm thử - chạy: python3 -I scripts/test-tsu-phieu.py"
       fi
     fi
     if [[ -f scripts/agent-hooks/test-duyet-pr.py ]]; then

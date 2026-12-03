@@ -8,6 +8,27 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.15.0 - 03/12/2026
+
+MINOR (Phase ID1, chủ dự án chốt 03/12/2026 sau sự cố `HD7`): **sổ đăng ký định danh** - ADR-0017.
+
+- Mã phiếu `<LOAI>-<NNNN>` cấp phát toàn hệ (số không reset theo ngày/repo, mỗi LOAI một dãy); tệp
+  `logs/handover/YYYYMMDD_<LOAI>-<NNNN>_<chu-de>.md`; phiếu con `<LOAI>-<NNNN>.<repo>`; mã tạm `<LOAI>-T<XXXX>` khi không có sổ.
+  LOAI: `BG` `DP` `HD` `KN` `LO` `NM` `RS` `WEB` `XD` `XK`. Hiệu lực cho phiếu đặt ngày từ 04/12/2026.
+- `scripts/tsu-phieu.py` (`moi`, `tam`, `chinh-thuc`, `bi-danh`, `tra`, `kiem`, `don --kiem|--xoa`, `adr-so`, `ra`): sổ máy
+  `~/.local/share/tsumind/so-phieu.tsv` (600) + khoá `flock` + đối chiếu mọi `logs/handover` trong `~/projects` và AKB trước khi cấp;
+  48 ca test (`test-tsu-phieu.py`, chạy trong cổng 6d) gồm 12 tiến trình cấp đồng thời ⇒ 12 số liền khác nhau.
+- Cổng 5k (`check-phieu.sh`, đi theo sync): khuôn tên phiếu mới, dòng "Mã phiếu" = tên tệp, không trùng mã, LOAI đã đăng ký, chủ đề an
+  toàn (repo public ⇒ tên công khai: không tên bí mật, chuỗi giống khoá, IP, tên máy), ADR không trùng số; LƯU Ý: phiếu cũ còn MỞ trùng
+  mã, mã tạm, Phase trùng id, nhánh PR lệch khuôn.
+- Phiếu cũ giữ nguyên tên; cũ còn MỞ trùng mã ⇒ `tsu-phieu bi-danh`. Dọn phiếu đóng > 30 ngày không còn được tham chiếu
+  (`don --xoa`, ghi `logs/handover/DA-DON.tsv` + SHA để `git show` đọc lại).
+- `NAMING_CONVENTION.md` v1.3.0 mục 19 "Không gian định danh" (phiếu, LOAI, Phase, ADR, nhánh, tag, tệp/biến bí mật, AKB, tên phiên, mã
+  nguồn) + 10.2 thêm loại nhánh `perf`, `sec`. `AGENT_PROTOCOL.md` v2.21.0 mục 4.2 điểm 1, 7.2 điểm 1/1a/7; `KNOWLEDGE_BASE.md` v1.2.0
+  (ngoại lệ dọn phiếu); `SECURITY_BASELINE.md` 12.3, `PROJECT_STRUCTURE.md`; mẫu `HANDOVER`, `PHIEU_TRAO_DOI`, `PHIEU_WEBSITE_CHINH`,
+  `XOAY_KHOA`, `TM7_PHIEU_REPO`, `RA_SOAT_DANG_NHAP`.
+- Hook `phase-context.py`: nhắc phiếu xoay khoá MỞ ở cả khuôn mới `*_XK-*`.
+
 ## 13.14.0 - 03/12/2026
 
 MINOR (phiếu `20261203-HD9` từ tsuguard, chủ dự án chốt): **huy hiệu "bản cũ" chấm than vàng/đỏ** toàn hệ.
