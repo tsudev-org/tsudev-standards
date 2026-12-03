@@ -20,7 +20,7 @@
 | `tsu2015` | (không remote) | - | - | - | - | - | - | - | - | phiếu MỞ | chủ tài khoản quyết |
 | `tsucontact` | `tsumind-org/tsucontact` | 0 | 4 | 0 | - | 3(0) | 0 | ? | 1 | phiếu MỞ | chờ |
 | `tsucwico` | `tsumind-org/tsucwico` | 0 | 6 | 0 | - | 12(0) | 0 | ? | 1 | phiếu MỞ | chờ |
-| `tsudev` | `tsumind-org/tsumind` | 1 | 12 | 5 | - | 7(2) | 0 | ? | 3 | ĐÓNG (#467): code scanning 12 → 1 | 👤 chờ chủ dự án (JSON soạn 03/12 19:40; hook chặn agent sửa ruleset - ADR-0014 2.3 điểm 4) |
+| `tsudev` | `tsumind-org/tsumind` | 1 | 12 | 5 | - | 7(2) | 0 | ? | 3 | ĐÓNG (#467): code scanning 12 → 1 | ÁP 03/12 (chủ dự án chạy dòng `!`; 1 duyệt, 0 bypass, 14 check giữ nguyên) |
 | `tsudev-org-dotgithub` | `tsumind-org/.github` | 0 | 7 | 0 | - | 2(1) | 0 | ? | 2 | phiếu MỞ | chờ |
 | `tsudev-ui-flutter` | `tsumind-org/tsumind-ui-flutter` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
 | `tsudisk` | `tsumind-org/tsudisk` | 0 | 0 | 0 | - | 0(0) | 0 | ? | 0 | XONG (PR #112) | ÁP 03/12 11:10 (1 duyệt, 0 bypass) |
