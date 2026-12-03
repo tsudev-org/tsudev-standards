@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.6.0 - 03/12/2026
+
+- **KN7 - làn tự duyệt tệp nhạy cảm rủi ro thấp (ADR-0013, sửa ADR-0005 2.3)**: tệp nhạy cảm chia làn A (workflow chỉ đổi hiệu năng,
+  `docs/*.md` khớp vì tên, `.gitleaksignore` chỉ thêm luật chung) và làn B (giữ chờ chủ dự án). `scripts/kiem-lan-a.py` so base↔head
+  theo YAML: khoá quyền/bí mật/`on`/`environment` cố định, `uses:` phải đã có ở base + ghim SHA, chuỗi nguy hiểm không tăng, `actionlint`
+  + `zizmor` đạt; fail-closed (thoát 2). `test-kiem-lan-a.sh` 45 ca (7 mẫu làn A, mọi mẫu nguy hiểm rơi làn B). Rào chắn bù: lần chạy thật,
+  subagent opus rà độc lập + bình luận PR, hậu kiểm STATE. `--tep-nhay-cam` chạy không cần `tai-khoan-may.tsv`. `AGENT_PROTOCOL.md`
+  v2.17.0, `GIT_WORKFLOW.md` v2.4.0 (4.5 làn A, 4.7 khuôn "CI PR <= 10 phút"). Có hiệu lực khi chủ dự án duyệt PR này.
+- **Phông mã `fontMono` (chủ dự án chốt 03/12/2026)**: Chivo Mono (số 0 trơn) cho `tsumind.com` và sản phẩm phần mềm/công cụ phù hợp;
+  trường `fontMono` bắt buộc trong `tokens/products/*.json`, `products.css` ghi đè `--font-mono`; `DESIGN_SYSTEM.md` v4.4.0 mục 4.1,
+  `BRAND_GUIDELINES.md` v1.3.0 mục 6 (đóng lệch Chivo Mono). Chivo Mono: tsumind, guard, disk, files, swico, sounddb, compass; JetBrains
+  Mono: contact, cwico, lotus, qulythuchi, trafficmonitor, tsudev.
+- **KN8 - lớp bản sắc Tsu Guard** `tokens/products/guard.json`: logo đo `#1E7CCB` (hue 249,5° trùng TsuMIND) ⇒ chàm 273°, `cong-cu`/`sac`/
+  `cham-luoi`, Be Vietnam Pro + Chivo Mono. `check-products`: lớp đã có kế nhiệm (`tsudev`) chỉ còn kiểm ΔE + layout/shape.
+- **HD5**: `PACKAGING.md` v1.4.0 - tên kho Scoop cục bộ `tsumind` (`scoop install tsumind/<ten>`), mục 1.1 script cài nhận kho theo URL.
+
 ## 13.5.0 - 03/12/2026
 
 Phase **HD4** (chi phí 0 trong chương trình huy hiệu, phiếu `20261203-HD4` từ tsufiles) + **XD4** (sổ tay nhận diện TSUMIND 1.0 ↔ bộ quy

@@ -44,7 +44,7 @@ for (const p of products) {
   if (p.file !== `${p.id}.json`) err(`${at} tên tệp phải là ${p.id}.json`);
   if (!/^[a-z][a-z0-9-]*$/.test(p.id || '')) err(`${at} id "${p.id}" phải chữ thường a-z0-9-`);
   for (const k of schema.required) if (p[k] === undefined) err(`${at} thiếu trường ${k}`);
-  for (const k of ['layout', 'shape', 'motif', 'fontDisplay']) {
+  for (const k of ['layout', 'shape', 'motif', 'fontDisplay', 'fontMono']) {
     if (p[k] !== undefined && !ENUM(k).includes(p[k])) err(`${at} ${k}="${p[k]}" ngoài danh sách: ${ENUM(k).join(', ')}`);
   }
   for (const theme of ['light', 'dark']) {
@@ -101,7 +101,8 @@ for (let i = 0; i < products.length; i++) {
       const dE = deltaE(x, y);
       if (gap < minGap[0]) minGap = [gap, `${a.id}/${b.id} ${theme}`];
       if (dE < minDE[0]) minDE = [dE, `${a.id}/${b.id} ${theme}`];
-      if (gap < MIN_HUE_GAP) err(`${a.id} và ${b.id}: màu chính ${theme} cách ${gap.toFixed(0)}° < ${MIN_HUE_GAP}°`);
+      // Lớp đã có kế nhiệm (supersededBy) sắp gỡ: chỉ còn kiểm ΔE + layout/shape, không giữ chỗ trên vòng sắc độ.
+      if (gap < MIN_HUE_GAP && !a.supersededBy && !b.supersededBy) err(`${a.id} và ${b.id}: màu chính ${theme} cách ${gap.toFixed(0)}° < ${MIN_HUE_GAP}°`);
       if (dE < MIN_DELTA_E) err(`${a.id} và ${b.id}: màu chính ${theme} ΔE ${dE.toFixed(3)} < ${MIN_DELTA_E}`);
       if (dE < NEAR_DELTA_E) near = true;
     }
@@ -115,7 +116,7 @@ for (let i = 0; i < products.length; i++) {
 const doc = readFileSync(join(ROOT, 'docs', 'DESIGN_SYSTEM.md'), 'utf8');
 for (const p of products) {
   const row = doc.split('\n').find((l) => l.startsWith(`| \`${p.id}\` |`));
-  const want = `\`${p.colors?.dark?.primary}\` / \`${p.colors?.light?.primary}\` | ${p.layout} | ${p.shape} | ${p.motif} | ${p.fontDisplay} |`;
+  const want = `\`${p.colors?.dark?.primary}\` / \`${p.colors?.light?.primary}\` | ${p.layout} | ${p.shape} | ${p.motif} | ${p.fontDisplay} | ${p.fontMono} |`;
   if (!row || !row.includes(` | ${p.hue} | `) || !row.endsWith(want)) err(`DESIGN_SYSTEM.md mục 1.2 thiếu hoặc lệch dòng của ${p.id} (cần: ...| ${p.hue} | ${want})`);
 }
 

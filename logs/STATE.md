@@ -3,6 +3,17 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase HD5-KN7-KN8, mã XONG)**: nhánh `hd5-kn7-kn8-phong-mono` (xếp trên #211), bộ quy ước `13.6.0`: HD5 `PACKAGING.md` v1.4.0
+> (kho Scoop cục bộ `tsumind`, 1.1 nhận kho theo URL); Chivo Mono theo chốt chủ dự án - trường `fontMono` bắt buộc (`DESIGN_SYSTEM.md` v4.4.0
+> 4.1, `BRAND_GUIDELINES.md` v1.3.0; Chivo: tsumind, guard, disk, files, swico, sounddb, compass); KN8 `tokens/products/guard.json` (logo 249,5°
+> trùng TsuMIND ⇒ 273°; `check-products` miễn sắc độ cho lớp đã có kế nhiệm); KN7 ADR-0013 làn A/B + `kiem-lan-a.py` (45 ca test),
+> `AGENT_PROTOCOL.md` v2.17.0, `GIT_WORKFLOW.md` v2.4.0 (4.7 CI PR <= 10 phút). Phiếu HD5/KN7/KN8 ĐÃ XỬ LÝ; 7 phiếu con `FM1-<repo>`.
+> Ngoài lề: #210 (13.5.0) bị gộp vào nhánh kn6 chứ không vào `main` ⇒ mở lại #211; tag + release `v13.4.0` xong. tsuguard báo KN6R HOÀN
+> THÀNH (sync 13.4.0, `os_components` webview2, PR #19 chờ chủ dự án).
+> 👤: duyệt + gộp #211 rồi PR 13.6.0 (chạm `scripts/kiem-*` + workflow ⇒ làn B; duyệt = chấp nhận ADR-0013) ⇒ tag `v13.5.0`, `v13.6.0`.
+> Cài `actionlint` + `zizmor` ghim sha256 trên máy để làn A dùng được với workflow.
+> **Bước tiếp**: sau khi gộp: tag/release; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase HD4 + XD4, mã XONG)**: nhánh `hd4-xd4-chi-phi-0-nhan-dien` (xếp trên #209), bộ quy ước `13.5.0`: `CERTIFICATION.md` v1.1.0
 > + ADR-0012 2.8 (chi phí 0 tuyệt đối, C4 chỉ đường miễn phí, C9 Domain `tsumind.com` + SEO website, C10/C11 không áp dụng), cổng 5i;
 > `BRAND_GUIDELINES.md` v1.2.0 mục 0 (sổ tay 1.0 ↔ bộ quy ước; Exo 2 đo đạt chữ hoa hai dấu), `head-snippet` `theme-color` theo `bg-base`.
