@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.10.0 - 03/12/2026
+
+Phase **KN5** (phiếu `20261203-KN5` từ tsufiles, chủ dự án yêu cầu MUST). MINOR: thêm quy tắc + cổng mới (TRƯỢT với vi phạm Windows ARM64).
+
+- **ADR-0009 mục 2.2.1**: một target phát hành Windows `x64`; ARM64 chỉ khi ngoại lệ (a) driver nhân/máy in, (b) thành phần nạp vào tiến
+  trình ARM64 gốc (shell extension, IME, plugin; lối khác ARM64EC), (c) tải nặng có số đo hiệu năng + pin - ADR repo + chủ dự án duyệt +
+  dòng `Ngoại lệ ARM64:` trong `docs/ARCHITECTURE.md`. Bỏ ARM64 đã phát hành ⇒ bản kê trỏ bản cài ARM64 sang gói x64 (updater không gãy).
+  Kiến trúc phụ trong CI chỉ chạy tay (`inputs.arm64` + `if:` trong chính `ci.yml`); workflow nền tảng đã dừng: XOÁ, ghi lệnh `git show`.
+- Cổng **5j** `check-standards.sh` + `scripts/check-kien-truc-phu.py` (24 ca test `test-check-kien-truc-phu.sh`, chạy trong CI): job Windows
+  ARM64 tự chạy theo push/PR/tag mà không khai ngoại lệ ⇒ TRƯỢT; runner ARM không phải Windows ⇒ LƯU Ý. Hiểu `if:` chạy tay, `needs`, ma
+  trận động theo input. Chạy thử trên máy: TRƯỢT ở tsufiles, lotus-share, ubnd-app, ubnd-app-tong; LƯU Ý ở linux-packages.
+- Cổng **5g**: workflow macOS/iOS chỉ còn `workflow_dispatch` ⇒ LƯU Ý "xoá".
+- `TESTING_QUALITY.md` v2.1.0: mục 9 vòng lập trình Debug x64 (.NET không RID + host x64, Rust/Tauri `--target x86_64-pc-windows-msvc`,
+  Flutter), mục 10 độ chính xác chuyển đổi (bộ so sánh trước/sau, kết quả đổi ⇒ không gộp), mục 11 nguyên tắc tinh gọn.
+- `PRODUCT_POLICY.md` v5.4.0 (mục 2, 2.2), `LANGUAGE_SELECTION.md` v4.2.0 (mục 5.3 điểm 7), mẫu `docs/templates/PHAT-TRIEN.md`.
+
 ## 13.9.0 - 03/12/2026
 
 Phase **AG1** (chủ dự án ủy quyền chọn phương án 03/12/2026). MINOR: siết quyền + thêm tệp nhạy cảm.
