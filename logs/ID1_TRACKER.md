@@ -34,7 +34,7 @@ Không phát: `homebrew-tap`, `linux-packages`, `scoop-bucket`, `tsudev-org-dotg
 | `tsulink` | `tsulink` | 25 | 0 | 0 | MỞ |
 | `tsuscan` | `tsuscan` | 45 | 0 | 0 | MỞ |
 | `tsuswico` | `tsuswico` | 71 | 0 | 2 | MỞ |
-| `tsutmylink` | `tsutmylink` | 17 | 0 | 0 | MỞ |
+| `tsutmylink` | `tsutmylink` | 17 | 0 | 0 | XONG 04/12 (sync 13.23.1, PR tsutmylink#20) |
 | `tsutramon` | `tsutramon` | 57 | 0 | 0 | MỞ |
 | `ubnd-ap-an-hoa` | `ubnd-ap-an-hoa` | 13 | 0 | 0 | MỞ |
 | `ubnd-app` | `ubnd-app` | 12 | 0 | 0 | MỞ |
