@@ -14,7 +14,7 @@ cấp bằng `tsu-phieu` (sổ máy `~/.local/share/tsumind/so-phieu.tsv`).
 
 ## 2. Việc
 
-- [x] ADR-0017, `NAMING_CONVENTION.md` mục 19, `AGENT_PROTOCOL.md` 4.2 + 7.2, mẫu phiếu, `tsu-phieu.py` + 44 ca test, cổng 5k.
+- [x] ADR-0017, `NAMING_CONVENTION.md` mục 19, `AGENT_PROTOCOL.md` 4.2 + 7.2, mẫu phiếu, `tsu-phieu.py` + 48 ca test, cổng 5k.
 - [x] Phát 32 phiếu con (danh sách + đo ban đầu: `logs/ID1_TRACKER.md`). Không phát: kho gói (`homebrew-tap`, `linux-packages`,
       `scoop-bucket`), `tsudev-org-dotgithub`, `tsumind-infra`, `tsusync` (ngừng), worktree (`*-mh1`, `*-pro3`, `ubnd-app-tong`) - như UT1;
       cổng 5k vẫn chạy ở các repo đó khi sync.
@@ -23,7 +23,7 @@ cấp bằng `tsu-phieu` (sổ máy `~/.local/share/tsumind/so-phieu.tsv`).
 
 ## 3. Bằng chứng
 
-- `python3 -I scripts/test-tsu-phieu.py` ⇒ 44 ca đạt; `./scripts/check-standards.sh` ⇒ 5k ĐẠT trên 32/32 repo nhận (đo 03/12, không TRƯỢT).
+- `python3 -I scripts/test-tsu-phieu.py` ⇒ 48 ca đạt; `./scripts/check-standards.sh` ⇒ 5k ĐẠT trên 32/32 repo nhận (đo 03/12, không TRƯỢT).
 
 ## 4. Bài học rút ra
 

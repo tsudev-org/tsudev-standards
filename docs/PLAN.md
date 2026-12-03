@@ -771,6 +771,6 @@ Nghiệm thu: test cấp phát đồng thời đạt; cổng 5k bắt được t
 ra danh sách đúng; CI xanh; phát hành.
 
 Kết quả (03/12/2026): số liệu rà ở ADR-0017 mục 1 (1.718 phiếu, 209 mã ngắn, 35-49 trùng chủ đề; 566/2.496 nhánh, 156/511 tag lệch khuôn;
-5 tệp bí mật tầng 1 thiếu nhóm quyền). `test-tsu-phieu.py` 44 ca đạt (12 tiến trình cấp đồng thời ⇒ 12 số liền). Cổng 5k ĐẠT trên 32/32
+5 tệp bí mật tầng 1 thiếu nhóm quyền). `test-tsu-phieu.py` 48 ca đạt (12 tiến trình cấp đồng thời ⇒ 12 số liền). Cổng 5k ĐẠT trên 32/32
 repo nhận. `don --kiem` trên bộ quy ước: 4 phiếu tháng 8 (đã đối chiếu trạng thái HOÀN THÀNH, loại phiếu "XONG PHẦN"). Thêm LOAI `NM`
 (cảnh báo ngoài máy, AGENT_PROTOCOL 6.3.1 điểm 5). Hook `phase-context.py` nhắc cả khuôn XK mới.

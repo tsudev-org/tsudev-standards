@@ -101,7 +101,7 @@ Phiếu đặt ngày **từ 04/12/2026** PHẢI theo khuôn mới (cổng 5k TR�
 
 ## 4. Hệ quả
 
-- Công cụ mới `scripts/tsu-phieu.py` (+ 43 ca test, gồm 12 tiến trình cấp đồng thời ⇒ 12 số liền khác nhau); cổng 5k qua vỏ
+- Công cụ mới `scripts/tsu-phieu.py` (+ 48 ca test, gồm 12 tiến trình cấp đồng thời ⇒ 12 số liền khác nhau); cổng 5k qua vỏ
   `check-phieu.sh` (đồng bộ xuống repo con qua `sync-scripts.list`).
 - Câu "KHÔNG chuyển `logs/handover` ra khỏi repo" (CLAUDE.md máy, `KNOWLEDGE_BASE.md`) nghĩa là không chuyển phiếu sang AKB; dọn phiếu
   đóng theo mục 2.4 là ngoại lệ có kiểm soát, ghi rõ ở `KNOWLEDGE_BASE.md`. Chủ dự án sửa câu tương ứng trong CLAUDE.md máy.

@@ -17,7 +17,7 @@ MINOR (Phase ID1, chủ dự án chốt 03/12/2026 sau sự cố `HD7`): **sổ 
   LOAI: `BG` `DP` `HD` `KN` `LO` `NM` `RS` `WEB` `XD` `XK`. Hiệu lực cho phiếu đặt ngày từ 04/12/2026.
 - `scripts/tsu-phieu.py` (`moi`, `tam`, `chinh-thuc`, `bi-danh`, `tra`, `kiem`, `don --kiem|--xoa`, `adr-so`, `ra`): sổ máy
   `~/.local/share/tsumind/so-phieu.tsv` (600) + khoá `flock` + đối chiếu mọi `logs/handover` trong `~/projects` và AKB trước khi cấp;
-  44 ca test (`test-tsu-phieu.py`, chạy trong cổng 6d) gồm 12 tiến trình cấp đồng thời ⇒ 12 số liền khác nhau.
+  48 ca test (`test-tsu-phieu.py`, chạy trong cổng 6d) gồm 12 tiến trình cấp đồng thời ⇒ 12 số liền khác nhau.
 - Cổng 5k (`check-phieu.sh`, đi theo sync): khuôn tên phiếu mới, dòng "Mã phiếu" = tên tệp, không trùng mã, LOAI đã đăng ký, chủ đề an
   toàn (repo public ⇒ tên công khai: không tên bí mật, chuỗi giống khoá, IP, tên máy), ADR không trùng số; LƯU Ý: phiếu cũ còn MỞ trùng
   mã, mã tạm, Phase trùng id, nhánh PR lệch khuôn.
