@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (UQ-1 - chủ dự án ủy quyền toàn phần)**: agent điều phối tự thực hiện MỌI task/Phase còn mở để hoàn thiện project, theo
+> hàng đợi Q1-Q15 ở đầu `docs/PLAN.md` mục "Ủy quyền toàn phần + hàng đợi hoàn thiện" (kèm 5 giới hạn không mở rộng được và danh sách chờ
+> chủ dự án). **Bước tiếp**: /clear rồi "tiếp hàng đợi" (bắt đầu Q1 rà PLAN; Q2 MTA1 đúng 09/12; Q3 RQ1 sau 05/12 10:44).
+
 > **03/12/2026 (Phase ID1 phát hành)**: chủ dự án Approve #231 (dòng `!`; `duyet-pr.py --thu` thoát 3 vì chạm hook `phase-context.py`), agent
 > gộp `909b45f` ⇒ tag + release `v13.15.0`. Còn 👤 [OWNER]: sửa 2 câu CLAUDE.md máy (dọn phiếu theo ADR-0017 2.4; tên phiếu XK khuôn mới) +
 > cài lại hook `phase-context.py`. Lưu ý: `duyet-pr.py` trong repo không chạy được tại chỗ (cần `kiem-tai-khoan-may.sh` cạnh nó) - dùng
