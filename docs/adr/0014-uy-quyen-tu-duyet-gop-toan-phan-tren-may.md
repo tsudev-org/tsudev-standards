@@ -56,7 +56,26 @@ Bộ phân loại quyền của Claude Code (auto mode) chặn `gh pr review --a
 3. Dự phòng khi chưa có quy tắc: agent đưa chủ dự án một dòng `! <lệnh>` sẵn chạy cho mỗi PR (Approve rồi gộp), làm tiếp việc khác -
    không dừng cả phiên.
 
+### 2.5. Bước 👤 trong STATE - agent làm thay phần làm được (phiếu `20261203-HD6` từ tsuguard, mục 2.2)
+
+- **Nhóm A - agent tự làm, bỏ ký hiệu 👤**: việc sau gộp ở phạm vi người dùng, không `sudo`, không đổi cấu hình hệ thống, đảo ngược được
+  (vd. `cargo install --path ... --locked` + `systemctl --user restart <dịch vụ>`, chạy lại cổng, sync bộ quy ước, dọn nhánh đã gộp,
+  ghi STATE, chụp màn hình Playwright thay xác nhận bằng mắt khi kiểm được giao diện). Ghi một dòng STATE kết quả.
+- **Nhóm B - cần chủ dự án cấp quyền MỘT lần**: lệnh mới chưa có trong quy tắc quyền ⇒ agent soạn quy tắc hẹp nhất (mẫu
+  `templates/claude-permissions.json`), ghi `[OWNER]`; chủ dự án thêm một lần qua `/permissions` (`SECURITY_BASELINE.md` 12.9).
+- **Nhóm C - luôn chủ dự án**: mật khẩu `sudo`, tạo/xoay token nền tảng (ADR-0003), khoá ký, `tsu-kv dat-khoa`, thao tác điện thoại/2FA,
+  sửa quyền Claude Code, nhóm DỪNG mục 2.3.
+
+### 2.6. Danh sách duyệt theo lô
+
+Việc nhóm DỪNG (2.3) và nhóm C (2.5) không nhắc rải rác: mỗi repo giữ mục `## Chờ chủ dự án` đầu `logs/STATE.md`, mỗi dòng: link PR/việc,
+một dòng tóm tắt, rủi ro, lệnh `!` sẵn chạy (nếu có). Phiên điều phối gom các mục mở của mọi repo vào báo cáo khi chủ dự án hỏi hoặc
+đầu phiên, để chủ dự án duyệt một lần.
+
 ## 3. Hệ quả
 
 - Không còn hàng đợi chủ dự án cho PR nội bộ; rủi ro chuyển sang chất lượng rà của agent - bù bằng 2.2 và hậu kiểm STATE.
 - Chủ dự án có thể thu hồi bất cứ lúc nào bằng một ADR thay thế.
+- Rủi ro đã nêu (phiếu HD6 mục 4): máy từng nhiễm (ADR-0002), phiếu xoay bí mật XK3 chưa đóng ⇒ "máy bị chiếm" là rủi ro thật. Chủ dự án
+  chấp nhận khi quyết ADR này; nhóm DỪNG 2.3 giữ phần nguy hiểm nhất (ký/updater, quyền workflow, ruleset). Phương án đã cân nhắc:
+  phân tầng T1/T2/T3 + cửa sổ phản đối N giờ (HD6) - không chọn vì chủ dự án yêu cầu không phải thao tác/chờ; rà sâu + hậu kiểm thay thế.

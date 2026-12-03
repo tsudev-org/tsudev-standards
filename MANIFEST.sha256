@@ -55,7 +55,7 @@ b284b50a779d9f174323d682fbda89c7515a32c3949c0e1a5549712f2611a016  docs/adr/0010-
 c954567e6cd123c50020a125e1d9e728b3a5603f0c471a5beb49b804783154b1  docs/adr/0011-bat-buoc-nguoi-duyet-tren-main-moi-repo.md
 60f18e722c9a7150290fcfd87743fde6a2cd947967d1febe42111c4d5a952b14  docs/adr/0012-chuong-trinh-huy-hieu-chung-nhan.md
 a33fa6bf460f4ef9828de0a431c967b21eb1e7e101b06e1ba965543615206677  docs/adr/0013-lan-tu-duyet-tep-nhay-cam-theo-noi-dung.md
-6c0d035c5c6a8a6977f9ad32d8c6d18630798e51265bc6f5bef08675b54c2a3e  docs/adr/0014-uy-quyen-tu-duyet-gop-toan-phan-tren-may.md
+664d2e966c2652c16b0651b32c86801cd95b593fdeab3a4f259560077512849c  docs/adr/0014-uy-quyen-tu-duyet-gop-toan-phan-tren-may.md
 1ae84c4b7ccf4f8a1350c0d28c144c4b6788780e0d6e01ee6fa35d6aba111ddd  docs/certification/openssf-best-practices.json
 b9ab1faab1287876fdb9e0bb141e00152239259f6ac2b399dfc200f712cad550  docs/certification/openssf-best-practices.md
 5376f33d31e172bbd94134043d03aa6f3257c9a5360a83f0561cb639df53547f  docs/templates/ADR.md
