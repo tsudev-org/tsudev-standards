@@ -1,7 +1,10 @@
-# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v5.2.1)
+# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v5.3.0)
 
 > Áp dụng cho MỌI phần mềm / tool / app / trò chơi / website sản phẩm của hệ sinh thái TsuMIND, ở mọi giai đoạn xây
 > dựng và phát triển. Quyết định của chủ dự án ngày **19/11/2026**. Tài liệu này nói **sản phẩm phải như thế nào**;
+> **v5.3.0** (03/12/2026, bộ quy ước v13.7.0, phiếu `KN-tsutmylink`): mục 7.1 N2 - dữ liệu nhập (gói cấu hình, tệp, QR) chỉ **gợi ý**
+> bật tính năng có mạng, cờ thật do người dùng chọn (ADR-0008 mục 2.3 điểm 3).
+>
 > **v5.2.0** (03/12/2026, bộ quy ước v13.4.0, phiếu `KN6`): mục 6 - app dùng WebView2 không giữ WebView nền, làm cứng, khai
 > `os_components` (ADR-0008 mục 2.7).
 >
@@ -384,7 +387,7 @@ thử nghiệm trên máy chủ sản phẩm (nếu có).
 | # | Nguyên tắc | Cụ thể |
 | --- | --- | --- |
 | N1 | **Cục bộ trước** | Dữ liệu chính ở thiết bị: SQLite/SQLCipher (app), IndexedDB/OPFS (web), tệp cục bộ (desktop). Mọi thao tác ghi cục bộ rồi cập nhật giao diện ngay. Mục tiêu: phản hồi thao tác < 100 ms, cuộn/hoạt ảnh 60 khung/giây; việc nặng (mật mã, nhập tệp, báo cáo, đồng bộ) chạy ở isolate/worker/luồng nền |
-| N2 | **Dữ liệu tuyệt đối ở thiết bị** (v5.0.0) | Áp cho MỌI người dùng. Mạng chỉ dùng cho danh sách đóng E1-E5 của [ADR-0008](adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md): kiểm bản kê phiên bản, tải gói đã ký, cơ chế cửa hàng, mạng nội bộ, ngoại lệ chức năng chính có ADR. `MUST NOT` tài khoản, telemetry, báo lỗi qua mạng, tải dữ liệu/tệp/ảnh/danh bạ/vị trí lên máy chủ TsuMIND hay dịch vụ bên thứ ba (Drive, iCloud, OneDrive, Dropbox, GitHub...) |
+| N2 | **Dữ liệu tuyệt đối ở thiết bị** (v5.0.0) | Áp cho MỌI người dùng. Mạng chỉ dùng cho danh sách đóng E1-E5 của [ADR-0008](adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md): kiểm bản kê phiên bản, tải gói đã ký, cơ chế cửa hàng, mạng nội bộ, ngoại lệ chức năng chính có ADR. `MUST NOT` tài khoản, telemetry, báo lỗi qua mạng, tải dữ liệu/tệp/ảnh/danh bạ/vị trí lên máy chủ TsuMIND hay dịch vụ bên thứ ba (Drive, iCloud, OneDrive, Dropbox, GitHub...). Dữ liệu nhập từ ngoài (gói cấu hình kể cả đã ký, tệp, QR) `MUST NOT` tự bật tính năng có mạng - chỉ gợi ý, người dùng tự chọn (ADR-0008 mục 2.3 điểm 3) |
 | N3 | **Đồng bộ = TsuLink** | Giữa hai thiết bị của người dùng, hai app đang mở, cùng mạng nội bộ; ghép đôi bằng QR/so mã số/BLE; TLS 1.3 hai chiều ghim vân tay (`LOCAL_SYNC.md`). Không máy chủ, không relay |
 | N4 | **Quyền lợi kiểm trên thiết bị** (v5.0.0) | Không còn máy chủ quyền lợi. Pro/Ủng hộ: thư viện cửa hàng (Play Billing, Microsoft Store) hoặc chữ ký Ed25519 của `.tsulic` kiểm ngoại tuyến (ADR-0008 2.4). Quyền lợi chỉ là tiện nghi giao diện (Q1-Q2), không có gì trên máy chủ để bảo vệ |
 | N5 | **Mang dữ liệu đi tự do** | Xuất/nhập **ra tệp** `.tsubak` (định dạng mở, mã hoá tuỳ chọn - `LOCAL_SYNC.md` mục 9) miễn phí mãi; không khoá dữ liệu của người dùng |

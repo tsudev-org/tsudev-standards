@@ -648,3 +648,13 @@ Nghiệm thu: không còn hai nguồn mâu thuẫn trong bộ quy ước (BRAND_
 - [ ] Cài `actionlint` + `zizmor` bản ghim sha256 trên máy agent (thiếu ⇒ `kiem-lan-a.py` thoát 2 với workflow)
 
 Nghiệm thu: `check-standards.sh` đạt; `check-products.mjs` OK 13 sản phẩm; `test-kiem-lan-a.sh` + `test-kiem-tai-khoan-may.sh` mọi ca đạt.
+
+## Phase KN9 - Lõi Rust + Flutter trên Android, dữ liệu nhập chỉ gợi ý bật mạng (phiếu `20261203-KN-tsutmylink`) - mã XONG 03/12/2026
+
+- [x] `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4: TLS `reqwest`/rustls trên Android (`webpki-root-certs` + `tls_certs_only`), chạy thật trên
+      Android, tên FFI không trùng từ khoá Dart, manifest đã gộp không thừa quyền plugin; checklist mục 9
+- [x] ADR-0008 mục 2.3 điểm 3 + `PRODUCT_POLICY.md` v5.3.0 N2: dữ liệu nhập (kể cả gói đã ký) chỉ gợi ý bật tính năng có mạng
+- [x] Bộ quy ước `13.7.0`; phiếu KN-tsutmylink điền mục 7
+- [ ] PR (chỉ `docs/`, xếp trên #212) ⇒ duyệt + gộp sau #212 ⇒ tag + release `v13.7.0`
+
+Nghiệm thu: `check-standards.sh` đạt (kể cả 6c tham chiếu mục); MANIFEST sinh lại.

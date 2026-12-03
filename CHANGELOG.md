@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.7.0 - 03/12/2026
+
+Phase **KN9** (phiếu `20261203-KN-tsutmylink` từ tsutmylink, P6 giám sát HEAD). MINOR: thêm quy định, không đổi cổng.
+
+- `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4 MỚI - lõi Rust + Flutter trên Android: `reqwest` 0.13 + rustls KHÔNG dựa vào
+  `rustls-platform-verifier` mặc định trên Android (cần JNI + AAR) ⇒ `webpki-root-certs` + `tls_certs_only` dưới `cfg(target_os = "android")`,
+  Windows giữ kho hệ điều hành; bắt buộc chạy thật trên Android; tên API FFI không trùng từ khoá Dart (`flutter_rust_bridge` đổi `on` ⇒ `on_`);
+  kiểm manifest đã gộp, gỡ quyền plugin tự chèn (`workmanager` ⇒ `FOREGROUND_SERVICE*`) bằng `tools:node="remove"`. Checklist mục 9 thêm dòng.
+- ADR-0008 mục 2.3 điểm 3 + `PRODUCT_POLICY.md` v5.3.0 mục 7.1 N2: dữ liệu nhập từ ngoài (gói cấu hình kể cả đã ký, danh bạ, tệp, QR, liên
+  kết sâu) chỉ **gợi ý** bật tính năng có mạng; cờ thật do người dùng chọn (ô mặc định không chọn), bộ nhập đặt lại cờ, có test.
+
 ## 13.6.0 - 03/12/2026
 
 - **KN7 - làn tự duyệt tệp nhạy cảm rủi ro thấp (ADR-0013, sửa ADR-0005 2.3)**: tệp nhạy cảm chia làn A (workflow chỉ đổi hiệu năng,

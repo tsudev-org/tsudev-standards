@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase KN9, mã XONG)**: nhánh `kn9-rust-android-tls-goi-goi-y` (xếp trên #212), bộ quy ước `13.7.0`: phiếu
+> `KN-tsutmylink` ĐÃ XỬ LÝ - `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4 (TLS rustls Android, chạy thật Android, tên FFI, quyền plugin);
+> ADR-0008 2.3 điểm 3 + `PRODUCT_POLICY.md` v5.3.0 N2 (dữ liệu nhập chỉ gợi ý bật mạng). Chỉ `docs/` ⇒ không phải tệp nhạy cảm.
+> 👤: #212 (13.6.0) vẫn chờ duyệt (làn B); PR KN9 gộp sau #212 ⇒ tag `v13.6.0`, `v13.7.0`.
+> **Bước tiếp**: sau khi gộp: tag/release; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase HD5-KN7-KN8, mã XONG)**: nhánh `hd5-kn7-kn8-phong-mono` (xếp trên #211), bộ quy ước `13.6.0`: HD5 `PACKAGING.md` v1.4.0
 > (kho Scoop cục bộ `tsumind`, 1.1 nhận kho theo URL); Chivo Mono theo chốt chủ dự án - trường `fontMono` bắt buộc (`DESIGN_SYSTEM.md` v4.4.0
 > 4.1, `BRAND_GUIDELINES.md` v1.3.0; Chivo: tsumind, guard, disk, files, swico, sounddb, compass); KN8 `tokens/products/guard.json` (logo 249,5°
