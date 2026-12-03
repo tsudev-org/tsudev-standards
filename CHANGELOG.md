@@ -8,6 +8,24 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.5.0 - 03/12/2026
+
+Phase **HD4** (chi phí 0 trong chương trình huy hiệu, phiếu `20261203-HD4` từ tsufiles) + **XD4** (sổ tay nhận diện TSUMIND 1.0 ↔ bộ quy
+ước, phiếu `20261203-XD4` từ website chính). MINOR: thêm quy định, cổng mức LƯU Ý.
+
+- **`CERTIFICATION.md` v1.1.0 + ADR-0012 mục 2.8**: chi phí 0 là mục tiêu tuyệt đối - chương trình có phí ⇒ `không áp dụng: có phí
+  (nguyên tắc chi phí 0)`, agent không hỏi lại ở từng repo. C4 Microsoft Store chỉ đường miễn phí (mục 2.1: một tài khoản Partner Center cả hệ,
+  ghi ngày đối chiếu phí). C9 xác minh một lần thuộc tính Domain `tsumind.com`, website sản phẩm MUST có sitemap + `robots.txt` + meta/OG +
+  JSON-LD `SoftwareApplication` (mục 2.2). C10/C11 không áp dụng (dùng ™, giấy phép + thông báo bản quyền). C6 chỉ SignPath Foundation.
+- **`check-standards.sh` 5i** (LƯU Ý): `docs/PLAN.md` thiếu `## Kế hoạch huy hiệu`, hoặc dòng C10/C11 khác `không áp dụng`.
+- `DISTRIBUTION_TRUST.md` v1.5.0, `STORE_SUBMISSION.md` v1.3.2, `PRODUCT_POLICY.md` v5.2.1 (mục 5.1 thêm `robots.txt`): Search Console/Bing
+  theo `tsumind.com`, bỏ chứng thư ký mã có phí.
+- **`BRAND_GUIDELINES.md` v1.2.0 mục 0**: bảng đối chiếu sổ tay 1.0 ↔ bộ quy ước (nguồn sự thật là bộ quy ước): nền giao diện số theo token
+  `bg-base`, Midnight Navy chỉ cho nền tài sản đồ hoạ, nhấn theo lớp `tsumind`, tên `TsuMIND`; Exo 2 đo 03/12/2026 đạt phép thử chữ hoa hai
+  dấu; phông nội dung/mã của website chính ghi là lệch đã biết. Con trỏ ở `BRAND_ASSETS.md` v4.5.1, `ECOSYSTEM_IDENTITY.md` v4.2.1.
+- Bộ logo TsuMIND: `head-snippet.html` sinh `theme-color` theo `bg-base` hai chế độ (`build.mjs`); ảnh không đổi.
+- Phiếu con: 39 × `20261203-HD4R-<repo>`; `20261203-XD4R` cho website chính.
+
 ## 13.4.0 - 03/12/2026
 
 Phase **KN6** - kết nối của thành phần hệ điều hành (WebView2) tách khỏi E1-E5 (phiếu `20261203-KN6` từ tsuguard). MINOR: thêm quy định,

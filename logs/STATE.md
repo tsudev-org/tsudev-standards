@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase HD4 + XD4, mã XONG)**: nhánh `hd4-xd4-chi-phi-0-nhan-dien` (xếp trên #209), bộ quy ước `13.5.0`: `CERTIFICATION.md` v1.1.0
+> + ADR-0012 2.8 (chi phí 0 tuyệt đối, C4 chỉ đường miễn phí, C9 Domain `tsumind.com` + SEO website, C10/C11 không áp dụng), cổng 5i;
+> `BRAND_GUIDELINES.md` v1.2.0 mục 0 (sổ tay 1.0 ↔ bộ quy ước; Exo 2 đo đạt chữ hoa hai dấu), `head-snippet` `theme-color` theo `bg-base`.
+> Phiếu HD4, XD4 ĐÃ XỬ LÝ; 39 phiếu con `HD4R-<repo>` + `XD4R` (website chính). 👤: duyệt #209 rồi PR này (chạm `scripts/check-*`) ⇒ tag
+> `v13.4.0`, `v13.5.0`; trả lời "số 0 trơn (Chivo Mono) riêng tsumind.com hay toàn hệ". Phiếu MỞ mới: HD5 (tên kho Scoop, website chính),
+> **hai phiếu cùng mã KN7** (tsufiles: làn tự duyệt tệp nhạy cảm; tsuguard: lớp `tokens/products/guard`) - đổi một mã khi làm; KN-tsutmylink.
+> **Bước tiếp**: "tiếp HD5" / "tiếp KN7"; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase KN6, mã XONG)**: nhánh `kn6-thanh-phan-hdh-webview2`, bộ quy ước `13.4.0`: ADR-0008 mục 2.7 (kết nối thành phần HĐH -
 > WebView2 không phải E1-E5; không giữ WebView nền, cờ làm cứng `MUST`, khai + công bố, đo TCP theo tiến trình), trường `os_components`,
 > cổng egress kiểm 5 + 13 ca test (57/57), `PRODUCT_POLICY.md` v5.2.0. Phiếu KN6 điền mục 7; phiếu `20261203-KN6R` gửi tsuguard. RQ1 + HD3
