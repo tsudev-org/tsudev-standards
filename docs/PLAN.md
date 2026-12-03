@@ -644,7 +644,7 @@ Nghiệm thu: không còn hai nguồn mâu thuẫn trong bộ quy ước (BRAND_
 - [x] KN7: ADR-0013 (làn A/B theo nội dung), `scripts/kiem-lan-a.py` + `test-kiem-lan-a.sh` (45 ca), `--tep-nhay-cam` chạy không cần
       danh sách tài khoản, ADR-0005 2.3 ghi chú, `AGENT_PROTOCOL.md` v2.17.0, `GIT_WORKFLOW.md` v2.4.0 mục 4.5 + 4.7 (CI PR <= 10 phút)
 - [x] Bộ quy ước `13.6.0`; phiếu HD5, KN7, KN8 điền mục 7; phiếu con `20261203-FM1-<repo>` (phông mã + sync)
-- [ ] PR (chạm `scripts/kiem-*`, workflow ⇒ làn B) ⇒ 👤 duyệt + gộp (ADR-0013 có hiệu lực) ⇒ tag + release `v13.6.0`
+- [x] Gộp qua #213 (#212 đóng vì thừa) ⇒ tag + release `v13.5.0`, `v13.6.0`
 - [ ] Cài `actionlint` + `zizmor` bản ghim sha256 trên máy agent (thiếu ⇒ `kiem-lan-a.py` thoát 2 với workflow)
 
 Nghiệm thu: `check-standards.sh` đạt; `check-products.mjs` OK 13 sản phẩm; `test-kiem-lan-a.sh` + `test-kiem-tai-khoan-may.sh` mọi ca đạt.
@@ -655,7 +655,7 @@ Nghiệm thu: `check-standards.sh` đạt; `check-products.mjs` OK 13 sản ph�
       Android, tên FFI không trùng từ khoá Dart, manifest đã gộp không thừa quyền plugin; checklist mục 9
 - [x] ADR-0008 mục 2.3 điểm 3 + `PRODUCT_POLICY.md` v5.3.0 N2: dữ liệu nhập (kể cả gói đã ký) chỉ gợi ý bật tính năng có mạng
 - [x] Bộ quy ước `13.7.0`; phiếu KN-tsutmylink điền mục 7
-- [ ] PR (chỉ `docs/`, xếp trên #212) ⇒ duyệt + gộp sau #212 ⇒ tag + release `v13.7.0`
+- [x] #213 gộp (`a7d4409`, kéo theo nội dung #212) ⇒ tag + release `v13.7.0`
 
 Nghiệm thu: `check-standards.sh` đạt (kể cả 6c tham chiếu mục); MANIFEST sinh lại.
 
@@ -665,6 +665,6 @@ Nghiệm thu: `check-standards.sh` đạt (kể cả 6c tham chiếu mục); MAN
 - [x] `AGENT_PROTOCOL.md` v2.18.0 6.3.1 điểm 4 + 4a; `GIT_WORKFLOW.md` v2.5.0 4.5; bộ quy ước `13.8.0`; phiếu KN9 điền mục 7
 - [x] `SECURITY_BASELINE.md` v3.9.0 mục 12.9 + `templates/claude-permissions.json` + hook `quyen-guard.py` (50 ca, cổng 6d); rà quyền máy
 - [ ] 👤 cài `quyen-guard.py`, gộp mẫu quyền, thu hẹp/gỡ quy tắc rộng (danh sách ở STATE) - tới lúc đó dùng dòng `! <lệnh>`
-- [ ] Gộp #212 → #213 → PR này; tag + release `v13.6.0`, `v13.7.0`, `v13.8.0`; phiếu con `KN9R-<repo>` sync 13.8.0
+- [x] #214 gộp (`df8e4c6`) ⇒ tag + release `v13.8.0`; 38 phiếu con `20261203-KN9R-<repo>` (hạn 10/12)
 
 Nghiệm thu: `check-standards.sh` đạt; ADR-0014 tham chiếu mục đúng (6c).

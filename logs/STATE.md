@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase KN9 phát hành)**: chủ dự án duyệt; #213 gộp (`a7d4409`, kéo theo 13.6.0 của #212 - #212 đóng vì thừa), #214 gộp
+> (`df8e4c6`). Tag + release `v13.5.0`, `v13.6.0`, `v13.7.0`, `v13.8.0`. 38 phiếu con `KN9R-<repo>` (hạn 10/12). Phiếu HD6 (tsuguard) gộp vào
+> ADR-0014 2.5-2.6. Bài học: PR xếp chồng ⇒ lượt Approve bị huỷ "merge-base changed" khi `main` đổi ⇒ `gh pr update-branch` trước rồi duyệt;
+> `gh pr merge` có thể trả 502 dù GitHub ổn - kiểm lại trạng thái.
+> 👤 [OWNER]: cài `quyen-guard.py` + gộp `templates/claude-permissions.json` (README `scripts/agent-hooks/`); gỡ `gh repo create tsudev-org/:*`;
+> thu hẹp `gh pr merge:*`, `gh pr review:*`; cân nhắc `ask` cho `npx wrangler r2:*`, `d1 migrations apply:*`. Cài `actionlint` + `zizmor`.
+> **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; theo dõi phiếu con KN9R, FM1, HD4R.
+
 > **03/12/2026 (Phase KN9, mã XONG)**: chủ dự án ủy quyền tự duyệt/gộp TẤT CẢ ⇒ ADR-0014 (nhánh `ad14-tu-duyet-gop-toan-phan` xếp trên
 > #213), bộ quy ước `13.8.0`, `AGENT_PROTOCOL.md` v2.18.0, `GIT_WORKFLOW.md` v2.5.0; phiếu KN9 (tsufiles) ĐÃ XỬ LÝ. Đã rà toàn diff #212
 > (5 tệp nhạy cảm: không nới quyền, không shell ghép chuỗi, YAML BaseLoader; 6/6 check xanh) nhưng Approve bị bộ phân loại Claude Code
