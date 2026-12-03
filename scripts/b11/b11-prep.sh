@@ -7,7 +7,7 @@ src=$HOME/projects/$r
 git -C "$src" fetch -q origin || [ -n "${B11_NOFETCH:-}" ] || exit 1   # B11_NOFETCH=1: đã fetch tay (remote SSH không có khoá)
 def=$(git -C "$src" symbolic-ref -q --short refs/remotes/origin/HEAD | sed 's|origin/||'); def=${def:-main}
 [ -d "$W" ] || git -C "$src" worktree add -q -b chore/tm7-b11-tsumind-org "$W" "origin/$def" || exit 1
-cd "$W"
+cd "$W" || exit 1
 echo "=== $r (base origin/$def)"
 python3 -I "$here/b11.py" .
 if [ -f scripts/sync-standards.sh ]; then

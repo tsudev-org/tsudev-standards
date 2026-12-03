@@ -38,12 +38,15 @@ Hai file trong `proposals/` là ví dụ mẫu về mức chi tiết mong đợi
 4. Cập nhật [`VERSION`](VERSION) theo [`docs/VERSIONING.md`](docs/VERSIONING.md) mục 1.
 5. Ghi vào [`CHANGELOG.md`](CHANGELOG.md). Thay đổi phá vỡ **bắt buộc** có mục
    "Hướng dẫn nâng cấp" với các bước cụ thể, không mô tả chung chung.
-6. Sinh lại manifest và chạy cổng kiểm:
+6. **Kiểm thử (MUST)**: đổi hành vi của script/cổng (`scripts/`, `templates/`) phải kèm ca kiểm thử trong
+   `scripts/test-*.sh` (hoặc `scripts/agent-hooks/test-*.py`, `*.test.mjs`) cùng PR; sửa lỗi kèm ca hồi quy trượt
+   khi chưa sửa. CI chạy mọi bộ test ở `.github/workflows/standards.yml`.
+7. Sinh lại manifest và chạy cổng kiểm (gồm shellcheck 0 cảnh báo, mục 6e):
    ```bash
    ./scripts/make-manifest.sh
    ./scripts/check-standards.sh
    ```
-7. Mở PR theo mẫu.
+8. Mở PR theo mẫu. Mọi PR vào `main` cần 1 lượt duyệt và mọi check xanh (ADR-0011).
 
 ## Quy tắc viết
 
@@ -64,3 +67,17 @@ Hai file trong `proposals/` là ví dụ mẫu về mức chi tiết mong đợi
   repo đó.
 - Token riêng của một repo - thuộc khối `extensions.*` ở repo đó.
 - Bất kỳ secret, khóa, hay dữ liệu cá nhân nào.
+
+## English
+
+This repository is the single source of truth for the shared conventions of the TsuMIND ecosystem. Documents are
+written in Vietnamese; issues and pull requests in English are welcome.
+
+- **Bugs** in scripts, gates or documents: open an issue with the *Bug report* form. **Security vulnerabilities**: do
+  NOT open an issue, use [private vulnerability reporting](https://github.com/tsumind-org/tsumind-standards/security/advisories/new)
+  ([`SECURITY.md`](SECURITY.md)).
+- **Pull requests**: branch from `main`, keep one topic per PR, use Conventional Commits (`type(scope): ...`).
+- **Requirements for acceptance**: every change to the behaviour of a script or gate comes with a test case in
+  `scripts/test-*.sh` (bug fixes come with a regression test); `./scripts/check-standards.sh` passes (including
+  `shellcheck -S warning` with zero warnings); `VERSION`, `CHANGELOG.md` and `MANIFEST.sha256`
+  (`./scripts/make-manifest.sh`) are updated; all CI checks are green and one reviewer approves.

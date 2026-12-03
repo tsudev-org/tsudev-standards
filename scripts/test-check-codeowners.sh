@@ -12,7 +12,7 @@ run_case() { # $1 tên ca, $2 nội dung CODEOWNERS, $3 mẫu mong đợi (grep 
   git -C "$d" init -q
   printf '%s\n' "$2" > "$d/.github/CODEOWNERS"
   local out
-  out="$(cd "$d" && GH_TOKEN= bash "$here/check-standards.sh" 2>&1 | sed -n '/^5c\./,/^$/p' || true)"
+  out="$(cd "$d" && GH_TOKEN="" bash "$here/check-standards.sh" 2>&1 | sed -n '/^5c\./,/^$/p' || true)"
   if grep -qE "$3" <<<"$out"; then
     echo "  ĐẠT   $1"
   else

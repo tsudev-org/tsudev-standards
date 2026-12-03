@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (13:30, Phase HH1)**: nhánh `hh1-chuong-trinh-huy-hieu`, bộ quy ước `13.2.0`: ADR-0012 + `CERTIFICATION.md` (Kế hoạch huy
+> hiệu bắt buộc mọi repo, hồ sơ `docs/certification/`), cổng 6e shellcheck 0 cảnh báo, phần English README/CONTRIBUTING/SECURITY, mẫu
+> `bug.yml`. Hồ sơ OpenSSF **17429** đã TẠO (OAuth GitHub `tsumind-tsudev` = chủ mọi hồ sơ BP, user 61041), chạy thử điền 70 ô = 100%,
+> CHƯA NỘP: bằng chứng phải có trên `main` ⇒ 👤 duyệt PR (chạm `scripts/`) ⇒ `node ~/projects/logs/tools/bestpractices/bp-wsl.cjs fill
+> 17429 docs/certification/openssf-best-practices.json --submit` ⇒ sổ `CERTIFICATION.md` mục 6 ghi passing. 39 phiếu con `HH1` đã phát (hạn 10/12).
+> Ghi nhận RQ1 từ phiên khác (chưa vào tracker): tsufiles phần repo xong (code scanning 7 ⇒ 2), tsutmylink phần repo xong + phiếu
+> `KN-tsutmylink` mới. **Bước tiếp**: "tiếp HH1" = nộp 17429 sau khi gộp + đóng Phase; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (11:55)**: chủ dự án duyệt + gộp #202 (`144d2f8`) và ủy quyền các bước tiếp. Đã: tag có chú thích + release `v13.1.0`; cài
 > `ghi-github-guard.py` + `kiem-tai-khoan-may.sh` vào `~/.claude/hooks/` và mục `PreToolUse` (Bash) trong `~/.claude/settings.json` - kiểm thật:
 > `gh pr merge` bằng nhãn `tsudev-tsudev` bị chặn; KHÔNG ghi đè `statusline.py` máy (bản máy mới hơn, có phần hạn mức `cc-usage`); gỡ 2 quy tắc

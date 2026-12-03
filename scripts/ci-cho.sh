@@ -160,7 +160,7 @@ while :; do
   for d in "${DICH[@]}"; do
     read -r sha nhanh base < <(giai "$d")
     [[ -n "${sha:-}" ]] || { echo "ci-cho: không giải được đích $d" >&2; exit 4; }
-    read -r tong chua do < <(tom_tat "$sha")
+    read -r tong chua so_do < <(tom_tat "$sha")
     if (( tong > 0 && chua == 0 )); then
       if [[ -n "${DA_DISPATCH[$sha]:-}" ]]; then # chờ run trễ của sự kiện PR sau dispatch
         : "${XANH_LUC[$sha]:=$SECONDS}"
@@ -169,7 +169,7 @@ while :; do
           continue
         fi
       fi
-      KQ[$d]="$sha $tong $do ${base:--}"
+      KQ[$d]="$sha $tong $so_do ${base:--}"
       xong=$((xong + 1))
       continue
     fi
@@ -214,8 +214,8 @@ done
 
 ma=0
 for d in "${DICH[@]}"; do
-  read -r sha tong do base <<<"${KQ[$d]}"
-  if (( do == 0 )); then
+  read -r sha tong so_do base <<<"${KQ[$d]}"
+  if (( so_do == 0 )); then
     thieu=""
     [[ "$base" == - ]] || thieu=$(thieu_bat_buoc "$sha" "$base")
     if [[ -n "$thieu" ]]; then
@@ -231,7 +231,7 @@ for d in "${DICH[@]}"; do
       fi
     fi
   else
-    echo "ci-cho: ĐỎ $d (${sha:0:12}) - $do/$tong check hỏng:"
+    echo "ci-cho: ĐỎ $d (${sha:0:12}) - $so_do/$tong check hỏng:"
     in_loi "$sha"
     ma=1
   fi
