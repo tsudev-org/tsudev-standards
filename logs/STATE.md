@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase HD9 phát hành)**: chủ dự án Approve #229 (dòng `!`), agent gộp (`a8a2130`) ⇒ tag + release `v13.14.0`. Website chính
+> (tsudev-f4) xác nhận HD9B/HD9R, làm HD9B ở Phase riêng (kiểm app cũ chịu trường lạ trước khi ký). Ghi nhận: `gh event listen` trả 403
+> (tài khoản chưa bật event subscriptions) ⇒ không dùng được để chờ duyệt; `gh release create --target` cần SHA đầy đủ hoặc tên nhánh.
+> **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; theo dõi 23 phiếu `HD9R` + `HD9B`; KN5R hạn 10/12.
+
 > **03/12/2026 21:30 (Phase HD9, mã XONG)**: nhánh `hd9-huy-hieu-ban-cu`, bộ quy ước `13.14.0`: `APP_INTEGRITY.md` v2.1.0 mục 2.6 (huy hiệu
 > chấm than vàng = chậm 1 bản, đỏ = chậm >= 2, đếm bằng trường `recent` mới của bản kê), bộ biểu tượng `templates/update-badge/` (bóng kính
 > 3D, `-small`, `-hc`, PNG 16-256, ICO) + `ghep-huy-hieu.mjs`, cổng 5e `update_gate.badge`, CI `--check`. Phiếu HD9 ĐÃ XỬ LÝ; 23 phiếu con
