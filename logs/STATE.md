@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (11:55)**: chủ dự án duyệt + gộp #202 (`144d2f8`) và ủy quyền các bước tiếp. Đã: tag có chú thích + release `v13.1.0`; cài
+> `ghi-github-guard.py` + `kiem-tai-khoan-may.sh` vào `~/.claude/hooks/` và mục `PreToolUse` (Bash) trong `~/.claude/settings.json` - kiểm thật:
+> `gh pr merge` bằng nhãn `tsudev-tsudev` bị chặn; KHÔNG ghi đè `statusline.py` máy (bản máy mới hơn, có phần hạn mức `cc-usage`); gỡ 2 quy tắc
+> `allow` `--user tsudev-tsudev`, thêm `deny` `gh pr merge * --admin*` cho nhãn `tsumind-tsudev`; `tai-khoan-may.tsv` cột `nhan_gh` = nhãn hiện tại
+> (`kiem-tai-khoan-may.sh` OK). Sao lưu trước khi sửa ở scratchpad phiên. OpenSSF Best Practices: phiên KHÔNG có công cụ trình duyệt ⇒ 👤 bật MCP
+> trình duyệt rồi mở phiên mới (Phase HH1). **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44 (áp ruleset repo quá hạn); "tiếp HD3"; "tiếp HH1".
+
 > **03/12/2026 (12:40, Phase RQ1 tiếp)**: nhánh `rq1-tiep-cong-va-ra-quet`, bộ quy ước `13.1.0`: hook `scripts/agent-hooks/ghi-github-guard.py`
 > (+29 ca test, cổng 6d) chặn ghi GitHub sai tài khoản; `AGENT_PROTOCOL.md` v2.15.0 6.3; cổng 6c `check-section-refs.py` (sửa 3 tham chiếu hỏng,
 > `SECURITY_BASELINE.md` v3.8.1); `gh-ra-quet.sh --sau` audit tệp khoá thư mục con (chạy thật tsudisk `website/`: 0); mẫu `tai-khoan-may.tsv` sửa
