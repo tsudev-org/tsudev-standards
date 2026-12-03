@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.17.1 - 03/12/2026
+
+PATCH (TM12 phần `cho-chu`, quyết theo ADR-0018 mục 4): 8 dòng `tsudev` cuối cùng trong 4 tệp nhạy cảm ⇒ `phan-loai-tsudev.py`: sót 0, chờ chủ 0.
+
+- `LICENSE`: `Copyright (c) 2026 TsuMIND (https://tsudev.com)` (khớp `ECOSYSTEM_IDENTITY.md` mục 2; liên kết đổi ở TM10).
+- `.github/workflows/scorecard.yml`: chú thích trỏ repo `tsumind`.
+- `scripts/apple/setup_apple_signing.sh`, `templates/apple/apple-ios-testflight.reusable.yml`: tên hiển thị chứng chỉ/App ID/khoá tạm
+  ⇒ `TsuMIND` (chỉ ảnh hưởng khoá tạo mới; Apple đang dừng, ADR-0009); giữ `TSUDEV_APPLE_*`, biểu thức bundle id cũ, tên tệp sao lưu.
+
 ## 13.17.0 - 03/12/2026
 
 MINOR (chủ dự án ủy quyền 03/12/2026): **agent tự chọn phương án tối ưu** - ADR-0018.

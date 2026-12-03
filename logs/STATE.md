@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (ADR-0018 + TM12 cho-chu)**: chủ dự án ủy quyền agent tự chọn phương án tối ưu, chỉ hỏi về giao diện/bố cục và lựa chọn
+> quan trọng ⇒ ADR-0018, `AGENT_PROTOCOL` v2.22.0 mục 6.5, `v13.17.0` (PR #238). 8 dòng `cho-chu` agent quyết ⇒ `v13.17.1` (PR xếp sau #238,
+> chạm LICENSE/workflow/script ký ⇒ nhóm DỪNG ⇒ dòng `!`). Phiếu chờ xử lý: `KN-0001` (tsuguard: đầu ra `ghep-huy-hieu.mjs` trùng
+> thư mục `src-tauri/icons/` ⇒ thêm cảnh báo README update-badge). **Bước tiếp**: gộp #238 ⇒ `v13.17.0`; PR cho-chu ⇒ `!` ⇒ `v13.17.1`; KN-0001.
+
 > **03/12/2026 (TM12 phát hành)**: chủ dự án Approve #235 (dòng `!`; `duyet-pr.py` làn B bị bộ phân loại chặn `[Undermining Oversight]`,
 > không lách), agent gộp `7531be5` ⇒ tag + release `v13.16.0`. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q6 TEN1.
 
