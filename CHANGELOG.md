@@ -8,6 +8,36 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.0.0 - 03/12/2026
+
+Phase **RQ1** (phiếu `20261203-RQ1` từ tsudisk, chủ dự án yêu cầu trực tiếp): rà sâu + dọn sạch cảnh báo bảo mật MỌI repo; hai quyết định
+chủ dự án chốt 03/12/2026. MAJOR vì thêm quy tắc `MUST` mới.
+
+- **ADR-0011** (mới): ruleset nhánh mặc định MỌI repo đòi **1 người duyệt** (`dismiss_stale_reviews_on_push`, `require_last_push_approval`,
+  `required_review_thread_resolution`, `bypass_actors` rỗng); ai duyệt (tài khoản `nguoi-duyet` theo rào chắn ADR-0005, chủ dự án cho tệp
+  nhạy cảm); Dependabot gom vào PR của máy; lộ trình thí điểm bộ quy ước → từng repo qua phiếu con; **bảo mật chi phí 0** (không mua Secret
+  Protection/Code Security). ADR-0002 (gộp sau Approve; kiểu gộp theo cài đặt repo - repo chỉ squash dùng `--squash`, PR xếp chồng
+  `rebase --onto`), ADR-0004 (2.3.7 gom PR Dependabot bằng `cherry-pick -x`, `overrides` cho lỗ hổng bắc cầu) sửa theo.
+- **`SECURITY_BASELINE.md` v3.8.0**: 4.2 ruleset mẫu ADR-0011; **4.5 Dọn sạch cảnh báo** (quy trình 7 bước, dismiss chỉ khi có lý do trong
+  `THREAT_MODEL.md`, Code-Review/Branch-Protection không dismiss, phát hiện bí mật ⇒ HARD STOP 4(c), cổng định kỳ tuần); **11.1** bảng thay
+  tính năng trả phí bằng công cụ miễn phí; 12.5 bỏ đường "ruleset 0 lượt duyệt".
+- **`AGENT_PROTOCOL.md` v2.14.0** mục 6.3 bổ sung ADR-0011.
+- **`scripts/gh-ra-quet.sh`** (mới, đồng bộ qua `sync-scripts.list`, mẫu gốc tsudisk): kiểm kê CHỈ ĐỌC - workflow đỏ, code scanning,
+  Dependabot (kèm GHSA), secret scanning chỉ đếm, PR mở + tuổi, ruleset (số người duyệt, bypass), cấu hình; `--sau` audit theo stack
+  (npm/cargo/dotnet/flutter), `gitleaks` chỉ chạy khi binary khớp sha256 ghim (v8.30.1), `tsuguard scan --history --all` (chỉ đếm);
+  `--tom-tat` một dòng TSV cho tracker; `--cong` thoát 4 khi vi phạm ngưỡng 7 ngày. Test `scripts/test-gh-ra-quet.sh` (17 ca, CI).
+- **`APP_INTEGRITY.md` v2.0.1** (phiếu `20261203-LO3` tsudisk): thêm lại tiêu đề `### 2.2.` bị mất ở v2.0.0 (test nguyên văn repo con đỏ).
+- `scripts/ci-cho.sh`: bỏ ống `curl | python` (Scorecard Pinned-Dependencies); `docs/THREAT_MODEL.md` cho repo bộ quy ước.
+- `logs/RQ1_TRACKER.md` + phiếu con `20261203-RQ1-<repo>` cho mọi repo trong `~/projects`.
+
+### Hướng dẫn nâng cấp
+
+1. Sync `v13.0.0` (`.standards/scripts/gh-ra-quet.sh` có sẵn). Chạy `.standards/scripts/gh-ra-quet.sh --sau`, làm theo
+   `SECURITY_BASELINE.md` 4.5, điền "Kết quả" phiếu con RQ1 của repo.
+2. Báo phiên điều phối điều kiện ADR-0011 mục 2.4 (tài khoản `nguoi-duyet` có quyền `write`, PR đang mở) - KHÔNG tự sửa ruleset; điều phối áp.
+3. Từ khi ruleset đòi người duyệt: không gộp PR khi chưa có Approve hợp lệ; push sau duyệt ⇒ xin duyệt lại; PR Dependabot ⇒ gom vào PR của máy.
+4. Repo đang có cảnh báo quy trình Scorecard muốn dismiss ⇒ ghi `docs/THREAT_MODEL.md` mục rủi ro chấp nhận trước.
+
 ## 12.3.1 - 03/12/2026
 
 Phase **CT0** (kiểm kê sâu + sao lưu `~/projects`, chỉ đọc) - phần agent xong; cổng G0 chờ phiên từng repo.

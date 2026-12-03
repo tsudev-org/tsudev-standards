@@ -472,20 +472,32 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 
 ## Phase RQ1 - Rà quét sâu + dọn sạch cảnh báo bảo mật MỌI repo (phiếu `20261203-RQ1` từ tsudisk, chủ dự án yêu cầu 03/12) - ưu tiên CAO - Opus
 
-- [ ] Đưa `tsudisk/scripts/gh-ra-quet.sh` vào `scripts/` + `sync-scripts.list` (chỉ đọc; thêm audit theo stack, `gitleaks` ghim sha256, `tsuguard scan`) + test
-- [ ] Mục "Dọn sạch cảnh báo" (`SECURITY_BASELINE.md` hoặc `GITHUB_REPO.md`): quy trình 7 bước phiếu RQ1 mục 2.1 (gom PR Dependabot bằng
+- [x] Đưa `tsudisk/scripts/gh-ra-quet.sh` vào `scripts/` + `sync-scripts.list` (chỉ đọc; thêm audit theo stack, `gitleaks` ghim sha256, `tsuguard scan`) + test
+- [x] Mục "Dọn sạch cảnh báo" (`SECURITY_BASELINE.md` hoặc `GITHUB_REPO.md`): quy trình 7 bước phiếu RQ1 mục 2.1 (gom PR Dependabot bằng
       `cherry-pick -x`, `overrides` cho lỗ hổng bắc cầu, dismiss chỉ khi có lý do trong `THREAT_MODEL.md`, secret ⇒ HARD STOP 4(c))
-- [ ] Sửa ADR-0002 điểm 4 cho repo chỉ cho squash (bài học RQ1 mục 4)
+- [x] Sửa ADR-0002 điểm 4 cho repo chỉ cho squash (bài học RQ1 mục 4)
 - [x] **Chủ dự án CHỐT 03/12/2026**: BẬT bắt buộc người duyệt trên ruleset `main` của MỌI repo; mọi lập trình viên/agent tuân thủ tuyệt đối,
       bảo mật tối đa. Số người duyệt = 1 (máy chỉ có một tài khoản duyệt khác tác giả, ADR-0005 - 2 người duyệt sẽ khoá mọi PR)
-- [ ] ADR ghi quyết định trên: ruleset mẫu (`required_approving_review_count: 1`, bỏ duyệt cũ khi có push mới, người duyệt khác người push
+- [x] ADR ghi quyết định trên: ruleset mẫu (`required_approving_review_count: 1`, bỏ duyệt cũ khi có push mới, người duyệt khác người push
       cuối, 0 bypass), duyệt PR agent qua tài khoản ADR-0005, tệp nhạy cảm chờ chủ dự án; sửa ADR-0002 (tự gộp) cho khớp; lộ trình áp từng repo
-- [ ] Phát phiếu con `20261203-RQ1-<repo>` cho mọi repo trong `~/projects` (kể cả `ubnd*`, `wedding-sumy` - chỉ phần repo) + nhắn phiên đang chạy
-- [ ] Bảng tiến độ `logs/RQ1_TRACKER.md` (repo × cảnh báo trước/sau); cổng định kỳ tuần (mục 2.2) - workflow ⇒ 👤 duyệt
+- [x] Phát phiếu con `20261203-RQ1-<repo>` cho mọi repo trong `~/projects` (kể cả `ubnd*`, `wedding-sumy` - chỉ phần repo) + nhắn phiên đang chạy
+- [x] Bảng tiến độ `logs/RQ1_TRACKER.md` (repo × cảnh báo trước/sau); cổng định kỳ tuần (mục 2.2) - workflow ⇒ 👤 duyệt
 - [x] **Chủ dự án CHỐT 03/12/2026**: KHÔNG dùng GitHub Secret Protection (trả phí). Định hướng toàn hệ: mã nguồn mở, chi phí 0 đồng ⇒ ưu tiên
       nền tảng/tính năng/cấu hình bảo mật MIỄN PHÍ. Thay `non_provider_patterns`/`validity_checks` bằng `gitleaks` (ghim sha256) toàn lịch sử +
       pre-commit, `tsuguard scan`, push protection/secret scanning miễn phí (repo công khai), CodeQL/Scorecard/Dependabot miễn phí
-- [ ] Ghi nguyên tắc "bảo mật chi phí 0" vào `SECURITY_BASELINE.md` (bảng thay thế tính năng trả phí bằng công cụ miễn phí)
+- [x] Ghi nguyên tắc "bảo mật chi phí 0" vào `SECURITY_BASELINE.md` (bảng thay thế tính năng trả phí bằng công cụ miễn phí)
+
+- [ ] Gộp PR RQ1 + tag/release `v13.0.0` (👤 duyệt: PR chạm workflow `standards.yml` + script cổng)
+- [ ] Thí điểm ADR-0011 trên repo này sau gộp: ruleset 1 người duyệt + 3 cờ, gỡ bypass `DeployKey`, branch protection cổ điển
+      `required_approving_review_count: 1`; đo `gh-ra-quet.sh`; dismiss Fuzzing/CII/SAST theo `docs/THREAT_MODEL.md` mục 3.2
+- [ ] Cổng kiểm: mọi tham chiếu "mục X.Y" trong `docs/*.md` trỏ tới tiêu đề có thật (bài học LO3)
+- [ ] 👤 Đăng ký huy hiệu OpenSSF Best Practices (miễn phí, bestpractices.dev - cần chủ dự án đăng nhập)
+- [ ] Theo dõi "Kết quả" 39 phiếu con, cập nhật `logs/RQ1_TRACKER.md`; áp ruleset từng repo khi báo về (quá 48 giờ ⇒ vẫn áp, ADR-0011 2.5);
+      cổng tuần `gh-ra-quet.sh --tom-tat --cong`
+
+Tiến độ 03/12/2026 (phiên `tsudev-standards-87`): `gh-ra-quet.sh` + test 17 ca (CI), ADR-0011, `SECURITY_BASELINE.md` v3.8.0 (4.2, 4.5, 11.1),
+ADR-0002/0004 sửa, `AGENT_PROTOCOL.md` v2.14.0, `THREAT_MODEL.md` repo này, `ci-cho.sh` bỏ ống `curl | python`; đo "trước" 39 repo, phát 39
+phiếu con. Kèm LO3 (tiêu đề `APP_INTEGRITY.md` 2.2). Bộ quy ước `13.0.0`.
 
 Nghiệm thu: mọi repo có phiếu con và báo về 0 cảnh báo chưa có lý do; `check-standards.sh` đạt; CI xanh.
 

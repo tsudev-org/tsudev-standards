@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (11:10, Phase RQ1 - phần bộ quy ước XONG, phiên `tsudev-standards-87`)**: nhánh `rq1-ra-quet-sau-bao-mat`, bộ quy ước `13.0.0`:
+> `scripts/gh-ra-quet.sh` (+ test 17 ca, CI), ADR-0011 (1 người duyệt mọi repo, 0 bypass; chi phí 0), `SECURITY_BASELINE.md` v3.8.0 (4.5 Dọn sạch
+> cảnh báo, 11.1), ADR-0002/0004 sửa, `AGENT_PROTOCOL.md` v2.14.0, `docs/THREAT_MODEL.md`, `ci-cho.sh` bỏ `curl | python`; LO3 (`APP_INTEGRITY.md`
+> v2.0.1) HOÀN THÀNH. Đo "trước" 39 repo + phát 39 phiếu con `20261203-RQ1-<repo>` ⇒ `logs/RQ1_TRACKER.md`. Phát hiện: ruleset repo này có bypass
+> `DeployKey (always)` dù 0 deploy key; mọi repo org đang 0 người duyệt.
+> **Bước tiếp**: 👤 duyệt PR RQ1 (chạm workflow) ⇒ gộp, tag `v13.0.0` ⇒ thí điểm ADR-0011 trên repo này (PLAN RQ1) ⇒ theo dõi phiếu con, áp ruleset;
+> rồi KN5, CI1c, CT2.
+
 > **03/12/2026 (04:55, Phase CT0 - phần agent XONG, phiên `tsudev-standards-87`)**: kiểm kê `inventory-20261203.tsv`, `agent-config-audit.tsv`,
 > `path-refs.tsv`, `MIGRATION-LOG.md` ở `~/.local/state/tsumind/migration/`; 40 bundle `~/archive/_bundle/20261203/` (verify 40/40) + WIP chưa commit
 > (508 tệp) + `~/.claude/projects`, bản `age -r` ở `/mnt/e/tsudev-sao-luu/` giải mã thử `sha256sum -c` 40/40; khôi phục thử `tsulink` (cargo test
