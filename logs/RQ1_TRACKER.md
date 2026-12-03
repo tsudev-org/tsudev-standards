@@ -55,3 +55,23 @@
 - `ubnd-app` và `ubnd-app-tong` cùng remote `xanuicam/ubnd-app` (CT0: `-tong` là worktree) - một repo, hai phiếu; tính một dòng khi gộp số.
 - `tsudisk` đã dọn trước (phiếu mẹ mục 3) và đã dismiss Code-Review/Branch-Protection - ADR-0011 yêu cầu mở lại hai cảnh báo đó (sửa bằng ruleset).
 - Secret scanning `-` ở hầu hết repo org: tài khoản agent không đủ quyền đọc API cảnh báo bí mật; repo tự đo bằng `--sau` (gitleaks + tsuguard).
+
+## Đo lại 03/12/2026 20:46 (`gh-ra-quet.sh --tom-tat`, chỉ đọc)
+
+Không phiếu con nào báo thêm kể từ 19:40 (còn 35 phiếu MỞ; hạn 48 giờ: 05/12 10:44). Cột: WF đỏ · code scanning · Dependabot · secret ·
+PR Dependabot (> 7 ngày) · người duyệt · bypass · vi phạm. Nay tài khoản agent đọc được `bypass_actors` của repo org (cột cũ `?`).
+
+| Repo | Đo 20:46 | Thay đổi so với lúc phát phiếu |
+| --- | --- | --- |
+| `tsumind-org/tsumind` | 0 · 2 · 0 · 0 · 1(1) · 1 · 0 · 2 | code scanning 12 → 2, Dependabot 5 → 0, ruleset áp (1 duyệt) |
+| `tsumind-org/tsufiles` | 0 · 1 · 0 · 0 · 0(0) · 1 · 0 · 1 | code scanning 7 → 1, ruleset áp |
+| `tsumind-org/tsudisk` | 0 · 2 · 0 · 0 · 0(0) · 1 · 0 · 1 | 0 → 2: Code-Review/Branch-Protection mở lại đúng ADR-0011, chờ Scorecard đóng |
+| `tsumind-org/tsumind-standards` | 0 · 1 · 0 · 0 · 0(0) · 1 · 0 · 1 | code scanning 6 → 1 |
+| `tsumind-org/tsulink` | 0 · 5 · 0 · 0 · 0(0) · 0 · 1 · 0 | code scanning nay đọc được (trước `-`) |
+| `tsumind-org/tsuscan` | 2 · 6 · 0 · 0 · 2(0) · 0 · 1 · 2 | code scanning nay đọc được |
+| `tsumind-org/tsumind-ui-flutter` | 0 · 4 · 0 · 0 · 1(0) · 0 · 2 · 1 | code scanning/Dependabot nay đọc được |
+| `xanuicam/ubnd-app` | 0 · - · 4 · 0 · 1(0) · 0 · 0 · 0 | Dependabot nay đọc được: 4 |
+| `dieuhanhcongviecxanuicam/ubnd-ttpvhcc-qr` | 2 · 0 · 1 · - · 4(2) · 0 · 0 · 2 | code scanning/Dependabot nay đọc được |
+| 18 repo còn lại đọc được | như bảng trên | không đổi (bypass: app-la-ban 1, homebrew-tap 2, linux-packages 1, qulythuchi 2, scoop-bucket 2, sound-db 2, tsucontact 1, tsucwico 1, tsuswico 1, tsusync 2; còn lại 0) |
+
+Bước kế: sau 05/12 10:44 soạn JSON ruleset 1 duyệt/0 bypass cho repo chưa báo (ADR-0011 2.5) ⇒ chủ dự án áp bằng dòng `!`.

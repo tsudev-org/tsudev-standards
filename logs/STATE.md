@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 20:46 (RQ1 theo dõi)**: không phiếu con nào báo thêm từ 19:40 (35 MỞ). Đo lại 27 repo đọc được ⇒ `logs/RQ1_TRACKER.md`
+> mục "Đo lại 20:46" (tsumind 12 → 2, tsufiles 7 → 1, bộ quy ước 6 → 1; tsudisk 2 = hai cảnh báo mở lại đúng ADR-0011). Phiếu mới chờ:
+> `20261203-HD9` (tsuguard: huy hiệu chấm than bản cũ + bộ biểu tượng bóng kính 3D). **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44 (soạn ruleset
+> repo chưa báo ⇒ dòng `!`); "tiếp HD9"; KN5R hạn 10/12.
+
 > **03/12/2026 (Phase HD8 phát hành)**: #225 agent tự Approve qua `duyet-pr.py` (lần 1 bị chặn vì lệnh ghép `| tail`; chạy trần thì
 > được), gộp `6713728` ⇒ tag + release `v13.13.0`. `13.13.1`: AGENT_PROTOCOL v2.20.1 nói rõ lệnh trần. Tên miền `tmylink` active, chờ
 > tsutmylink deploy production lần đầu. **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; theo dõi KN5R (hạn 10/12).
