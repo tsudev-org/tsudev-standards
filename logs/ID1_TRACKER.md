@@ -21,7 +21,7 @@ Không phát: `homebrew-tap`, `linux-packages`, `scoop-bucket`, `tsudev-org-dotg
 | `tsucontact` | `tsucontact` | 54 | 0 | 2 | MỞ |
 | `tsucwico` | `tsucwico` | 56 | 0 | 0 | MỞ |
 | `tsumind-ui-flutter` | `tsudev-ui-flutter` | 32 | 0 | 0 | MỞ |
-| `tsumind` | `tsudev` | 179 | 0 | 14 | MỞ |
+| `tsumind` | `tsudev` | 179 | 0 | 14 | HOÀN THÀNH 03/12 (sync 13.15.0, 5k ĐẠT 167 phiếu, dọn 13; commit `4842915` chưa đẩy) |
 | `tsudisk` | `tsudisk` | 59 | 0 | 0 | MỞ |
 | `tsufiles` | `tsufiles` | 90 | 0 | 0 | MỞ |
 | `tsumind-chu-chim-vo-canh` | `tsugamelabs/tsudev-chu-chim-vo-canh` | 26 | 0 | 0 | MỞ |
@@ -41,3 +41,6 @@ Không phát: `homebrew-tap`, `linux-packages`, `scoop-bucket`, `tsudev-org-dotg
 | `ubnd-ttpvhcc-qr` | `ubnd-ttpvhcc-qr` | 13 | 0 | 0 | MỞ |
 | `ubnd` | `ubnd` | 29 | 0 | 0 | MỞ |
 | `sumy-wedding` | `wedding-sumy` | 15 | 0 | 0 | MỞ |
+
+**Ghi nhận (tsumind, 03/12/2026)**: `sync-standards.sh` bản cũ của repo con không chép cổng `.py` (thiếu `tsu-phieu.py`) ⇒ phải nâng
+script trước rồi chạy lại sync. Repo con đang ở bản cũ hơn 13.15.0: chạy sync **hai lần** (lần 1 nâng script, lần 2 chép đủ cổng).
