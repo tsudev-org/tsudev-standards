@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD8 (`HD` hợp đồng dùng chung: token bản sắc + hạ tầng DNS)
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`, Phase P10) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 19:50 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ (phía bộ quy ước; 200 chờ tsutmylink deploy production)
 - **Ưu tiên / hạn**: vừa - website đã dựng xong, chờ hai việc này để lên tên miền riêng và có màu riêng
 - **AKB**: `tsutmylink#ISS-20261203-1939-ba70` (wrangler Pages ủy quyền sang Workers)
 
@@ -51,6 +51,11 @@ P10 dựng website `site/` (Astro tĩnh) trên nhánh `phase-p10/website`. Deplo
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: (1) Vòng sắc độ đậm đã kín 13 sản phẩm (quét toàn vòng: tối đa 18,3°) ⇒ ADR-0016 **vòng trầm**; `tokens/products/tmylink.json`
+  = đồng thau trầm `hue` 87 / `chroma` 0.06 (`#B6A47B` Tối / `#786740` Sáng), `tai-lieu`, `chuan`, `song-cheo`, Inter, Chivo Mono - giữ đúng
+  đề xuất bố cục/hoạ tiết/phông. Bộ quy ước `13.13.0` (PR #225). (2) DNS: CNAME `tmylink` → `tsutmylink.pages.dev` (proxied) + custom
+  domain `tmylink.tsumind.com` trong Pages `tsutmylink` - trạng thái `active`.
+- **Ngày**: 03/12/2026
+- **Ghi chú cho phiên gửi**: dự án Pages `tsutmylink` CHƯA có bản triển khai nào (canonical trống) ⇒ cả `tsutmylink.pages.dev` lẫn tên miền
+  riêng đang 522 cho tới khi deploy production (nhánh `main`). Sau khi phát hành `v13.13.0`: sync bộ quy ước, đặt `data-product="tmylink"`,
+  deploy, kiểm 200 rồi sửa `legacy/` + gửi phiếu WEB. Bài học `--force` khi `pages project create` đã ghi nhận - sẽ đưa vào hướng dẫn token.
