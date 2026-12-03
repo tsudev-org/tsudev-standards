@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q6 TEN1, mã XONG - nhánh `docs/ten1-maintainers-dinh-danh-tieng-anh`, bộ quy ước `13.20.0`)**: `NAMING_CONVENTION` v1.4.0
+> mục 20 (định danh kỹ thuật tiếng Anh, bảng tên chuẩn, chuyển tiếp `chu-so-huu` ⇒ `maintainers`); cổng 5c, cổng bản quyền, hàng đợi phê
+> duyệt nhận cả hai tên; phiếu `DP-0002` + 7 phiếu con. Đo: 5 repo CODEOWNERS trỏ team, không ruleset bypass bằng team. Hook `quyen-guard`
+> chặn agent tạo team (`gh api` ghi quyền) - không lách. HD-0001 ĐÓNG (phiên tsutmylink báo CLAUDE.md máy đã thêm mục 🧭).
+> 👤 [OWNER]: chạy lệnh tạo team `maintainers` (ở tin nhắn phiên: tạo, thêm `nguyentrangtinhsu`, gỡ `tsumind-tsudev`, cấp `push` 12 repo);
+> Approve PR (chạm mẫu cổng bản quyền ⇒ có thể nhóm DỪNG). **Bước tiếp**: sau khi có team ⇒ PR đổi CODEOWNERS bộ quy ước + dòng `!` đổi
+> tên ruleset `main-protection`; theo dõi DP-0002 ở Q4; /clear rồi "tiếp hàng đợi" ⇒ Q7 CN2 (Opus).
+
 > **04/12/2026 01:10 (13.18.1 + 13.19.0)**: phiếu LO-0001 (tsu-phieu `--repo` theo tên/origin, `--xem-truoc`; bản `~/.local/bin` đã cài lại),
 > KN-0003 (`update_clients`, cổng phải thử âm), HD-0001 (đóng phần agent) ⇒ #246 `v13.18.1`. Công cụ `kiem-quyen-claude.py` (12.9 điểm 2a)
 > ⇒ #245 `v13.19.0` (chủ dự án Approve; làn B `--da-ra` bị bộ phân loại chặn). Chủ dự án đã chạy `--sua`: gỡ quy tắc sai khuôn trong cấu

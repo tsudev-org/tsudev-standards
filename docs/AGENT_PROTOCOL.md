@@ -331,7 +331,7 @@ Mọi dự án trong hệ TsuMIND do chủ dự án xây dựng, sở hữu và 
 
 ### 6.2. Cổng đòi chủ dự án duyệt: hàng đợi, không tự duyệt (MUST - DUY1, 01/12/2026)
 
-- Gặp check "Bảo vệ bản quyền" đỏ, ruleset báo thiếu review, hay PR chờ `@tsumind-org/chu-so-huu`: agent `MUST NOT` Approve thay
+- Gặp check "Bảo vệ bản quyền" đỏ, ruleset báo thiếu review, hay PR chờ `@tsumind-org/maintainers` (tên chuyển tiếp `chu-so-huu`): agent `MUST NOT` Approve thay
   (ngoại lệ DUY NHẤT: ADR-0005, mục 6.3 - PR tài khoản `agent`, không tệp nhạy cảm, không phải cổng bản quyền), `MUST NOT` lách (bypass, đổi tên check, tắt workflow, tách PR để né), `MUST NOT` hoàn tác một thay đổi cần thiết chỉ để khỏi duyệt.
 - Thay đổi chỉ là đổi tên máy móc theo bảng `doi_ten_duoc_phep` thì cổng tự cho qua (ADR-0001); còn lại vào hàng đợi: phiên
   repo con ghi dòng `<repo>#<số> - <vì sao>` vào `logs/STATE.md` mục [OWNER]; phiên điều phối gom toàn hệ bằng

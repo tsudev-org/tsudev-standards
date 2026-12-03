@@ -1,6 +1,7 @@
 # Phiếu 20261202-TEN1 - Đặt tên chuyên nghiệp cho team, định danh, tài nguyên (thay `chu-so-huu`)
 
 - **Từ**: agent-tsutmylink (phiên tsutmylink-7b) · **Tới**: phiên điều phối bộ quy ước · **Ngày**: 02/12/2026
+- **Trạng thái**: ĐÃ XỬ LÝ phần bộ quy ước (04/12/2026, `v13.20.0`, phiếu điều phối `DP-0002`); tạo team `maintainers` chờ chủ dự án.
 - **Yêu cầu của chủ dự án (nguyên ý)**: cập nhật tên cho chuyên nghiệp, hiện đại, phù hợp nhất với từng dự án; bổ sung
   nguyên tắc để **mọi agent** không dùng/đặt tên thiếu chuyên nghiệp như `chu-so-huu`, nhằm đảm bảo mọi dự án có tên phù
   hợp, chuyên nghiệp nhất với mục đích xây dựng và phát triển sản phẩm.

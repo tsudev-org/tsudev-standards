@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.20.0 - 04/12/2026
+
+MINOR (phiếu TEN1 từ tsutmylink, yêu cầu chủ dự án 02/12/2026): **định danh kỹ thuật tiếng Anh, team `maintainers`**.
+
+- `NAMING_CONVENTION.md` v1.4.0 mục 20: team/ruleset/Environment/nhãn/id job/tài nguyên đám mây đặt tiếng Anh `kebab-case`; agent
+  `MUST NOT` tự đặt định danh mới bằng tiếng Việt bỏ dấu; bảng tên chuẩn (`maintainers`, `<san-pham>-maintainers`, `main-protection`,
+  `release-tags`, `production`...); quy trình chuyển tiếp `chu-so-huu` → `maintainers` (tạo team mới, không đổi slug cũ).
+- Cổng 5c `check-standards.sh`: nhận cả `@tsumind-org/maintainers` và tên chuyển tiếp `@tsumind-org/chu-so-huu` (ĐẠT kèm nhắc); gợi ý
+  đổi sang `maintainers`. `test-check-codeowners.sh` 7 ca.
+- Cổng bản quyền (mẫu `templates/ban-quyen/`): bảng `doi_ten_duoc_phep` đổi đích sang `@tsumind-org/maintainers` + cặp
+  `["@tsumind-org/chu-so-huu", "@tsumind-org/maintainers"]`; 27 ca test. Repo con cập nhật `config/ban-quyen.json` theo phiếu con
+  (tệp tự bảo vệ ⇒ chủ dự án duyệt).
+- `hang-doi-phe-duyet.mjs` nhận cả hai tên team; `GIT_WORKFLOW.md` mục 7, `AGENT_PROTOCOL.md` 6.2, `TSUMIND_MIGRATION.md` D-19 trỏ tên mới.
+- Việc của chủ dự án (hook `quyen-guard` chặn agent ghi team/quyền - ADR-0014): tạo team `maintainers`, thêm người duyệt, cấp quyền repo
+  như team cũ; sau đó bộ quy ước đổi CODEOWNERS của chính nó (PR riêng).
+
 ## 13.19.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, sự cố quy tắc quyền sai khuôn): **kiểm khuôn quy tắc quyền Claude Code**.
