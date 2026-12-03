@@ -25,7 +25,7 @@ import sys
 
 HOME = os.path.expanduser("~")
 CHI_DOC = {"cat", "head", "tail", "less", "more", "grep", "egrep", "rg", "jq", "ls", "stat", "diff", "wc", "file",
-           "sha256sum", "md5sum", "test", "[", "realpath", "readlink"}
+           "sha256sum", "md5sum", "cmp", "test", "[", "realpath", "readlink"}
 TEN_CU = {"tsudev-files", "tsudev-contact", "tsudev-swico", "swico", "tsudev-cwico", "tsudev-trafficmonitor", "tsudev",
           "tsudev-standards", "tsudev-ui-flutter"}
 ORG_CU = {"tsudev-org", "tsudev-tsudev"}
@@ -71,6 +71,8 @@ def tu(doan):
 
 def bo_gan_bien(ws):
     i = 0
+    while i < len(ws) and ws[i] in ("do", "then", "else", "elif", "if", "while", "until", "!", "{", "(", "time"):
+        i += 1  # từ khoá shell: `for f in ...; do python3 ...` ⇒ lệnh thật là `python3`
     while i < len(ws) and re.match(r'^[A-Za-z_][A-Za-z0-9_]*=', ws[i]):
         i += 1
     while i < len(ws) and ws[i] in ("sudo", "env", "command", "exec", "nohup", "time"):
