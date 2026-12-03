@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (thảo luận ID1 - CHƯA LÀM, nhánh `id1-so-dang-ky-dinh-danh`)**: chủ dự án yêu cầu quy ước đặt tên/mã chuyên nghiệp chống trùng
+> (sự cố HD7). Rà: 1.618 phiếu, 49 mã ngắn trùng. Chủ dự án chốt: mã `<LOAI>-<NNNN>` cấp phát toàn hệ bằng `tsu-phieu` + mọi không gian định
+> danh + dọn phiếu cũ đã đóng (agent chọn cách: xoá khỏi cây sau 30 ngày, sổ giữ SHA). Thiết kế đầy đủ: `docs/PLAN.md` Phase ID1.
+> **Bước tiếp**: /clear rồi "tiếp ID1" (Phase lớn - Opus); "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase HD9 phát hành)**: chủ dự án Approve #229 (dòng `!`), agent gộp (`a8a2130`) ⇒ tag + release `v13.14.0`. Website chính
 > (tsudev-f4) xác nhận HD9B/HD9R, làm HD9B ở Phase riêng (kiểm app cũ chịu trường lạ trước khi ký). Ghi nhận: `gh event listen` trả 403
 > (tài khoản chưa bật event subscriptions) ⇒ không dùng được để chờ duyệt; `gh release create --target` cần SHA đầy đủ hoặc tên nhánh.
