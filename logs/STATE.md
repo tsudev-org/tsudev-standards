@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q7 CN2, bộ quy ước `13.22.0`, nhánh `feat/cn2-cap-nhat-mot-cham`)**: `APP_INTEGRITY` v2.2.0 mục 2.7 cập nhật một chạm;
+> `docs/INSTALL_LOCATIONS.md` v1.0.0; cổng 5e `install_scope`/`silent_update` (test 17 ca); `TESTING_QUALITY` v2.3.0 bẫy ETXTBSY; 2.6 Web/PWA
+> chỉ khi có service worker. Phiếu `DP-0003` + 23 phiếu con (tracker `logs/CN2_TRACKER.md`, hạn sync 11/12). Q4 04/12: DP-0001 tsuguard ĐÃ
+> XỬ LÝ; DP-0002 7/7 MỞ (chưa quá hạn). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q8 KV1 (Opus; Q2 09/12, Q3 sau 05/12 10:44).
+
 > **04/12/2026 (HD-0002, bộ quy ước `13.21.0`, nhánh `feat/hd-0002-ap-quyen-kiem-khuon`)**: `ap-mau-quyen.py` kiểm khuôn mẫu + dọn
 > quy tắc lỗi máy + `--kiem` chỉ đọc; `kiem-quyen-claude.py` mã `QUA-RONG`; mẫu quyền đủ vòng đời PR (`--auto`, `ci-cho.sh`, `gh pr ready`...);
 > `SECURITY_BASELINE` v3.14.0 12.9 điểm 2b. Không tạo `ap-quyen-claude.py` (trùng công cụ). Phiếu HD-0002 ĐÃ XỬ LÝ.

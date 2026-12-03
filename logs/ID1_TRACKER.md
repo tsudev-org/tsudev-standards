@@ -30,7 +30,7 @@ Không phát: `homebrew-tap`, `linux-packages`, `scoop-bucket`, `tsudev-org-dotg
 | `tsumind-luyen-go-phim` | `tsugamelabs/tsudev-luyen-go-phim` | 26 | 0 | 0 | MỞ |
 | `tsumind-noi-hinh-giong-nhau` | `tsugamelabs/tsudev-noi-hinh-giong-nhau` | 26 | 0 | 0 | MỞ |
 | `tsumind-xin-chao-nui-cam` | `tsugamelabs/tsudev-xin-chao-nui-cam` | 26 | 0 | 0 | MỞ |
-| `tsuguard` | `tsuguard` | 30 | 1 | 0 | MỞ |
+| `tsuguard` | `tsuguard` | 31 | 0 | 0 | ĐÃ XỬ LÝ 03/12 (sync 13.15.0, P-1 trùng ⇒ `P-1r`, 5k ĐẠT 31 phiếu, dọn 0; chờ gộp PR) |
 | `tsulink` | `tsulink` | 25 | 0 | 0 | MỞ |
 | `tsuscan` | `tsuscan` | 45 | 0 | 0 | MỞ |
 | `tsuswico` | `tsuswico` | 71 | 0 | 2 | MỞ |

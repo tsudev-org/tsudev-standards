@@ -116,3 +116,7 @@ v12.0.0 + phiếu con mọi repo sản phẩm (kiểm kê đường mạng, tài
 - 02/12/2026 (phiên "tiếp NB1"): mục 3.1 XONG trong PR `v12.0.0` - ADR-0008 theo đúng thiết kế (thêm: `.tsulic` chi tiết, `revoked_lic` trong
   bản kê thay kích hoạt trực tuyến, E5 cấm POST, `neutral_hosts`/`scan_exclude` để repo tự khai nhiễu có kiểm soát). Cổng egress đo trên 28
   repo (bảng `logs/UT1_TRACKER.md`). Chủ dự án thêm yêu cầu thứ tự nền tảng ⇒ ADR-0009 + phiếu UT1 cùng bản. Còn: CN2 (3.2), TM12 (3.3), TM-L (3.4).
+- 04/12/2026 (Phase CN2, hàng đợi Q7): mục 3.2 XONG ở `v13.22.0` - cập nhật một chạm đặt ở `APP_INTEGRITY` **2.7** (2.6 đã là huy hiệu bản
+  cũ), `INSTALL_LOCATIONS.md` v1.0.0 (thêm bảng theo công cụ đóng gói: Velopack/Scoop/MSIX tự chọn thư mục chương trình ⇒ chương trình
+  `SHOULD`, dữ liệu `MUST`), cổng 5e `install_scope`/`silent_update`. Sửa so với phiếu: Tauri NSIS là `installMode: "currentUser"` (không có
+  giá trị `perUser`). Phiếu `DP-0003` + 23 phiếu con. TM12 xong ở `v13.16.0`. Còn: TM-L (3.4).

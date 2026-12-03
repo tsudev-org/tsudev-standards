@@ -35,11 +35,32 @@ expect "có workflow phát hành, thiếu app-integrity.json" luu-y "thiếu app
 
 mkdir -p tests && : > tests/update_gate_test.dart
 mkdir -p assets/icon-update && : > tests/update_badge_test.dart
-printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows","linux"],"update_gate":{"since":"26.12.0101","test":"tests/update_gate_test.dart","badge":{"icons":"assets/icon-update","test":"tests/update_badge_test.dart"}},"legacy_mechanism":null}\n' > app-integrity.json
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows","linux"],"update_gate":{"since":"26.12.0101","test":"tests/update_gate_test.dart","badge":{"icons":"assets/icon-update","test":"tests/update_badge_test.dart"}},"legacy_mechanism":null,"install_scope":"per-user","silent_update":true}\n' > app-integrity.json
 expect "app-integrity.json hợp lệ" dat
 
-printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI thuần, in dòng cảnh báo"}}}\n' > app-integrity.json
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI thuần, in dòng cảnh báo"}},"install_scope":"per-user","silent_update":{"na":"CLI qua Scoop, in lệnh scoop update"}}\n' > app-integrity.json
 expect "badge.na (sản phẩm không giao diện)" dat
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"silent_update":true}\n' > app-integrity.json
+expect "thiếu install_scope (CN2)" luu-y "install_scope"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"install_scope":"per-machine","silent_update":true}\n' > app-integrity.json
+expect "install_scope per-machine bị từ chối" luu-y "per-machine"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows","android"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"install_scope":"sandbox","silent_update":true}\n' > app-integrity.json
+expect "sandbox cho máy tính bị từ chối" luu-y "phải \"per-user\""
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"install_scope":"per-user"}\n' > app-integrity.json
+expect "thiếu silent_update (CN2)" luu-y "silent_update"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"install_scope":"per-user","silent_update":false}\n' > app-integrity.json
+expect "silent_update false bị từ chối" luu-y "silent_update"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"install_scope":"per-user","silent_update":{"na":" "}}\n' > app-integrity.json
+expect "silent_update.na rỗng không được miễn" luu-y "silent_update"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["android"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI"}},"install_scope":"sandbox","silent_update":true}\n' > app-integrity.json
+expect "sandbox cho Android-only hợp lệ" dat
 
 printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart"}}\n' > app-integrity.json
 expect "thiếu update_gate.badge (HD9)" luu-y "update_gate.badge"
