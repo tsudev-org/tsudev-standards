@@ -548,7 +548,7 @@ Chủ dự án (03/12/2026, nguyên ý): bổ sung bộ quy ước bắt buộc 
 Nghiệm thu: ADR-0012 + tài liệu có trong bộ quy ước; hồ sơ OpenSSF `tsumind-standards` nộp và được cấp (hoặc danh sách tiêu chí còn thiếu có hạn);
 `check-standards.sh` đạt.
 
-## Phase KN5 - Một target Windows x64, kiến trúc phụ chạy tay, vòng lập trình Debug x64, ưu tiên độ chính xác (phiếu `20261203-KN5` từ tsufiles, chủ dự án yêu cầu MUST) - ưu tiên CAO - mã XONG 03/12/2026 (`13.10.0`)
+## Phase KN5 - Một target Windows x64, kiến trúc phụ chạy tay, vòng lập trình Debug x64, ưu tiên độ chính xác (phiếu `20261203-KN5` từ tsufiles, chủ dự án yêu cầu MUST) - ưu tiên CAO - XONG 03/12/2026 (`v13.10.0`)
 
 - [x] MUST một target phát hành Windows `x64`; ARM64 chỉ khi ngoại lệ (a) driver nhân/máy in, (b) thành phần nạp vào tiến trình ARM64
       gốc (shell extension, IME, plugin; lối khác ARM64EC), (c) tải nặng có số đo - kèm ADR repo + 👤 duyệt (`PRODUCT_POLICY.md`/ADR-0009, `LANGUAGE_SELECTION.md`)
@@ -559,7 +559,7 @@ Nghiệm thu: ADR-0012 + tài liệu có trong bộ quy ước; hồ sơ OpenSSF
       `docs/vi/PHAT-TRIEN.md` cho mọi repo
 - [x] Ưu tiên độ chính xác chuyển đổi + nguyên tắc tinh gọn (`TESTING_QUALITY.md` + `PRODUCT_POLICY.md`): bộ so sánh trước/sau trên tệp mẫu thật
 - [x] Phiếu con `20261203-KN5R-<repo>` (15 bản sao có bản Windows), DEC AKB, điền mục 7 phiếu KN5
-- [ ] Phát hành + phiếu con cho mọi repo có bản Windows; DEC AKB; điền mục 7 phiếu KN5
+- [x] Phát hành: chủ dự án duyệt #218, gộp (`b3eaeca`) ⇒ tag có chú thích + release `v13.10.0` (03/12/2026)
 
 Tiến độ 03/12/2026: ADR-0009 mục 2.2.1 (ngoại lệ a/b/c, bỏ ARM64 đã phát hành ⇒ bản kê trỏ x64, CI chạy tay, xoá workflow nền tảng dừng),
 cổng 5j `check-kien-truc-phu.py` (24 ca) + 5g LƯU Ý "xoá", `TESTING_QUALITY.md` v2.1.0 mục 9-11, `PRODUCT_POLICY.md` v5.4.0 2.2,
