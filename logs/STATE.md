@@ -3,15 +3,19 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase HD8, mã XONG)**: nhánh `hd8-ban-sac-tmylink`, bộ quy ước `13.13.0`: vòng sắc độ đậm đã kín ⇒ ADR-0016 vòng trầm;
+> `tmylink` = đồng thau trầm H 87 C 0.06. DNS: CNAME `tmylink` → `tsutmylink.pages.dev` (proxied) + custom domain Pages - đang `pending`
+> (522) lúc 20:2x. **Bước tiếp**: kiểm tên miền 200 ⇒ điền mục 7 phiếu HD8 + nhắn tsutmylink; PR ⇒ gộp ⇒ `v13.13.0`; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase AD15 phát hành)**: #223 gộp (`7f3a5a6`) ⇒ `v13.12.0`; chủ dự án cài `duyet-pr.py` + áp mẫu quyền. PR ghi phát hành này
-> là lần đầu agent tự Approve qua `duyet-pr.py` (không dòng `!`). **Bước tiếp**: "tiếp HD7-tmylink"; "tiếp RQ1" sau 05/12 10:44; KN5R.
+> là lần đầu agent tự Approve qua `duyet-pr.py` (không dòng `!`). **Bước tiếp**: "tiếp HD8-tmylink"; "tiếp RQ1" sau 05/12 10:44; KN5R.
 
 > **03/12/2026 (Phase AD15, mã XONG)**: chủ dự án ủy quyền agent tự Approve không cần thao tác ⇒ ADR-0015, bộ quy ước `13.12.0`: công cụ
 > `duyet-pr.py` (rào chắn tất định, 29 ca test), mẫu quyền allow đúng công cụ + deny Approve trần. Nhánh `ad15-tu-approve-qua-duyet-pr`. PR
-> chạm bản gốc hook ⇒ nhóm DỪNG ⇒ chủ dự án Approve PR này. Phiếu mới chờ: `20261203-HD7` (tsutmylink: lớp bản sắc `tmylink` + DNS; trùng
-> mã HD7 cũ ⇒ đổi khi xử lý).
+> chạm bản gốc hook ⇒ nhóm DỪNG ⇒ chủ dự án Approve PR này. Phiếu mới chờ: `20261203-HD8` (tsutmylink: lớp bản sắc `tmylink` + DNS; phiên gửi đã đổi mã từ HD7 vì trùng
+> phiếu token HD7).
 > 👤 [OWNER]: Approve PR AD15; cài `duyet-pr.py` + `kiem-tai-khoan-may.sh` vào thư mục hook máy; `ap-mau-quyen.py --ghi`.
-> **Bước tiếp**: gộp ⇒ `v13.12.0`; agent `--thu` trên PR thật; "tiếp HD7-tmylink"; "tiếp RQ1" sau 05/12 10:44.
+> **Bước tiếp**: gộp ⇒ `v13.12.0`; agent `--thu` trên PR thật; "tiếp HD8-tmylink"; "tiếp RQ1" sau 05/12 10:44.
 
 > **03/12/2026 (Phase KN10 phát hành)**: #221 gộp (`6cc1090`) ⇒ tag + release `v13.11.0`. Ruleset ADR-0011 chủ dự án đã áp cho tsumind +
 > tsufiles (1 duyệt, 0 bypass). Bài học lặp lại: PR xếp chồng ⇒ `gh pr update-branch` NGAY sau khi PR dưới gộp, TRƯỚC khi xin duyệt.

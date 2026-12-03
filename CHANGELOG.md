@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.13.0 - 03/12/2026
+
+MINOR (phiếu `20261203-HD8` từ tsutmylink): lớp bản sắc sản phẩm thứ 14 + **ADR-0016 vòng trầm**.
+
+- `tokens/products/tmylink.json` (Tsu Tmy LINK): đồng thau trầm `hue` 87 / `chroma` 0.06 (`#B6A47B` / `#786740`), `tai-lieu`, `chuan`,
+  `song-cheo`, Inter, Chivo Mono; `tokens/products.css` sinh lại.
+- `scripts/check-products.mjs`: hai màu chính khác độ bão hoà OKLCH >= 0.04 ⇒ ngưỡng 15° + ΔE >= 0.05 (thay 20° / 0.045). Vòng sắc độ
+  đậm đã kín 13 sản phẩm (quét toàn vòng: tối đa 18,3°).
+- `DESIGN_SYSTEM.md` v4.5.0 mục 1.2 (ràng buộc, danh bạ, hai vòng màu), 1.2.4 (danh mục `motif` đã dùng hết).
+
 ## 13.12.0 - 03/12/2026
 
 MINOR (chủ dự án ủy quyền trực tiếp 03/12/2026): **ADR-0015** - agent tự Approve PR của máy, không cần chủ dự án thao tác, qua công cụ rào
