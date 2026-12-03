@@ -8,6 +8,7 @@ _English: self-certification answers for the OpenSSF Best Practices passing leve
 
 - Hồ sơ: [17429](https://www.bestpractices.dev/projects/17429) (chủ hồ sơ: user 61041 = GitHub `tsumind-tsudev`)
 - Đối chiếu: 03/12/2026, bộ quy ước 13.2.0
+- **Kết quả**: NỘP 03/12/2026 sau khi PR #204 gộp vào `main` (`7843967`) ⇒ được cấp **passing** (100%; silver 15%)
 
 | Tiêu chí | Trạng thái | Bằng chứng / justification |
 | --- | --- | --- |

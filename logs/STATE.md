@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase HH1 XONG)**: #204 (13.2.0) có duyệt + check xanh ⇒ gộp (`7843967`, không `--admin`); nộp OpenSSF **17429** ⇒ được cấp
+> **passing** (100%, silver 15%); sổ `CERTIFICATION.md` mục 6 + hồ sơ + PLAN cập nhật (nhánh `hh1-dong-huy-hieu-passing`). Tag có chú thích +
+> release `v13.2.0` xong. Theo dõi 39 phiếu con `HH1` (hạn 10/12). **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; "tiếp KN5"; "tiếp CI1c".
+
 > **03/12/2026 (13:30, Phase HH1)**: nhánh `hh1-chuong-trinh-huy-hieu`, bộ quy ước `13.2.0`: ADR-0012 + `CERTIFICATION.md` (Kế hoạch huy
 > hiệu bắt buộc mọi repo, hồ sơ `docs/certification/`), cổng 6e shellcheck 0 cảnh báo, phần English README/CONTRIBUTING/SECURITY, mẫu
 > `bug.yml`. Hồ sơ OpenSSF **17429** đã TẠO (OAuth GitHub `tsumind-tsudev` = chủ mọi hồ sơ BP, user 61041), chạy thử điền 70 ô = 100%,
