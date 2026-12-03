@@ -44,6 +44,10 @@ Branch protection cổ điển (nếu repo còn dùng) `required_approving_revie
 3. PR Dependabot (thay ADR-0004 mục 2.3): bản vá/minor đủ rào chắn ADR-0004 ⇒ agent **gom vào MỘT PR của máy** (`git cherry-pick -x` từng
    commit bot, chạy một vòng CI), PR đó đi luồng (1); PR bot đóng kèm liên kết. MAJOR ⇒ PR nâng cấp riêng (luồng 1 hoặc 2).
 4. PR tài khoản ngoài máy (người ngoài, bot khác): giữ ADR-0002 mục 2.5 - thống kê, báo chủ dự án, không Approve.
+5. **Bổ sung 03/12/2026 (phiếu HD3, chủ dự án ủy quyền)**: "tài khoản trên máy" và "PR của máy" đo bằng `kiem-tai-khoan-may.sh` +
+   `--pr <n>` (tác giả PR vai trò `agent`, mọi commit có tác giả + committer là tài khoản trên máy). Luồng 1 là ủy quyền thường trực:
+   agent tự làm trọn PR → CI → Approve → gộp → deploy, không hỏi lại. Luồng 4 báo chủ dự án **NGAY** (không đợi cuối phiên) kèm gợi ý
+   theo mẫu `AGENT_PROTOCOL.md` 6.3.1 điểm 5. Điểm 2 (tệp nhạy cảm do chủ dự án duyệt) GIỮ NGUYÊN - phương án A của phiếu HD3.
 
 ### 2.3. Cấm (giữ nguyên + bổ sung)
 

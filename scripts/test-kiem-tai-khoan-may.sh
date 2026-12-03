@@ -39,6 +39,21 @@ for t in .github/workflows/ci.yml .github/CODEOWNERS docs/CODEOWNERS .github/rul
          .github/FUNDING.yml web/src/pages/ung-ho.astro scripts/release.sh tools/sign.ps1 build/codesign-windows.ps1; do
   expect "nhay-cam:$t" 1 'NHẠY CẢM'       nc src/ok.ts "$t"
 done
+# --pr (HD3, AGENT_PROTOCOL 6.3.1) - dữ liệu PR giả qua KIEM_PR_DATA
+pr() { local f="$tmp/pr$RANDOM"; printf '%s\n' "$@" > "$f"; KIEM_PR_DATA="$f" bash "$k" --pr 7; }
+expect pr-may          0 'của máy'          pr 'pr tsumind-tsudev' 'commit aaa tsumind-tsudev tsumind-tsudev' 'commit bbb tsumind-tsudev web-flow'
+expect pr-gom-bot      0 'của máy'          pr 'pr tsumind-tsudev' 'commit aaa dependabot[bot] tsumind-tsudev'
+expect pr-bot-webflow  1 'NGOÀI MÁY'        pr 'pr tsumind-tsudev' 'commit aaa dependabot[bot] web-flow'
+expect pr-dependabot   3 'Dependabot'       pr 'pr dependabot[bot]' 'commit aaa dependabot[bot] web-flow'
+expect pr-tac-gia-la   1 'NGOÀI MÁY: tác giả' pr 'pr renovate' 'commit aaa tsumind-tsudev tsumind-tsudev'
+expect pr-tac-gia-cam  1 "vai trò 'cam'"    pr 'pr tsudev-tsudev' 'commit aaa tsudev-tsudev tsudev-tsudev'
+expect pr-tac-gia-duyet 1 'nguoi-duyet'     pr 'pr nguyentrangtinhsu' 'commit aaa nguyentrangtinhsu nguyentrangtinhsu'
+expect pr-commit-la    1 "commit bbb tác giả 'someone'" pr 'pr tsumind-tsudev' 'commit aaa tsumind-tsudev tsumind-tsudev' 'commit bbb someone someone'
+expect pr-commit-cam   1 'NGOÀI MÁY: commit' pr 'pr tsumind-tsudev' 'commit aaa tsudev-tsudev web-flow'
+expect pr-email-tron   1 'không gắn tài khoản' pr 'pr tsumind-tsudev' 'commit aaa - -'
+expect pr-khong-commit 2 'không có commit'  pr 'pr tsumind-tsudev'
+expect pr-khong-tac-gia 2 'thiếu tác giả'   pr 'commit aaa tsumind-tsudev tsumind-tsudev'
+expect pr-so-hong      2 'Cách dùng'        bash "$k" --pr abc
 printf 'x\tx\tsieu-quyen\t-\t-\n' > "$tmp/hong.tsv"
 expect vai-hong        2 'không hợp lệ'     env TAI_KHOAN_MAY="$tmp/hong.tsv" bash "$k" --vai-tro x
 expect thieu-ds        2 'thiếu danh sách'  env TAI_KHOAN_MAY="$tmp/khong-co.tsv" bash "$k"
