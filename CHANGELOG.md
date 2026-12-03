@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.23.0 - 04/12/2026
+
+MINOR (Phase KV1 phần cuối, ADR-0007, hàng đợi Q8): **đưa token máy vào kho bí mật không qua chat/terminal**.
+
+- `scripts/kv/tsu-kv.py`: lệnh `tao-tep-nhap --ra <tệp.json> <bo>=<project>...` (đọc tệp `.env` 600 trên máy ⇒ tệp JSON cho Secrets
+  Manager › Import data, quyền 600, chỉ ổ Linux, không mạng, chỉ in tên + độ dài; project giới hạn ở `tsumind-doc|ghi|dieu-phoi`) và
+  `xoa-tep-nhap <tệp>` (chỉ nhận tệp đúng khuôn nhập, ghi đè bằng số 0 + xoá). Sửa: nhật ký dòng lỗi giờ ghi tên bó.
+- `scripts/kv/test-tsu-kv.py`: 21 ⇒ 31 ca (khuôn tên/project, không ghi đè, từ chối project lạ, ổ Windows, nguồn 644, xoá đúng tệp).
+- `scripts/kv/README.md` mục 1.2 bước 3: quy trình tạo tệp ⇒ chủ dự án Import ⇒ xoá ngay ⇒ `so-sanh`; xử lý project trùng tên.
+- Phiếu `DP-0004` + 4 phiếu con (qulythuchi, tsu2015, tsuswico, tsutramon): chỉ thông báo cách nạp mới cho token tầng 2, không bắt chuyển.
+
 ## 13.22.1 - 04/12/2026
 
 PATCH (phiếu HD-0003 từ tsuguard): **mẫu quyền phủ kiểu gộp squash**.

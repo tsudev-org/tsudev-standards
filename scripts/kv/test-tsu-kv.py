@@ -63,6 +63,27 @@ c, o = run("--tai-khoan", "la-hoac", "kiem"); chk("tài khoản lạ bị từ c
 c, o = run("--tai-khoan", "may-agent-ghi", "kiem"); chk("thiếu tệp token ⇒ hướng dẫn dat-khoa", c == 1 and "dat-khoa" in o)
 c, o = run("dat-khoa", "may-agent-doc"); chk("dat-khoa từ chối khi không TTY", c == 1 and "terminal" in o)
 LOG = H + "/.local/state/tsumind/kv-nhat-ky.tsv"
+chk("nhật ký lỗi ghi tên bó", any(l.split("\t")[2:4] == ["nap", "khong-co"] and l.rstrip().endswith("loi") for l in open(LOG)))
+# tao-tep-nhap / xoa-tep-nhap: đọc tệp .env máy (P, la.env) ⇒ JSON nhập 600, không in giá trị
+OUT = H + "/nhap.json"
+c, o = run("tao-tep-nhap", "--ra", OUT, "cloudflare-tsumind-chi-doc=tsumind-doc", H + "/la.env=tsumind-ghi")
+d = json.load(open(OUT)) if os.path.isfile(OUT) else {}
+chk("tao-tep-nhap đạt, không lộ giá trị", c == 0 and sach(o) and "dài" in o)
+chk("tao-tep-nhap quyền 600", os.path.isfile(OUT) and stat.S_IMODE(os.stat(OUT).st_mode) == 0o600)
+keys = {s["key"]: s for s in d.get("secrets", [])}; pids = {p["name"]: p["id"] for p in d.get("projects", [])}
+chk("tao-tep-nhap đúng khuôn tên + project", set(pids) == {"tsumind-doc", "tsumind-ghi"}
+    and keys.get("CLOUDFLARE_TSUMIND_CHI_DOC__CLOUDFLARE_API_TOKEN", {}).get("value") == V1
+    and keys.get("CLOUDFLARE_TSUMIND_CHI_DOC__KHAC", {}).get("projectIds") == [pids.get("tsumind-doc")]
+    and keys.get("LA__X", {}).get("value") == V3 and keys["LA__X"]["projectIds"] == [pids.get("tsumind-ghi")]
+    and all(v not in s["note"] for s in keys.values() for v in (V1, V2, V3)))
+c, o = run("tao-tep-nhap", "--ra", OUT, "la=tsumind-ghi"); chk("tao-tep-nhap không ghi đè khi thiếu --ghi-de", c == 1 and sach(o))
+c, o = run("tao-tep-nhap", "--ra", H + "/x.json", "la=tsumind-tat-ca"); chk("tao-tep-nhap từ chối project lạ", c == 1)
+c, o = run("tao-tep-nhap", "--ra", "/mnt/c/x.json", "la=tsumind-ghi"); chk("tao-tep-nhap từ chối ổ Windows", c == 1 and "Windows" in o)
+os.chmod(H + "/la.env", 0o644)
+c, o = run("tao-tep-nhap", "--ra", H + "/y.json", H + "/la.env=tsumind-ghi"); chk("tao-tep-nhap từ chối nguồn 644", c == 1 and "600" in o)
+os.chmod(H + "/la.env", 0o600)
+c, o = run("xoa-tep-nhap", P); chk("xoa-tep-nhap từ chối tệp không phải tệp nhập", c == 1 and os.path.isfile(P))
+c, o = run("xoa-tep-nhap", OUT); chk("xoa-tep-nhap ghi đè + xoá", c == 0 and not os.path.exists(OUT) and sach(o))
 chk("nhật ký có, 600, không giá trị", os.path.isfile(LOG) and stat.S_IMODE(os.stat(LOG).st_mode) == 0o600 and sach(open(LOG).read()))
 sai = [t for t, d in ok if not d]
 print(f"{len(ok) - len(sai)}/{len(ok)} dat"); print("SAI:", sai)

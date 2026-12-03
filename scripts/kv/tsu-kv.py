@@ -8,6 +8,10 @@
     nap <bo> [--luu <tệp>] [--ghi-de]   ghi tệp KEY=VALUE 600 nguyên tử (mặc định ~/.config/tsumind/<bo>.env), giữ biến khác trong tệp
     so-sanh <bo> <tệp>           khớp/khác/thiếu từng biến giữa kho và tệp - không giá trị
     dat-khoa <tai-khoan>         (CHỦ DỰ ÁN, terminal riêng) nhập access token ẩn ⇒ ~/.config/tsumind/bws-<tai-khoan>.env 600
+    tao-tep-nhap --ra <tệp.json> <bo>=<project> [...] [--ghi-de]
+                                 tạo tệp JSON cho Secrets Manager › Settings › Import data từ tệp `.env` máy (600, không mạng,
+                                 không in giá trị); project: tsumind-doc | tsumind-ghi | tsumind-dieu-phoi
+    xoa-tep-nhap <tệp.json>      ghi đè bằng số 0 + xoá tệp nhập - chạy NGAY khi chủ dự án báo đã nhập xong
 
 Bó = tệp ADR-0003 không đuôi (`cloudflare-tsumind-chi-doc`); bí mật trong kho tên `<BO>__<BIEN>` (BO viết hoa, `-` thành `_`).
 Biến môi trường: TSU_KV_TAI_KHOAN (mặc định may-agent-doc), TSU_KV_BWS (đường dẫn bws), TSU_KV_HOME (thư mục gốc thay ~ - chỉ cho test).
@@ -32,6 +36,7 @@ SERVER = "https://vault.bitwarden.com"  # ADR-0007 mục 3.1: vùng US
 BIEN_RE = re.compile(r"^[A-Z_][A-Z0-9_]*$")
 BO_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DUMP = {"printenv", "env", "set", "export", "declare", "compgen", "typeset"}
+PROJECT = ("tsumind-doc", "tsumind-ghi", "tsumind-dieu-phoi")  # ADR-0007 mục 3.2
 
 
 class Loi(Exception):
@@ -310,8 +315,115 @@ def lenh_dat_khoa(_tk, a):
     return lenh_kiem(tk, [])
 
 
+def kiem_duong_ra(path):
+    if tren_o_windows(path) or tren_o_windows(os.path.dirname(path)):
+        raise Loi(f"{path} trên ổ Windows - NTFS bỏ qua chmod (12.2). Từ chối.")
+    if os.path.islink(path):
+        raise Loi(f"{path} là symlink - từ chối")
+
+
+def lenh_tao_tep_nhap(_tk, a):
+    """Tệp nhập theo khuôn xuất/nhập của Secrets Manager: {"projects": [{id, name}], "secrets": [{id, key, value, note, projectIds}]}."""
+    import uuid
+    if "--ra" not in a:
+        raise Loi("thiếu --ra <tệp.json>: tsu-kv tao-tep-nhap --ra <tệp.json> <bo>=<project> [...]")
+    i = a.index("--ra")
+    ra = os.path.abspath(os.path.expanduser(a[i + 1]))
+    cap = [x for j, x in enumerate(a) if j not in (i, i + 1) and x != "--ghi-de"]
+    if not cap:
+        raise Loi("cần ít nhất một cặp <bo>=<project>")
+    kiem_duong_ra(ra)
+    if os.path.exists(ra) and "--ghi-de" not in a:
+        raise Loi(f"{ra} đã có - xoá bằng `tsu-kv xoa-tep-nhap` hoặc thêm --ghi-de")
+    if not os.path.isdir(os.path.dirname(ra)):
+        raise Loi(f"thư mục {os.path.dirname(ra)} chưa có")
+    kiem_quyen(os.path.dirname(ra), "thư mục")
+    pj, secrets, da_co, tom_tat = {}, [], set(), []
+    for c in cap:
+        if "=" not in c:
+            raise Loi(f"`{c}` không theo dạng <bo>=<project>")
+        bo_raw, ten_pj = c.split("=", 1)
+        if ten_pj not in PROJECT:
+            raise Loi(f"project lạ `{ten_pj}` - chỉ {', '.join(PROJECT)} (ADR-0007 mục 3.2)")
+        bo, up = chuan_bo(os.path.basename(bo_raw))
+        nguon = os.path.abspath(os.path.expanduser(bo_raw)) if os.sep in bo_raw else os.path.join(CFG_DIR, bo + ".env")
+        if not os.path.isfile(nguon):
+            raise Loi(f"không thấy tệp {nguon}")
+        kiem_quyen(nguon)
+        v, thu_tu = doc_env(nguon)
+        if not v:
+            raise Loi(f"{nguon} không có biến nào")
+        pid = pj.setdefault(ten_pj, str(uuid.uuid4()))
+        for k in thu_tu:
+            if not BIEN_RE.match(k):
+                raise Loi(f"{nguon}: tên biến `{k}` không hợp lệ")
+            if not v[k]:
+                raise Loi(f"{nguon}: biến `{k}` rỗng - không đưa vào kho")
+            key = f"{up}__{k}"
+            if key in da_co:
+                raise Loi(f"bí mật `{key}` lặp - mỗi bó chỉ khai một lần")
+            da_co.add(key)
+            secrets.append({"id": str(uuid.uuid4()), "key": key, "value": v[k],
+                            "note": f"bo={bo}; nguon={os.path.basename(nguon)}; tao={time.strftime('%Y-%m-%d')}; han=<điền>",
+                            "projectIds": [pid]})
+            tom_tat.append(f"{key} -> {ten_pj} (dài {len(v[k])})")
+    du_lieu = {"projects": [{"id": i_, "name": n} for n, i_ in pj.items()], "secrets": secrets}
+    ghi_nguyen_tu(ra, json.dumps(du_lieu, ensure_ascii=False, indent=2) + "\n")
+    print(f"đã tạo {ra} (600): {len(pj)} project, {len(secrets)} bí mật")
+    for t in tom_tat:
+        print(f"  - {t}")
+    print("Bước tiếp (chủ dự án): Secrets Manager › Settings › Import data › chọn tệp; xong báo agent chạy "
+          f"`tsu-kv xoa-tep-nhap {ra}`. Kho đã có project cùng tên ⇒ đọc scripts/kv/README.md mục 1.2 bước 3.")
+    ghi_nhat_ky("-", "tao-tep-nhap", sorted({chuan_bo(os.path.basename(c.split('=', 1)[0]))[0] for c in cap}), f"tao {len(secrets)}")
+    return 0
+
+
+def lenh_xoa_tep_nhap(_tk, a):
+    if len(a) != 1:
+        raise Loi("tsu-kv xoa-tep-nhap <tệp.json>")
+    p = os.path.abspath(os.path.expanduser(a[0]))
+    if os.path.islink(p) or not os.path.isfile(p):
+        raise Loi(f"{p} không phải tệp thường - từ chối")
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        if not (isinstance(d, dict) and set(d) == {"projects", "secrets"}):
+            raise ValueError
+    except ValueError:
+        raise Loi(f"{p} không phải tệp nhập do tao-tep-nhap tạo - từ chối xoá") from None
+    n = os.path.getsize(p)
+    fd = os.open(p, os.O_WRONLY)
+    try:
+        os.write(fd, b"\0" * n)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    os.unlink(p)
+    print(f"đã ghi đè {n} byte bằng số 0 và xoá {p}")
+    ghi_nhat_ky("-", "xoa-tep-nhap", [], "xoa")
+    return 0
+
+
 LENH = {"kiem": lenh_kiem, "liet-ke": lenh_liet_ke, "chay": lenh_chay, "nap": lenh_nap, "so-sanh": lenh_so_sanh,
-        "dat-khoa": lenh_dat_khoa}
+        "dat-khoa": lenh_dat_khoa, "tao-tep-nhap": lenh_tao_tep_nhap, "xoa-tep-nhap": lenh_xoa_tep_nhap}
+
+
+def bo_trong_lenh(argv):
+    """Tên bó để ghi nhật ký cả khi lệnh lỗi (chỉ tên, không giá trị)."""
+    a = argv[1:]
+    if argv[0] == "chay":
+        a = a[:a.index("--")] if "--" in a else a
+    elif argv[0] in ("nap", "so-sanh"):
+        a = a[:1]
+    else:
+        return []
+    out = []
+    for b in a:
+        try:
+            out.append(chuan_bo(b)[0])
+        except Loi:
+            out.append("(sai-ten)")
+    return [b for b in out if not b.startswith("-")]
 
 
 def main(argv):
@@ -325,7 +437,7 @@ def main(argv):
         return LENH[argv[0]](tk, argv[1:])
     except Loi as e:
         bao(str(e))
-        ghi_nhat_ky(tk, argv[0], [], "loi")
+        ghi_nhat_ky(tk, argv[0], bo_trong_lenh(argv), "loi")
         return 1
     except IndexError:
         bao("thiếu giá trị sau tham số (--bo/--luu) - xem `tsu-kv --help`")
