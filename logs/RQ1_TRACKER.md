@@ -24,7 +24,7 @@
 | `tsudev-org-dotgithub` | `tsumind-org/.github` | 0 | 7 | 0 | - | 2(1) | 0 | ? | 2 | phiếu MỞ | chờ |
 | `tsudev-ui-flutter` | `tsumind-org/tsumind-ui-flutter` | 0 | - | - | - | 1(0) | 0 | ? | 0 | phiếu MỞ | chờ |
 | `tsudisk` | `tsumind-org/tsudisk` | 0 | 0 | 0 | - | 0(0) | 0 | ? | 0 | XONG (PR #112) | ÁP 03/12 11:10 (1 duyệt, 0 bypass) |
-| `tsufiles` | `tsumind-org/tsufiles` | 0 | 7 | 0 | - | 0(0) | 0 | ? | 1 | XONG (#201): còn Code-Review/Branch-Protection chờ ruleset | 👤 chờ chủ dự án (JSON soạn 03/12 19:40; gỡ bypass vai trò admin) |
+| `tsufiles` | `tsumind-org/tsufiles` | 0 | 7 | 0 | - | 0(0) | 0 | ? | 1 | XONG (#201): còn Code-Review/Branch-Protection chờ ruleset | ÁP 03/12 (chủ dự án chạy dòng `!`; 1 duyệt, 0 bypass - gỡ bypass vai trò admin; 2 check giữ nguyên) |
 | `tsugamelabs/tsudev-chu-chim-vo-canh` | `TsuGameLabs/tsumind-chu-chim-vo-canh` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-game-kit` | `TsuGameLabs/tsumind-game-kit` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
 | `tsugamelabs/tsudev-lat-manh-ghep` | `TsuGameLabs/tsumind-lat-manh-ghep` | 0 | - | 0 | - | 0(0) | - | - | 0 | phiếu MỞ | chờ |
