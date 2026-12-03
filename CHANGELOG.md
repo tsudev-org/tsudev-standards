@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.17.0 - 03/12/2026
+
+MINOR (chủ dự án ủy quyền 03/12/2026): **agent tự chọn phương án tối ưu** - ADR-0018.
+
+- `AGENT_PROTOCOL.md` v2.22.0 mục 6.5: mọi agent tự chọn và làm phương án chuyên nghiệp, hiện đại, mạnh mẽ, tối ưu nhất không hỏi lại
+  (tiêu chí bảo mật > đúng đắn > bền vững > hiệu năng > chi phí 0 > đơn giản); chỉ hỏi chủ dự án về **G** giao diện/bố cục người dùng
+  thấy và **Q** lựa chọn quan trọng (tốn tiền, pháp lý, hạ bảo mật/E5, không đảo ngược được, phạm vi sản phẩm, công khai lần đầu, đảo
+  quyết định đã chốt). Tự quyết ghi một dòng lý do; hỏi thì một câu có phương án đề xuất, chờ thì làm việc khác. Mục 7.1 điểm 4 trỏ về 6.5.
+- Rào chắn máy không đổi: Zero Secret Exposure, khoá ký, hook/quyền máy, tên cũ, nhóm DỪNG của `duyet-pr.py` (dòng `!` là chữ ký kỹ thuật).
+- `AGENTS.md` mục 2, `00-INDEX.md`.
+
 ## 13.16.0 - 03/12/2026
 
 MINOR (Phase TM12, phiếu NB1 mục 3.3): **dọn chữ `tsudev` sót trong bộ quy ước** theo D-18.
