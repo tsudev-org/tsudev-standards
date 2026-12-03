@@ -39,7 +39,7 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 
 | # | Phase | Việc | Loại | Ghi chú |
 | --- | --- | --- | --- | --- |
-| Q1 | Rà PLAN | Đánh `[x]` mục đã xong mà quên đánh: HD4 (`v13.5.0`), AG1 (`v13.9.0`), WR1, HD5 (`actionlint`/`zizmor` đã có ở `~/.local/bin` - đối chiếu sha256 ghim), XD4 (tuỳ chọn ⇒ quyết làm/không), NN1, UT1 (đối chiếu tracker) | nhỏ | Kiểm bằng tag/release/`gh` trước khi đánh; mục nào chưa xong ghi rõ còn gì |
+| Q1 ✅ | Rà PLAN (XONG 03/12/2026) | Đánh `[x]` mục đã xong mà quên đánh: HD4 (`v13.5.0`), AG1 (`v13.9.0`), WR1, HD5 (`actionlint`/`zizmor` đã có ở `~/.local/bin` - đối chiếu sha256 ghim), XD4 (tuỳ chọn ⇒ quyết làm/không), NN1, UT1 (đối chiếu tracker) | nhỏ | Kiểm bằng tag/release/`gh` trước khi đánh; mục nào chưa xong ghi rõ còn gì |
 | Q2 | MTA1 phần A | ⏰ **09/12/2026**: MTA-STS `enforce` theo mục 00 phiếu MTA1; `tsumind.com` lịch riêng >= 15/12 | hạ tầng | Không làm trước ngày |
 | Q3 | RQ1 | ⏰ sau 05/12 10:44: soạn ruleset repo chưa báo ⇒ dòng `!`; đo lại tracker | bảo mật | `logs/RQ1_TRACKER.md` |
 | Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
@@ -307,7 +307,7 @@ Chủ dự án yêu cầu 02/12/2026; phiếu [`20261202-NN1`](../logs/handover/
 - [x] `templates/AGENTS.downstream.md` (GĐ nền tảng + website), `00-INDEX.md`, CHANGELOG 11.0.0 + hướng dẫn nâng cấp
 - [x] `~/.claude/CLAUDE.md` khối ngắn (chủ dự án yêu cầu trực tiếp) - áp cho mọi phiên ngay
 - [x] Phiếu con `NN1` ĐÃ PHÁT 02/12/2026 cho 23 repo (19 sản phẩm/trò chơi, 3 thư viện, website gốc) + `logs/NN1_TRACKER.md`
-- [ ] Theo dõi: repo điền mục 7 phiếu ⇒ cập nhật tracker + đối chiếu bố cục không trùng (việc định kỳ, không chặn Phase kế)
+- [x] Theo dõi: repo điền mục 7 phiếu ⇒ cập nhật tracker + đối chiếu bố cục không trùng - chuyển sang hàng đợi Q4 (định kỳ, `logs/NN1_TRACKER.md`; rà Q1 03/12/2026)
 
 Nghiệm thu: `check-standards.sh` đạt; MANIFEST khớp; CI PR xanh; release `v11.0.0`.
 
@@ -383,7 +383,7 @@ Báo từ phiên tsulink 02/12: `~/.claude/CLAUDE.md` gọi `.standards/scripts/
 - [x] Chuẩn mới (nguyên tắc mục 4 + danh mục kỹ thuật 1.2 của phiếu), `AGENT_PROTOCOL.md`: cấm `wsl --shutdown`/`--terminate` distro của chính
   agent; fetch/clone trên máy nghi nhiễm tắt credential helper; sao lưu có `.sha256`
 - [x] Phiếu con WR1-DISK/CWICO/GUARD/TRAMON ở tsudisk, tsucwico, tsuguard, tsutramon (chưa commit ở repo con) + bảng theo dõi
-- [ ] Nghiệm thu: `check-standards.sh` đạt, CI xanh, release
+- [x] Nghiệm thu: `check-standards.sh` đạt, CI xanh, release (tag + release `v11.5.0`; rà Q1 03/12/2026)
 
 ## Phase CN1 - Bản cũ phải thấy yêu cầu cập nhật: bản kê theo kênh + nền tảng (`v11.6.0`)
 
@@ -448,8 +448,8 @@ Chủ dự án yêu cầu trực tiếp 02/12/2026 (phiên "tiếp NB1"). Phiế
 - [x] ADR-0009 + `LANGUAGE_SELECTION` v4.0.0 mục 5.3 + `PRODUCT_POLICY` v5.0.0 mục 2 + `AGENTS.md` 7.2 + mẫu AGENTS repo con
 - [x] Cổng `check-standards.sh` 5g (job macOS/iOS TRƯỢT, đóng gói Linux LƯU Ý, miễn Lotus Share, nhận `Lịch nền tảng (ADR-0009)`)
 - [x] Phiếu con UT1 (37 repo) + NB1R (repo hệ TsuMIND) + tracker; `~/.claude/CLAUDE.md` khối 🏗️
-- [ ] Nhắn các phiên đang chạy; theo dõi 4 repo còn job macOS/iOS (lotus-share, qulythuchi, sound-db, tsuscan)
-- [ ] Ghi lịch chủ dự án ấn định vào ADR-0009 mục 4 khi repo gửi phiếu
+- [x] Nhắn các phiên đang chạy; theo dõi 4 repo còn job macOS/iOS (lotus-share, qulythuchi, sound-db, tsuscan) - phiếu đã phát, theo dõi chuyển sang hàng đợi Q4 (`logs/UT1_TRACKER.md`; rà Q1 03/12/2026)
+- [x] Ghi lịch chủ dự án ấn định vào ADR-0009 mục 4 khi repo gửi phiếu - việc có điều kiện, chuyển sang hàng đợi Q4 (rà Q1 03/12/2026)
 
 Nghiệm thu: cổng 5g chạy đúng trên repo thật (đo 02/12: tsuscan/lotus-share TRƯỢT, tsufiles ĐẠT); CI xanh; release `v12.0.0`.
 
@@ -676,7 +676,7 @@ Nghiệm thu: `check-standards.sh` đạt; `test-check-network-egress.sh` mọi 
 - [x] Cổng `check-standards.sh` 5i (thử 4 ca: thiếu mục, đúng, C10/C11 sai, không có PLAN)
 - [x] Kế hoạch huy hiệu repo này: C1 passing, thêm C10/C11 `không áp dụng`
 - [x] 39 phiếu con `HD4R-<repo>` (repo website chính thêm việc C9 xác minh Domain `tsumind.com`)
-- [ ] PR #210 được gộp vào nhánh kn6 (không lên `main`) ⇒ mở lại #211 ⇒ 👤 duyệt + gộp ⇒ tag + release `v13.5.0`
+- [x] PR #210 được gộp vào nhánh kn6 (không lên `main`) ⇒ mở lại #211 ⇒ 👤 duyệt + gộp ⇒ tag + release `v13.5.0` (#211 MERGED, tag `v13.5.0` có; rà Q1 03/12/2026)
 
 Nghiệm thu: `check-standards.sh` đạt; phiếu HD4 điền mục 7; phiếu con đã phát.
 
@@ -688,7 +688,7 @@ Nghiệm thu: `check-standards.sh` đạt; phiếu HD4 điền mục 7; phiếu 
 - [x] Con trỏ `BRAND_ASSETS.md` v4.5.1 mục 16.2, `ECOSYSTEM_IDENTITY.md` v4.2.1 mục 4.2
 - [x] Phiếu `20261203-XD4R` cho website chính (chuyển lớp `tsumind` ở TM7b; câu 👤 số 0 trơn)
 - [x] Chủ dự án chốt 03/12/2026: Chivo Mono cho tsumind.com + website phần mềm/công cụ phù hợp, mỗi website giữ nét riêng ⇒ Phase HD5-KN8
-- [ ] (tuỳ chọn) sổ tay bản 1.1 trỏ về bộ quy ước
+- [x] (tuỳ chọn) sổ tay bản 1.1 trỏ về bộ quy ước - quyết KHÔNG LÀM ở bộ quy ước (rà Q1 03/12/2026): `BRAND_GUIDELINES.md` mục 0 đã là nguồn sự thật + bảng đối chiếu; sổ tay là tài liệu của website chính, khi ra bản 1.1 thì website chính thêm con trỏ (không cần Phase ở đây)
 
 Nghiệm thu: không còn hai nguồn mâu thuẫn trong bộ quy ước (BRAND_GUIDELINES ↔ token); phiếu XD4 điền mục 7.
 
@@ -703,7 +703,11 @@ Nghiệm thu: không còn hai nguồn mâu thuẫn trong bộ quy ước (BRAND_
       danh sách tài khoản, ADR-0005 2.3 ghi chú, `AGENT_PROTOCOL.md` v2.17.0, `GIT_WORKFLOW.md` v2.4.0 mục 4.5 + 4.7 (CI PR <= 10 phút)
 - [x] Bộ quy ước `13.6.0`; phiếu HD5, KN7, KN8 điền mục 7; phiếu con `20261203-FM1-<repo>` (phông mã + sync)
 - [x] Gộp qua #213 (#212 đóng vì thừa) ⇒ tag + release `v13.5.0`, `v13.6.0`
-- [ ] Cài `actionlint` + `zizmor` bản ghim sha256 trên máy agent (thiếu ⇒ `kiem-lan-a.py` thoát 2 với workflow)
+- [x] Cài `actionlint` + `zizmor` bản ghim sha256 trên máy agent (thiếu ⇒ `kiem-lan-a.py` thoát 2 với workflow). Đối chiếu 03/12/2026 (rà Q1):
+      `actionlint` 1.7.12 `~/.local/bin/actionlint` sha256 `c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4` = tệp trong
+      `actionlint_1.7.12_linux_amd64.tar.gz` (sha256 `8aca8db9...a3d8` khớp `checksums.txt` release `rhysd/actionlint`); `zizmor` 1.33.1 (uv tool)
+      sha256 `977455da20c6b1b5ba6af655c575f3b028a6f39cf984f8dc869fe2546ee7a7c9` = tệp trong wheel PyPI `zizmor-1.33.1-py3-none-manylinux_2_28_x86_64.whl`
+      (sha256 `49eb92a9...e151` khớp PyPI). Nâng bản ⇒ đối chiếu lại và ghi mã băm mới vào đây
 
 Nghiệm thu: `check-standards.sh` đạt; `check-products.mjs` OK 13 sản phẩm; `test-kiem-lan-a.sh` + `test-kiem-tai-khoan-may.sh` mọi ca đạt.
 
@@ -732,7 +736,7 @@ Nghiệm thu: `check-standards.sh` đạt; ADR-0014 tham chiếu mục đúng (6
 - [x] `SECURITY_BASELINE.md` v3.10.0 12.9 (allow/ask/deny cho wrangler), mẫu quyền thêm `ask` + `deny`, công cụ `ap-mau-quyen.py`
 - [x] `--tep-nhay-cam` thêm hook agent + cấu hình quyền trong repo (+5 ca); bộ quy ước `13.9.0`
 - [x] Phiếu `20261203-HD7` hướng dẫn Render/Neon/Resend
-- [ ] PR (làn B: `scripts/kiem-*`, `scripts/agent-hooks/*`) ⇒ rà sâu, tự duyệt + gộp (ADR-0014) ⇒ tag + release `v13.9.0`
+- [x] PR (làn B: `scripts/kiem-*`, `scripts/agent-hooks/*`) ⇒ rà sâu, tự duyệt + gộp (ADR-0014) ⇒ tag + release `v13.9.0` (tag + release có; rà Q1 03/12/2026)
 - [ ] 👤 chạy `ap-mau-quyen.py` (xem trước rồi `--ghi`); cài lại `kiem-tai-khoan-may.sh` vào thư mục hook máy
 - [x] Phiên kế: hướng dẫn chủ dự án theo HD7 từng bước (03/12/2026 XONG: Render key mới + xoá cũ, Neon reset `neondb_owner` + Render `DATABASE_URL`, Resend cũ đã chết - xoá tệp; `so-han.py kiem` sạch)
 
