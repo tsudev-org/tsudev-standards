@@ -1,9 +1,11 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.14.1)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.15.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.15.0** (03/12/2026, bộ quy ước v13.1.0, Phase RQ1): mục 6.3 `MUST` kiểm tài khoản trước MỌI lệnh ghi GitHub, thi hành bằng hook
+> `scripts/agent-hooks/ghi-github-guard.py`.
 > **v2.14.1** (03/12/2026, bộ quy ước v13.0.1): mục 6.3 lệnh ghi dùng `--user tsumind-tsudev` (nhãn `tsudev-tsudev` nay là
 > tài khoản `cam`).
 > **v2.14.0** (03/12/2026, bộ quy ước v13.0.0, phiếu RQ1): mục 6.3 bắt buộc 1 người duyệt mọi repo (ADR-0011), Dependabot gom vào PR
@@ -312,6 +314,12 @@ Mọi dự án trong hệ TsuDEV do chủ dự án xây dựng, sở hữu và q
   `--vai-tro <login>`. Báo lỗi (tài khoản lạ, tài khoản active không phải `agent`) ⇒ dừng tự gộp/duyệt, báo chủ dự án. Agent không tự
   sửa danh sách. Tài khoản **active** của `gh` LUÔN là `agent`; sau mọi `gh auth login`: `gh auth switch --user tsumind-tsudev`;
   thao tác ghi `SHOULD` đặt `GH_TOKEN=$(gh auth token --user tsumind-tsudev)` (bẫy tsufiles#175: PR đứng tên người duyệt).
+- **Kiểm tài khoản trước MỌI lệnh ghi GitHub** (`MUST`, v2.15.0 - sự cố 03/12/2026: nhãn `gh` đổi sang tài khoản `cam`, 4 phiên ghi
+  sai, 2 PR gộp vào `main`): không chỉ trước khi gộp/duyệt mà trước mọi `git push`, `gh pr|issue|release|repo ... <ghi>`, `gh api` khác
+  GET. Thi hành bằng hook `PreToolUse` `scripts/agent-hooks/ghi-github-guard.py` (chủ dự án cài theo README cùng thư mục): chặn khi
+  `kiem-tai-khoan-may.sh` không đạt (đệm 5 phút khi đạt), khi `--user <nhãn>` là `cam`/lạ, khi nhãn `nguoi-duyet` dùng ngoài
+  `gh pr review --approve`, và `gh auth switch` sang nhãn không phải `agent`. Hook chặn ⇒ DỪNG ghi GitHub, báo chủ dự án; KHÔNG lách
+  (đổi nhãn, đặt token khác, gọi qua python/curl).
 - **Approve code owner thay** (ADR-0005): tài khoản `nguoi-duyet` (`nguyentrangtinhsu`) đăng nhập nhưng không active, chỉ dùng cho
   `GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review <n> --repo <o/r> --approve --body "Approve theo ADR-0005 - tác giả
   agent, mọi check xanh, đã đọc toàn diff, không tệp nhạy cảm"`, khi ĐỦ: tác giả vai trò `agent`; `kiem-tai-khoan-may.sh` OK; mọi

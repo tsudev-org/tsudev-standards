@@ -8,6 +8,21 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.1.0 - 03/12/2026
+
+Phase **RQ1** (tiếp): ba rào chắn tất định sau sự cố tài khoản `cam` và bài học LO3. MINOR: thêm cổng/hook, không đổi quy tắc cũ.
+
+- **Hook `scripts/agent-hooks/ghi-github-guard.py`** (mới, + 29 ca kiểm thử): `PreToolUse` chặn `git push`, `gh pr|issue|release|repo ...`
+  ghi, `gh api` khác GET, `gh auth switch` khi `kiem-tai-khoan-may.sh` không đạt (đệm 300 giây khi đạt), khi `--user` là nhãn `cam`/lạ,
+  khi nhãn `nguoi-duyet` dùng ngoài `gh pr review --approve`; thiếu script ⇒ chặn (fail-closed). Chủ dự án cài theo
+  `scripts/agent-hooks/README.md`. `AGENT_PROTOCOL.md` v2.15.0 mục 6.3: `MUST` kiểm tài khoản trước MỌI lệnh ghi GitHub.
+- **Cổng 6c `check-standards.sh`** + `scripts/check-section-refs.py` (tự kiểm 14 ca): mọi "`TEN.md` mục X.Y" / "ADR-NNNN mục X" trong
+  tài liệu bộ quy ước phải trỏ tới tiêu đề có thật hoặc ý đánh số của mục cha. Sửa 3 tham chiếu hỏng: `SECURITY_BASELINE.md` v3.8.1
+  (A03 ⇒ `RICH_TEXT_EDITOR.md` mục 7), ADR-0011 (ADR-0002 mục 2.5, 2.6).
+- `scripts/gh-ra-quet.sh --sau`: `npm audit`/`cargo audit` cả tệp khoá ở thư mục con <= 4 cấp (vd. `website/`), bỏ `node_modules`,
+  `target`, `vendor` (tsudisk đề xuất); test 19 ca.
+- `templates/tai-khoan-may.tsv`: cột `nhan_gh` đúng nhãn hiện tại (`tsumind-tsudev` cho agent).
+
 ## 13.0.1 - 03/12/2026
 
 Phase **RQ1** - sửa lệnh mẫu ghi GitHub (sự cố tài khoản `cam` 03/12/2026). PATCH: sửa chỉ dẫn sai, không thêm quy tắc mới.

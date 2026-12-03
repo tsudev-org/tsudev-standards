@@ -9,16 +9,19 @@ Bản gốc của các hook cài trên máy phát triển tại `~/.claude/hooks
 | `noleak-inspect.py` | Công cụ cho agent: in tên khoá + độ dài + quyền + định dạng; mã thoát 3 khi tệp không theo `KEY=VALUE`. `--to-env TEN <tệp>`: đổi tệp token thô 1 dòng thành `TEN='...'` (quyền 600, nạp lại so sha256) - chỉ khi chủ dự án ủy quyền | 12.1 mục 4a |
 | `phase-context.py` | Hook `SessionStart` (`startup\|clear\|compact\|resume`): nạp lại Phase đang mở của `docs/PLAN.md`, STATE, phiếu mới nhất; rà bảo mật repo (tự `chmod 600`, cảnh báo token thô/tệp bí mật bị theo dõi), nhắc phiếu xoay khoá `*-XK*` còn MỞ, nhắc token trong sổ hạn sắp hết/đã hết | `AGENT_PROTOCOL.md` 4.2, `SECURITY_BASELINE.md` 12.2-12.3 |
 | `so-han.py` | Sổ hạn token của máy `~/.local/share/tsumind/so-han.tsv` (HT1; CHỈ siêu dữ liệu: tệp, biến, nền tảng, dự án, quyền, ngày, tên token trên dashboard + trang quản lý): `kiem` (sắp hết <= 14 ngày/đã hết/không hạn), `ics` (lịch gộp: ngày nhắc = hết hạn - 14 ngày, báo trước 7/1 ngày), `them` (ghi một dòng, từ chối chuỗi giống bí mật). `phase-context.py` dùng để nhắc ở đầu mọi phiên | `SECURITY_BASELINE.md` 12.2, 12.6 |
+| `ghi-github-guard.py` | Hook `PreToolUse` (Bash): chặn tất định thao tác ghi GitHub (`git push`, `gh pr/issue/release/repo ...` ghi, `gh api` khác GET, `gh auth switch`) khi tài khoản sai - `kiem-tai-khoan-may.sh` không đạt (đệm 300 giây khi đạt, `~/.cache/tsumind/ghi-github-guard.json`, chỉ nhãn + vai trò), `--user` nhãn `cam`/lạ, nhãn `nguoi-duyet` ngoài `gh pr review --approve`. Không tìm thấy script ⇒ chặn (fail-closed) | `AGENT_PROTOCOL.md` 6.3, ADR-0004/0005 |
 | `statusline.py` | Status line: mô hình, repo@nhánh, `ctx %` theo `autoCompactWindow` (vàng 70%, đỏ 90%) | `AGENT_PROTOCOL.md` 4.3 |
-| `test-noleak-guard.py`, `test-so-han.py` | Kiểm thử bằng dữ liệu giả | - |
+| `test-noleak-guard.py`, `test-so-han.py`, `test-ghi-github-guard.py` | Kiểm thử bằng dữ liệu giả | - |
 
 ## Cài đặt
 
 ```bash
 python3 scripts/agent-hooks/test-noleak-guard.py          # phải in "N/N dat"
 python3 scripts/agent-hooks/test-so-han.py
+python3 scripts/agent-hooks/test-ghi-github-guard.py
 install -d ~/.claude/hooks
 install -m 755 scripts/agent-hooks/*.py ~/.claude/hooks/
+install -m 755 scripts/kiem-tai-khoan-may.sh ~/.claude/hooks/   # ghi-github-guard.py gọi bản này
 ```
 
 Thêm vào `~/.claude/settings.json` (gộp với khoá đã có, không ghi đè):
@@ -37,7 +40,9 @@ Thêm vào `~/.claude/settings.json` (gộp với khoá đã có, không ghi đ�
     "SessionStart": [{ "matcher": "startup|clear|compact|resume",
       "hooks": [{ "type": "command", "command": "python3 ~/.claude/hooks/phase-context.py", "timeout": 10 }] }],
     "PreToolUse": [{ "matcher": "Bash|Read|Grep|Write|Edit|MultiEdit|NotebookEdit",
-      "hooks": [{ "type": "command", "command": "python3 ~/.claude/hooks/noleak-guard.py", "timeout": 10 }] }],
+      "hooks": [{ "type": "command", "command": "python3 ~/.claude/hooks/noleak-guard.py", "timeout": 10 }] },
+      { "matcher": "Bash",
+      "hooks": [{ "type": "command", "command": "python3 ~/.claude/hooks/ghi-github-guard.py", "timeout": 30 }] }],
     "PostToolUse": [{ "matcher": "*",
       "hooks": [{ "type": "command", "command": "python3 ~/.claude/hooks/noleak-guard.py", "timeout": 10 }] }]
   }
@@ -45,10 +50,14 @@ Thêm vào `~/.claude/settings.json` (gộp với khoá đã có, không ghi đ�
 ```
 
 Kiểm chứng sau khi cài: mở phiên mới, nhờ agent chạy `printenv` - phải bị từ chối với lý do `[Zero Secret Exposure]`.
+Kiểm chứng `ghi-github-guard.py`: nhờ agent chạy `GH_TOKEN=$(gh auth token --user <nhãn vai trò cam>) gh pr merge 0` - phải bị từ chối
+với lý do `[Tài khoản ghi GitHub]` (không có PR số 0 nên kể cả lọt cũng không ghi gì).
 
 ## Giới hạn đã biết
 
 - Hook phân tích lệnh theo mẫu, không phải trình thông dịch shell: mã python/node viết trong heredoc tự mở tệp bí mật
   không bị chặn trước - lớp `PostToolUse` và quy tắc 12.1 bao phần này.
+- `ghi-github-guard.py` không xác định được tài khoản khi `GH_TOKEN`/`GITHUB_TOKEN` lấy từ nguồn khác `gh auth token` (tệp `.env`,
+  `tsu-kv chay`) - token đó do chủ dự án cấp theo ADR-0003 nên hook cho qua; lệnh ghi viết trong script/heredoc python cũng không bị thấy.
 - `PostToolUse` chỉ báo sau khi output đã vào ngữ cảnh; nó buộc agent dừng, không lặp lại và báo chủ dự án.
 - Mẫu chung `TEN_SECRET=gia_tri_dai` chỉ dùng để chặn commit/PR (test giả hay khớp mẫu này).
