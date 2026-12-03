@@ -34,6 +34,12 @@ jobs:
       - name: Bộ logo TsuMIND khớp nguồn (BRAND_ASSETS 16)
         run: node assets/brand/tsumind/build.mjs --check
 
+      - name: Bộ huy hiệu "bản cũ" khớp nguồn (APP_INTEGRITY 2.6)
+        run: node scripts/build-update-badge.mjs --check
+
+      - name: Cổng phát hành app-integrity.json + huy hiệu (APP_INTEGRITY 8.1, cổng 5e)
+        run: ./scripts/test-check-app-integrity.sh
+
       - name: Quy ước đặt tên TsuMIND (cảnh báo, NAMING_CONVENTION 14)
         run: ./scripts/check-naming.sh
 

@@ -34,8 +34,21 @@ printf 'on: push\njobs:\n  r:\n    runs-on: ubuntu-latest\n    steps:\n      - r
 expect "có workflow phát hành, thiếu app-integrity.json" luu-y "thiếu app-integrity.json"
 
 mkdir -p tests && : > tests/update_gate_test.dart
-printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows","linux"],"update_gate":{"since":"26.12.0101","test":"tests/update_gate_test.dart"},"legacy_mechanism":null}\n' > app-integrity.json
+mkdir -p assets/icon-update && : > tests/update_badge_test.dart
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows","linux"],"update_gate":{"since":"26.12.0101","test":"tests/update_gate_test.dart","badge":{"icons":"assets/icon-update","test":"tests/update_badge_test.dart"}},"legacy_mechanism":null}\n' > app-integrity.json
 expect "app-integrity.json hợp lệ" dat
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"CLI thuần, in dòng cảnh báo"}}}\n' > app-integrity.json
+expect "badge.na (sản phẩm không giao diện)" dat
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart"}}\n' > app-integrity.json
+expect "thiếu update_gate.badge (HD9)" luu-y "update_gate.badge"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"icons":"assets/khong-co","test":"tests/update_badge_test.dart"}}}\n' > app-integrity.json
+expect "badge.icons trỏ thư mục không tồn tại" luu-y "badge.icons"
+
+printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/update_gate_test.dart","badge":{"na":"  "}}}\n' > app-integrity.json
+expect "badge.na rỗng không được miễn" luu-y "badge.icons"
 
 printf '{"v":1,"product":"x","channels":["github"],"platforms":["windows"],"update_gate":{"test":"tests/khong-co.dart"}}\n' > app-integrity.json
 expect "update_gate.test trỏ tệp không tồn tại" luu-y "không tồn tại"

@@ -8,6 +8,19 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.14.0 - 03/12/2026
+
+MINOR (phiếu `20261203-HD9` từ tsuguard, chủ dự án chốt): **huy hiệu "bản cũ" chấm than vàng/đỏ** toàn hệ.
+
+- `APP_INTEGRITY.md` v2.1.0 mục 2.6 (`MUST`): chậm 1 bản ⇒ vàng, ≥ 2 ⇒ đỏ, góc dưới phải biểu tượng; trường `recent` của bản kê để đếm
+  (thiếu ⇒ vàng); nơi hiện theo nền tảng (khay + overlay thanh tác vụ Windows, trong app, ảnh lớn thông báo Android, favicon web), ngoại lệ
+  launcher/lối tắt tĩnh; nhãn trợ năng vi/en; không thêm lượt mạng; app chạy nền không tự bật cửa sổ. Mục 8, 8.1: `update_gate.badge`.
+- `templates/update-badge/` (đi theo sync): SVG gốc bóng kính 3D gradient + bản `-small` (≤ 24 px) + `-hc` (tương phản cao), PNG 16-256,
+  ICO nhúng PNG; `ghep-huy-hieu.mjs` ghép vào biểu tượng app (chỉ cần `sharp`, tái lập được). Nguồn: `scripts/build-update-badge.mjs`
+  (`--check` trong CI).
+- Cổng 5e: thiếu `update_gate.badge` ⇒ LƯU Ý; `test-check-app-integrity.sh` +5 ca và chạy trong CI.
+- Phiếu con `20261203-HD9R` (23 repo sản phẩm) + `20261203-HD9B` (website chính: trường `recent` trong `versions.json`).
+
 ## 13.13.2 - 03/12/2026
 
 PATCH (phiếu `20261203-HD8` mục 4): `SECURITY_BASELINE.md` v3.12.1 mục 12.6 điểm 5 - token chỉ `Pages · Edit` tạo dự án Pages bằng
