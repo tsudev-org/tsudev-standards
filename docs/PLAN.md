@@ -423,11 +423,13 @@ và phân loại org; ủy quyền chọn cách thống nhất tên remote.
 
 Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 
-## Phase CT0 - Kiểm kê sâu + sao lưu (chỉ đọc, `PROJECTS_MIGRATION.md` mục 2)
+## Phase CT0 - Kiểm kê sâu + sao lưu (chỉ đọc, `PROJECTS_MIGRATION.md` mục 2) - XONG phần agent 03/12; G0 chờ phiên repo
 
-- [ ] `inventory-<ngày>.tsv`, `agent-config-audit.tsv`, `path-refs.tsv` vào `~/.local/state/tsumind/migration/`
-- [ ] `git bundle --all` mọi repo + bản `age -p` ra ổ ngoài; khôi phục thử 2 bundle và build
-- [ ] G0: mọi repo sạch hoặc phiên chủ ghi lý do (03/12: 30/32 repo có thay đổi chưa commit - gửi phiếu `CT` cho từng phiên)
+- [x] `inventory-20261203.tsv`, `agent-config-audit.tsv`, `path-refs.tsv`, `MIGRATION-LOG.md` ở `~/.local/state/tsumind/migration/`
+- [x] `git bundle --all` 40 repo (589 MiB, verify 40/40) + WIP chưa commit (508 tệp) + `~/.claude/projects`; bản `age -r` ở `/mnt/e/tsudev-sao-luu/`
+      đã giải mã thử (`sha256sum -c` 40/40); khôi phục thử `tsulink` (cargo test) + `tsusync` (npm run check)
+- [ ] G0: 37 repo có thay đổi chưa commit/nhánh chưa đẩy/worktree ⇒ phiếu `20261203-CT0` đã gửi từng repo; chờ "Kết quả" (không trả lời sau 24 giờ ⇒ lô sau). 04:50: 2/37 xong (tsuguard, tsufiles)
+- [x] `PROJECTS_MIGRATION.md` v1.0.1: bài học CT0 (verify trong repo, worktree lồng, chụp WIP, `age -r`, `dd bs=64k` trên drvfs)
 
 ## Phase CT2 - Công cụ `tsu` (Rust, repo mới `tsumind-org/cli-tsu`)
 
@@ -467,6 +469,13 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
 - [x] KN1: cập nhật `NN1_TRACKER.md` dòng website chính; quyết định cổng `og-image.png`
 
 
+
+## Phase CI1c - `ci-cho.sh` ở repo fork (phiếu `20261203-LO1` từ tsufiles)
+
+- [ ] Chọn đúng repo khi `gh repo view` trả upstream của fork; mã thoát 4 (không phải 1) cho ca này + ca test
+- [ ] Điền mục 7 phiếu LO1, nhắn tsufiles
+
+Nghiệm thu: `test-ci-cho.sh` đạt mọi ca cũ + mới; `check-standards.sh` đạt.
 
 ## Phase CI1b - Sửa `ci-cho.sh` theo lần chạy thật lúc sự cố (phiếu `20261203-KN4`) - làm TRƯỚC khi tag `v12.3.0` - mã XONG (test 20 ca, cổng đạt; thoát 5 khi thiếu check bắt buộc)
 
