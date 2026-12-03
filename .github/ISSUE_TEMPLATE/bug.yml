@@ -1,0 +1,43 @@
+name: Báo lỗi / Bug report
+description: Script, cổng kiểm hoặc tài liệu chạy sai / A script, gate or document behaves incorrectly
+title: '[Lỗi] '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lỗ hổng bảo mật: KHÔNG mở Issue - dùng kênh riêng tư ở `SECURITY.md`.
+        Security vulnerabilities: do NOT open an issue - use private vulnerability reporting (see `SECURITY.md`).
+        Viết tiếng Việt hoặc tiếng Anh. You may write in Vietnamese or English.
+
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản bộ quy ước / Standards version
+      description: Nội dung `VERSION` hoặc `.standards/VERSION`
+      placeholder: 13.2.0
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: Thành phần / Component
+      placeholder: scripts/check-standards.sh mục 6e, docs/GIT_WORKFLOW.md mục 4.6
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Bước tái hiện / Steps to reproduce
+      description: Lệnh đã chạy, hệ điều hành/shell, output (che bí mật / redact secrets)
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Mong đợi và thực tế / Expected vs actual
+    validations:
+      required: true

@@ -8,6 +8,26 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.2.0 - 03/12/2026
+
+Phase **HH1** - chương trình huy hiệu/chứng nhận cho mọi sản phẩm (chủ dự án yêu cầu 03/12/2026). MINOR: thêm quy định + cổng.
+
+- **ADR-0012** + **`docs/CERTIFICATION.md` v1.0.0** (mới): danh mục huy hiệu/chứng nhận C1-C11 theo loại sản phẩm (OpenSSF Best
+  Practices/Scorecard, chữ ký bản phát hành, Microsoft Store/winget/ký mã/WDSI, Google Play, Search Console, nhãn hiệu, quyền tác giả);
+  `MUST` mục `## Kế hoạch huy hiệu` trong `docs/PLAN.md` mỗi repo; hồ sơ lưu ở `docs/certification/<kenh>.{md,json}`; trả lời trung thực
+  kèm bằng chứng; rào chắn trình duyệt (👤 đăng nhập/2FA, agent không nhập mật khẩu/2FA/thanh toán/giấy tờ, không dùng tài khoản
+  `nguoi-duyet`/`cam`); ai được bấm nộp; sổ 12 hồ sơ OpenSSF của hệ.
+- Hồ sơ OpenSSF Best Practices **17429** cho repo này: `docs/certification/openssf-best-practices.{json,md}` (60 Met, 6 N/A, 1 Unmet gợi
+  ý `dynamic_analysis`). Làm cho đạt trước khi khai: phần **English** ở `README.md`, `CONTRIBUTING.md`, `SECURITY.md`; mẫu Issue
+  `bug.yml` song ngữ; chính sách kiểm thử trong `CONTRIBUTING.md`; bảng phiên bản hỗ trợ `SECURITY.md` sửa `2.x` ⇒ `13.x`.
+- **Cổng 6e `check-standards.sh`** (repo trung tâm): `shellcheck -S warning` mọi `*.sh` được git theo dõi, 0 cảnh báo (thiếu shellcheck
+  ⇒ lưu ý). Sửa 10 cảnh báo: biến `do` trong `ci-cho.sh` đổi `so_do`, `cd ... || exit 1`, `GH_TOKEN=""`, tách `export` khỏi gán.
+- Liên kết: `00-INDEX.md` v3.1.0, `STORE_SUBMISSION.md` v1.3.1, `DISTRIBUTION_TRUST.md` v1.4.1, `THREAT_MODEL.md` (CII-Best-Practices),
+  `docs/PLAN.md` có Kế hoạch huy hiệu của repo này.
+
+**Hướng dẫn cho repo con** (phiếu con `HH1`): thêm `## Kế hoạch huy hiệu` vào `docs/PLAN.md` theo `CERTIFICATION.md` mục 3; repo đã có
+hồ sơ OpenSSF giữ `docs/best-practices.*` và ghi id vào kế hoạch.
+
 ## 13.1.0 - 03/12/2026
 
 Phase **RQ1** (tiếp): ba rào chắn tất định sau sự cố tài khoản `cam` và bài học LO3. MINOR: thêm cổng/hook, không đổi quy tắc cũ.

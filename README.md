@@ -1,5 +1,8 @@
 # tsudev-standards
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17429/badge)](https://www.bestpractices.dev/projects/17429)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/tsumind-standards/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind-standards)
+
 **Nguồn chân lý** của hệ sinh thái [tsudev](https://tsudev.com): quy ước, tài
 liệu chuẩn, design token và script đồng bộ dùng chung cho mọi project, tool, và
 phần mềm.
@@ -12,6 +15,15 @@ Mọi repo con (`tsudev`, `tsuswico`, ...) mang một **bản sao chỉ-đọc**
 > **Bắt đầu ở đâu:** đọc [`AGENTS.md`](AGENTS.md) trước. Đó là điểm vào bắt buộc
 > của mọi phiên làm việc, cho cả lập trình viên và agent AI.
 > Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
+
+## English summary
+
+`tsumind-standards` is the single source of truth for the TsuMIND ecosystem: engineering conventions (Git workflow,
+versioning, security baseline, threat model, testing, packaging, store submission), design tokens, the agent protocol
+and the scripts that sync these files into every product repository (`scripts/sync-standards.sh`, verified against
+`MANIFEST.sha256`) and enforce them in CI (`scripts/check-standards.sh`). Documents are in Vietnamese.
+Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md#english) · Security: [`SECURITY.md`](SECURITY.md#english-summary) ·
+License: MIT.
 
 ## Đưa bộ quy ước vào một repo
 

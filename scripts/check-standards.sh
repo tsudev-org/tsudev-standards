@@ -23,7 +23,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 
 # Tự nhận diện: đang ở repo trung tâm, hay ở repo con?
 IS_CENTRAL=0
@@ -657,6 +657,22 @@ if [[ $IS_CENTRAL == 1 ]]; then
     fi
   else
     warn "thiếu python3 - bỏ qua kiểm thử hook"
+  fi
+
+  echo
+  echo "6e. Phân tích tĩnh script shell, 0 cảnh báo (shellcheck -S warning; OpenSSF Best Practices 'warnings', ADR-0012)"
+  if command -v shellcheck >/dev/null 2>&1; then
+    mapfile -t sh_files < <(git ls-files '*.sh' 2>/dev/null)
+    if (( ${#sh_files[@]} == 0 )); then
+      pass "không có script shell"
+    elif sc_out="$(shellcheck -S warning -f gcc "${sh_files[@]}" 2>&1)"; then
+      pass "shellcheck: ${#sh_files[@]} script, 0 cảnh báo"
+    else
+      printf '%s\n' "$sc_out" | head -20 >&2
+      fail "shellcheck báo $(printf '%s\n' "$sc_out" | grep -c ': \(warning\|error\):') cảnh báo/lỗi - sửa trước khi gộp"
+    fi
+  else
+    warn "thiếu shellcheck - bỏ qua (CI ubuntu-latest có sẵn)"
   fi
 
   echo
