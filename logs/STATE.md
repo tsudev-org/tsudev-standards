@@ -3,10 +3,15 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **03/12/2026 (thảo luận ID1 - CHƯA LÀM, nhánh `id1-so-dang-ky-dinh-danh`)**: chủ dự án yêu cầu quy ước đặt tên/mã chuyên nghiệp chống trùng
-> (sự cố HD7). Rà: 1.618 phiếu, 49 mã ngắn trùng. Chủ dự án chốt: mã `<LOAI>-<NNNN>` cấp phát toàn hệ bằng `tsu-phieu` + mọi không gian định
-> danh + dọn phiếu cũ đã đóng (agent chọn cách: xoá khỏi cây sau 30 ngày, sổ giữ SHA). Thiết kế đầy đủ: `docs/PLAN.md` Phase ID1.
-> **Bước tiếp**: /clear rồi "tiếp ID1" (Phase lớn - Opus); "tiếp RQ1" sau 05/12 10:44.
+> **03/12/2026 22:10 (Phase ID1, mã XONG - nhánh `id1-so-dang-ky-dinh-danh`, bộ quy ước `13.15.0`)**: ADR-0017 sổ đăng ký định danh:
+> mã phiếu `<LOAI>-<NNNN>` cấp phát toàn hệ (`scripts/tsu-phieu.py`, sổ `~/.local/share/tsumind/so-phieu.tsv` + `flock`, đã cài
+> `~/.local/bin/tsu-phieu`), cổng 5k `check-phieu.sh`, `NAMING_CONVENTION.md` v1.3.0 mục 19 (mọi không gian định danh),
+> `AGENT_PROTOCOL.md` v2.21.0, `KNOWLEDGE_BASE.md` v1.2.0, mẫu phiếu, hook `phase-context.py` nhắc XK khuôn mới. Test 44 ca đạt.
+> Mã đầu tiên: `DP-0001` + 32 phiếu con (`logs/ID1_TRACKER.md`), cổng 5k ĐẠT 32/32 repo. Dọn thử bộ quy ước: 4 phiếu tháng 8.
+> 👤 [OWNER]: (1) Approve PR ID1 (chạm cổng ⇒ nhóm DỪNG); (2) sửa câu CLAUDE.md máy "KHÔNG chuyển `logs/handover`... ra khỏi repo" thành
+> "... sang AKB; dọn phiếu đóng theo ADR-0017 mục 2.4 được phép" và câu phiếu XK sang `YYYYMMDD_XK-<NNNN>_xoay-<nen-tang>.md`;
+> (3) cài lại hook `phase-context.py` bản mới vào thư mục hook của Claude Code (agent không tự sửa hook - SECURITY_BASELINE 12.9).
+> **Bước tiếp**: gộp ⇒ tag + release `v13.15.0` ⇒ nhắn các phiên; theo dõi `DP-0001`; "tiếp RQ1" sau 05/12 10:44; KN5R hạn 10/12.
 
 > **03/12/2026 (Phase HD9 phát hành)**: chủ dự án Approve #229 (dòng `!`), agent gộp (`a8a2130`) ⇒ tag + release `v13.14.0`. Website chính
 > (tsudev-f4) xác nhận HD9B/HD9R, làm HD9B ở Phase riêng (kiểm app cũ chịu trường lạ trước khi ký). Ghi nhận: `gh event listen` trả 403

@@ -735,7 +735,7 @@ Nghiệm thu: `check-products.mjs` + `check-standards.sh` đạt; CI xanh; `tmyl
 Nghiệm thu: `build-update-badge.mjs --check` + `test-check-app-integrity.sh` + `check-standards.sh` đạt; CI xanh; bản phát hành có `templates/update-badge/`.
 
 
-## Phase ID1 - Sổ đăng ký định danh toàn hệ: mã phiếu cấp phát + mọi không gian tên (chủ dự án chốt 03/12/2026) - CHƯA LÀM
+## Phase ID1 - Sổ đăng ký định danh toàn hệ: mã phiếu cấp phát + mọi không gian tên (chủ dự án chốt 03/12/2026) - MÃ XONG, chờ phát hành 13.15.0
 
 Bối cảnh (rà 03/12/2026, `/tmp` không giữ - chạy lại khi làm): 44 thư mục `logs/handover` (đã gộp symlink), 1.618 phiếu; 49 mã ngắn dùng
 cho > 1 chủ đề, trùng thật: `LO1` x3 cùng ngày 03/12, `KN1` x3, `XK1-3` mỗi repo tự đếm từ 1, `DP1`, `T3`, `TIEP`; sự cố `HD7` (tsutmylink
@@ -756,15 +756,21 @@ không nơi cấp, không cổng kiểm. AKB không trùng vì có giờ + đuô
    theo `SECURITY_BASELINE` 9.2). Cần sửa câu CLAUDE.md/KNOWLEDGE_BASE "KHÔNG chuyển logs/handover ra khỏi repo" cho khớp (chủ dự án sửa CLAUDE.md máy).
 
 Việc:
-- [ ] Rà sâu toàn `~/projects` cho TỪNG không gian (phiếu, Phase, ADR trùng số giữa nhánh, nhánh, tag, tên biến bí mật, tên tệp/thư mục) - ghi
+- [x] Rà sâu toàn `~/projects` cho TỪNG không gian (phiếu, Phase, ADR trùng số giữa nhánh, nhánh, tag, tên biến bí mật, tên tệp/thư mục) - ghi
       bảng số liệu vào ADR
-- [ ] ADR-0017 "Sổ đăng ký định danh" + `NAMING_CONVENTION.md` mục mới "Không gian định danh" (bảng khuôn/nơi cấp/phạm vi/cổng/bảo mật)
-- [ ] Bảo mật tên (repo public ⇒ tên phiếu công khai): chỉ `[a-z0-9-]` ở chủ đề, ≤ 60 ký tự, không tên bí mật/token/khách hàng/dữ liệu cá nhân/
+- [x] ADR-0017 "Sổ đăng ký định danh" + `NAMING_CONVENTION.md` mục mới "Không gian định danh" (bảng khuôn/nơi cấp/phạm vi/cổng/bảo mật)
+- [x] Bảo mật tên (repo public ⇒ tên phiếu công khai): chỉ `[a-z0-9-]` ở chủ đề, ≤ 60 ký tự, không tên bí mật/token/khách hàng/dữ liệu cá nhân/
       tên máy-người dùng; không ký tự điều khiển/`..`/`/`; mã không suy ra được thông tin nội bộ
-- [ ] `scripts/tsu-phieu.py` (`moi`, `kiem`, `don --kiem|--xoa`, `bi-danh`), sổ máy + khoá `flock`, test đồng thời (2 tiến trình cấp cùng lúc ⇒ 2 số khác nhau)
-- [ ] Cổng 5k (sync xuống repo con): khuôn tên phiếu mới, mã đầu phiếu = tên tệp, không trùng trong repo, chủ đề an toàn; LƯU Ý phiếu cũ
-- [ ] Sửa mẫu `PHIEU_TRAO_DOI.md`, `HANDOVER.md`, `PHIEU_WEBSITE_CHINH.md`, `XOAY_KHOA.md`, `TM7_PHIEU_REPO.md`, `AGENT_PROTOCOL.md` mục 4/7.2
-- [ ] Phiếu con cho mọi repo (dùng chính công cụ mới), tracker; phát hành MINOR
+- [x] `scripts/tsu-phieu.py` (`moi`, `kiem`, `don --kiem|--xoa`, `bi-danh`), sổ máy + khoá `flock`, test đồng thời (2 tiến trình cấp cùng lúc ⇒ 2 số khác nhau)
+- [x] Cổng 5k (sync xuống repo con): khuôn tên phiếu mới, mã đầu phiếu = tên tệp, không trùng trong repo, chủ đề an toàn; LƯU Ý phiếu cũ
+- [x] Sửa mẫu `PHIEU_TRAO_DOI.md`, `HANDOVER.md`, `PHIEU_WEBSITE_CHINH.md`, `XOAY_KHOA.md`, `TM7_PHIEU_REPO.md`, `AGENT_PROTOCOL.md` mục 4/7.2
+- [x] Phiếu con cho mọi repo (dùng chính công cụ mới), tracker: `DP-0001` + 32 phiếu con, `logs/ID1_TRACKER.md`
+- [ ] Phát hành MINOR `13.15.0` (PR chạm cổng ⇒ nhóm DỪNG, chờ chủ dự án Approve)
 
 Nghiệm thu: test cấp phát đồng thời đạt; cổng 5k bắt được trùng/khuôn sai/chủ đề lộ thông tin; `tsu-phieu don --kiem` chạy thử trên bộ quy ước
 ra danh sách đúng; CI xanh; phát hành.
+
+Kết quả (03/12/2026): số liệu rà ở ADR-0017 mục 1 (1.718 phiếu, 209 mã ngắn, 35-49 trùng chủ đề; 566/2.496 nhánh, 156/511 tag lệch khuôn;
+5 tệp bí mật tầng 1 thiếu nhóm quyền). `test-tsu-phieu.py` 44 ca đạt (12 tiến trình cấp đồng thời ⇒ 12 số liền). Cổng 5k ĐẠT trên 32/32
+repo nhận. `don --kiem` trên bộ quy ước: 4 phiếu tháng 8 (đã đối chiếu trạng thái HOÀN THÀNH, loại phiếu "XONG PHẦN"). Thêm LOAI `NM`
+(cảnh báo ngoài máy, AGENT_PROTOCOL 6.3.1 điểm 5). Hook `phase-context.py` nhắc cả khuôn XK mới.

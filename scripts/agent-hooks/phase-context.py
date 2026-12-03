@@ -56,7 +56,9 @@ def security_audit(root):
         from noleaklib import inspect_file, is_secret_path
     except Exception:
         return lines
-    for t in sorted(glob.glob(os.path.join(root, "logs", "handover", "*-XK*.md"))):
+    # khuon cu `YYYYMMDD-XK<n>_*` va khuon moi `YYYYMMDD_XK-<NNNN>_*` (ADR-0017)
+    ho = os.path.join(root, "logs", "handover")
+    for t in sorted(set(glob.glob(os.path.join(ho, "*-XK*.md")) + glob.glob(os.path.join(ho, "*_XK-*.md")))):
         try:
             head = open(t, encoding="utf-8").read(1500)
         except Exception:
