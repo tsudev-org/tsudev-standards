@@ -9,6 +9,7 @@
 > Phiếu HD4, XD4 ĐÃ XỬ LÝ; 39 phiếu con `HD4R-<repo>` + `XD4R` (website chính). 👤: duyệt #209 rồi PR này (chạm `scripts/check-*`) ⇒ tag
 > `v13.4.0`, `v13.5.0`; trả lời "số 0 trơn (Chivo Mono) riêng tsumind.com hay toàn hệ". Phiếu MỞ mới: HD5 (tên kho Scoop, website chính),
 > KN7 (tsufiles: làn tự duyệt tệp nhạy cảm), KN8 (tsuguard: lớp `tokens/products/guard`, đổi từ KN7 do trùng mã); KN-tsutmylink.
+> Phiếu con HD4R mục 1-3 xong: tsuguard (PR #18, `3460de3`), tsufiles (PR #208, website đạt 2.2 điểm 2 trên production); mục 5 chờ 13.5.0.
 > **Bước tiếp**: "tiếp HD5" / "tiếp KN7" / "tiếp KN8"; "tiếp RQ1" sau 05/12 10:44.
 
 > **03/12/2026 (Phase KN6, mã XONG)**: nhánh `kn6-thanh-phan-hdh-webview2`, bộ quy ước `13.4.0`: ADR-0008 mục 2.7 (kết nối thành phần HĐH -
