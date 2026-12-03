@@ -85,7 +85,7 @@ B="$GOC" H="${GOC}
       - run: dotnet format --verify-no-changes
 " ca a-job-moi-chung-action "$W"
 expect a-job-moi-chung-action 0 'LÀN A' bin-dat "$W"
-B="$GOC" H= ca a-xoa-tep-macos .github/workflows/magick-native-macos.yml
+B="$GOC" H='' ca a-xoa-tep-macos .github/workflows/magick-native-macos.yml
 expect a-xoa-tep-macos 0 'LÀN A' bin-dat .github/workflows/magick-native-macos.yml
 B='# Ký mã' H='# Ký mã - SignPath' ca a-tai-lieu docs/CODE_SIGNING_POLICY.md
 expect a-tai-lieu 0 'LÀN A \(phát hành' bin-dat docs/CODE_SIGNING_POLICY.md
@@ -133,9 +133,9 @@ PY
 )"
 B="$GOC" H="$H3" ca b-xoa-job-deploy "$W"
 expect b-xoa-job-deploy 1 'xoá job `deploy`' bin-dat "$W"
-B= H="$GOC" ca b-workflow-moi .github/workflows/new.yml
+B='' H="$GOC" ca b-workflow-moi .github/workflows/new.yml
 expect b-workflow-moi 1 'MỚI' bin-dat .github/workflows/new.yml
-B="$GOC" H= ca b-xoa-codeql .github/workflows/codeql.yml
+B="$GOC" H='' ca b-xoa-codeql .github/workflows/codeql.yml
 expect b-xoa-codeql 1 'không thuộc nền tảng' bin-dat .github/workflows/codeql.yml
 B="$GOC" H="${GOC//    runs-on: windows-latest/    runs-on: windows-2025}" ca b-lint-truot "$W"
 expect b-lint-truot 1 'zizmor không đạt' bin-truot "$W"
@@ -147,13 +147,13 @@ B="aaaa:x:generic-api-key:1
 " H="$SHA:src/a.ts:generic-api-key:12
 " ca b-gitleaks-xoa .gitleaksignore
 expect b-gitleaks-xoa 1 'xoá/sửa' bin-dat .gitleaksignore
-B= H="$SHA:src/a.ts:aws-access-token:12
+B='' H="$SHA:src/a.ts:aws-access-token:12
 " ca b-gitleaks-luat .gitleaksignore
 expect b-gitleaks-luat 1 'nhóm chung' bin-dat .gitleaksignore
-B= H="ffffffffffffffffffffffffffffffffffffffff:src/a.ts:generic-api-key:12
+B='' H="ffffffffffffffffffffffffffffffffffffffff:src/a.ts:generic-api-key:12
 " ca b-gitleaks-sha .gitleaksignore
 expect b-gitleaks-sha 1 'không có trong lịch sử' bin-dat .gitleaksignore
-B= H="[allowlist]" ca b-gitleaks-toml .gitleaks.toml
+B='' H="[allowlist]" ca b-gitleaks-toml .gitleaks.toml
 expect b-gitleaks-toml 1 'luôn làn B' bin-dat .gitleaks.toml
 for t in LICENSE .github/CODEOWNERS .github/FUNDING.yml wrangler.toml scripts/release.sh scripts/check-naming.sh \
          .github/actions/setup/action.yml RELEASE.md; do
