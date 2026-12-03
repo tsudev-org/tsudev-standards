@@ -3,6 +3,18 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase VA1, mã XONG)**: nhánh `va-13-2-1-lo4-ci1c` (xếp trên #205), bộ quy ước `13.2.1`: LO4 `gh-ra-quet.sh --sau` bẫy pipefail
+> (npm/cargo audit thoát 1 ⇒ `18\n0` ⇒ dừng trước gitleaks), CI1c/LO1 `ci-cho.sh` chọn repo theo `origin` + PR không có ⇒ mã 4, sửa nhãn
+> `tsudev-tsudev` sót (`ci-cho.sh` `GH_USER`, câu ủy quyền phát hành `cap-quyen-agent-may.py`). Test 22/22 + 27/27, cổng đạt. Phiếu LO4 + LO1 đã điền.
+> 👤: duyệt PR (chạm `scripts/`) ⇒ tag + release `v13.2.1`; chạy lại `python3 scripts/cap-quyen-agent-may.py --ghi` (máy còn 3 chỗ câu cũ
+> `--user tsudev-tsudev` trong `~/.claude/settings.json`). RQ1 tsudev (phiên tsumind) báo xong mục 7: code scanning 12⇒1, Dependabot 5⇒0,
+> audit 28⇒0 - cập nhật tracker ở "tiếp RQ1". Phiếu MỞ chưa làm: HD3 (cao), HD4, XD4, KN-tsutmylink, KN6.
+> **Bước tiếp**: "tiếp HD3" (cao); "tiếp KN5"; "tiếp RQ1" sau 05/12 10:44.
+
+> **03/12/2026 (Phase HH1 XONG)**: #204 (13.2.0) có duyệt + check xanh ⇒ gộp (`7843967`, không `--admin`); nộp OpenSSF **17429** ⇒ được cấp
+> **passing** (100%, silver 15%); sổ `CERTIFICATION.md` mục 6 + hồ sơ + PLAN cập nhật (nhánh `hh1-dong-huy-hieu-passing`). Tag có chú thích +
+> release `v13.2.0` xong. Theo dõi 39 phiếu con `HH1` (hạn 10/12). **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; "tiếp KN5"; "tiếp CI1c".
+
 > **03/12/2026 (13:30, Phase HH1)**: nhánh `hh1-chuong-trinh-huy-hieu`, bộ quy ước `13.2.0`: ADR-0012 + `CERTIFICATION.md` (Kế hoạch huy
 > hiệu bắt buộc mọi repo, hồ sơ `docs/certification/`), cổng 6e shellcheck 0 cảnh báo, phần English README/CONTRIBUTING/SECURITY, mẫu
 > `bug.yml`. Hồ sơ OpenSSF **17429** đã TẠO (OAuth GitHub `tsumind-tsudev` = chủ mọi hồ sơ BP, user 61041), chạy thử điền 70 ô = 100%,

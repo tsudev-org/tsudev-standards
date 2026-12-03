@@ -519,7 +519,7 @@ phiếu con. Kèm LO3 (tiêu đề `APP_INTEGRITY.md` 2.2). Bộ quy ước `13.
 
 Nghiệm thu: mọi repo có phiếu con và báo về 0 cảnh báo chưa có lý do; `check-standards.sh` đạt; CI xanh.
 
-## Phase HH1 - Chương trình huy hiệu/chứng nhận cho mọi sản phẩm (chủ dự án yêu cầu 03/12/2026) - ưu tiên CAO - Opus
+## Phase HH1 - Chương trình huy hiệu/chứng nhận cho mọi sản phẩm (chủ dự án yêu cầu 03/12/2026) - ưu tiên CAO - Opus - XONG 03/12/2026
 
 Chủ dự án (03/12/2026, nguyên ý): bổ sung bộ quy ước bắt buộc mọi lập trình viên/agent khi xây dựng dự án/sản phẩm phải có KẾ HOẠCH và QUY TRÌNH
 đăng ký huy hiệu/nhãn/thương hiệu/bản quyền (OpenSSF Best Practices, Microsoft, Google và nền tảng/nhà cung cấp khác); agent được tự mở trình duyệt
@@ -534,11 +534,12 @@ Chủ dự án (03/12/2026, nguyên ý): bổ sung bộ quy ước bắt buộc 
       bấm chỉ khi chủ dự án đã xem bản nháp hoặc ủy quyền rõ cho đúng hồ sơ đó
 - [x] Công cụ: `~/projects/logs/tools/bestpractices/bp-wsl.cjs` (Chromium Playwright qua WSLg, hồ sơ `~/.config/tsumind/bp-profile`,
       đăng nhập OAuth GitHub `tsumind-tsudev` = chủ mọi hồ sơ BP, không mật khẩu)
-- [ ] Bản nháp OpenSSF Best Practices (mức Passing, ~67 tiêu chí) cho `tsumind-standards`: từng tiêu chí Met/Unmet/N/A + bằng chứng; liệt kê tiêu
+- [x] Bản nháp OpenSSF Best Practices (mức Passing, ~67 tiêu chí) cho `tsumind-standards`: từng tiêu chí Met/Unmet/N/A + bằng chứng; liệt kê tiêu
       chí chưa đạt và việc cần làm; nộp; gắn huy hiệu README; đóng cảnh báo Scorecard CII-Best-Practices
       (03/12: hồ sơ 17429 tạo, `docs/certification/openssf-best-practices.*` 60 Met/6 N/A/1 Unmet gợi ý, chạy thử 100%; làm cho đạt trước:
       shellcheck 0 cảnh báo + cổng 6e, phần tiếng Anh README/CONTRIBUTING/SECURITY, mẫu Issue báo lỗi, chính sách test, bảng phiên bản hỗ trợ
-      SECURITY. Còn: NỘP sau khi PR 13.2.0 gộp vào `main` - bằng chứng phải có trên `main`)
+      SECURITY. 03/12: PR #204 gộp (`7843967`) ⇒ NỘP ⇒ **passing** 100%; huy hiệu README sẵn; cảnh báo Scorecard #4 CII đã dismiss
+      trước, lần chạy Scorecard kế tiếp sẽ đọc được huy hiệu)
 - [x] Phiếu con `HH1` cho mọi repo: lập "Kế hoạch huy hiệu" theo ADR-0012 (03/12: 39 phiếu `20261203-HH1-<repo>` trong
       `logs/handover/` từng repo, hạn kế hoạch 10/12/2026; danh sách repo = `logs/RQ1_TRACKER.md`)
 
@@ -559,10 +560,10 @@ Nghiệm thu: ADR-0012 + tài liệu có trong bộ quy ước; hồ sơ OpenSSF
 
 Nghiệm thu: `check-standards.sh` đạt; test cổng mới đạt; CI xanh; phiếu con đã gửi.
 
-## Phase CI1c - `ci-cho.sh` ở repo fork (phiếu `20261203-LO1` từ tsufiles)
+## Phase CI1c - `ci-cho.sh` ở repo fork (phiếu `20261203-LO1` từ tsufiles) - XONG trong VA1 (`13.2.1`)
 
-- [ ] Chọn đúng repo khi `gh repo view` trả upstream của fork; mã thoát 4 (không phải 1) cho ca này + ca test
-- [ ] Điền mục 7 phiếu LO1, nhắn tsufiles
+- [x] Chọn đúng repo khi `gh repo view` trả upstream của fork; mã thoát 4 (không phải 1) cho ca này + ca test
+- [x] Điền mục 7 phiếu LO1, nhắn tsufiles
 
 Nghiệm thu: `test-ci-cho.sh` đạt mọi ca cũ + mới; `check-standards.sh` đạt.
 
@@ -575,3 +576,13 @@ Nghiệm thu: `test-ci-cho.sh` đạt mọi ca cũ + mới; `check-standards.sh`
 - [x] Nhắn tsulink/tsufiles/tsumind; điền mục 7 phiếu KN4
 
 Tiêu chí nghiệm thu: `test-ci-cho.sh` đạt mọi ca (cũ + mới), `check-standards.sh` đạt, CI #194 xanh (dùng `ci-cho.sh` để chờ).
+
+## Phase VA1 - Bản vá script `13.2.1` (phiếu `20261203-LO4` từ tsumind + CI1c) - mã XONG 03/12/2026, chờ 👤 duyệt PR (chạm `scripts/`)
+
+- [x] `gh-ra-quet.sh --sau`: bẫy `pipefail` + `|| echo 0` ở npm/cargo/flutter ⇒ `so_nguyen`; 3 ca test (mã cũ trượt 7 ca)
+- [x] `ci-cho.sh`: REPO từ `origin` trước `gh repo view`; PR không tồn tại ⇒ mã 4; 5 ca test (CI1c)
+- [x] Sửa nhãn `tsudev-tsudev` sót: `ci-cho.sh` `GH_USER` mặc định, câu ủy quyền phát hành trong `cap-quyen-agent-may.py`
+- [x] VERSION/CHANGELOG `13.2.1`, MANIFEST, điền mục 7 phiếu LO4 + LO1, nhắn phiên gửi
+- [ ] 👤 duyệt + gộp PR ⇒ tag có chú thích + release `v13.2.1`; 👤 chạy lại `cap-quyen-agent-may.py --ghi` trên máy
+
+Nghiệm thu: `test-gh-ra-quet.sh` 22/22, `test-ci-cho.sh` 27/27, `check-standards.sh` đạt, CI xanh.

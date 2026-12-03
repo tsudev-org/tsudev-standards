@@ -31,7 +31,7 @@ AUTO_ALLOW = [
     "Release step after an agent PR is merged on tsumind-org/*, tsumind-tsudev/* or TsuGameLabs/* (incl. legacy tsudev-org/*, "
     "tsudev-tsudev/* redirects): git fetch/switch/ff-only pull of main, `git tag -a vX.Y.Z` matching VERSION/CHANGELOG, "
     "`git push origin vX.Y.Z`, `gh release create vX.Y.Z` with CHANGELOG notes (optionally GH_TOKEN=$(gh auth token --user "
-    "tsudev-tsudev)) - owner standing authorization 02/12/2026 (phiếu PH2); never move/delete an existing tag",
+    "tsumind-tsudev); never the gh label tsudev-tsudev, now the name-holding account) - owner standing authorization 02/12/2026 (phiếu PH2); never move/delete an existing tag",
     "Approving a PR with the reviewer account per tsumind-standards ADR-0005: `GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) "
     "gh pr review <n> --approve` when the PR author is the machine agent account, all checks are green, the agent read the whole "
     "diff, and `kiem-tai-khoan-may.sh --tep-nhay-cam` exits 0 - owner standing authorization 02/12/2026; the reviewer account is "

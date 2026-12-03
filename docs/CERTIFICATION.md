@@ -86,4 +86,4 @@ Trạng thái: `chưa` / `đang soạn` / `đã nộp <ngày>` / `đạt <mức>
 | `tsudisk` | 16949 | passing |
 | `tsusync` | 16955 | passing |
 | `sound-db` | 16974 | passing |
-| `tsumind-standards` | 17429 | đang nộp (`docs/certification/openssf-best-practices.md`) |
+| `tsumind-standards` | 17429 | passing (03/12/2026, `docs/certification/openssf-best-practices.md`) |

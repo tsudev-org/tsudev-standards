@@ -45,7 +45,15 @@ TG
 cat > "$T/bin/npm" <<'N'
 #!/usr/bin/env bash
 echo '{"metadata":{"vulnerabilities":{"total":3}}}'
+exit 1   # npm audit thật thoát 1 khi CÓ lỗ hổng (phiếu LO4: pipefail + `|| echo 0` nối thêm "0")
 N
+cat > "$T/bin/cargo" <<'C'
+#!/usr/bin/env bash
+[ -f "$FX_DIR/cargo-hong" ] && { echo 'khong-phai-json'; exit 1; }
+echo '{"vulnerabilities":{"count":2}}'
+exit 1
+C
+printf '#!/usr/bin/env bash\nexit 0\n' > "$T/bin/cargo-audit"
 chmod +x "$T/bin/"*
 git -C "$T/repo" init -q 2>/dev/null
 
@@ -123,6 +131,14 @@ echo '{}' > "$T/repo/website/package-lock.json"; echo '{}' > "$T/repo/node_modul
 expect 4 "--sau: npm audit cả gốc lẫn website/ (3 + 3), bỏ node_modules" "npm audit \(website\): 3 lỗ hổng" "node_modules" -- --sau --cong
 expect 4 "--sau: TSV cộng audit = 6" "${TAB}6${TAB}sai-sha${TAB}2${TAB}2$" "" -- --sau --tom-tat --cong
 rm -rf "$T/repo/website" "$T/repo/node_modules" "$T/repo/package-lock.json"
+
+# LO4: cargo audit thoát 1 khi có lỗ hổng ⇒ vẫn đúng MỘT số, chạy tiếp tới tsuguard; đầu ra hỏng ⇒ 0, không lỗi số học.
+echo '' > "$T/repo/Cargo.lock"
+expect 4 "--sau (LO4): cargo audit thoát 1 ⇒ đếm 2, chạy tiếp tới tsuguard" "cargo audit \(\.\): 2 lỗ hổng" "arithmetic|syntax error" -- --sau --cong
+expect 4 "--sau (LO4): TSV in đủ, audit = 2" "${TAB}2${TAB}sai-sha${TAB}2${TAB}2$" "" -- --sau --tom-tat --cong
+touch "$T/fx/cargo-hong"
+expect 4 "--sau (LO4): đầu ra không phải JSON ⇒ 0, không lỗi số học" "cargo audit \(\.\): 0 lỗ hổng" "arithmetic|syntax error" -- --sau --cong
+rm -f "$T/repo/Cargo.lock" "$T/fx/cargo-hong"
 
 expect 1 "tuỳ chọn lạ ⇒ thoát 1" "Tuỳ chọn lạ" "" -- --khong-co
 

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-LO1 (`LO` lỗi ở repo khác)
 - **Từ**: `tsumind-org/tsufiles` (phiên NB1R) - **Đến**: `tsumind-org/tsumind-standards`
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ (chờ gộp `v13.2.1`)
 - **Ưu tiên / hạn**: vừa - bản vá kế của `scripts/ci-cho.sh`
 - **AKB**: không
 
@@ -37,6 +37,6 @@ không có PR đó ⇒ script coi là lỗi đích nhưng trả mã 1 thay vì 4
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: REPO lấy theo `REPO` > remote `origin` (chuẩn hoá ssh/https) > `gh repo view`; PR không tồn tại (gh api 404 kèm `--jq` in `"  -"` ⇒ sha `-`, nguyên nhân thoát 1) nay thoát 4 kèm "không thấy PR <n> ở <repo>"; 5 ca test mới (`test-ci-cho.sh` 27 ca). Kèm: `GH_USER` mặc định đổi `tsumind-tsudev`. Bộ quy ước `13.2.1`.
+- **Ngày**: 03/12/2026
+- **Ghi chú cho phiên gửi**: sau khi sync `v13.2.1` không cần `gh repo set-default` nữa.
