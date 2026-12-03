@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.18.1 - 04/12/2026
+
+PATCH (phiếu LO-0001, KN-0003, HD-0001 từ tsutmylink/tsuguard).
+
+- `tsu-phieu.py` (LO-0001): `moi --repo` nhận thư mục HOẶC tên repo (tra `origin` trong `~/projects`, đúng cả thư mục máy còn tên cũ);
+  thư mục ngoài work tree git ⇒ dừng (trước đây `--tao` `mkdir` thư mục lạc); lỗi xảy ra trước khi ghi sổ; `--xem-truoc` không ghi sổ;
+  cảnh báo "đã GHI SỔ, chưa tạo tệp" khi thiếu `--tao`. 7 ca test mới (55/55).
+- `templates/network-egress.README.md` (KN-0003): trường tuỳ chọn `update_clients` + cách đo hai proxy, ngưỡng dưới ≥ 1 E1.
+- `TESTING_QUALITY.md` v2.2.0 mục 6: cổng tự viết phải thử ÂM; bẫy subshell `{ ... } | tee` / `| while read`. Script bộ quy ước đã rà: sạch.
+- Phiếu HD-0001 đóng phần agent (đã làm qua ADR-0018, mục 6.6, công cụ kiểm quyền).
+
 ## 13.18.0 - 03/12/2026
 
 MINOR (chủ dự án 03/12/2026): **sự cố ⇒ tự khắc phục, tự ghi nhận, tự lập phiếu**.
