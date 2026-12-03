@@ -8,6 +8,11 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.13.2 - 03/12/2026
+
+PATCH (phiếu `20261203-HD8` mục 4): `SECURITY_BASELINE.md` v3.12.1 mục 12.6 điểm 5 - token chỉ `Pages · Edit` tạo dự án Pages bằng
+`wrangler pages project create --force` (không mở rộng sang Workers); DNS tên miền riêng do phiên điều phối tạo.
+
 ## 13.13.1 - 03/12/2026
 
 PATCH: `AGENT_PROTOCOL.md` v2.20.1 mục 6.3.1 điểm 4a - lệnh `duyet-pr.py` chạy trần, không ống `|`/`2>&1`/`; echo $?` (đo ở #225: lệnh
