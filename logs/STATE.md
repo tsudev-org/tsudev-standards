@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q10 TM5 XONG)**: TM5 đã làm trọn ở repo `tsumind` (TM5a/b/C); đo công khai đạt mọi điểm (issuer theo host, JWKS chung,
+> ROR, cookie `__Host-`, callback GitHub/Google mới, console sau Access, 301 `tsudev.com`) - chi tiết PLAN Phase TM5. Hook noleak báo
+> "JWT" khi đo: là tham số `meta` công khai của trang đăng nhập Cloudflare Access cho khách vô danh, không phải bí mật, không cần xoay.
+> Phiếu mới chờ xử lý (gộp một PATCH): KN-0006 (BRAND_ASSETS 15 mẫu Python), KN-0007 + KN-0008 (AGENT_PROTOCOL 6.3.1: lệnh ghi chạy
+> đứng riêng, cập nhật nhánh PR bằng merge/`update-branch` thay đẩy đè, `--match-head-commit` SHA đủ), XD-0001 (gốc `~/.config/tsumind/`
+> chung `.env` máy agent và cấu hình sản phẩm - nghiêng phương án A). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ 4 phiếu trên rồi Q10 TM6.
+
 > **04/12/2026 (Q9 XONG)**: chủ dự án tạo token Cloudflare chỉ đọc cho CI + biến `DNS_BACKUP_AGE_RECIPIENT`; agent bổ sung quyền thiếu vào
 > runbook (infra #21). `lech-dns.yml` run 47197038609: 0 thay đổi/0 cảnh báo/0 lỗi cả `tsumind` + `tsudev`, artifact chỉ bản `age`.
 > 👤 ghi sổ hạn token `tsumind-infra-ci-chi-doc` (`so-han.py them`, hạn theo lúc tạo). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q10 TM5.
