@@ -6,8 +6,8 @@
 - **Trạng thái**: ĐÃ XỬ LÝ (04/12/2026, bộ quy ước `v13.18.1`)
 - **Ưu tiên**: vừa - mã mất và tệp lạc chỗ là im lặng, phiên nhận không thấy phiếu
 
-> Tệp gốc phiên gửi đặt ở `logs/handover/` biến mất khỏi đĩa trước khi phiên điều phối commit (sổ vẫn ghi cấp `LO-0001`); phiên điều phối
-> tạo lại từ bản đã đọc nguyên văn, mục 1-4 giữ đúng nội dung phiên gửi.
+> Ghi chú phiên điều phối: tệp gốc đã lỡ vào commit của nhánh PR #245 (`git add -A`) nên rời cây làm việc khi chuyển nhánh; bản này dựng
+> lại từ nội dung đã đọc, mục 1-4 giữ nguyên văn phiên gửi, khớp bản gốc khi gộp.
 
 ## 1. Lỗi
 

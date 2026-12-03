@@ -1,4 +1,4 @@
-# CHUẨN BẢO MẬT BẮT BUỘC - mọi project/tool/phần mềm TsuMIND (v3.12.1)
+# CHUẨN BẢO MẬT BẮT BUỘC - mọi project/tool/phần mềm TsuMIND (v3.13.0)
 
 > **Bất khả xâm phạm.** File này là chuẩn tối thiểu, không phải danh sách gợi ý.
 >
@@ -692,6 +692,13 @@ mạng ngoài danh sách ⇒ dừng, báo chủ dự án (thay đổi làm yếu
    `pages project|deployment delete`, `kv namespace delete`, `queues delete`. Đường chuẩn cho thay đổi production vẫn là CI tầng 0 khi gộp
    `main` (ADR-0003) - không cần `ask`. Áp mẫu: chủ dự án chạy `scripts/agent-hooks/ap-mau-quyen.py` (xem trước) rồi `--ghi` (sao lưu,
    kiểm JSON, chỉ đăng ký hook khi tệp hook đã cài).
+2a. **Khuôn quy tắc + kiểm trước khi thêm** (v3.13.0, sự cố 04/12/2026): quy tắc `MUST` có dạng `Tool` hoặc `Tool(chỉ định)` - lệnh shell
+   viết `Bash(<lệnh> *)`, kể cả tiền tố `GH_TOKEN=$(...)` nằm TRONG ngoặc; chuỗi trần (vd. `GH_TOKEN=$(gh auth token --user ...)` nhập thẳng
+   vào `/permissions`) không khớp lệnh nào, chỉ là rác. Agent đề xuất quy tắc nào cũng `MUST` chạy
+   `python3 scripts/kiem-quyen-claude.py --quy-tac "<quy tắc>"` (thoát 0) trước khi đưa cho chủ dự án. Công cụ còn bắt quy tắc trùng,
+   `allow`/`ask` trùng `deny` (vô tác dụng), cùng quy tắc ở `allow` và `ask`; quét tệp cấu hình quyền cấp người dùng và cấp dự án từ thư
+   mục hiện tại lên `$HOME`. Chỉ chủ dự án chạy `--sua` (sao lưu `<tệp>.bak-<giờ>`, chỉ đụng khoá `permissions`); nên chạy sau mỗi lần
+   sửa `/permissions`. Test: `scripts/test-kiem-quyen-claude.py`.
 3. **Hook bắt buộc** (bản gốc `scripts/agent-hooks/`, chủ dự án cài): `quyen-guard.py` (chặn tất định điểm 1 + nhóm DỪNG máy nhận diện được
    của ADR-0014 2.3: `--admin`, ghi ruleset/bảo vệ nhánh/collaborators, xoá/đổi tên/đổi visibility repo, tạo/fork vào org/tên cũ),
    `ghi-github-guard.py` (đúng nhãn cho đúng lệnh), `noleak-guard.py` (12.1). Hook chỉ là lưới an toàn: không thay việc đọc diff, không

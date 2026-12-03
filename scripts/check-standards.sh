@@ -772,6 +772,18 @@ if [[ $IS_CENTRAL == 1 ]]; then
         fail "tsu-phieu.py trượt kiểm thử - chạy: python3 -I scripts/test-tsu-phieu.py"
       fi
     fi
+    if [[ -f scripts/test-kiem-quyen-claude.py ]]; then
+      if python3 -I scripts/test-kiem-quyen-claude.py >/dev/null 2>&1; then
+        pass "kiem-quyen-claude.py: khuôn quy tắc quyền, trùng, xung đột deny - mọi ca kiểm thử đạt (SECURITY_BASELINE 12.9 điểm 2a)"
+      else
+        fail "kiem-quyen-claude.py trượt kiểm thử - chạy: python3 -I scripts/test-kiem-quyen-claude.py"
+      fi
+      if python3 -I scripts/kiem-quyen-claude.py --tep templates/claude-permissions.json >/dev/null 2>&1; then
+        pass "templates/claude-permissions.json: mọi quy tắc đúng khuôn, không trùng, không xung đột"
+      else
+        fail "templates/claude-permissions.json có quy tắc lỗi - chạy: python3 scripts/kiem-quyen-claude.py --tep templates/claude-permissions.json"
+      fi
+    fi
     if [[ -f scripts/agent-hooks/test-duyet-pr.py ]]; then
       if python3 scripts/agent-hooks/test-duyet-pr.py >/dev/null 2>&1; then
         pass "duyet-pr.py: rào chắn tự Approve (ADR-0015) - mọi ca kiểm thử đạt"
