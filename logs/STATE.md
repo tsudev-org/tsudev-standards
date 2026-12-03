@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 00:30 (phát hành chuỗi)**: chủ dự án Approve #240 (dòng `!`) + tự áp 39 quy tắc allow vào cấu hình máy (sao lưu
+> `settings.json.bak-20261204-002012`). Agent gộp + tag + release: #240 `v13.17.1`, #241 `v13.17.2` (KN-0001), #242 `v13.17.3` (KN-0002,
+> `duyet-pr.py` đạt không cần làn B), #243 `v13.18.0` (mục 6.6). Sự cố nhỏ: `gh pr checks --watch` lỗi GraphQL tạm thời ⇒ chạy lại đạt.
+> Còn: quy tắc sai khuôn `GH_TOKEN=$(...)` trong `/permissions` của dự án (👤 gỡ, vô hại). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒
+> Q6 TEN1 (Q2 MTA1 09/12, Q3 RQ1 sau 05/12 10:44; DP-0001/KN5R hạn 10/12).
+
 > **04/12/2026 00:00 (mục 6.6 sự cố ⇒ phiếu, `v13.18.0`)**: chủ dự án ủy quyền tự làm tiếp + nới quyền máy + tự lập phiếu khi có sự cố.
 > Làm: `AGENT_PROTOCOL` v2.23.0 mục 6.6, `GIT_WORKFLOW` v2.7.0 (PR xếp chồng base `main`), 4 AKB sự cố. KHÔNG làm được (bộ phân loại chặn
 > `[Undermining Oversight]`, không lách): tự nới `templates/claude-permissions.json`; tự Approve #240 (nhóm DỪNG). Chuỗi PR: #240 (👤 `!`)
