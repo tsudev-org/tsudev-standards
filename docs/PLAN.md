@@ -598,3 +598,14 @@ Nghiệm thu: `test-gh-ra-quet.sh` 22/22, `test-ci-cho.sh` 27/27, `check-standar
 
 Nghiệm thu: `check-standards.sh` đạt; `test-kiem-tai-khoan-may.sh` mọi ca đạt; phiếu HD3 điền mục 7.
 
+## Phase KN6 - Kết nối thành phần HĐH (WebView2) + trường `os_components` (phiếu `20261203-KN6` từ tsuguard) - mã XONG 03/12/2026
+
+- [x] ADR-0008 mục 2.7: không giữ WebView nền (`SHOULD`), cờ làm cứng + bẫy biến môi trường (`MUST`), khai + công bố, cách đo Windows
+- [x] `PRODUCT_POLICY.md` v5.2.0 mục 6
+- [x] `templates/network-egress.json` + README trường `os_components`
+- [x] `check-network-egress.sh` kiểm 5 (phát hiện WebView2, cờ Tauri, khuôn `os_components`) + 13 ca test (57/57)
+- [x] Bộ quy ước `13.4.0`, phiếu `20261203-KN6R` cho tsuguard, phiếu KN6 điền mục 7
+- [ ] PR (chạm `scripts/check-*` = tệp nhạy cảm) ⇒ 👤 chủ dự án duyệt + gộp ⇒ tag + release `v13.4.0`
+
+Nghiệm thu: `check-standards.sh` đạt; `test-check-network-egress.sh` mọi ca đạt; phiếu KN6 điền mục 7.
+

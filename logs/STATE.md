@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase KN6, mã XONG)**: nhánh `kn6-thanh-phan-hdh-webview2`, bộ quy ước `13.4.0`: ADR-0008 mục 2.7 (kết nối thành phần HĐH -
+> WebView2 không phải E1-E5; không giữ WebView nền, cờ làm cứng `MUST`, khai + công bố, đo TCP theo tiến trình), trường `os_components`,
+> cổng egress kiểm 5 + 13 ca test (57/57), `PRODUCT_POLICY.md` v5.2.0. Phiếu KN6 điền mục 7; phiếu `20261203-KN6R` gửi tsuguard. RQ1 + HD3
+> tsuguard báo HOÀN THÀNH (ruleset 403 trên Private Free; sync 13.3.0 ở PR #17 chờ chủ dự án). 👤: duyệt PR KN6 (chạm `scripts/check-*`) ⇒
+> tag + release `v13.4.0`. Phiếu MỞ: HD4, XD4, KN-tsutmylink.
+> **Bước tiếp**: "tiếp HD4" / "tiếp XD4"; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase HD3 phát hành)**: chủ dự án duyệt + gộp #207 (`1bd32bb`) ⇒ tag có chú thích + release `v13.3.0` xong. Commit ghi nhận
 > `cap-quyen-agent-may --ghi` đẩy sau lúc gộp ⇒ đưa vào PR tài liệu `hd3-state-v13-3-0`. 42 phiếu con `HD3-<repo>` sync `13.3.0` (hạn 10/12).
 > **Bước tiếp**: "tiếp KN6" / "tiếp HD4" / "tiếp XD4"; "tiếp RQ1" sau 05/12 10:44.

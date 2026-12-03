@@ -8,6 +8,24 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.4.0 - 03/12/2026
+
+Phase **KN6** - kết nối của thành phần hệ điều hành (WebView2) tách khỏi E1-E5 (phiếu `20261203-KN6` từ tsuguard). MINOR: thêm quy định,
+trường tuỳ chọn và kiểm cổng; không đổi danh sách đóng E1-E5.
+
+- **ADR-0008 mục 2.7** (bổ sung): WebView2 Evergreen Runtime giữ một kết nối TCP thẳng tới Microsoft khi WebView sống, bỏ qua proxy, không
+  cờ nào tắt được ⇒ không phải đường E1-E5, không khai vào `exceptions`. `SHOULD` không giữ WebView chạy nền (tạo khi mở cửa sổ, đóng ⇒
+  huỷ; Tauri 2 `"create": false` + `WebviewWindowBuilder::from_config`); `MUST` bật cờ làm cứng Chromium (danh sách tối thiểu trong ADR;
+  bẫy `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` THAY cờ của app); `MUST` khai + công bố ở `/privacy`; đo mạng Windows phải lấy mẫu TCP theo
+  tiến trình (proxy không đủ). Không sửa chính sách Edge/WebView2 toàn máy người dùng.
+- **`network-egress.json` trường `os_components`** (`name`, `when` = `window-open`|`background`, `adr`, `disclosed_in`) - mẫu + README.
+- **`check-network-egress.sh`** kiểm 5: repo dùng WebView2 (`tauri.conf.json`/`Tauri.toml`, `tauri`/`wry` trong `Cargo.toml`,
+  `Microsoft.Web.WebView2`, `webview_windows`) mà không khai `webview2` ⇒ TRƯỢT; Tauri thiếu `--disable-background-networking` (cấu hình
+  hoặc mã Rust) ⇒ TRƯỢT; `os_components` sai khuôn ⇒ thoát 2. `test-check-network-egress.sh` +13 ca (57/57).
+- **`PRODUCT_POLICY.md` v5.2.0** mục 6: dòng app dùng WebView2.
+- Ảnh hưởng: repo Tauri chưa có `network-egress.json` (tsucwico, ubnd-app, ubnd-app-tong, tsudev-luyen-go-phim) chưa chạy cổng; khi thêm tệp
+  khai phải khai `os_components` + cờ làm cứng. tsuguard khai lại `network-egress.json` (phiếu `20261203-KN6R` ở tsuguard).
+
 ## 13.3.0 - 03/12/2026
 
 Phase **HD3** - ủy quyền thường trực tự PR/duyệt/gộp/deploy việc của tài khoản trên máy; tài khoản ngoài máy ⇒ báo ngay (phiếu
