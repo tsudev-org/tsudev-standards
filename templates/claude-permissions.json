@@ -1,8 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review * --approve)",
-      "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review * --approve --body *)",
+      "Bash(python3 ~/.claude/hooks/duyet-pr.py *)",
       "Bash(GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh pr merge * --merge)",
       "Bash(GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh pr merge * --merge --match-head-commit *)",
       "Bash(npx wrangler r2:*)",
@@ -34,8 +33,9 @@
       "Bash(gh pr merge --admin*)",
       "Bash(GH_TOKEN=* gh pr merge * --admin*)",
       "Bash(GH_TOKEN=* gh pr merge --admin*)",
-      "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr merge*)",
-      "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review * --request-changes*)",
+      "Bash(GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) *)",
+      "Bash(GH_TOKEN=* gh pr review * --approve*)",
+      "Bash(gh pr review * --approve*)",
       "Bash(GH_TOKEN=$(gh auth token --user tsudev-tsudev) *)",
       "Bash(gh auth switch*)",
       "Bash(gh repo delete*)",

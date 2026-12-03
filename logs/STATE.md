@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase AD15, mã XONG)**: chủ dự án ủy quyền agent tự Approve không cần thao tác ⇒ ADR-0015, bộ quy ước `13.12.0`: công cụ
+> `duyet-pr.py` (rào chắn tất định, 29 ca test), mẫu quyền allow đúng công cụ + deny Approve trần. Nhánh `ad15-tu-approve-qua-duyet-pr`. PR
+> chạm bản gốc hook ⇒ nhóm DỪNG ⇒ chủ dự án Approve PR này. Phiếu mới chờ: `20261203-HD7` (tsutmylink: lớp bản sắc `tmylink` + DNS; trùng
+> mã HD7 cũ ⇒ đổi khi xử lý).
+> 👤 [OWNER]: Approve PR AD15; cài `duyet-pr.py` + `kiem-tai-khoan-may.sh` vào thư mục hook máy; `ap-mau-quyen.py --ghi`.
+> **Bước tiếp**: gộp ⇒ `v13.12.0`; agent `--thu` trên PR thật; "tiếp HD7-tmylink"; "tiếp RQ1" sau 05/12 10:44.
+
 > **03/12/2026 (Phase KN10 phát hành)**: #221 gộp (`6cc1090`) ⇒ tag + release `v13.11.0`. Ruleset ADR-0011 chủ dự án đã áp cho tsumind +
 > tsufiles (1 duyệt, 0 bypass). Bài học lặp lại: PR xếp chồng ⇒ `gh pr update-branch` NGAY sau khi PR dưới gộp, TRƯỚC khi xin duyệt.
 > 👤 [OWNER]: áp mẫu quyền 13.11.0 trên máy: `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py`, rồi `--ghi`.

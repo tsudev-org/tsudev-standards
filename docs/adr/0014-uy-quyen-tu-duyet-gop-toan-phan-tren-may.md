@@ -58,6 +58,8 @@ Bộ phân loại quyền của Claude Code (auto mode) chặn `gh pr review --a
    `main` chỉ đổi qua PR + check. Cảnh báo: quy tắc `allow` tắt lớp "Undermining Oversight" cho đúng các lệnh
    đó trên MỌI phiên của máy; hook `quyen-guard.py`, `ghi-github-guard.py` và `deny` vẫn chạy. Lệnh phải đứng RIÊNG (không ghép `;`/`&&`
    với lệnh khác), nếu không sẽ không khớp quy tắc và rơi về bộ phân loại.
+2a. **Từ 13.12.0 - ADR-0015**: Approve CHỈ qua công cụ rào chắn `duyet-pr.py` (chủ dự án cài ngoài tầm ghi của agent, một quy tắc
+   `allow`); mẫu bỏ `allow` Approve trần và `deny` mọi lệnh dùng token người duyệt. Điểm 2 ở trên chỉ còn giá trị lịch sử cho Approve.
 3. Dự phòng khi chưa có quy tắc: agent đưa chủ dự án một dòng `! <lệnh>` sẵn chạy cho mỗi PR (Approve rồi gộp), làm tiếp việc khác -
    không dừng cả phiên.
 

@@ -703,3 +703,12 @@ Nghiệm thu: repo con sync bản sửa có cổng 5j, 5j in ĐẠT/TRƯỢT th�
 
 Nghiệm thu: mẫu có đủ dòng mục 2 phiếu; tài liệu ghi thứ tự gộp; `check-standards.sh` đạt; CI xanh.
 
+## Phase AD15 - Agent tự Approve qua công cụ rào chắn `duyet-pr.py` (ADR-0015, chủ dự án ủy quyền 03/12/2026) - mã XONG 03/12/2026 (`13.12.0`)
+
+- [x] `duyet-pr.py` + 29 ca test (cổng 6d); mẫu quyền allow công cụ, deny Approve trần + token người duyệt; `ap-mau-quyen.py` gỡ allow cũ
+- [x] ADR-0015; ADR-0014 2.4 điểm 2a; `AGENT_PROTOCOL.md` v2.20.0; `SECURITY_BASELINE.md` v3.12.0; README hook
+- [ ] PR (nhóm DỪNG: bản gốc hook agent) ⇒ 👤 chủ dự án duyệt dòng `!` ⇒ gộp ⇒ tag + release `v13.12.0`
+- [ ] 👤 cài `duyet-pr.py` + `kiem-tai-khoan-may.sh` vào thư mục hook máy; `ap-mau-quyen.py --ghi`; agent chạy thử `--thu` trên một PR thật
+
+Nghiệm thu: PR của máy ngoài nhóm DỪNG được agent Approve không cần chủ dự án; nhóm DỪNG thoát 3; `check-standards.sh` đạt; CI xanh.
+
