@@ -690,7 +690,7 @@ Nghiệm thu: `check-standards.sh` đạt; `test-kiem-tai-khoan-may.sh`, `test-q
 - [x] Cổng 5j thành vỏ `check-kien-truc-phu.sh` nhúng Python (đi qua bản sync cũ ở repo con); bộ lọc sync `\.(sh|py)$`
 - [x] `sync-standards.sh --check` báo LỆCH khi thiếu script trong `sync-scripts.list`; 5j TRƯỢT khi ghim >= 13.10.1 mà thiếu cổng
 - [x] Thử đầu-cuối bằng bản sync `v13.10.0`; ADR-0011 2.5 điểm 4 (ruleset = nhóm DỪNG ADR-0014, chủ dự án chạy)
-- [ ] PR (làn B: `scripts/check-*`, `sync-standards.sh`) ⇒ rà, duyệt + gộp (ADR-0014) ⇒ tag + release `v13.10.1`; nhắn tsuguard + repo KN5R
+- [x] PR #220 ⇒ chủ dự án Approve, agent gộp `3c725d5` ⇒ tag + release `v13.10.1`; đã nhắn tsuguard
 
 Nghiệm thu: repo con sync bản sửa có cổng 5j, 5j in ĐẠT/TRƯỢT thật, `--check` bắt tệp thiếu; `check-standards.sh` đạt; CI xanh.
 

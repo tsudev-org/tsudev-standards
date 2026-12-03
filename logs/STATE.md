@@ -3,6 +3,9 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (Phase LO5 phát hành)**: chủ dự án Approve #220 (dòng `!`), agent gộp (`3c725d5`) ⇒ tag + release `v13.10.1`; đã nhắn tsuguard
+> sync. **Bước tiếp**: chủ dự án Approve #221 ⇒ gộp ⇒ `v13.11.0`; nhắc 15 repo KN5R dùng 13.10.1+.
+
 > **03/12/2026 (Phase KN10, mã XONG)**: nhánh `kn10-mau-quyen-vong-doi-pr` (xếp sau #220), bộ quy ước `13.11.0`: mẫu quyền phủ cả vòng đời PR
 > (đẩy nhánh, `--force-with-lease`, mở PR, `update-branch`, `run rerun`, gộp `--delete-branch`, deploy `npm --workspace apps/* run deploy`),
 > deny đẩy `main` + ép đẩy trần; ADR-0014 2.4.1 thứ tự gộp khi check ghim duyệt theo head SHA. Phiếu KN10 ĐÃ XỬ LÝ.
