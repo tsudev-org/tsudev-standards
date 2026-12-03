@@ -36,6 +36,15 @@ expect 1 "websocket ra ngoài" "$d"
 d=$(mk xmlns); printf '<svg xmlns="http://www.w3.org/2000/svg"/>\n<a href="http://schemas.android.com/apk/res/android"/>\n' > "$d/src/a.html"
 expect 0 "không gian tên XML không phải đường mạng" "$d"
 
+d=$(mk winget-schema); printf 'HEAD = "# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.10.0.schema.json"\n' > "$d/src/sinh.py"
+expect 0 "URL lược đồ winget trên aka.ms (KN-0004)" "$d"
+
+d=$(mk aka-khac); echo 'u = "https://aka.ms/tai-ve-gi-do"' > "$d/src/a.py"
+expect 1 "aka.ms đường dẫn khác vẫn trượt" "$d"
+
+d=$(mk aka-gia); echo 'u = "https://aka.ms/winget-manifest.version.1.10.0.schema.json.x/y"' > "$d/src/a.py"
+expect 1 "aka.ms giả đuôi lược đồ vẫn trượt" "$d"
+
 d=$(mk vidu); echo '// xem https://example.com/doc' > "$d/src/a.rs"
 expect 0 "tên miền ví dụ RFC 2606" "$d"
 

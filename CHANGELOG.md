@@ -8,6 +8,14 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.23.1 - 04/12/2026
+
+PATCH (phiếu KN-0004 từ tsutmylink): **cổng egress 5f nhận URL lược đồ winget**.
+
+- `scripts/check-network-egress.sh`: miễn đúng URL `https://aka.ms/winget-manifest.<Loai>.<x.y.z>.schema.json` (dòng
+  `# yaml-language-server: $schema=...` đầu manifest winget tự sinh) - khớp theo URL đầy đủ, KHÔNG miễn cả `aka.ms` (bộ chuyển hướng chung).
+- `scripts/test-check-network-egress.sh`: 57 ⇒ 60 ca (lược đồ winget đạt; `aka.ms/<khác>` và đuôi giả vẫn trượt).
+
 ## 13.23.0 - 04/12/2026
 
 MINOR (Phase KV1 phần cuối, ADR-0007, hàng đợi Q8): **đưa token máy vào kho bí mật không qua chat/terminal**.
