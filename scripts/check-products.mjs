@@ -27,6 +27,11 @@ const MIN_HUE_GAP = 20; // độ OKLCH giữa màu chính của hai sản phẩm
 const MIN_DELTA_E = 0.045; // ΔE OKLab tối thiểu giữa màu chính hai sản phẩm
 const NEAR_DELTA_E = 0.08; // dưới ngưỡng này: hai sản phẩm MUST khác cả layout lẫn shape
 const DANGER_GAP = 15; // độ OKLCH tối thiểu giữa màu chính và danger
+// Vòng trầm (ADR-0016): hai màu chính khác độ bão hoà OKLCH >= RING_CHROMA ở một chế độ thì ở chế độ đó chỉ cần cách
+// RING_HUE_GAP độ, đổi lại ΔE >= RING_DELTA_E (vẫn khác layout + shape + motif như mọi cặp gần nhau).
+const RING_CHROMA = 0.04;
+const RING_HUE_GAP = 15;
+const RING_DELTA_E = 0.05;
 
 const ROLES = ['text-link', 'primary', 'primary-hover', 'primary-active', 'on-primary', 'focus-ring', 'accent', 'glow', 'icon-info', 'icon-nav'];
 const TEXT_BGS = ['bg-base', 'bg-surface', 'bg-subtle', 'bg-hover'];
@@ -97,13 +102,17 @@ for (let i = 0; i < products.length; i++) {
     let near = false;
     for (const theme of ['light', 'dark']) {
       const [x, y] = [a.colors[theme].primary, b.colors[theme].primary];
-      const gap = hueGap(hexToOklch(x).H, hexToOklch(y).H);
+      const [ox, oy] = [hexToOklch(x), hexToOklch(y)];
+      const gap = hueGap(ox.H, oy.H);
       const dE = deltaE(x, y);
+      const ring = Math.abs(ox.C - oy.C) >= RING_CHROMA;
+      const [needGap, needDE] = ring ? [RING_HUE_GAP, RING_DELTA_E] : [MIN_HUE_GAP, MIN_DELTA_E];
       if (gap < minGap[0]) minGap = [gap, `${a.id}/${b.id} ${theme}`];
       if (dE < minDE[0]) minDE = [dE, `${a.id}/${b.id} ${theme}`];
       // Lớp đã có kế nhiệm (supersededBy) sắp gỡ: chỉ còn kiểm ΔE + layout/shape, không giữ chỗ trên vòng sắc độ.
-      if (gap < MIN_HUE_GAP && !a.supersededBy && !b.supersededBy) err(`${a.id} và ${b.id}: màu chính ${theme} cách ${gap.toFixed(0)}° < ${MIN_HUE_GAP}°`);
-      if (dE < MIN_DELTA_E) err(`${a.id} và ${b.id}: màu chính ${theme} ΔE ${dE.toFixed(3)} < ${MIN_DELTA_E}`);
+      const tag = ring ? ' (vòng trầm)' : '';
+      if (gap < needGap && !a.supersededBy && !b.supersededBy) err(`${a.id} và ${b.id}: màu chính ${theme} cách ${gap.toFixed(0)}° < ${needGap}°${tag}`);
+      if (dE < needDE) err(`${a.id} và ${b.id}: màu chính ${theme} ΔE ${dE.toFixed(3)} < ${needDE}${tag}`);
       if (dE < NEAR_DELTA_E) near = true;
     }
     if (near && (a.layout === b.layout || a.shape === b.shape)) {
