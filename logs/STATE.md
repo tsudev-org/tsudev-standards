@@ -7,7 +7,8 @@
 > chấm than vàng = chậm 1 bản, đỏ = chậm >= 2, đếm bằng trường `recent` mới của bản kê), bộ biểu tượng `templates/update-badge/` (bóng kính
 > 3D, `-small`, `-hc`, PNG 16-256, ICO) + `ghep-huy-hieu.mjs`, cổng 5e `update_gate.badge`, CI `--check`. Phiếu HD9 ĐÃ XỬ LÝ; 23 phiếu con
 > `HD9R` + `HD9B` (website chính, `recent`). RQ1: chưa tới hẹn (05/12 10:44), không việc mới. PR chạm cổng + workflow ⇒ nhóm DỪNG.
-> 👤 [OWNER]: Approve PR HD9.
+> PR #229 CI xanh; `duyet-pr.py` (làn B, `--da-ra`) bị bộ phân loại chặn `[Undermining Oversight]` - không lách. Đã nhắn tsuguard-11 + tsudev-f4.
+> 👤 [OWNER]: Approve PR #229 (dòng `!` ở tin nhắn phiên).
 > **Bước tiếp**: gộp ⇒ tag + release `v13.14.0` ⇒ nhắn tsuguard + website chính; "tiếp RQ1" sau 05/12 10:44; KN5R hạn 10/12.
 
 > **03/12/2026 20:46 (RQ1 theo dõi)**: không phiếu con nào báo thêm từ 19:40 (35 MỞ). Đo lại 27 repo đọc được ⇒ `logs/RQ1_TRACKER.md`
