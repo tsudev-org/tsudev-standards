@@ -17,11 +17,11 @@
 | `tsumind-ui-flutter` | `tsudev-ui-flutter` | - | - | - | MỞ |
 | `tsudisk` | `tsudisk` | - | - | - | MỞ |
 | `tsufiles` | `tsufiles` | - | - | - | MỞ |
-| `tsuguard` | `tsuguard` | - | - | - | MỞ |
+| `tsuguard` | `tsuguard` | 13.22.0 (PR #38) | `per-user` | chờ Phase DP-0003 (cài ngầm + test (a)-(e)) | ĐANG XỬ LÝ 04/12 |
 | `tsulink` | `tsulink` | - | - | - | MỞ |
 | `tsuscan` | `tsuscan` | - | - | - | MỞ |
 | `tsuswico` | `tsuswico` | - | - | - | MỞ |
-| `tsutmylink` | `tsutmylink` | - | thiếu (đã có `app-integrity.json`) | thiếu | MỞ |
+| `tsutmylink` | `tsutmylink` | 13.23.1 (PR #20) | xem phiếu | chờ Phase DP-0003, trước bản phát hành kế tiếp | ĐANG XỬ LÝ 04/12 |
 | `tsutramon` | `tsutramon` | - | - | - | MỞ |
 | `tsumind-chu-chim-vo-canh` | `tsugamelabs/tsudev-chu-chim-vo-canh` | - | - | - | MỞ |
 | `tsumind-game-kit` | `tsugamelabs/tsudev-game-kit` | - | - | - | MỞ |
