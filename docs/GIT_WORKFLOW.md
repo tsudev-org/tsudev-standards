@@ -251,7 +251,8 @@ tài liệu. Đổi tên làm tên cũ **trống**; ai chiếm được tên cũ
   mục kiểm kê: `scripts/b11/gh-url-audit.sh --owner <tên>` = 0 (trừ log lịch sử, tài liệu bản cũ neo thẻ) hoặc ADR chấp nhận rủi ro.
 - Đổi tên xong `MUST` giữ tên cũ **cùng lúc** bằng tài khoản/org trống mang tên cũ, rồi thêm tên cũ vào danh sách bất khả xâm
   phạm (`AGENTS.md` mục 4). Tài khoản/org giữ tên `MUST NOT` chứa repo trùng tên repo cũ (tạo repo cùng tên cắt chuyển hướng).
-- `CODEOWNERS`, ruleset bypass actor, danh sách người duyệt `MUST` dùng **team của org** (`@tsumind-org/chu-so-huu`), `MUST NOT`
+- `CODEOWNERS`, ruleset bypass actor, danh sách người duyệt `MUST` dùng **team của org** (`@tsumind-org/maintainers`; tên chuyển tiếp
+  `chu-so-huu` - `NAMING_CONVENTION.md` mục 20.2), `MUST NOT`
   dùng tên người: đổi tên người làm quy tắc mất hiệu lực im lặng (`Unknown owner`) hoặc trỏ sang tài khoản khác chiếm tên.
 - Link updater, manifest, tài liệu tải về `MUST` dùng URL org (`github.com/tsumind-org/<repo>`), không dùng tài khoản cá nhân.
 - Kiểm: `check-standards.sh` mục 5c (tên người trong `CODEOWNERS` + `GET repos/{owner}/{repo}/codeowners/errors` khi có `gh`).

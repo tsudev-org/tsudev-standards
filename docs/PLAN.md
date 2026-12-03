@@ -42,9 +42,9 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 | Q1 ✅ | Rà PLAN (XONG 03/12/2026) | Đánh `[x]` mục đã xong mà quên đánh: HD4 (`v13.5.0`), AG1 (`v13.9.0`), WR1, HD5 (`actionlint`/`zizmor` đã có ở `~/.local/bin` - đối chiếu sha256 ghim), XD4 (tuỳ chọn ⇒ quyết làm/không), NN1, UT1 (đối chiếu tracker) | nhỏ | Kiểm bằng tag/release/`gh` trước khi đánh; mục nào chưa xong ghi rõ còn gì |
 | Q2 | MTA1 phần A | ⏰ **09/12/2026**: MTA-STS `enforce` theo mục 00 phiếu MTA1; `tsumind.com` lịch riêng >= 15/12 | hạ tầng | Không làm trước ngày |
 | Q3 | RQ1 | ⏰ sau 05/12 10:44: soạn ruleset repo chưa báo ⇒ dòng `!`; đo lại tracker | bảo mật | `logs/RQ1_TRACKER.md` |
-| Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
+| Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), DP-0002 (TEN1, hạn 11/12), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
 | Q5 ✅ | TM12 (XONG 03/12/2026, PR #235, release `v13.16.0`) | Dọn chữ `tsudev` sót trong bộ quy ước: script phân loại bất biến/sót, đổi theo lô, release | vừa | Giữ định danh đã công bố |
-| Q6 | TEN1 | Định danh kỹ thuật tiếng Anh, team `maintainers`: đo chuyển hướng tên team, sửa `NAMING_CONVENTION`, cổng 5c nhận hai tên, đổi team, phiếu con | vừa | Đổi team bằng `tsumind-tsudev` (admin); CODEOWNERS ⇒ nhóm DỪNG |
+| Q6 ⏳ | TEN1 (mã XONG 04/12/2026, `v13.20.0`; chờ 👤 tạo team) | Định danh kỹ thuật tiếng Anh, team `maintainers`: đo chuyển hướng tên team, sửa `NAMING_CONVENTION`, cổng 5c nhận hai tên, đổi team, phiếu con | vừa | Đổi team bằng `tsumind-tsudev` (admin); CODEOWNERS ⇒ nhóm DỪNG |
 | Q7 | CN2 | Cập nhật một chạm + `INSTALL_LOCATIONS.md`, cổng 8.1 `install_scope`/`silent_update`, phiếu con | lớn | Opus |
 | Q8 | KV1 | Công cụ tạo tệp nhập Secrets Manager + `tsu-kv so-sanh`, phiếu con repo token tầng 2 | bảo mật | Opus; không đọc giá trị bí mật |
 | Q9 | TM4 phần A | DS lên vùng cha, workflow lệch DNS định kỳ + sao lưu tuần, trang giữ chỗ `tsumind.com` | hạ tầng | Cần secret chỉ-đọc ở repo ⇒ nếu thiếu ghi `[OWNER]` |
@@ -63,6 +63,7 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 - DUY1: thu hồi OAuth app "GitHub CLI" của `nguyentrangtinhsu` (trình duyệt).
 - TM4: xác minh email ICANN `tsumind.com` (nếu Registrar yêu cầu).
 - TM8 bước 5: tạo lại org trống `tsudev-org` khi `grep github.com/tsudev-org` = 0 (agent đo và báo khi đủ điều kiện).
+- TEN1: tạo team `maintainers` + cấp quyền như team cũ (dòng `!` STATE 04/12/2026).
 - Mọi PR nhóm DỪNG phát sinh từ hàng đợi (dòng `!` agent đưa ra).
 
 ## Kế hoạch huy hiệu
@@ -411,9 +412,12 @@ Agent chọn theo đề xuất phiếu (chủ dự án ủy quyền chọn phư�
 
 Phiếu `logs/handover/20261202-TEN1_*`. Xem phiếu KV1 mục A5.
 
-- [ ] Đo: đổi tên team GitHub có giữ chuyển hướng `@tsumind-org/chu-so-huu` không; kiểm `codeowners/errors` mọi repo dùng team
-- [ ] `NAMING_CONVENTION.md`: định danh kỹ thuật tiếng Anh kebab-case theo quy ước nền tảng; cổng 5c + cổng bản quyền nhận cả hai tên (chuyển tiếp) + test
-- [ ] Đổi team (chủ dự án/agent admin) + phiếu con các repo; release
+- [x] Đo (04/12/2026, phiếu `DP-0002` mục 2): 5 repo CODEOWNERS trỏ team, errors = 0; không ruleset bypass bằng team; chọn tạo team MỚI
+      (đổi slug làm CODEOWNERS gãy ngay) ⇒ câu hỏi chuyển hướng tên team không còn liên quan
+- [x] `NAMING_CONVENTION.md` v1.4.0 mục 20; cổng 5c + cổng bản quyền + `hang-doi-phe-duyet.mjs` nhận cả hai tên + test (5c 7 ca, bản quyền 27 ca)
+- [x] Phiếu con `DP-0002.<repo>` (7 repo); release `v13.20.0`
+- [ ] 👤 Tạo team `maintainers` (hook chặn agent - dòng `!` STATE 04/12) ⇒ agent đổi CODEOWNERS bộ quy ước (PR nhóm DỪNG) + ruleset `main-protection`
+- [ ] Theo dõi `DP-0002` (Q4); xong cả bảng ⇒ gỡ team cũ + bỏ tên chuyển tiếp khỏi cổng (MINOR)
 
 ## Phase KV1 - Kho bí mật có CLI cho máy agent (Bitwarden Secrets Manager, ADR-0007) - làm bằng Opus
 

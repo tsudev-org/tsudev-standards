@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0001
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: ĐÃ XỬ LÝ (04/12/2026, phần agent; CLAUDE.md máy chờ chủ dự án)
+- **Trạng thái**: ĐÓNG (04/12/2026; CLAUDE.md máy đã thêm mục "🧭 Tự chủ + sự cố ⇒ phiếu" trỏ `AGENT_PROTOCOL.md` 6.5 + 6.6)
 - **Ưu tiên**: cao - quyết định của chủ dự án, chạm `SECURITY_BASELINE.md` 12.9 + `AGENT_PROTOCOL.md`; cần ADR
 
 ## 1. Bối cảnh
@@ -32,7 +32,7 @@ Trong P8 M7 (tsutmylink), bộ phân loại auto mode chặn agent thêm một d
       kiểu `gh pr merge:*`), sao lưu trước khi ghi, in diff. Chủ dự án gõ `! bash <đường dẫn>` một lần cho cả máy; cập nhật mẫu ⇒ chạy lại.
 - [ ] Mẫu quyền: cân nhắc `allow` sửa `network-egress.json` CHỈ khi có cổng tất định phía sau (mục `scan_exclude` mới phải là tệp ngoài mã
       sản phẩm: `site/scripts/**`, `packaging/tools/**`, `scripts/**`), hoặc tốt hơn: cổng egress tự bỏ qua các thư mục công cụ dựng đó.
-- [ ] Ghi chính sách vào CLAUDE.md toàn máy và `AGENT_PROTOCOL.md`.
+- [x] Ghi chính sách vào CLAUDE.md toàn máy và `AGENT_PROTOCOL.md`.
 
 ## 4. Bài học rút ra
 
@@ -57,4 +57,4 @@ Chủ dự án cũng đã ra cùng yêu cầu trực tiếp ở phiên điều p
   `packaging/tools/**`) thu hẹp phạm vi một cổng bảo mật ⇒ làm ở Phase riêng có đo đạc các repo + ADR; trước mắt repo khai `scan_exclude`
   kèm lý do (sửa khai báo cổng ⇒ có thể cần dòng `!`).
 - **CLAUDE.md toàn máy**: việc của chủ dự án (agent không sửa); nội dung cần thêm: một dòng trỏ `AGENT_PROTOCOL.md` 6.5 + 6.6.
-- **Trạng thái**: ĐÃ XỬ LÝ 04/12/2026 (phần agent); mục CLAUDE.md máy chờ chủ dự án.
+- **Trạng thái**: ĐÓNG 04/12/2026 - mục CLAUDE.md máy đã xong (chủ dự án ủy quyền, phiên tsutmylink thêm; báo lại phiên điều phối cùng ngày).

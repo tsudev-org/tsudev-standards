@@ -3,7 +3,7 @@
  * hang-doi-phe-duyet.mjs - HÀNG ĐỢI PHÊ DUYỆT của chủ dự án (DUY1, ADR-0001). CHỈ ĐỌC.
  *
  * Liệt kê PR đang mở cần chủ dự án duyệt: check "Bảo vệ bản quyền" đỏ, hoặc đang chờ review của team
- * `@tsumind-org/chu-so-huu` / người trong `nguoi_duyet`, hoặc ruleset báo còn thiếu review (REVIEW_REQUIRED). Với mỗi PR, chạy lại logic cổng chuẩn
+ * `@tsumind-org/maintainers` (hoặc tên chuyển tiếp `chu-so-huu`) / người trong `nguoi_duyet`, hoặc ruleset báo còn thiếu review (REVIEW_REQUIRED). Với mỗi PR, chạy lại logic cổng chuẩn
  * (templates/ban-quyen/bao-ve-ban-quyen.mjs) trên cấu hình nhánh gốc để in đúng tệp/dòng cần duyệt.
  * Agent chỉ BÁO danh sách này cho chủ dự án (một lần, cuối phiên); KHÔNG BAO GIỜ Approve.
  *
@@ -22,7 +22,7 @@ const { phanTich, chuanHoaCauHinh } = await import(
 );
 
 const CHECK_NAME = 'Bảo vệ bản quyền';
-const TEAM_DUYET = new Set(['tsumind-org/chu-so-huu']);
+const TEAM_DUYET = new Set(['tsumind-org/maintainers', 'tsumind-org/chu-so-huu']); // chu-so-huu: tên chuyển tiếp (TEN1)
 const NGUOI_DUYET_MAC_DINH = new Set(['nguyentrangtinhsu']);
 
 const args = process.argv.slice(2);
