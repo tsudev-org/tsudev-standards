@@ -560,10 +560,10 @@ Nghiệm thu: ADR-0012 + tài liệu có trong bộ quy ước; hồ sơ OpenSSF
 
 Nghiệm thu: `check-standards.sh` đạt; test cổng mới đạt; CI xanh; phiếu con đã gửi.
 
-## Phase CI1c - `ci-cho.sh` ở repo fork (phiếu `20261203-LO1` từ tsufiles)
+## Phase CI1c - `ci-cho.sh` ở repo fork (phiếu `20261203-LO1` từ tsufiles) - XONG trong VA1 (`13.2.1`)
 
-- [ ] Chọn đúng repo khi `gh repo view` trả upstream của fork; mã thoát 4 (không phải 1) cho ca này + ca test
-- [ ] Điền mục 7 phiếu LO1, nhắn tsufiles
+- [x] Chọn đúng repo khi `gh repo view` trả upstream của fork; mã thoát 4 (không phải 1) cho ca này + ca test
+- [x] Điền mục 7 phiếu LO1, nhắn tsufiles
 
 Nghiệm thu: `test-ci-cho.sh` đạt mọi ca cũ + mới; `check-standards.sh` đạt.
 
@@ -576,3 +576,13 @@ Nghiệm thu: `test-ci-cho.sh` đạt mọi ca cũ + mới; `check-standards.sh`
 - [x] Nhắn tsulink/tsufiles/tsumind; điền mục 7 phiếu KN4
 
 Tiêu chí nghiệm thu: `test-ci-cho.sh` đạt mọi ca (cũ + mới), `check-standards.sh` đạt, CI #194 xanh (dùng `ci-cho.sh` để chờ).
+
+## Phase VA1 - Bản vá script `13.2.1` (phiếu `20261203-LO4` từ tsumind + CI1c) - mã XONG 03/12/2026, chờ 👤 duyệt PR (chạm `scripts/`)
+
+- [x] `gh-ra-quet.sh --sau`: bẫy `pipefail` + `|| echo 0` ở npm/cargo/flutter ⇒ `so_nguyen`; 3 ca test (mã cũ trượt 7 ca)
+- [x] `ci-cho.sh`: REPO từ `origin` trước `gh repo view`; PR không tồn tại ⇒ mã 4; 5 ca test (CI1c)
+- [x] Sửa nhãn `tsudev-tsudev` sót: `ci-cho.sh` `GH_USER` mặc định, câu ủy quyền phát hành trong `cap-quyen-agent-may.py`
+- [x] VERSION/CHANGELOG `13.2.1`, MANIFEST, điền mục 7 phiếu LO4 + LO1, nhắn phiên gửi
+- [ ] 👤 duyệt + gộp PR ⇒ tag có chú thích + release `v13.2.1`; 👤 chạy lại `cap-quyen-agent-may.py --ghi` trên máy
+
+Nghiệm thu: `test-gh-ra-quet.sh` 22/22, `test-ci-cho.sh` 27/27, `check-standards.sh` đạt, CI xanh.

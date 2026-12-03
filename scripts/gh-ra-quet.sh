@@ -111,6 +111,9 @@ AUDIT="-"; GL="-"; TG="-"
 quet_sau() {
   [ -d "$THU_MUC/.git" ] || { echo "(--sau: $THU_MUC không phải bản sao git - bỏ qua)"; return; }
   local tong=0 co=0 n
+  # npm/cargo audit thoát khác 0 khi CÓ lỗ hổng: với pipefail, `... | jq ... || echo 0` NỐI thêm "0" (phiếu LO4).
+  # Lấy mặc định SAU khi gán và chỉ nhận số nguyên không âm.
+  so_nguyen() { local -n _v="$1"; _v="${_v:-0}"; [[ "$_v" =~ ^[0-9]+$ ]] || _v=0; }
   # Tệp khoá ở gốc VÀ thư mục con (vd. website/, ui/, crates/x) - bỏ node_modules, target, .git; sâu tối đa 4 cấp.
   tim_khoa() { find "$THU_MUC" -maxdepth 4 \( -name node_modules -o -name .git -o -name target -o -name vendor \) -prune \
       -o -type f -name "$1" -print 2>/dev/null | LC_ALL=C sort; }
@@ -119,14 +122,14 @@ quet_sau() {
     [ -n "$f" ] || continue
     command -v npm >/dev/null || { echo "npm: có $f nhưng máy thiếu npm - bỏ qua"; break; }
     d="$(dirname "$f")"; rel="${d#"$THU_MUC"}"; rel="${rel#/}"; rel="${rel:-.}"
-    n=$( (cd "$d" && npm audit --json 2>/dev/null) | jq '.metadata.vulnerabilities.total // 0' 2>/dev/null || echo 0)
+    n=$( (cd "$d" && npm audit --json 2>/dev/null) | jq '.metadata.vulnerabilities.total // 0' 2>/dev/null); so_nguyen n
     echo "npm audit ($rel): $n lỗ hổng"; tong=$((tong + n)); co=1
   done < <(tim_khoa package-lock.json)
   while IFS= read -r f; do
     [ -n "$f" ] || continue
     command -v cargo-audit >/dev/null || { echo "cargo-audit: có $f nhưng máy thiếu cargo-audit - bỏ qua"; break; }
     d="$(dirname "$f")"; rel="${d#"$THU_MUC"}"; rel="${rel#/}"; rel="${rel:-.}"
-    n=$( (cd "$d" && cargo audit --json 2>/dev/null) | jq '.vulnerabilities.count // 0' 2>/dev/null || echo 0)
+    n=$( (cd "$d" && cargo audit --json 2>/dev/null) | jq '.vulnerabilities.count // 0' 2>/dev/null); so_nguyen n
     echo "cargo audit ($rel): $n lỗ hổng"; tong=$((tong + n)); co=1
   done < <(tim_khoa Cargo.lock)
   if compgen -G "$THU_MUC/*.sln" >/dev/null || [ -n "$(find "$THU_MUC" -maxdepth 3 -name '*.csproj' -print -quit 2>/dev/null)" ]; then
@@ -137,7 +140,7 @@ quet_sau() {
   fi
   if [ -f "$THU_MUC/pubspec.lock" ]; then
     if command -v flutter >/dev/null; then
-      n=$( (cd "$THU_MUC" && flutter pub outdated --json 2>/dev/null) | jq '[.packages[]?|select(.isDiscontinued==true or (.advisories//[]|length>0))]|length' 2>/dev/null || echo 0)
+      n=$( (cd "$THU_MUC" && flutter pub outdated --json 2>/dev/null) | jq '[.packages[]?|select(.isDiscontinued==true or (.advisories//[]|length>0))]|length' 2>/dev/null); so_nguyen n
       echo "flutter pub outdated: $n gói ngừng/có cảnh báo"; tong=$((tong + n)); co=1
     else echo "flutter: có pubspec.lock nhưng máy thiếu flutter - bỏ qua"; fi
   fi

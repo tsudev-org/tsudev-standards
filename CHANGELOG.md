@@ -8,6 +8,26 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.2.1 - 03/12/2026
+
+Phase **VA1** - bản vá script (phiếu `20261203-LO4` từ tsumind, `20261203-LO1` từ tsufiles = Phase CI1c). PATCH: sửa lỗi, không đổi quy định.
+
+- **`gh-ra-quet.sh --sau`** (LO4): `npm audit`/`cargo audit` thoát khác 0 khi CÓ lỗ hổng; với `pipefail`, `... | jq ... || echo 0` NỐI thêm
+  `0` (`n` = `18\n0`) ⇒ lỗi số học, script dừng trước gitleaks/tsuguard và không in TSV - đúng ở repo cần số đo nhất. Nay lấy mặc định SAU
+  khi gán (`so_nguyen`: rỗng/không phải số ⇒ 0), áp cả nhánh `flutter pub outdated`. Test thêm 3 ca (npm giả thoát 1, cargo thoát 1, đầu ra
+  hỏng); mã cũ trượt 7 ca ⇒ test bắt đúng lỗi. `test-gh-ra-quet.sh` 22 ca.
+- **`ci-cho.sh`** (LO1/CI1c): repo đích lấy theo `REPO` > remote `origin` (chuẩn hoá ssh/https về `owner/name`) > `gh repo view` - ở hard fork
+  có `upstream` mà chưa `gh repo set-default`, `gh repo view` trả repo upstream. PR không tồn tại (gh api 404 kèm `--jq` in `"  -"`) trước
+  đây đi tiếp và thoát 1 như "đỏ"; nay thoát **4** kèm "không thấy PR <n> ở <repo>". `REPO` sai dạng ⇒ 4. `test-ci-cho.sh` 27 ca.
+- **Nhãn tài khoản sót từ 13.0.1**: `ci-cho.sh` mặc định `GH_USER=tsudev-tsudev` (nhãn này nay là tài khoản giữ tên `cam`; `ci-cho` có
+  dispatch workflow = thao tác ghi) ⇒ `tsumind-tsudev`. `cap-quyen-agent-may.py`: câu ủy quyền phát hành tự động đổi `--user tsudev-tsudev`
+  ⇒ `--user tsumind-tsudev`.
+
+**Hướng dẫn cho repo con**: sync lên `v13.2.1` rồi chạy lại `gh-ra-quet.sh --sau` nếu lần đo RQ1 trước dừng ở dòng "arithmetic syntax error".
+**Máy agent** (👤): chạy lại `python3 scripts/cap-quyen-agent-may.py --ghi` để thay câu ủy quyền cũ trong `~/.claude/settings.json`.
+
+---
+
 ## 13.2.0 - 03/12/2026
 
 Phase **HH1** - chương trình huy hiệu/chứng nhận cho mọi sản phẩm (chủ dự án yêu cầu 03/12/2026). MINOR: thêm quy định + cổng.

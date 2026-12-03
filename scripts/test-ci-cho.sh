@@ -16,6 +16,7 @@ cat > "$T/bin/gh" <<'G'
 FX="$FX_DIR"
 case "$1 $2" in
   "api user") echo agent; exit 0 ;;
+  "repo view") echo upstream/goc; exit 0 ;;   # như hard fork chưa `gh repo set-default`: gh trả repo upstream (LO1)
   "workflow run") echo "$3 $*" >> "$FX/dispatch.log"
     # Mô phỏng lần chạy thật 03/12: run dispatch có ngay ($FX/sau-kich.json); run trễ của sự kiện PR tới sau ($FX/tre.json, TRE_GIA giây).
     ref="${!#}"; s="sha${ref#nhanh}"
@@ -28,6 +29,7 @@ if [[ "$1" == api ]]; then
   url="$2"; shift 2; q="."
   while [[ $# -gt 0 ]]; do [[ "$1" == --jq ]] && q="$2"; shift; done
   case "$url" in
+    */pulls/404) echo "  -"; exit 1 ;;   # gh api 404 kèm --jq: in "  -" rồi thoát 1 (LO1)
     */pulls/*) n="${url##*/pulls/}"; echo "{\"head\":{\"sha\":\"sha$n\",\"ref\":\"nhanh$n\"},\"base\":{\"ref\":\"main\"},\"mergeable_state\":\"$(cat "$FX/ms" 2>/dev/null)\"}" | jq -r "$q" ;;
     */branches/*/protection/required_status_checks) f="$FX/protection.json"; [[ -f "$f" ]] || echo '{"contexts":[]}' > "$f"; jq -r "$q" "$f" ;;
     */rules/branches/*) f="$FX/rules.json"; [[ -f "$f" ]] || echo '[]' > "$f"; jq -r "$q" "$f" ;;
@@ -131,6 +133,19 @@ rm -f "$T/fx/protection.json"
 echo blocked > "$T/fx/ms"
 expect 0 "xanh nhưng PR vẫn blocked (sự cố) ⇒ LƯU Ý, mã 0" "LƯU Ý: GitHub vẫn chặn gộp #1" "$SCRIPT" 1
 rm -f "$T/fx/ms"
+
+# LO1: repo fork có `upstream`, chưa set-default ⇒ lấy REPO từ origin, không theo `gh repo view`; PR không có ⇒ mã 4.
+git -C "$T/repo" remote add origin git@github.com:org/fork.git
+git -C "$T/repo" remote add upstream https://github.com/upstream/goc.git
+cr sha1 "{\"name\":\"build\",\"status\":\"completed\",\"conclusion\":\"success\",$A}"
+expect 0 "fork (LO1): REPO lấy từ origin (ssh), không lấy upstream" "ci-cho: org/fork," env -u REPO "$SCRIPT" 1
+git -C "$T/repo" remote set-url origin https://github.com/org/fork.git
+expect 0 "fork (LO1): origin https cũng chuẩn hoá về org/fork" "ci-cho: org/fork," env -u REPO "$SCRIPT" 1
+git -C "$T/repo" remote remove origin
+expect 0 "không có origin ⇒ dự phòng gh repo view" "ci-cho: upstream/goc," env -u REPO "$SCRIPT" 1
+git -C "$T/repo" remote remove upstream
+expect 4 "PR không tồn tại (LO1) ⇒ mã 4, in 'không thấy PR'" "không thấy PR 404 ở org/gia" "$SCRIPT" 404
+expect 4 "REPO sai dạng ⇒ mã 4" "không xác định được REPO" env REPO=khong-hop-le "$SCRIPT" 1
 
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]
