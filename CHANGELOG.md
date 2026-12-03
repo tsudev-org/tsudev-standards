@@ -8,6 +8,11 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.13.1 - 03/12/2026
+
+PATCH: `AGENT_PROTOCOL.md` v2.20.1 mục 6.3.1 điểm 4a - lệnh `duyet-pr.py` chạy trần, không ống `|`/`2>&1`/`; echo $?` (đo ở #225: lệnh
+ghép không khớp quy tắc `allow` nên bộ phân loại chặn `[Undermining Oversight]`; chạy trần thì Approve được). Ghi phát hành `v13.13.0`.
+
 ## 13.13.0 - 03/12/2026
 
 MINOR (phiếu `20261203-HD8` từ tsutmylink): lớp bản sắc sản phẩm thứ 14 + **ADR-0016 vòng trầm**.

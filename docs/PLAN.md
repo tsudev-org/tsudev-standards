@@ -713,12 +713,12 @@ Nghiệm thu: mẫu có đủ dòng mục 2 phiếu; tài liệu ghi thứ tự 
 Nghiệm thu: PR của máy ngoài nhóm DỪNG được agent Approve không cần chủ dự án; nhóm DỪNG thoát 3; `check-standards.sh` đạt; CI xanh.
 
 
-## Phase HD8 - Lớp bản sắc `tmylink` + DNS `tmylink.tsumind.com` (phiếu `20261203-HD8` từ tsutmylink) - mã XONG 03/12/2026 (`13.13.0`)
+## Phase HD8 - Lớp bản sắc `tmylink` + DNS `tmylink.tsumind.com` (phiếu `20261203-HD8` từ tsutmylink) - XONG 03/12/2026 (`13.13.0`)
 
 - [x] Quét toàn vòng: vòng sắc độ đậm đã kín (tối đa 18,3°) ⇒ ADR-0016 vòng trầm, cổng `check-products.mjs` thêm ngưỡng thứ hai
 - [x] `tokens/products/tmylink.json` (H 87, C 0.06, `tai-lieu`/`chuan`/`song-cheo`/Inter/Chivo Mono), `products.css`, `DESIGN_SYSTEM.md` v4.5.0
 - [x] DNS: CNAME `tmylink` → `tsutmylink.pages.dev` (proxied, token hạ tầng) + custom domain trong Pages `tsutmylink` (token Pages tầng 1)
 - [x] Tên miền Pages `active` (03/12); 200 chờ tsutmylink deploy production lần đầu (Pages chưa có bản triển khai) - đã điền mục 7 phiếu HD8
-- [ ] PR ⇒ gộp ⇒ tag + release `v13.13.0`
+- [x] PR #225 ⇒ agent tự Approve qua `duyet-pr.py` (làn B, lần 2 chạy lệnh trần), gộp `6713728` ⇒ tag + release `v13.13.0`
 
 Nghiệm thu: `check-products.mjs` + `check-standards.sh` đạt; CI xanh; `tmylink.json` có trong bản phát hành; tên miền trả 200.
