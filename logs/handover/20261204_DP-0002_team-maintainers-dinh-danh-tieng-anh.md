@@ -31,7 +31,7 @@ xem dòng `!` trong STATE 04/12/2026 (TEN1).
 
 | Repo | CODEOWNERS | ban-quyen.json | Ruleset đổi tên | Kết quả |
 | --- | --- | --- | --- | --- |
-| tsumind-standards | PR riêng sau khi team có | - | `Bao ve main - bat buoc PR` ⇒ `main-protection` (dòng `!`) | |
+| tsumind-standards | đổi (PR TEN1 CODEOWNERS) | - | ⇒ `main-protection` (chủ dự án chạy 04/12) | team `maintainers` đã tạo 04/12/2026 |
 | tsufiles | cần | - | cần | |
 | tsumind | cần | có tệp, chưa cặp team | cần | |
 | lotus-share | cần | - | cần (3) | |
