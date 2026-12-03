@@ -1,5 +1,8 @@
-# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.4.0)
+# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.5.0)
 
+> **v2.5.0** (03/12/2026, bộ quy ước v13.8.0, ADR-0014, phiếu KN9): mục 4.5 - PR của máy chạm tệp nhạy cảm cũng tự Approve + gộp
+> (rà sâu, hậu kiểm STATE), chỉ nhóm DỪNG tối thiểu ADR-0014 2.3 chờ chủ dự án.
+>
 > **v2.4.0** (03/12/2026, bộ quy ước v13.6.0, phiếu KN7): mục 4.5 làn A tự duyệt tệp nhạy cảm rủi ro thấp (ADR-0013); mục 4.7 khuôn
 > "CI PR <= 10 phút".
 > **v2.3.0** (03/12/2026, bộ quy ước v13.3.0, phiếu HD3): mục 4.5 ủy quyền thường trực - PR của tài khoản trên máy agent tự làm
@@ -144,10 +147,10 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
 - **Merge commit**: chỉ cho nhánh phát hành.
 - **Ai bấm gộp** (hệ TsuMIND, `AGENT_PROTOCOL.md` 6.3.1, phiếu HD3): PR của tài khoản trên máy (`kiem-tai-khoan-may.sh --pr <n>`
   thoát 0) ⇒ agent tự làm trọn: đẩy nhánh, mở PR, chờ CI, Approve bằng `nguoi-duyet` khi đủ rào chắn ADR-0005 2.2, gộp bằng `agent`,
-  tag/release/deploy theo quy trình repo - không hỏi lại chủ dự án. PR chạm tệp nhạy cảm hoặc làm yếu bảo mật ⇒ chủ dự án duyệt,
-  TRỪ khi mọi tệp nhạy cảm thuộc **làn A** (ADR-0013: workflow chỉ đổi hiệu năng, tài liệu `docs/*.md` khớp vì tên, `.gitleaksignore`
-  chỉ thêm luật chung): `.standards/scripts/kiem-lan-a.py --pr <n>` thoát 0 + rà độc lập (subagent opus, bình luận PR) + hậu kiểm
-  một dòng `logs/STATE.md` ⇒ agent tự Approve/gộp như PR thường.
+  tag/release/deploy theo quy trình repo - không hỏi lại chủ dự án. PR chạm tệp nhạy cảm (làn A hay B của ADR-0013) cũng tự Approve
+  + gộp theo **ADR-0014**: check xanh, đọc toàn diff + rà sâu (làn B: quyền, trigger, action, ký/deploy, bí mật), kết luận ghi ở PR,
+  hậu kiểm một dòng `logs/STATE.md`. Chỉ **nhóm DỪNG tối thiểu** (ADR-0014 2.3: ký/updater, thêm/nới `permissions`/bí mật/`environment`/
+  `pull_request_target`, action bên thứ ba mới, `CODEOWNERS`/ruleset, làm yếu bảo mật chưa có ADR) chờ chủ dự án.
   PR/deploy của tài khoản ngoài máy (`--pr` thoát 1) ⇒ không Approve/gộp/deploy, báo chủ dự án NGAY kèm gợi ý theo mẫu 6.3.1 điểm 5.
 
 ### 4.6. CI và sự cố GitHub (`MUST`, v2.2.0 - phiếu KN2/KN3 03/12/2026)

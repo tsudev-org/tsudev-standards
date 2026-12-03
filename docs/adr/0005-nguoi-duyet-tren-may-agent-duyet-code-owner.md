@@ -53,6 +53,9 @@ người duyệt (đã đóng, mở lại #176 bằng tài khoản agent). Đi�
 
 ### 2.3. Tệp nhạy cảm - VẪN chờ chủ dự án tự duyệt trên web/GitHub Mobile
 
+> **Sửa bởi ADR-0014 (03/12/2026)**: tệp nhạy cảm/làn B không còn bắt buộc chờ chủ dự án - agent trên máy tự Approve + gộp với rào
+> chắn bù ADR-0014 2.2; chỉ nhóm DỪNG tối thiểu ADR-0014 2.3 vẫn chờ.
+
 - Workflow và cổng kiểm: `.github/workflows/**`, `.github/actions/**` (gồm workflow phát hành/ký/deploy production), script cổng
   (`scripts/check-*`, `scripts/kiem-*`), cấu hình cổng (`.gitleaks*`, `.github/codeql/**`, `dependabot.yml`), mọi tệp có `ban-quyen`
   trong đường dẫn (`config/ban-quyen.json`, `scripts/bao-ve-ban-quyen*.mjs`, `templates/ban-quyen/**`).

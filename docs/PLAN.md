@@ -649,7 +649,7 @@ Nghiệm thu: không còn hai nguồn mâu thuẫn trong bộ quy ước (BRAND_
 
 Nghiệm thu: `check-standards.sh` đạt; `check-products.mjs` OK 13 sản phẩm; `test-kiem-lan-a.sh` + `test-kiem-tai-khoan-may.sh` mọi ca đạt.
 
-## Phase KN9 - Lõi Rust + Flutter trên Android, dữ liệu nhập chỉ gợi ý bật mạng (phiếu `20261203-KN-tsutmylink`) - mã XONG 03/12/2026
+## Phase KNT - Lõi Rust + Flutter trên Android, dữ liệu nhập chỉ gợi ý bật mạng (phiếu `20261203-KN-tsutmylink`) - mã XONG 03/12/2026
 
 - [x] `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4: TLS `reqwest`/rustls trên Android (`webpki-root-certs` + `tls_certs_only`), chạy thật trên
       Android, tên FFI không trùng từ khoá Dart, manifest đã gộp không thừa quyền plugin; checklist mục 9
@@ -658,3 +658,12 @@ Nghiệm thu: `check-standards.sh` đạt; `check-products.mjs` OK 13 sản ph�
 - [ ] PR (chỉ `docs/`, xếp trên #212) ⇒ duyệt + gộp sau #212 ⇒ tag + release `v13.7.0`
 
 Nghiệm thu: `check-standards.sh` đạt (kể cả 6c tham chiếu mục); MANIFEST sinh lại.
+
+## Phase KN9 - Ủy quyền toàn phần tự duyệt/gộp trên máy (ADR-0014; chủ dự án 03/12/2026 + phiếu `20261203-KN9` từ tsufiles) - mã XONG 03/12/2026
+
+- [x] ADR-0014 (rào chắn bù, nhóm DỪNG tối thiểu, lớp quyền Claude Code + dự phòng `!`); ghi chú ADR-0005 2.3, ADR-0013
+- [x] `AGENT_PROTOCOL.md` v2.18.0 6.3.1 điểm 4 + 4a; `GIT_WORKFLOW.md` v2.5.0 4.5; bộ quy ước `13.8.0`; phiếu KN9 điền mục 7
+- [ ] 👤 thêm quy tắc quyền hẹp qua `/permissions` (ADR-0014 2.4) - tới lúc đó dùng dòng `! <lệnh>`
+- [ ] Gộp #212 → #213 → PR này; tag + release `v13.6.0`, `v13.7.0`, `v13.8.0`; phiếu con `KN9R-<repo>` sync 13.8.0
+
+Nghiệm thu: `check-standards.sh` đạt; ADR-0014 tham chiếu mục đúng (6c).

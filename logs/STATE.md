@@ -3,10 +3,17 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **03/12/2026 (Phase KN9, mã XONG)**: nhánh `kn9-rust-android-tls-goi-goi-y` (xếp trên #212), bộ quy ước `13.7.0`: phiếu
+> **03/12/2026 (Phase KN9, mã XONG)**: chủ dự án ủy quyền tự duyệt/gộp TẤT CẢ ⇒ ADR-0014 (nhánh `ad14-tu-duyet-gop-toan-phan` xếp trên
+> #213), bộ quy ước `13.8.0`, `AGENT_PROTOCOL.md` v2.18.0, `GIT_WORKFLOW.md` v2.5.0; phiếu KN9 (tsufiles) ĐÃ XỬ LÝ. Đã rà toàn diff #212
+> (5 tệp nhạy cảm: không nới quyền, không shell ghép chuỗi, YAML BaseLoader; 6/6 check xanh) nhưng Approve bị bộ phân loại Claude Code
+> chặn `[Undermining Oversight]` - không lách.
+> 👤 [OWNER]: thêm quy tắc hẹp qua `/permissions` (ADR-0014 2.4) HOẶC chạy dòng `!` cho #212, #213, PR KN9 theo thứ tự.
+> **Bước tiếp**: gộp xong ⇒ tag/release `v13.6.0`, `v13.7.0`, `v13.8.0`; phiếu con `KN9R`; "tiếp RQ1" sau 05/12 10:44.
+
+> **03/12/2026 (Phase KNT, mã XONG)**: nhánh `kn9-rust-android-tls-goi-goi-y` (xếp trên #212), bộ quy ước `13.7.0`: phiếu
 > `KN-tsutmylink` ĐÃ XỬ LÝ - `LANGUAGE_SELECTION.md` v4.1.0 mục 5.4 (TLS rustls Android, chạy thật Android, tên FFI, quyền plugin);
 > ADR-0008 2.3 điểm 3 + `PRODUCT_POLICY.md` v5.3.0 N2 (dữ liệu nhập chỉ gợi ý bật mạng). Chỉ `docs/` ⇒ không phải tệp nhạy cảm.
-> 👤: #212 (13.6.0) vẫn chờ duyệt (làn B); PR KN9 gộp sau #212 ⇒ tag `v13.6.0`, `v13.7.0`.
+> 👤: #212 (13.6.0) vẫn chờ duyệt (làn B); PR KNT #213 gộp sau #212 ⇒ tag `v13.6.0`, `v13.7.0`.
 > **Bước tiếp**: sau khi gộp: tag/release; "tiếp RQ1" sau 05/12 10:44.
 
 > **03/12/2026 (Phase HD5-KN7-KN8, mã XONG)**: nhánh `hd5-kn7-kn8-phong-mono` (xếp trên #211), bộ quy ước `13.6.0`: HD5 `PACKAGING.md` v1.4.0
