@@ -792,6 +792,13 @@ if [[ $IS_CENTRAL == 1 ]]; then
         fail "templates/claude-permissions.json có quy tắc lỗi - chạy: python3 scripts/kiem-quyen-claude.py --tep templates/claude-permissions.json"
       fi
     fi
+    if [[ -f scripts/agent-hooks/test-ap-mau-quyen.py ]]; then
+      if python3 -I scripts/agent-hooks/test-ap-mau-quyen.py >/dev/null 2>&1; then
+        pass "ap-mau-quyen.py: gộp mẫu có kiểm khuôn, dọn QUA-RONG, --kiem chỉ đọc, idempotent - mọi ca đạt (HD-0002)"
+      else
+        fail "ap-mau-quyen.py trượt kiểm thử - chạy: python3 -I scripts/agent-hooks/test-ap-mau-quyen.py"
+      fi
+    fi
     if [[ -f scripts/agent-hooks/test-duyet-pr.py ]]; then
       if python3 scripts/agent-hooks/test-duyet-pr.py >/dev/null 2>&1; then
         pass "duyet-pr.py: rào chắn tự Approve (ADR-0015) - mọi ca kiểm thử đạt"

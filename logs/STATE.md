@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (HD-0002, bộ quy ước `13.21.0`, nhánh `feat/hd-0002-ap-quyen-kiem-khuon`)**: `ap-mau-quyen.py` kiểm khuôn mẫu + dọn
+> quy tắc lỗi máy + `--kiem` chỉ đọc; `kiem-quyen-claude.py` mã `QUA-RONG`; mẫu quyền đủ vòng đời PR (`--auto`, `ci-cho.sh`, `gh pr ready`...);
+> `SECURITY_BASELINE` v3.14.0 12.9 điểm 2b. Không tạo `ap-quyen-claude.py` (trùng công cụ). Phiếu HD-0002 ĐÃ XỬ LÝ.
+> 👤 [OWNER] sau khi gộp: `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`.
+> **Bước tiếp**: hàng đợi ⇒ Q4 theo dõi nhanh rồi Q7 CN2 (Opus).
+
 > **04/12/2026 (TEN1 team)**: chủ dự án tạo team `maintainers` (1 thành viên người duyệt, `push` 12 repo) + đổi ruleset bộ quy ước ⇒
 > `main-protection`. CODEOWNERS bộ quy ước ⇒ `@tsumind-org/maintainers` (PR nhóm DỪNG ⇒ dòng `!`). Q6 XONG; DP-0002 theo dõi ở Q4.
 > HD9R tsumind: HOÀN THÀNH (không áp dụng - website không service worker); đề nghị `APP_INTEGRITY` 2.6 ghi dòng Web/PWA chỉ áp khi có
