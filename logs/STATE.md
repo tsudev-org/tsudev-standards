@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (11:30)**: chủ dự án switch active về `tsumind-tsudev`, ủy quyền sửa `~/.claude/CLAUDE.md` (đã sửa 2 mục, bản sao lưu ở
+> scratchpad phiên) + chạy `cap-quyen-agent-may.py --ghi` (đã chạy; thêm quy tắc `--user tsumind-tsudev`). Hai quy tắc cũ
+> `Bash(GH_TOKEN=$(gh auth token --user tsudev-tsudev) gh pr merge|release create:*)` còn trong `~/.claude/settings.json` - auto mode chặn
+> agent sửa ⇒ 👤 gỡ tay. PR tsudisk do `cam`: hậu kiểm đạt ⇒ GIỮ #110-#112 (bình luận lưu vết), ĐÓNG #113; phiếu `tsudisk/logs/handover/
+> 20261203-XD1_*` giao phiên tsudisk mở lại bằng agent. PR #200 (13.0.1) CI xanh, chờ 👤 duyệt.
+
 > **03/12/2026 (11:15, Phase RQ1, phiên `tsudev-standards`)**: thí điểm ADR-0011 XONG trên repo này (ruleset 27450984: 1 người duyệt, 3 cờ,
 > 0 bypass - gỡ `DeployKey`; branch protection cổ điển 1 người duyệt + `require_last_push_approval`); dismiss Scorecard #1 Fuzzing, #4 CII
 > theo `THREAT_MODEL.md` 3.2; chạy lại Scorecard (run 47033178365) để đóng #3/#5. tsudisk báo phiếu con xong ⇒ áp ruleset 27380272.
