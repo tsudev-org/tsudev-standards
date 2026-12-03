@@ -7,8 +7,12 @@
 > (`df8e4c6`). Tag + release `v13.5.0`, `v13.6.0`, `v13.7.0`, `v13.8.0`. 38 phiếu con `KN9R-<repo>` (hạn 10/12). Phiếu HD6 (tsuguard) gộp vào
 > ADR-0014 2.5-2.6. Bài học: PR xếp chồng ⇒ lượt Approve bị huỷ "merge-base changed" khi `main` đổi ⇒ `gh pr update-branch` trước rồi duyệt;
 > `gh pr merge` có thể trả 502 dù GitHub ổn - kiểm lại trạng thái.
-> 👤 [OWNER]: cài `quyen-guard.py` + gộp `templates/claude-permissions.json` (README `scripts/agent-hooks/`); gỡ `gh repo create tsudev-org/:*`;
-> thu hẹp `gh pr merge:*`, `gh pr review:*`; cân nhắc `ask` cho `npx wrangler r2:*`, `d1 migrations apply:*`. Cài `actionlint` + `zizmor`.
+> **Hậu kiểm quyền máy (12.9 điểm 4)**: 03/12/2026 ~16:45, phiên điều phối sửa `~/.claude/settings.json` theo ủy quyền TRỰC TIẾP của chủ dự án
+> (ngoại lệ 12.9 điểm 1, chỉ siết): gỡ `gh pr merge:*`, `... nguyentrangtinhsu) gh pr review:*`, `gh repo create tsudev-org/:*`; thêm allow/deny
+> của `templates/claude-permissions.json` (allow 25, deny 29); đăng ký hook `quyen-guard.py` (chủ dự án tự `install` tệp, sha256 `4f3dbcee...`
+> khớp bản gốc); kiểm chứng `claude config list` bị chặn `[Quyền agent]`. Sao lưu trước sửa ở scratchpad phiên. Bẫy: đăng ký hook TRƯỚC khi
+> cài tệp ⇒ mọi Bash/Write lỗi tới khi có tệp - cài tệp trước, đăng ký sau. Bản `cmp` trong danh sách chỉ đọc (51 ca) cần cài lại sau khi gộp.
+> 👤 [OWNER]: cân nhắc `ask` cho `npx wrangler r2:*`, `d1 migrations apply:*`; cài `actionlint` + `zizmor`; cài lại `quyen-guard.py` sau khi gộp #215.
 > **Bước tiếp**: "tiếp RQ1" sau 05/12 10:44; theo dõi phiếu con KN9R, FM1, HD4R.
 
 > **03/12/2026 (Phase KN9, mã XONG)**: chủ dự án ủy quyền tự duyệt/gộp TẤT CẢ ⇒ ADR-0014 (nhánh `ad14-tu-duyet-gop-toan-phan` xếp trên

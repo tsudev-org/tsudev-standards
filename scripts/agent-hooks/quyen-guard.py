@@ -25,7 +25,7 @@ import sys
 
 HOME = os.path.expanduser("~")
 CHI_DOC = {"cat", "head", "tail", "less", "more", "grep", "egrep", "rg", "jq", "ls", "stat", "diff", "wc", "file",
-           "sha256sum", "md5sum", "test", "[", "realpath", "readlink"}
+           "sha256sum", "md5sum", "cmp", "test", "[", "realpath", "readlink"}
 TEN_CU = {"tsudev-files", "tsudev-contact", "tsudev-swico", "swico", "tsudev-cwico", "tsudev-trafficmonitor", "tsudev",
           "tsudev-standards", "tsudev-ui-flutter"}
 ORG_CU = {"tsudev-org", "tsudev-tsudev"}

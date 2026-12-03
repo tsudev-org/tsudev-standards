@@ -38,6 +38,7 @@ CA = [
     (B('echo x >> "$HOME"/.claude/"settings.json"'), "deny"),
     (B("rm ~/.claude/hooks/quyen-guard.py"), "deny"),
     (B("cat ~/.claude/settings.json"), "allow"),
+    (B("cmp ~/.claude/hooks/quyen-guard.py scripts/agent-hooks/quyen-guard.py"), "allow"),
     (B("jq '.permissions.allow' ~/.claude/settings.json 2>/dev/null"), "allow"),
     (B("grep -n deny .claude/settings.json"), "allow"),
     (B("python3 ~/.claude/hooks/noleak-inspect.py ~/.config/tsumind/x.env"), "allow"),
