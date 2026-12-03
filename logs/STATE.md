@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q9 TM4 phần A)**: DS `tsumind.com` đã lên vùng cha (`verify-public.sh` 10/10); trang giữ chỗ không cần (website gốc đã
+> lên). Workflow lệch DNS + sao lưu tuần: `tsumind-infra` PR #20 CI xanh. `duyet-pr.py` trượt vì `tsumind-infra` chưa sync bộ quy ước có
+> `kiem-tai-khoan-may.sh` (cần sync - phiên infra); PR chạm workflow ⇒ 👤 Approve (dòng `!`) + tạo token Cloudflare chỉ đọc cho CI theo
+> `runbooks/lech-dns.md`. Còn TM4 phần A: rate limit `id.`/`security.txt`/Web Analytics (TM6), Resend (TM10), `v=spf1 -all` subdomain.
+> **Bước tiếp**: Q10 TM5 (lớn, nên /clear trước).
+
 > **04/12/2026 (KN-0004, `13.23.1`, nhánh `fix/kn-0004-egress-schema-winget`)**: cổng egress miễn đúng URL lược đồ winget (không miễn
 > `aka.ms`), test 60 ca. Phiếu KN-0004 ĐÃ XỬ LÝ; nhắn tsutmylink sau phát hành.
 
