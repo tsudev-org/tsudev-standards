@@ -10,6 +10,9 @@
 > `kiem-tai-khoan-may.sh`; xem Security log của `tsudev-tsudev` (đăng nhập đổi ngoài ý muốn có thể là dấu hiệu bị chiếm - 12.3); quyết định PR #198:
 > giữ (chủ dự án duyệt + gộp) hay đóng và mở lại bằng tài khoản agent. Lệnh `GH_TOKEN=$(gh auth token --user tsudev-tsudev)` trong CLAUDE.md nay trỏ
 > vào tài khoản `cam` - cần sửa nhãn.
+> Đã ghi bằng tài khoản `cam` trước khi phát hiện (để chủ dự án đối chiếu Security log): tsumind-standards PR #198 + nhánh `rq1-ra-quet-sau-bao-mat`
+> (commit `4ecc547`); tsufiles 2 commit `04bd5358`, `14635ab3` trên nhánh `ci/tg2-mot-target-x64` (PR #200 do `tsumind-tsudev` tạo, chưa gộp/duyệt)
+> + bình luận `#issuecomment-7366952160`. tsuguard: chưa đẩy được (403). Mọi phiên đã dừng ghi.
 
 > **03/12/2026 (11:10, Phase RQ1 - phần bộ quy ước XONG, phiên `tsudev-standards-87`)**: nhánh `rq1-ra-quet-sau-bao-mat`, bộ quy ước `13.0.0`:
 > `scripts/gh-ra-quet.sh` (+ test 17 ca, CI), ADR-0011 (1 người duyệt mọi repo, 0 bypass; chi phí 0), `SECURITY_BASELINE.md` v3.8.0 (4.5 Dọn sạch
