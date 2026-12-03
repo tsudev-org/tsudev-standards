@@ -3,7 +3,7 @@
 #
 # Dùng:  scripts/gh-ra-quet.sh [tuỳ chọn] [owner/repo]       (mặc định: repo của thư mục hiện tại)
 #   --sau            thêm quét cục bộ trong thư mục repo (--thu-muc, mặc định thư mục hiện tại): audit phụ thuộc theo stack
-#                    (npm/cargo/dotnet/flutter), gitleaks toàn lịch sử (binary ghim sha256), tsuguard scan --history --all
+#                    (npm/cargo ở gốc và thư mục con <= 4 cấp, dotnet, flutter), gitleaks toàn lịch sử (binary ghim sha256), tsuguard scan --history --all
 #   --thu-muc DIR    thư mục bản sao cục bộ của repo cho --sau
 #   --tom-tat        in MỘT dòng TSV (cho logs/RQ1_TRACKER.md, cổng định kỳ) thay vì báo cáo đầy đủ
 #   --cong           thoát 4 khi vi phạm ngưỡng RQ1 mục 2.2: cảnh báo cao/nghiêm trọng mở > NGAY_TRAN ngày, PR Dependabot mở
@@ -111,14 +111,24 @@ AUDIT="-"; GL="-"; TG="-"
 quet_sau() {
   [ -d "$THU_MUC/.git" ] || { echo "(--sau: $THU_MUC không phải bản sao git - bỏ qua)"; return; }
   local tong=0 co=0 n
-  if [ -f "$THU_MUC/package-lock.json" ] && command -v npm >/dev/null; then
-    n=$( (cd "$THU_MUC" && npm audit --json 2>/dev/null) | jq '.metadata.vulnerabilities.total // 0' 2>/dev/null || echo 0)
-    echo "npm audit: $n lỗ hổng"; tong=$((tong + n)); co=1
-  fi
-  if [ -f "$THU_MUC/Cargo.lock" ] && command -v cargo-audit >/dev/null; then
-    n=$( (cd "$THU_MUC" && cargo audit --json 2>/dev/null) | jq '.vulnerabilities.count // 0' 2>/dev/null || echo 0)
-    echo "cargo audit: $n lỗ hổng"; tong=$((tong + n)); co=1
-  fi
+  # Tệp khoá ở gốc VÀ thư mục con (vd. website/, ui/, crates/x) - bỏ node_modules, target, .git; sâu tối đa 4 cấp.
+  tim_khoa() { find "$THU_MUC" -maxdepth 4 \( -name node_modules -o -name .git -o -name target -o -name vendor \) -prune \
+      -o -type f -name "$1" -print 2>/dev/null | LC_ALL=C sort; }
+  local f d rel
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    command -v npm >/dev/null || { echo "npm: có $f nhưng máy thiếu npm - bỏ qua"; break; }
+    d="$(dirname "$f")"; rel="${d#"$THU_MUC"}"; rel="${rel#/}"; rel="${rel:-.}"
+    n=$( (cd "$d" && npm audit --json 2>/dev/null) | jq '.metadata.vulnerabilities.total // 0' 2>/dev/null || echo 0)
+    echo "npm audit ($rel): $n lỗ hổng"; tong=$((tong + n)); co=1
+  done < <(tim_khoa package-lock.json)
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    command -v cargo-audit >/dev/null || { echo "cargo-audit: có $f nhưng máy thiếu cargo-audit - bỏ qua"; break; }
+    d="$(dirname "$f")"; rel="${d#"$THU_MUC"}"; rel="${rel#/}"; rel="${rel:-.}"
+    n=$( (cd "$d" && cargo audit --json 2>/dev/null) | jq '.vulnerabilities.count // 0' 2>/dev/null || echo 0)
+    echo "cargo audit ($rel): $n lỗ hổng"; tong=$((tong + n)); co=1
+  done < <(tim_khoa Cargo.lock)
   if compgen -G "$THU_MUC/*.sln" >/dev/null || [ -n "$(find "$THU_MUC" -maxdepth 3 -name '*.csproj' -print -quit 2>/dev/null)" ]; then
     if command -v dotnet >/dev/null; then
       n=$( (cd "$THU_MUC" && dotnet list package --vulnerable --include-transitive 2>/dev/null) | grep -c '^ *> ' || true)

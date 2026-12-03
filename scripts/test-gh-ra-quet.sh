@@ -117,6 +117,13 @@ if [[ -f "$T/fx/gitleaks-da-chay" ]]; then FAILN=$((FAILN + 1)); echo "TRƯỢT 
 expect 4 "--sau: dòng TSV có audit 3, gitleaks sai-sha, tsuguard 2, vi phạm 2" "${TAB}3${TAB}sai-sha${TAB}2${TAB}2$" "" -- --sau --tom-tat --cong
 expect 4 "--sau: tsuguard vi phạm HARD STOP" "tsuguard: 2 phát hiện" "" -- --sau --cong
 
+# npm audit ở thư mục con (website/) được cộng; node_modules bị bỏ qua.
+mkdir -p "$T/repo/website" "$T/repo/node_modules/goi"
+echo '{}' > "$T/repo/website/package-lock.json"; echo '{}' > "$T/repo/node_modules/goi/package-lock.json"
+expect 4 "--sau: npm audit cả gốc lẫn website/ (3 + 3), bỏ node_modules" "npm audit \(website\): 3 lỗ hổng" "node_modules" -- --sau --cong
+expect 4 "--sau: TSV cộng audit = 6" "${TAB}6${TAB}sai-sha${TAB}2${TAB}2$" "" -- --sau --tom-tat --cong
+rm -rf "$T/repo/website" "$T/repo/node_modules" "$T/repo/package-lock.json"
+
 expect 1 "tuỳ chọn lạ ⇒ thoát 1" "Tuỳ chọn lạ" "" -- --khong-co
 
 echo "---- $PASS đạt, $FAILN trượt"

@@ -493,11 +493,12 @@ Nghiệm thu: test đạt; `check-standards.sh` đạt; CI xanh.
       (03/12 11:10: ruleset 27450984 + branch protection áp xong, `gh-ra-quet.sh` báo 1 người duyệt/0 bypass; dismiss #1 Fuzzing, #4 CII;
       #3 Code-Review, #5 Branch-Protection chờ Scorecard chạy lại. Kèm: tsudisk báo phiếu con xong ⇒ áp ruleset 27380272)
 - [x] Sửa lệnh mẫu `--user tsudev-tsudev` ⇒ `--user tsumind-tsudev` (nhãn nay là tài khoản `cam`), bộ quy ước 13.0.1
-- [ ] `gh-ra-quet.sh --sau`: audit npm khi `package-lock.json` ở thư mục con (vd. `website/`) - tsudisk đề xuất 03/12
-- [ ] Cổng kiểm: mọi tham chiếu "mục X.Y" trong `docs/*.md` trỏ tới tiêu đề có thật (bài học LO3)
-- [ ] Chặn tất định thao tác ghi GitHub khi tài khoản sai (sự cố 03/12: 4 phiên ghi bằng tài khoản `cam`, 2 PR gộp vào `main` tsudisk): hook
+- [x] `gh-ra-quet.sh --sau`: audit npm khi `package-lock.json` ở thư mục con (vd. `website/`) - tsudisk đề xuất 03/12 (13.1.0, cả `Cargo.lock`)
+- [x] Cổng kiểm: mọi tham chiếu "mục X.Y" trong `docs/*.md` trỏ tới tiêu đề có thật (bài học LO3) - cổng 6c + `check-section-refs.py`, sửa 3 chỗ
+- [x] Chặn tất định thao tác ghi GitHub khi tài khoản sai (sự cố 03/12: 4 phiên ghi bằng tài khoản `cam`, 2 PR gộp vào `main` tsudisk): hook
       PreToolUse chạy `kiem-tai-khoan-may.sh` (có đệm vài phút) trước `git push`/`gh pr create|merge|review|comment`/`gh api -X` ⇒ thoát 1 thì
       chặn; agent không tự cài hook máy - đề xuất 👤 duyệt; thêm vào `AGENT_PROTOCOL.md` 6.3 "chạy kiem-tai-khoan-may trước MỌI lệnh ghi"
+      (13.1.0: `scripts/agent-hooks/ghi-github-guard.py` + 29 ca test, `AGENT_PROTOCOL.md` v2.15.0; 👤 cài vào `~/.claude/settings.json`)
 - [ ] 👤 Đăng ký huy hiệu OpenSSF Best Practices (miễn phí, bestpractices.dev - cần chủ dự án đăng nhập)
 - [ ] Theo dõi "Kết quả" 39 phiếu con, cập nhật `logs/RQ1_TRACKER.md`; áp ruleset từng repo khi báo về (quá 48 giờ ⇒ vẫn áp, ADR-0011 2.5);
       cổng tuần `gh-ra-quet.sh --tom-tat --cong`

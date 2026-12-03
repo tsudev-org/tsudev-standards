@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **03/12/2026 (12:40, Phase RQ1 tiếp)**: nhánh `rq1-tiep-cong-va-ra-quet`, bộ quy ước `13.1.0`: hook `scripts/agent-hooks/ghi-github-guard.py`
+> (+29 ca test, cổng 6d) chặn ghi GitHub sai tài khoản; `AGENT_PROTOCOL.md` v2.15.0 6.3; cổng 6c `check-section-refs.py` (sửa 3 tham chiếu hỏng,
+> `SECURITY_BASELINE.md` v3.8.1); `gh-ra-quet.sh --sau` audit tệp khoá thư mục con (chạy thật tsudisk `website/`: 0); mẫu `tai-khoan-may.tsv` sửa
+> cột `nhan_gh`. PR chạm script cổng ⇒ 👤 duyệt. Phiếu con: tsudisk ĐÓNG, tsufiles đang xử lý, 37 MỞ (hạn 48 giờ 05/12 10:44 ⇒ áp ruleset).
+> 👤: cài hook theo `scripts/agent-hooks/README.md`; sửa cột `nhan_gh` trong `~/.local/share/tsumind/tai-khoan-may.tsv` (tsumind-tsudev);
+> gỡ 2 quy tắc `--user tsudev-tsudev` trong `~/.claude/settings.json`; đăng ký OpenSSF Best Practices.
+> **Bước tiếp**: 👤 duyệt PR 13.1.0 ⇒ tag; "tiếp RQ1" sau 05/12 10:44 = áp ruleset các repo quá hạn + cập nhật tracker; hoặc "tiếp HH1".
+
 > **03/12/2026 (11:45)**: chủ dự án duyệt + gộp #200 (`e91dd8e`, trên web bằng tài khoản `tsudev-tsudev`). Đã gắn tag có chú thích + release
 > `v13.0.1` (tài khoản agent). Còn RQ1: 👤 gỡ 2 quy tắc cũ `--user tsudev-tsudev` trong `~/.claude/settings.json`; tsudisk làm phiếu XD1;
 > theo dõi 38 phiếu con + áp ruleset; `gh-ra-quet.sh --sau` npm thư mục con; cổng tham chiếu "mục X.Y"; hook chặn ghi sai tài khoản.

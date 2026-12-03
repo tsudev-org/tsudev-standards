@@ -636,6 +636,30 @@ if [[ $IS_CENTRAL == 1 ]]; then
   [[ $tpl_bad == 0 ]] && pass "không bản mẫu nào chặn file bắt buộc"
 
   echo
+  echo "6c. Tham chiếu \"\`TEN.md\` mục X.Y\" / \"ADR-NNNN mục X\" trỏ tới mục có thật (bài học LO3)"
+  if ! command -v python3 >/dev/null 2>&1; then
+    warn "thiếu python3 - bỏ qua kiểm tham chiếu mục"
+  elif ! python3 -I scripts/check-section-refs.py --tu-kiem >/dev/null 2>&1; then
+    fail "check-section-refs.py tự kiểm trượt - chạy: python3 -I scripts/check-section-refs.py --tu-kiem"
+  elif refs_loi="$(python3 -I scripts/check-section-refs.py . 2>/dev/null)"; then
+    pass "mọi tham chiếu mục trỏ tới tiêu đề/ý có thật"
+  else
+    while IFS= read -r l; do [[ -n "$l" ]] && fail "$l"; done <<<"$refs_loi"
+  fi
+
+  echo
+  echo "6d. Hook chặn ghi GitHub sai tài khoản (AGENT_PROTOCOL 6.3)"
+  if command -v python3 >/dev/null 2>&1; then
+    if python3 scripts/agent-hooks/test-ghi-github-guard.py >/dev/null 2>&1; then
+      pass "ghi-github-guard.py: mọi ca kiểm thử đạt"
+    else
+      fail "ghi-github-guard.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-ghi-github-guard.py"
+    fi
+  else
+    warn "thiếu python3 - bỏ qua kiểm thử hook"
+  fi
+
+  echo
   echo "7. MANIFEST.sha256"
   SHA_CMD="sha256sum"
   command -v sha256sum >/dev/null 2>&1 || SHA_CMD="shasum -a 256"
