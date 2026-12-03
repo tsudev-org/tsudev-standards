@@ -668,3 +668,14 @@ Nghiệm thu: `check-standards.sh` đạt (kể cả 6c tham chiếu mục); MAN
 - [x] #214 gộp (`df8e4c6`) ⇒ tag + release `v13.8.0`; 38 phiếu con `20261203-KN9R-<repo>` (hạn 10/12)
 
 Nghiệm thu: `check-standards.sh` đạt; ADR-0014 tham chiếu mục đúng (6c).
+
+## Phase AG1 - Ba mức quyền lệnh hạ tầng, hook agent là tệp nhạy cảm, hướng dẫn token (chủ dự án ủy quyền chọn phương án 03/12/2026) - mã XONG
+
+- [x] `SECURITY_BASELINE.md` v3.10.0 12.9 (allow/ask/deny cho wrangler), mẫu quyền thêm `ask` + `deny`, công cụ `ap-mau-quyen.py`
+- [x] `--tep-nhay-cam` thêm hook agent + cấu hình quyền trong repo (+5 ca); bộ quy ước `13.9.0`
+- [x] Phiếu `20261203-HD7` hướng dẫn Render/Neon/Resend
+- [ ] PR (làn B: `scripts/kiem-*`, `scripts/agent-hooks/*`) ⇒ rà sâu, tự duyệt + gộp (ADR-0014) ⇒ tag + release `v13.9.0`
+- [ ] 👤 chạy `ap-mau-quyen.py` (xem trước rồi `--ghi`); cài lại `kiem-tai-khoan-may.sh` vào thư mục hook máy
+- [ ] Phiên kế: hướng dẫn chủ dự án theo HD7 từng bước
+
+Nghiệm thu: `check-standards.sh` đạt; `test-kiem-tai-khoan-may.sh`, `test-quyen-guard.py` mọi ca đạt; `ap-mau-quyen.py` chạy thử trên tệp giả.

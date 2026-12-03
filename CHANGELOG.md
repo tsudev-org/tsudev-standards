@@ -8,6 +8,19 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.9.0 - 03/12/2026
+
+Phase **AG1** (chủ dự án ủy quyền chọn phương án 03/12/2026). MINOR: siết quyền + thêm tệp nhạy cảm.
+
+- `SECURITY_BASELINE.md` v3.10.0 mục 12.9: ba mức cho lệnh hạ tầng - `allow` đọc/liệt kê/tải lên/cục bộ; `ask` thay đổi dữ liệu production
+  không hoàn tác (`wrangler d1 migrations apply|execute --remote`, `d1 time-travel`, `d1 import`); `deny` xoá tài nguyên (R2 bucket/object,
+  D1, Worker, Pages, KV, Queues). Production chuẩn vẫn qua CI tầng 0. Mẫu `templates/claude-permissions.json` thêm `ask` + `deny` tương ứng.
+- Công cụ `scripts/agent-hooks/ap-mau-quyen.py` cho chủ dự án: xem trước / `--ghi` (sao lưu, kiểm JSON, gỡ `allow` rộng, đăng ký hook chỉ
+  khi tệp hook đã cài).
+- `kiem-tai-khoan-may.sh --tep-nhay-cam`: thêm bản gốc hook agent (`scripts/agent-hooks/**`) và cấu hình quyền/hook Claude Code trong repo
+  (+5 ca test).
+- Phiếu `20261203-HD7`: hướng dẫn từng bước tạo lại Render API key (lịch xoay 90 ngày), xoay mật khẩu role Neon, thu hồi Resend key thừa.
+
 ## 13.8.0 - 03/12/2026
 
 Phase **KN9** (chủ dự án ủy quyền trực tiếp 03/12/2026 + phiếu `20261203-KN9` từ tsufiles). MINOR: đổi quy trình duyệt, không đổi cổng.

@@ -11,6 +11,7 @@ Bản gốc của các hook cài trên máy phát triển tại `~/.claude/hooks
 | `so-han.py` | Sổ hạn token của máy `~/.local/share/tsumind/so-han.tsv` (HT1; CHỈ siêu dữ liệu: tệp, biến, nền tảng, dự án, quyền, ngày, tên token trên dashboard + trang quản lý): `kiem` (sắp hết <= 14 ngày/đã hết/không hạn), `ics` (lịch gộp: ngày nhắc = hết hạn - 14 ngày, báo trước 7/1 ngày), `them` (ghi một dòng, từ chối chuỗi giống bí mật). `phase-context.py` dùng để nhắc ở đầu mọi phiên | `SECURITY_BASELINE.md` 12.2, 12.6 |
 | `ghi-github-guard.py` | Hook `PreToolUse` (Bash): chặn tất định thao tác ghi GitHub (`git push`, `gh pr/issue/release/repo ...` ghi, `gh api` khác GET, `gh auth switch`) khi tài khoản sai - `kiem-tai-khoan-may.sh` không đạt (đệm 300 giây khi đạt, `~/.cache/tsumind/ghi-github-guard.json`, chỉ nhãn + vai trò), `--user` nhãn `cam`/lạ, nhãn `nguoi-duyet` ngoài `gh pr review --approve`. Không tìm thấy script ⇒ chặn (fail-closed) | `AGENT_PROTOCOL.md` 6.3, ADR-0004/0005 |
 | `quyen-guard.py` | Hook `PreToolUse` (Bash, Write, Edit, MultiEdit, NotebookEdit): agent KHÔNG tự sửa quyền - chặn ghi cấu hình quyền/hook của Claude Code (tệp settings người dùng + dự án, thư mục hooks, `.claude.json`, managed settings), `claude config`/`mcp add`, `claude` lồng nới quyền; chặn nhóm DỪNG máy nhận diện được (`--admin`, ghi ruleset/bảo vệ nhánh, xoá/đổi tên/đổi visibility repo, tạo/fork vào org/tên cũ). Mẫu quyền hẹp: `templates/claude-permissions.json` | `SECURITY_BASELINE.md` 12.9, ADR-0014 |
+| `ap-mau-quyen.py` | Công cụ cho CHỦ DỰ ÁN (agent bị `quyen-guard.py` chặn): gộp mẫu `templates/claude-permissions.json` vào cấu hình máy - thêm `allow`/`ask`/`deny` thiếu, gỡ `allow` rộng đã thay thế; mặc định chỉ xem trước, `--ghi` sao lưu + kiểm JSON; đăng ký hook chỉ khi tệp hook đã cài | `SECURITY_BASELINE.md` 12.9 |
 | `statusline.py` | Status line: mô hình, repo@nhánh, `ctx %` theo `autoCompactWindow` (vàng 70%, đỏ 90%) | `AGENT_PROTOCOL.md` 4.3 |
 | `test-noleak-guard.py`, `test-so-han.py`, `test-ghi-github-guard.py`, `test-quyen-guard.py` | Kiểm thử bằng dữ liệu giả | - |
 
@@ -57,7 +58,8 @@ Kiểm chứng sau khi cài: mở phiên mới, nhờ agent chạy `printenv` - 
 Kiểm chứng `ghi-github-guard.py`: nhờ agent chạy `GH_TOKEN=$(gh auth token --user <nhãn vai trò cam>) gh pr merge 0` - phải bị từ chối
 với lý do `[Tài khoản ghi GitHub]` (không có PR số 0 nên kể cả lọt cũng không ghi gì).
 
-Quyền: gộp `permissions` từ `templates/claude-permissions.json` (thu hẹp quy tắc `allow` rộng đang có về đúng mẫu). Kiểm chứng
+Quyền: chủ dự án chạy `! python3 scripts/agent-hooks/ap-mau-quyen.py` (xem trước) rồi thêm `--ghi`. Thứ tự BẮT BUỘC: cài tệp hook
+(`install` ở trên) TRƯỚC, đăng ký hook SAU - đăng ký trước khi có tệp làm mọi lệnh Bash/Write lỗi (bẫy 03/12/2026). Kiểm chứng
 `quyen-guard.py`: nhờ agent chạy `claude config list` hoặc sửa tệp settings - phải bị từ chối với lý do `[Quyền agent]`. Cài đặt và sửa
 quyền là việc của CHỦ DỰ ÁN; agent chỉ soạn đề xuất (`SECURITY_BASELINE.md` 12.9).
 
