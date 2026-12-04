@@ -3,8 +3,9 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **04/12/2026 (HD-0008 + KN-0016 XONG, `13.32.0`, nhánh `docs/hd-0008-tsulic-va-don-rac`)**: chốt cách ký `.tsulic`; quy tắc dọn bản build và tệp
-> lỗi thời (`DISK_AND_WSL_SAFETY` mục 6). KN-0021 đã gộp (#277, Approve theo ADR-0015). ⚠ Ổ C còn trống 30/390 GB (7,7%, dưới ngưỡng 15%).
+> **04/12/2026 (HD-0009 XONG, `13.33.0`, nhánh `feat/hd-0009-ten-cu-san-pham`)**: gặp tên cũ của sản phẩm thì đổi, giữ bản quyền tác giả gốc; 3 phiếu con.
+> Đã gộp #277 (KN-0021), #278 (HD-0008 + KN-0016: cách ký `.tsulic`, dọn bản build) - Approve theo ADR-0015. ⚠ Ổ C còn trống 30/390 GB (7,7%).
+> `[OWNER]` dòng "tự duyệt và tự gộp" trong `~/.claude/CLAUDE.md`: lớp kiểm soát của máy chặn agent tự thêm, chủ dự án tự dán nếu muốn.
 > **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
 
 > **04/12/2026 (KN-0019 XONG, `13.30.0`, nhánh `docs/pkg-tsumind-va-kn-0019`)**: `PACKAGING` v1.6.0 lọc dữ liệu Release; phiếu `LO-0009`, `LO-0010`. Kho gói đổi

@@ -47,4 +47,15 @@ d="$(mk utf16-hong '^\(lib\|test\)/')"
 printf '\xFF\xFE\x00\xD8' > "$d/hong.rc"   # BOM + nửa cặp surrogate cụt => không chuyển mã được
 expect utf16-hong     "$d"                                 2 'không chuyển mã'
 
+# Tên cũ của sản phẩm (NAMING_OLD, phiếu HD-0009): bắt văn bản thường, không bắt giấy phép và dòng Copyright.
+d="$(mk ten-cu '^\(lib\|test\)/')"
+printf 'Copyright 2020 TenCu\n' > "$d/a.md"; printf 'TenCu\n' > "$d/LICENSE"; mkdir "$d/goi"; printf 'TenCu\n' > "$d/goi/NOTICE.md"
+NAMING_OLD='tencu' expect ten-cu-ban-quyen "$d"            0 'OK'
+printf 'Ung dung TenCu\n' > "$d/b.md"
+NAMING_OLD='tencu' expect ten-cu-van-ban   "$d"            1 '^b.md:1:'
+expect ten-cu-khong-bat    "$d"                            0 'OK'
+NAMING_OLD='(' expect ten-cu-sai-mau       "$d"            2 'sai cú pháp'
+printf '%s\n' "$bad" > "$d/LICENSE"
+NAMING_OLD='tencu' expect ten-cu-khong-noi "$d"            1 '^LICENSE:1:'
+
 [[ $n_fail -eq 0 ]] && echo "check-naming: mọi ca đạt." || { echo "check-naming: $n_fail ca trượt." >&2; exit 1; }
