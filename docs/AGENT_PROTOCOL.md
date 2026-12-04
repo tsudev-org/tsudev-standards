@@ -512,6 +512,8 @@ Mục tiêu: mọi task/Phase hoàn thành không để sót lỗi, dù nhỏ nh
    làm gì ⇒ AKB + STATE là đủ (không sinh phiếu rỗng).
 5. **Không dừng Phase**: sự cố vướng rào chắn (nhóm DỪNG, quyền máy, việc cần người) ⇒ ghi `[OWNER]` + phiếu/dòng `!`, làm tiếp phần
    không phụ thuộc. Cùng một lỗi sửa 2 lần chưa được ⇒ lên Opus (mục 4.1).
+   **Gom việc của chủ dự án** (bộ quy ước v13.29.1): không dừng ở từng lệnh bị chặn - đẩy PR, ghi dòng `!` vào STATE, làm tiếp; cuối Phase
+   đưa MỘT khối gồm mọi dòng `!` đã kiểm (PR xanh, đúng thứ tự gộp) để chủ dự án chạy một lượt.
 6. **Đóng Phase/phiên**: kiểm mọi sự cố trong phiên đã có AKB, phiếu cần gửi đã gửi, phiếu nhận đã điền "Kết quả".
 
 ## 7. Nhiều agent làm song song
