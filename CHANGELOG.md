@@ -18,6 +18,11 @@ MINOR (chủ dự án 04/12/2026, ADR-0020): **agent tự duyệt và tự gộp
   thoát 3. Kiểm thử 37 ca.
 - `docs/AGENT_PROTOCOL.md` v2.26.0, `docs/GIT_WORKFLOW.md`, `AGENTS.md`, ADR-0014/0015/0018, `docs/PLAN.md`: một cách làm duy nhất.
 - 👤 Có hiệu lực sau khi chủ dự án cài lại bản sao công cụ và chạy `ap-mau-quyen.py --ghi`.
+## 13.34.1 - 04/12/2026
+
+PATCH (tin từ linux-packages): **tên tệp khoá kho gói mới**.
+
+- `docs/PACKAGING.md` v1.6.1: `tsumind-archive-keyring.gpg`/`.asc`, `rpm/tsumind.repo` trên `pkg.tsumind.com` (đã đo 200); lệnh thêm kho dùng tên mới.
 
 ## 13.34.0 - 04/12/2026
 
