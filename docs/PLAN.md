@@ -905,6 +905,8 @@ nhật ký cho lượt dùng khoá ký). Run 47356722974 đã duyệt.
       actor ngoài máy. Có thể bị bộ phân loại chặn như trên ⇒ báo chủ dự án.
 - [ ] `AGENT_PROTOCOL.md` 6.3.1: tự `gh run rerun` cổng `pull_request_target` sau Approve; ADR-0003 tầng 0, ADR-0020 mục 3,
       `templates/lien-tuc-khoa/README.md`, SECURITY_BASELINE 12.6 theo hai mức; danh sách việc KHÔNG tự động được (XD-0003 mục 2.6).
+- [ ] Sửa `check-network-egress.sh`: URL template literal `https://sub.${DOMAIN}` bị đọc thành máy chủ `sub` (báo nhầm; AKB
+      `LES-20261204-2132-0ef3`, từ qulythuchi) + ca kiểm thử.
 - [ ] Phát hành `13.38.0`, phiếu con, trả lời XD-0003/HD-0015/HD-0016/HD-0017.
 
 Nghiệm thu: cổng kiểm đạt; `kiem-quyen-claude.py --tep templates/claude-permissions.json` 0 vấn đề; công cụ mới từ chối Environment ký.
