@@ -252,7 +252,7 @@ cmd_register_bundles() {
   while IFS=$'\t' read -r repo dir bid ext; do
     for id in "$bid" ${ext//,/ }; do
       [[ $id == - ]] && continue
-      [[ $id =~ ^com\.tsumind\.[a-z0-9]+(\.[A-Za-z0-9]+)?$ ]] || { warn "$repo: '$id' sai quy ước com.tsumind.<ma>[.<Ext>] - bỏ qua"; continue; }
+      [[ $id =~ ^com\.tsudev\.[a-z0-9]+(\.[A-Za-z0-9]+)?$ ]] || { warn "$repo: '$id' sai quy ước com.tsudev.<ma>[.<Ext>] - bỏ qua"; continue; }
       n=$(asc GET "/v1/bundleIds?filter[identifier]=$id&limit=200" | json "len([x for x in d['data'] if x['attributes']['identifier']=='$id'])") || n=0
       if [[ $n != 0 ]]; then log "✔ $id đã đăng ký"; continue; fi
       body=$(mktemp)
