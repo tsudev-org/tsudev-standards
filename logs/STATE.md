@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (KN-0021 XONG, `13.31.0`, nhánh `docs/kn-0021-panic-unwind-ffi`)**: thư viện Rust có biên FFI dựng `panic = "unwind"`. Phiếu mới
+> nhận, CHƯA xử lý: `HD-0008` (tsumind-ui-flutter: chốt byte được ký của `.tsulic`, làm trước khi ký giấy phép đầu tiên).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-0008`, rồi danh sách ở khối dưới.
+
 > **04/12/2026 (KN-0019 XONG, `13.30.0`, nhánh `docs/pkg-tsumind-va-kn-0019`)**: `PACKAGING` v1.6.0 lọc dữ liệu Release; phiếu `LO-0009`, `LO-0010`. Kho gói đổi
 > sang `pkg.tsumind.com` (host cũ không 301; tên tệp khoá đổi sau lần xuất bản kế của linux-packages). KN-0016 đã đính chính: KHÔNG bật sparse VHD.
 > **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0016`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
