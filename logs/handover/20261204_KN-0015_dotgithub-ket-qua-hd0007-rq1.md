@@ -26,6 +26,11 @@
 - [ ] 4. **`tsu-phieu.py` cảnh báo nhầm** (cổng 5k): tên phiếu `HD-0007.dotgithub` bị hiểu là repo `github` ("phiếu con '.dotgithub' nằm ở
       repo 'github'"). Repo `tsumind-org/.github` có tên bắt đầu bằng dấu chấm ⇒ cần ánh xạ hậu tố `dotgithub` ↔ `.github`.
 
+- [ ] 5. **Sổ huy hiệu (`CERTIFICATION.md` mục 6)**: thêm dòng `tsumind-org/.github` - C1 OpenSSF Best Practices **passing** id
+      [17469](https://www.bestpractices.dev/projects/17469), nộp 04/12/2026 (chủ dự án ủy quyền nộp), PR `tsumind-org/.github#12`.
+      Lưu ý cho repo không có mã: `dynamic_analysis` và `dynamic_analysis_enable_assertions` KHÔNG nhận `N/A` trên biểu mẫu ⇒ ghi
+      `Unmet` (SUGGESTED, không chặn passing).
+
 ## 4. Bài học rút ra
 
 - Hook quyền agent chặn heredoc có chuỗi nhắc tới tệp cấu hình quyền Claude Code (kể cả khi chỉ là chữ trong nội dung phiếu) ⇒ viết script

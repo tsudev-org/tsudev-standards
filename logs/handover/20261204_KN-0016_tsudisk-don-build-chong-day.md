@@ -8,6 +8,10 @@
 - **Trạng thái**: MỞ
 - **Liên quan**: phiếu DD1 26/11 (`tsucwico/logs/handover/20261126-DD1_don-o-dia-toan-may.md`, mục 3 chưa làm), AKB `LES-20261126-2231-b6f6`
 
+> **⛔ ĐÍNH CHÍNH 04/12/2026 (tsudisk báo lại, phiên bộ quy ước ghi)**: KHÔNG bật sparse VHD, KHÔNG chạy `bat-sparse-wsl.ps1`, không đưa vào
+> bộ quy ước. Script vi phạm `DISK_AND_WSL_SAFETY.md` (ổ C trống dưới 15%, không `wsl --export` trước, chờ cố định 5 giây); theo tsudisk, sparse
+> VHD còn thử nghiệm và từng bị chặn vì nguy cơ hỏng dữ liệu. tsudisk đã xoá script, chưa ai chạy. Các dòng liên quan bên dưới đã gạch bỏ.
+
 ## 1. Bối cảnh (số đo 04/12/2026)
 
 - Ổ C 390 GB còn trống 37 GB. `ext4.vhdx` của WSL Ubuntu nặng **262 GB** trên C; trong WSL dùng 255 GB, trong đó `~/projects` 193 GB.
@@ -19,8 +23,7 @@
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] 👤 Chủ dự án: chạy `C:\Users\tsumind\bat-sparse-wsl.ps1` trong PowerShell lúc không phiên nào đang làm (lệnh tắt WSL). Từ đó VHDX tự trả
-      khối trống (mount `/` đã có `discard`).
+- ~~👤 Chủ dự án chạy script bật sparse VHD~~ - **HUỶ**, xem đính chính đầu phiếu.
 - [ ] Bộ quy ước thêm mục "Chống đầy ổ đĩa máy dev" (gợi ý `FREE_TIER_STACK.md` hoặc `TESTING_QUALITY.md`), MUST cho repo Rust:
       - `Cargo.toml` workspace: `[profile.dev] debug = "line-tables-only"` (giữ số dòng trong backtrace, `target/debug` nhỏ ~40-60%);
         `[profile.dev.package."*"] debug = false` (thư viện phụ thuộc không cần debuginfo). Repo cần gỡ lỗi sâu thì ghi lý do trong `AGENTS.md`.
@@ -34,14 +37,14 @@
 
 - `git check-ignore` trên 90 thư mục build > 50 MB: IGNORED 188,3 GB; TRACKED 0; UNTRACKED 0.
 - Đã cài trên máy (ngoài repo): `~/.local/bin/tsu-don-build` + systemd user timer `tsu-don-build.timer` (Chủ nhật 12:00): `cargo sweep --time 14`
-  + `--installed` cho mọi `target/` (bỏ qua `.claude/worktrees`, bỏ qua khi đang có cargo/rustc/dotnet build), `%TEMP%` Windows > 7 ngày,
-  `fstrim` nếu có sudo. Nhật ký `~/.local/state/tsu-don-build.log`.
+  + `--installed` cho mọi `target/` (bỏ qua `.claude/worktrees`, bỏ qua khi đang có cargo/rustc/dotnet build). Đính chính: không còn dọn
+  `%TEMP%` Windows và `fstrim`. Nhật ký `~/.local/state/tsu-don-build.log`.
 
 ## 4. Bài học rút ra
 
-- **`cargo sweep --dry-run` phá tín hiệu của chính nó**: nó đọc tệp fingerprint ⇒ với mount `relatime` atime được làm mới ⇒ lần chạy thật ngay
+- **(Giả thuyết, CHƯA kiểm chứng) `cargo sweep --dry-run` phá tín hiệu của chính nó**: nó đọc tệp fingerprint ⇒ với mount `relatime` atime được làm mới ⇒ lần chạy thật ngay
   sau báo "Cleaned 46 KiB" dù dry-run vừa báo 5,75 GiB. Muốn dọn theo tuổi: chạy thẳng (không dry-run), hoặc dùng `--time` lớn.
-- Dọn trong WSL không làm nhỏ VHDX nếu chưa bật sparse - kiểm `(Get-Item ext4.vhdx).Attributes` có `SparseFile` trước khi hứa "trả lại ổ C".
+- Dọn trong WSL không làm nhỏ VHDX ⇒ không hứa "trả lại ổ C". Thu nhỏ VHDX chỉ theo `DISK_AND_WSL_SAFETY.md` D1-D2.
 - Dọn một lần chỉ mua được ~1 tuần với 6-8 repo Rust hoạt động song song; phải chặn ở nguồn (debuginfo, worktree, build chéo).
 
 ## 5. Phương án và lý do
@@ -51,6 +54,6 @@ sửa `Cargo.toml` là việc của agent từng repo ⇒ đi qua bộ quy ướ
 
 ## 6. Tiêu chí xong
 
-- Ổ C trống >= 100 GB sau khi bật sparse + các repo Rust build lại với profile mới; bộ quy ước có mục chống đầy; repo Rust đã sync áp dụng.
+- ~~Ổ C trống >= 100 GB sau khi bật sparse~~ (huỷ); các repo Rust build lại với profile mới; bộ quy ước có mục chống đầy; repo Rust đã sync áp dụng.
 
 ## 7. Kết quả (phiên nhận điền)
