@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (chốt trước khi khởi động lại WSL, nhánh `docs/state-tm10-truoc-khoi-dong-lai`, chưa mở PR)**: PR #266 đã gộp (`ce1d0c9`), release
+> `v13.26.1` đã ra, AKB đã đồng bộ. `tsumind-infra` PR #22 còn nháp, CI xanh, 301 CHƯA áp, chờ 👤 thêm quyền token (chi tiết ở khối dưới).
+> KN-0012: sau khi khởi động lại, phiên `projects-00` thử tiếp mục 8 của phiếu.
+> **Bước tiếp**: "tiếp hàng đợi" ⇒ có quyền token thì áp PR #22; chưa có ⇒ Q11 ACC1 bước 3. Gộp nhánh này cùng PR kế tiếp.
+
 > **04/12/2026 (Q10 TM10 đợt 2 + KN-0013, `13.26.1`, nhánh `docs/tm10-dot-2-kn-0013`)**: 301 `files`/`disk`/`lotus` soạn xong ở `tsumind-infra` PR #22
 > (nháp), CHƯA áp. 👤 [OWNER] token `cloudflare.env` thiếu quyền ruleset (mã 10000): thêm Single Redirect, Transform Rules, Zone WAF, Config Rules
 > = Edit cho cả hai zone. Worktree `~/projects/.wt-infra-tm10` giữ tới khi áp xong. KN-0012 đã phản biện, chờ chạy thử build thật. TM6 chờ `LO-0003`.
