@@ -125,6 +125,16 @@ if [[ -f "$T/fx/gitleaks-da-chay" ]]; then FAILN=$((FAILN + 1)); echo "TRƯỢT 
 expect 4 "--sau: dòng TSV có audit 3, gitleaks sai-sha, tsuguard 2, vi phạm 2" "${TAB}3${TAB}sai-sha${TAB}2${TAB}2$" "" -- --sau --tom-tat --cong
 expect 4 "--sau: tsuguard vi phạm HARD STOP" "tsuguard: 2 phát hiện" "" -- --sau --cong
 
+# KN-0010: in vị trí từng phát hiện tsuguard (luật/tệp/dòng/commit), KHÔNG in masked/context; gợi ý .tsuguard.toml khi thiếu.
+echo '{"report":{"findings":[{"rule":"generic-api-key","path":"vec/khoa.json","line":7,"commit":"0123456789abcdef0123","masked":"MASKED-GIA-KHONG-IN","context":"NGU-CANH-KHONG-IN"}]}}' > "$T/fx/tg.json"
+expect 4 "--sau (KN-0010): in luật + tệp:dòng + commit 12 ký tự" "generic-api-key  vec/khoa.json:7  0123456789ab$" "MASKED-GIA|NGU-CANH" -- --sau --cong
+printf '[[allowlists]]\ndescription = "vector cong khai"\npaths = ["vec/"]\n' > "$T/repo/.gitleaks.toml"
+expect 4 "--sau (KN-0010): allowlist gitleaks mà thiếu .tsuguard.toml ⇒ gợi ý" "GỢI Ý: .gitleaks.toml có allowlist" "" -- --sau --cong
+printf '[[allow]]\nrule = "generic-api-key"\npath = \x27\x27\x27^vec/\x27\x27\x27\nreason = "vector"\n' > "$T/repo/.tsuguard.toml"
+expect 4 "--sau (KN-0010): đã có .tsuguard.toml ⇒ không gợi ý" "" "GỢI Ý: .gitleaks.toml" -- --sau --cong
+rm -f "$T/repo/.gitleaks.toml" "$T/repo/.tsuguard.toml"
+echo '{"report":{"findings":[{"rule":"a"},{"rule":"b"}]}}' > "$T/fx/tg.json"
+
 # npm audit ở thư mục con (website/) được cộng; node_modules bị bỏ qua.
 mkdir -p "$T/repo/website" "$T/repo/node_modules/goi"
 echo '{}' > "$T/repo/website/package-lock.json"; echo '{}' > "$T/repo/node_modules/goi/package-lock.json"

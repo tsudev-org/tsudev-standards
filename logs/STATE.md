@@ -3,9 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (KN-0010 + KN-0011 XONG, `13.25.1`, nhánh `fix/kn-0010-0011-tsuguard-allowlist-lien-ket`)**: `gh-ra-quet.sh` in vị trí phát hiện
+> tsuguard; `SECURITY_BASELINE` 3.14.3 (allowlist hai máy quét); `INSTALL_LOCATIONS` 1.1.1 (liên kết mọi chặng). Chủ dự án ủy quyền 04/12
+> tự làm tiếp tới hết Phase (push/PR/duyệt/gộp). **Bước tiếp**: Q10 TM9b (winget/Scoop `tsumind-*`).
+
 > **04/12/2026 (Q10 TM9a, bộ quy ước `13.25.0`, nhánh `feat/tm9a-lien-tuc-khoa`)**: Tuyên bố liên tục khoá ký (P7-T03) - `DISTRIBUTION_TRUST`
 > v1.6.0 mục 2.1, cổng `kiem-lien-tuc-khoa.py` (55 ca), mẫu `templates/lien-tuc-khoa/`, phiếu `DP-0005` + 15 phiếu con (hạn soạn 18/12).
-> Phiếu mới chờ: `KN-0010` (tsuscan: `gh-ra-quet.sh` in rule/path tsuguard; repo có allowlist `.gitleaks.toml` phải có `.tsuguard.toml`).
+> PR #263 gộp `7138906`, release `v13.25.0`. Phiếu mới chờ: `KN-0010` (tsuscan: `gh-ra-quet.sh` in rule/path tsuguard; allowlist `.gitleaks.toml`
+> ⇒ `.tsuguard.toml`), `KN-0011` (tsuguard: INSTALL_LOCATIONS mục 5 kiểm liên kết tượng trưng mọi chặng đường dẫn). DP-0005 tsuguard: không áp dụng.
 > **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ KN-0010 (nhỏ) rồi Q10 TM9b (winget/Scoop `tsumind-*`); TM6 chờ `LO-0003`.
 
 > **04/12/2026 (Q10 TM6 - đã đo, chờ phiếu)**: website gốc đạt phần HTTP/chuyển hướng/trang pháp lý/SEO cơ bản; còn thiếu Tuyên bố liên tục

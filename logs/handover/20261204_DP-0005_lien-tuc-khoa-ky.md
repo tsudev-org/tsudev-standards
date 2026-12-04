@@ -26,7 +26,7 @@ là mọi repo ký lại). Website chỉ lưu trữ + kiểm trong CI + tóm t�
 | tsudisk | DP-0005.tsudisk | MỞ |
 | lotus-share | DP-0005.lotus-share | MỞ |
 | sound-db | DP-0005.sound-db | MỞ |
-| tsuguard | DP-0005.tsuguard | MỞ |
+| tsuguard | DP-0005.tsuguard | KHÔNG ÁP DỤNG (chưa phát hành, chưa có khoá ký - ADR-0010 tsuguard) |
 | tsuscan | DP-0005.tsuscan | MỞ |
 | tsutmylink | DP-0005.tsutmylink | MỞ |
 | linux-packages | DP-0005.linux-packages (khoá GPG kho; ký tuyên bố không phải phát hành Linux - ADR-0009 không chặn) | MỞ |
