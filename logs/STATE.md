@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (LO-0012 + KN-0022 XONG, `13.34.0`, nhánh `fix/lo-0012-mau-workflow-dispatch`)**: mẫu cổng bản quyền có `workflow_dispatch`; bị chặn ⇒ phiếu `XD`. Đã phát hành
+> 13.31.0, 13.32.0, 13.33.0 (#279 do chủ dự án gộp: lớp kiểm soát chặn agent gộp PR sửa cổng kiểm). PR sửa cổng/mẫu cổng ⇒ chủ dự án gộp.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+
 > **04/12/2026 (HD-0009 XONG, `13.33.0`, nhánh `feat/hd-0009-ten-cu-san-pham`)**: gặp tên cũ của sản phẩm thì đổi, giữ bản quyền tác giả gốc; 3 phiếu con.
 > Đã gộp #277 (KN-0021), #278 (HD-0008 + KN-0016: cách ký `.tsulic`, dọn bản build) - Approve theo ADR-0015. ⚠ Ổ C còn trống 30/390 GB (7,7%).
 > `[OWNER]` dòng "tự duyệt và tự gộp" trong `~/.claude/CLAUDE.md`: lớp kiểm soát của máy chặn agent tự thêm, chủ dự án tự dán nếu muốn.

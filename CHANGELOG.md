@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.34.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, phiếu KN-0022, LO-0012): **bị chặn ⇒ phiếu; mẫu cổng bản quyền tự đạt mục 5h**.
+
+- `docs/AGENT_PROTOCOL.md` v2.25.0 mục 7.2 điểm 8: việc không tự làm được ⇒ phiếu `XD` cho phiên làm được, kể cả khi đã có phiếu giao việc.
+
+- `templates/ban-quyen/bao-ve-ban-quyen-tu-kiem.yml`: thêm `workflow_dispatch:`; repo con chép nguyên văn nay đạt cả 5d lẫn 5h.
+- `scripts/check-standards.sh` mục 5h: ở bản trung tâm, trượt khi mẫu workflow chạy cho `pull_request` thiếu `workflow_dispatch`.
+
 ## 13.33.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, phiếu HD-0009): **gặp tên cũ của sản phẩm thì đổi sang tên hệ TsuMIND**.
