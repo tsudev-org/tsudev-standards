@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.24.0 - 04/12/2026
+
+MINOR (5 phiếu: KN-0006 tsuscan, KN-0007 tsutmylink, KN-0008 tsufiles, KN-0009 tsutmylink, XD-0001 tsuguard).
+
+- `APP_INTEGRITY.md` v2.3.0 (KN-0009): mục 2.7 bước 2 - bản kê không có trường băm, gói khớp **nguồn đã ký**; mục 2.7.1 mới **mô tả gói có
+  chữ ký** (`MUST` cho kênh không có updater tự ký: Velopack, Flutter, .NET, Rust ngoài Tauri) - khoá updater riêng sản phẩm, `version ==
+  latest`, URL dựng từ hằng số, fail closed khi khoá ghim rỗng; test (f) chống phát lại mô tả gói bản cũ. Không đổi lược đồ `versions.json`.
+- `INSTALL_LOCATIONS.md` v1.1.0 (XD-0001, phương án A): gốc `~/.config/tsumind/` dùng chung với `*.env` máy agent - sản phẩm chỉ đụng
+  thư mục con `<sp>/`, dựng đường dẫn qua một hàm, test từ chối đường dẫn ngoài `<sp>/`. `SECURITY_BASELINE.md` v3.14.2 mục 12.2 ghi phía
+  máy agent; mục 12.9: quy trình không dựa vào đẩy đè (giữ mục `allow` `--force-with-lease`).
+- `AGENT_PROTOCOL.md` v2.23.1 mục 6.3.1 điểm 4c (KN-0007 + KN-0008): lệnh ghi đứng riêng, không tiền tố `cd ... &&`; cập nhật nhánh PR
+  bằng `update-branch`/merge; `--match-head-commit` cần SHA đủ 40 ký tự.
+- `BRAND_ASSETS.md` v4.7.0 mục 15 (KN-0006): mẫu Python một script (Real-ESRGAN + khử pha trộn nền + Pillow + `--check` chỉ thư viện
+  chuẩn), bẫy thu nhỏ alpha/`monochrome`; ngoại lệ logo minh hoạ có quầng sáng ⇒ raster nền trong suốt. `TESTING_QUALITY.md` v2.3.1:
+  bẫy test widget Flutter.
+
 ## 13.23.1 - 04/12/2026
 
 PATCH (phiếu KN-0004 từ tsutmylink): **cổng egress 5f nhận URL lược đồ winget**.
