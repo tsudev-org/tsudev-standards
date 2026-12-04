@@ -8,6 +8,13 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.26.1 - 04/12/2026
+
+PATCH (phiếu KN-0013, Phase TM10): **Environment riêng cho khoá updater**.
+
+- `docs/APP_INTEGRITY.md` v2.3.1 mục 2.7.1: được dùng Environment riêng cho khoá updater; đối chiếu khoá công khai trước khi ký.
+- `docs/PLAN.md`: hiện trạng TM10 theo từng host.
+
 ## 13.26.0 - 04/12/2026
 
 MINOR (Phase TM9b): **gói winget/Scoop tên `tsumind`**.
