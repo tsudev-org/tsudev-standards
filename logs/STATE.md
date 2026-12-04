@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (KN-0019 XONG, `13.30.0`, nhánh `docs/pkg-tsumind-va-kn-0019`)**: `PACKAGING` v1.6.0 lọc dữ liệu Release; phiếu `LO-0009`, `LO-0010`. Kho gói đổi
+> sang `pkg.tsumind.com` (host cũ không 301; tên tệp khoá đổi sau lần xuất bản kế của linux-packages). KN-0016 đã đính chính: KHÔNG bật sparse VHD.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0016`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+
 > **04/12/2026 (tin từ tsudisk)**: `LO-0006` ĐÓNG - `disk.tsumind.com` chuẩn, được bật 301 `disk.tsudev.com` từ 19:00 05/12/2026. ⚠ TM10: app
 > đã cài GET `tsudev.com/.well-known/tsudev/versions.json` và coi 3xx là lỗi ⇒ PHẢI miễn trừ đường này khi bật 301 cho `tsudev.com` (phiếu
 > `LO-0006` mục 7 ở tsudisk). `KN-0020` (tsudisk): đã trả lời - dùng `duyet-pr.py`; đóng khi phiên đó xác nhận.
