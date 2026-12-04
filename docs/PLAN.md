@@ -908,7 +908,7 @@ nhật ký cho lượt dùng khoá ký). Run 47356722974 đã duyệt.
       actor ngoài máy. Có thể bị bộ phân loại chặn như trên ⇒ báo chủ dự án.
 - [ ] `AGENT_PROTOCOL.md` 6.3.1: tự `gh run rerun` cổng `pull_request_target` sau Approve; ADR-0003 tầng 0, ADR-0020 mục 3,
       `templates/lien-tuc-khoa/README.md`, SECURITY_BASELINE 12.6 theo hai mức; danh sách việc KHÔNG tự động được (XD-0003 mục 2.6).
-- [ ] Sửa `check-network-egress.sh`: URL template literal `https://sub.${DOMAIN}` bị đọc thành máy chủ `sub` (báo nhầm; AKB
+- [x] (05/12/2026: `INTERP_RE` - tiền tố trước nội suy đạt khi khớp đầu một miền đã khai, còn lại báo "máy chủ động"; +4 ca kiểm thử, 64/64) Sửa `check-network-egress.sh`: URL template literal `https://sub.${DOMAIN}` bị đọc thành máy chủ `sub` (báo nhầm; AKB
       `LES-20261204-2132-0ef3`, từ qulythuchi) + ca kiểm thử.
 - [x] 05/12/2026 (chủ dự án yêu cầu, gộp vào bản `13.38.0`): `AGENT_PROTOCOL.md` v2.28.0 mục 6.5 điểm 4a - hỏi giao diện/bố cục ⇒ MỘT tệp HTML
       tạm chứa mọi mẫu, lưu Downloads + tự mở trình duyệt; `scripts/mau-giao-dien.sh` (đồng bộ xuống repo con), khung
