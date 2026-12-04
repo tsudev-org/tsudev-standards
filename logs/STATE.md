@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (HD-0006 + TM10 đợt 3, `13.27.0`, nhánh `feat/hd-0006-ten-mien-tsumind`)**: `NAMING_CONVENTION` mục 21 ưu tiên TsuMIND + `tsumind.com`;
+> phiếu `HD-0007` + 27 con. 301 bật thêm 10 host (`tsumind-infra` PR #23, #24 đã gộp); `disk` chờ `LO-0006`. Trang chủ/mô tả/nhãn repo GitHub đã đổi.
+> 👤 Token `cloudflare-tsumind-20261201` hết hạn 03/01/2027 (không phải 90 ngày), thiếu quyền Email Routing.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0014`, rồi Q11 ACC1 bước 3 (`BG-0001` làm ở phiên mở tại `~/projects`).
+
 > **04/12/2026 (chốt trước khi khởi động lại WSL, nhánh `docs/state-tm10-truoc-khoi-dong-lai`, chưa mở PR)**: PR #266 đã gộp (`ce1d0c9`), release
 > `v13.26.1` đã ra, AKB đã đồng bộ. `tsumind-infra` PR #22 còn nháp, CI xanh, 301 CHƯA áp, chờ 👤 thêm quyền token (chi tiết ở khối dưới).
 > KN-0012: sau khi khởi động lại, phiên `projects-00` thử tiếp mục 8 của phiếu.

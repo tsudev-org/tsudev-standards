@@ -48,7 +48,7 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 | Q7 ✅ | CN2 (XONG 04/12/2026, `v13.22.0`; theo dõi DP-0003 ở Q4) | Cập nhật một chạm + `INSTALL_LOCATIONS.md`, cổng 8.1 `install_scope`/`silent_update`, phiếu con | lớn | Opus |
 | Q8 ✅ | KV1 (XONG 04/12/2026, `v13.23.0`; theo dõi DP-0004 ở Q4) | Công cụ tạo tệp nhập Secrets Manager + `tsu-kv so-sanh`, phiếu con repo token tầng 2 | bảo mật | Opus; không đọc giá trị bí mật |
 | Q9 ✅ | TM4 phần A (XONG 04/12/2026: DS đạt, trang giữ chỗ không cần, `lech-dns.yml` chạy xanh; phần còn lại đi theo TM6/TM10) | DS lên vùng cha, workflow lệch DNS định kỳ + sao lưu tuần, trang giữ chỗ `tsumind.com` | hạ tầng | Cần secret chỉ-đọc ở repo ⇒ nếu thiếu ghi `[OWNER]` |
-| Q10 | ~~TM5~~ ✅ (04/12) → TM6 (đã đo 04/12, chờ `LO-0003` repo `tsudev`) → ~~TM9a~~ ✅ (04/12, theo dõi DP-0005 ở Q4) → ~~TM9b~~ ✅ phần điều phối (04/12, theo dõi DP-0006 ở Q4) → TM10 (chờ 👤 quyền token + phiếu repo con) | `id.tsumind.com` đa issuer; website gốc; tuyên bố liên tục khoá ký + winget/Scoop `tsumind-*`; redirect `tsudev.com` | lớn, tuần tự | KHÔNG xoay khoá (D-06); OAuth redirect URI mới có thể cần `[OWNER]` |
+| Q10 | ~~TM5~~ ✅ (04/12) → TM6 (đã đo 04/12, chờ `LO-0003` repo `tsudev`) → ~~TM9a~~ ✅ (04/12, theo dõi DP-0005 ở Q4) → ~~TM9b~~ ✅ phần điều phối (04/12, theo dõi DP-0006 ở Q4) → TM10 (chờ phiếu repo con `HD-0007`, `LO-0006`) | `id.tsumind.com` đa issuer; website gốc; tuyên bố liên tục khoá ký + winget/Scoop `tsumind-*`; redirect `tsudev.com` | lớn, tuần tự | KHÔNG xoay khoá (D-06); OAuth redirect URI mới có thể cần `[OWNER]` |
 | Q11 | ACC1 bước 3 | Đo lại `gh-url-audit.sh --owner tsudev-tsudev`; chuyển `app-la-ban` vào org bằng tài khoản admin + bật lại bảo mật, đối chiếu trước/sau | vừa | Quy trình `logs/handover/20261109-03_*` (repo tsudev) |
 | Q12 | CT1 → CT2 → CT3 → CT4 → CT5 | Bố cục `~/projects/<org>/<kind>-<slug>`: nối test CI, công cụ `tsu` (Rust), tầng L1/L1b, thí điểm, chuyển theo lô | lớn, tuần tự | Mỗi lô cần phiếu "sẵn sàng" của từng phiên |
 | Q13 | TM-L | Làm phẳng thư mục bộ quy ước | vừa | CHỈ khi không còn phiên/nhánh/worktree mở (kiểm `ListAgents`) |
@@ -61,8 +61,8 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 - KN9/AG1/KN10: cài `quyen-guard.py`, `kiem-tai-khoan-may.sh` vào thư mục hook máy; chạy `ap-mau-quyen.py` rồi `--ghi`.
 - ACC1: duyệt PR CODEOWNERS còn mở; gỡ quyền ghi của `tsudev-tsudev` (agent chuẩn bị danh sách + lệnh); duyệt câu CLAUDE.md cấp tài khoản.
 - DUY1: thu hồi OAuth app "GitHub CLI" của `nguyentrangtinhsu` (trình duyệt).
-- TM10: thêm quyền cho token `~/.config/tsumind/cloudflare.env`, zone `tsumind.com` + `tsudev.com`: Single Redirect, Transform Rules, Zone WAF, Config
-  Rules = Edit. Search Console/Bing: Change of Address.
+- TM10: thêm quyền Email Routing Rules = Edit cho token `cloudflare-tsumind-20261201` (hết hạn 03/01/2027) để tạo thêm địa chỉ `@tsumind.com`.
+  Search Console/Bing: Change of Address.
 - TM4: xác minh email ICANN `tsumind.com` (nếu Registrar yêu cầu).
 - TM8 bước 5: tạo lại org trống `tsudev-org` khi `grep github.com/tsudev-org` = 0 (agent đo và báo khi đủ điều kiện).
 - Mọi PR nhóm DỪNG phát sinh từ hàng đợi (dòng `!` agent đưa ra).
@@ -305,15 +305,13 @@ Linux là ngoại lệ - đi theo phiếu repo đó)
 
 Hiện trạng đo 04/12/2026 (`tsumind-infra` `iac/zone-tsudev/zone.json`, `scripts/check-hosts.sh`):
 
-- [x] 301 đang chạy: `tsudev.com`, `www`, `tramon`, `swico`, `cwico`, `qulythuchi`, `trafficmonitor` (miễn trừ API/OIDC/`.well-known` trả thẳng)
+- [x] 301 đang chạy: `tsudev.com`, `www`, `tramon`, `trafficmonitor`, `swico`, `cwico`, `qulythuchi`, `files`, `lotus`, `compass`, `compass-status`,
+      `nuicam3d` và 5 game (`tsumind-infra` PR #23, #24)
 - [x] Email `@tsumind.com`: nhận (Email Routing), gửi (Resend, DKIM), SPF, DMARC `p=reject; sp=reject`. `sp=reject` phủ subdomain không gửi thư
       ⇒ không thêm `v=spf1 -all` từng host
-- [ ] 301 `files`, `disk`, `lotus`: mã + miễn trừ xong ở `tsumind-infra` PR #22 (nháp). 👤 Token `cloudflare.env` (tạo lại 01/12) thiếu quyền ruleset
-      ở cả hai zone ⇒ chủ dự án thêm quyền, rồi agent chạy kế hoạch, áp, kiểm, gộp
-- [ ] `compass`, `compass-status`, `compass-cdn`, `nuicam3d`: repo chưa khai danh sách miễn trừ 301 (phiếu TMD1 mục 5 còn trống)
-- [ ] `contact`, `sound`/`sounddb`, `pkg`: repo chưa gắn host mới (phiếu TMD1)
-- [ ] 5 game (`luyen-go-phim`, `lat-manh-ghep`, `noi-hinh-giong-nhau`, `chu-chim-vo-canh`, `xin-chao-nui-cam`): giữ 200 tới TM11; trình duyệt lưu tiến
-      độ theo tên miền, 301 làm người chơi mất tiến độ ⇒ cần bước chuyển dữ liệu trước
+- [ ] 301 `disk`: chờ phiếu `LO-0006` (website đang chuyển ngược về `disk.tsudev.com`), bật sau khi deploy bản sửa ít nhất 24 giờ
+- [ ] `contact`, `sound`/`sounddb`, `pkg`, `compass-api`, `compass-cdn`, `phong-nuicam3d`: repo chủ dựng host mới theo phiếu `HD-0007`, rồi bật 301
+- [ ] Theo dõi `HD-0007` (27 phiếu con: dọn hết tên cũ trong mã)
 - [ ] 👤 Google Search Console + Bing: thêm `tsumind.com`, nộp sitemap, Change of Address (cần đăng nhập trình duyệt)
 - [ ] Thông báo đổi tên công khai (P9-T09)
 

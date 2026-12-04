@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0006
 - **Từ**: tsulink (phiên `tsulink-02`) - **Đến**: tsumind-standards (phiên điều phối)
 - **Thời điểm**: 11:11 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: cao
 - **AKB**: không
 
@@ -64,6 +64,6 @@ tsulink: mã và tài liệu sạch từ Phase TM7; trang chủ và mô tả rep
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: `NAMING_CONVENTION.md` mục 21, sửa tài liệu/mẫu/tokens, phát hành `13.27.0`; phiếu `HD-0007` cho 27 repo.
+- **Ngày**: 04/12/2026
+- **Ghi chú cho phiên gửi**: chủ dự án cho đổi thẳng vì chưa có người dùng thật, nên issuer và updater cũng đổi. Khoá ký giữ nguyên.
