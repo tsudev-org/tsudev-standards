@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (tmux tối giản, `13.36.0`, nhánh `feat/tmux-toi-gian-can-xem`)**: chủ dự án chốt thanh tmux tối giản, ở dưới; báo "● N cần xem"
+> (`can-xem`), bảo mật cấu hình tmux, `da` chống trùng repo; `test-tmux.sh` 17 ca đạt; đã cài vào máy + nạp lại (bản cũ `tmux.conf.bak-20261204`).
+> 👤 Nối `can-xem` vào Claude Code theo `scripts/terminal/README.md` (agent không sửa cấu hình hook). Phiếu mới nhận: `HD-0014` (scoop-bucket:
+> kiểm hồ sơ bảo mật + tự nộp OpenSSF mọi dự án, thêm scoop-bucket 17475 vào `CERTIFICATION.md` mục 6).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-0014`, `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+
 > **04/12/2026 (ADR-0020, `13.35.0`, nhánh `feat/adr-0020-tu-gop-toan-phan`)**: agent tự duyệt + gộp mọi PR của máy kể cả làn C (`duyet-pr.py
 > --ra-doc-lap --gop`), PR ngoài máy thoát 4 ⇒ báo ngay. Đã phát hành 13.34.0, 13.34.1. `[OWNER]` gộp PR ADR-0020 (bản công cụ trên máy
 > còn cũ nên tự chặn), rồi cài bản sao công cụ + `ap-mau-quyen.py --ghi`.
