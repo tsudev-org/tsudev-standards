@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# nang [-c GIÂY_CHỜ] [-r TRẦN_RAM] <lệnh...> - mỗi lúc chỉ MỘT build/test nặng trên cả máy.
+# Không dùng cho lệnh chỉ chờ mạng (ci-cho.sh, gh, git push, akb sync) và không gắn vào git hook.
+# Mã thoát: giữ nguyên của lệnh; 75 = hết hạn chờ lượt (lệnh CHƯA chạy).
+set -uo pipefail
+cho=1800 ram=7G
+while getopts c:r:h o; do case $o in
+  c) cho=$OPTARG;; r) ram=$OPTARG;; *) sed -n '2,4s/^# //p' "$0"; exit 2;;
+esac; done
+shift $((OPTIND-1))
+[ $# -gt 0 ] || { sed -n '2,4s/^# //p' "$0" >&2; exit 2; }
+[ -z "${NANG_GIU:-}" ] || exec "$@"          # gọi lồng nhau: đã có lượt
+
+khoa="${NANG_KHOA:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/nang.lock}"   # NANG_KHOA: chỉ cho test
+exec 9>>"$khoa"
+if ! flock -n 9; then
+  echo "nang: đang chờ lượt (máy đang chạy: $(cat "$khoa"))..." >&2
+  flock -w "$cho" 9 || { echo "nang: hết hạn chờ ${cho}s, lệnh CHƯA chạy" >&2; exit 75; }
+fi
+echo "${1##*/} ở $PWD" > "$khoa"
+export NANG_GIU=1
+don_vi="nang-$$.scope"
+trap 'systemctl --user stop "$don_vi" 2>/dev/null' INT TERM HUP
+# 9>&-: tiến trình nền của build (Gradle, dotnet) không được giữ khoá.
+systemd-run --user --scope --quiet --collect --unit="$don_vi" \
+  -p CPUWeight=30 -p MemoryMax="$ram" -- "$@" <&0 9>&- &
+pid=$!
+wait "$pid"; ma=$?
+while kill -0 "$pid" 2>/dev/null; do wait "$pid"; ma=$?; done
+[ "$ma" -ne 137 ] || echo "nang: lệnh bị giết (137), có thể vượt trần RAM $ram - thử -r lớn hơn" >&2
+exit "$ma"

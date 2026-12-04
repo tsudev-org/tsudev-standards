@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.28.0 - 04/12/2026
+
+MINOR (phiếu KN-0012, BG-0001): **Terminal và tải máy cho máy WSL**.
+
+- `docs/DISK_AND_WSL_SAFETY.md` v1.1.0 mục 5: build/test nặng `MUST` chạy qua hàng đợi `nang` (agent chạy nền; không dùng cho lệnh chờ
+  mạng và git hook; mã 75 = hết hạn chờ, lệnh chưa chạy; 137 = vượt trần RAM, chạy lại với `-r`); lập trình viên `SHOULD` dùng một cửa sổ
+  Windows Terminal + tmux, mở dự án bằng `da` (F9/F8); máy WSL bật linger, `.wslconfig` hai mốc idle `-1`, `memory`/`processors` theo công thức.
+- `scripts/terminal/`: bản gốc `nang`, `da`, `tmux.conf`, README cài đặt (fzf từ gói Ubuntu, không cần sudo) + hoàn tác, `test-nang.sh` (8 ca
+  KN-0012 mục 8; bỏ qua khi không có systemd `--user`). `nang` thêm biến `NANG_KHOA` chỉ cho test.
+
 ## 13.27.1 - 04/12/2026
 
 PATCH (phiếu HD-0006): `scripts/apple/` đổi định danh Apple sang `com.tsumind.*` (iOS chưa nộp cửa hàng nên đổi thẳng).
