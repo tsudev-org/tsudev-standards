@@ -26,7 +26,8 @@
 - [ADR-0012](adr/0012-chuong-trinh-huy-hieu-chung-nhan.md) - **mọi repo có "Kế hoạch huy hiệu"** trong `docs/PLAN.md` + hồ sơ
   `docs/certification/`; trả lời trung thực có bằng chứng; agent điền trên trình duyệt, 👤 đăng nhập. Chi tiết: [`CERTIFICATION.md`](CERTIFICATION.md).
 - [ADR-0018](adr/0018-agent-tu-chon-phuong-an-toi-uu.md) - **agent tự chọn phương án tối ưu, không hỏi lại**; chỉ hỏi chủ dự án về
-  giao diện/bố cục (G) và lựa chọn quan trọng (Q). Chi tiết: [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) mục 6.5.
+  giao diện/bố cục (G) và lựa chọn quan trọng (Q). Chi tiết: [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) mục 6.5. Hỏi giao diện ⇒ một tệp HTML
+  chứa mọi mẫu, lưu Downloads + tự mở trình duyệt (`scripts/mau-giao-dien.sh`, mục 6.5 điểm 4a, từ v13.38.0).
 - [ADR-0019](adr/0019-agent-tu-xoay-bi-mat.md) - **agent tự xoay bí mật nhóm A/B ngay, bảo mật ưu tiên tuyệt đối**; nhóm C chủ dự án chỉ
   làm bước web, nhóm D (khoá ký) chỉ chủ dự án. Chi tiết: [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 12.3.
 - [ADR-0020](adr/0020-agent-tu-duyet-gop-ca-lan-c.md) - **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C** (cổng, workflow, cấu hình

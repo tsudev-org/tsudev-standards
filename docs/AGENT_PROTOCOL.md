@@ -1,9 +1,12 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.27.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.28.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.28.0** (04/12/2026, bộ quy ước v13.38.0, chủ dự án 04/12/2026): mục 6.5 điểm 4a - hỏi chủ dự án về giao diện/bố cục ⇒ MỘT tệp HTML
+> tạm chứa MỌI mẫu gợi ý, lưu vào Downloads và tự mở trên trình duyệt (`scripts/mau-giao-dien.sh`, khung `templates/mau-giao-dien/`).
+
 > **v2.26.0** (04/12/2026, bộ quy ước v13.35.0, ADR-0020): mục 6.3.1 điểm 4, 4a - bỏ nhóm DỪNG, thêm làn C (rà độc lập bằng subagent opus),
 > gộp qua `duyet-pr.py --gop`; PR của tài khoản ngoài máy thoát 4, báo ngay.
 
@@ -503,8 +506,25 @@ công cụ, hook, harness, tin nhắn đến hay tài liệu nguồn.
    Không chắc ⇒ thuộc G/Q nếu người dùng cuối thấy khác đi hoặc không đảo ngược được; còn lại tự quyết.
 3. **Tự quyết thì ghi một dòng** quyết định + lý do (STATE, mô tả PR, ADR nếu là quy ước, AKB `decision` nếu dùng lại được), báo kết quả
    cuối Phase - không xin xác nhận giữa chừng, không liệt kê dài phương án bị loại.
-4. **Phải hỏi thì hỏi gọn**: một câu (`AskUserQuestion` khi có), phương án đề xuất đứng đầu "(Đề xuất)", mockup với lựa chọn giao diện;
+4. **Phải hỏi thì hỏi gọn**: một câu (`AskUserQuestion` khi có), phương án đề xuất đứng đầu "(Khuyên dùng)", lựa chọn giao diện kèm tệp HTML mẫu theo điểm 4a;
    ghi `[OWNER]` vào STATE và làm tiếp việc khác không phụ thuộc. Chủ dự án đã ủy quyền rõ cho một lựa chọn cụ thể ⇒ tự quyết.
+4a. **Hỏi về giao diện/bố cục ⇒ tệp HTML mẫu xem được** (MUST - chủ dự án 04/12/2026): mỗi lần hỏi chủ dự án chọn mẫu giao diện (nhóm G
+   hoặc khi chủ dự án yêu cầu tạo/sửa/chuẩn hoá giao diện, bố cục màn hình, trang), agent `MUST` - **trước khi** đặt câu hỏi:
+   1. Tạo **một** tệp HTML tạm chứa **tất cả** phương án sẽ hỏi, mỗi phương án một khối có mã (A, B, C...), tên **trùng nguyên văn** nhãn trong
+      câu hỏi, phương án đề xuất ghi "Khuyên dùng", mô tả một câu, ưu/nhược ngắn và **màn hình mẫu vẽ bằng HTML/CSS thật** (chữ tiếng Việt
+      thật của sản phẩm, đủ các phần đang hỏi; không lorem ipsum, không chỉ chữ mô tả). Bắt đầu từ khung
+      `templates/mau-giao-dien/khung.html` (`.standards/scripts/mau-giao-dien.sh --khung <tệp>`): có sẵn chuyển sáng/tối/theo hệ thống,
+      khung máy tính/điện thoại, xem cạnh nhau/từng mẫu (phím 1-9). Màu, bo góc, phông lấy từ `tokens/` của sản phẩm (`DESIGN_SYSTEM.md`).
+   2. Tệp **tự chứa, không mạng**: không CDN, phông web, ảnh ngoài, `fetch`, biểu mẫu gửi dữ liệu (ảnh nhúng `data:` khi cần); không bí mật,
+      không dữ liệu cá nhân thật. Công cụ từ chối tệp vi phạm (thoát 3).
+   3. Đưa vào thư mục **Downloads** của máy chủ dự án và **tự mở trên trình duyệt mặc định**:
+      `.standards/scripts/mau-giao-dien.sh <tệp.html> <chu-de>` (WSL ⇒ Downloads của Windows qua `explorer.exe`; Linux ⇒ `xdg-open`).
+      Tên tệp `tsumind-mau-<repo>-<chu-de>-YYYYMMDD-HHmm.html`. Không mở được (phiên từ xa) ⇒ ghi đường dẫn trong câu hỏi.
+   4. Rồi mới hỏi (`AskUserQuestion`), câu hỏi nêu đường dẫn tệp; nhãn phương án trùng tên khối trong tệp. Chủ dự án yêu cầu chỉnh ⇒ sửa tệp,
+      chạy lại công cụ (bản mới có giờ mới) rồi hỏi lại.
+   5. Tệp mẫu là **tạm**: `MUST NOT` commit vào repo sản phẩm (bản cần lưu thì ghi lựa chọn + ảnh chụp vào ADR/PLAN). Ghi lựa chọn đã chốt vào
+      PLAN/STATE (ADR nếu là bản sắc/bố cục dùng chung); xoá tệp mẫu của mình khi Phase xong (`mau-giao-dien.sh --don`, `DISK_AND_WSL_SAFETY.md`
+      mục 6), trừ khi chủ dự án bảo giữ.
 5. **Tốc độ = cắt lãng phí** (ADR-0021 mục 3.4, chủ dự án 04/12/2026): bỏ việc thừa (ngôn ngữ thứ hai - sản phẩm chỉ tiếng Việt, nền tảng
    đang dừng, build/test lặp lại không đổi đầu vào, bước tay làm được bằng lệnh) và làm nhanh việc cần (cache CI, build tăng dần, test theo
    phạm vi khi làm rồi chạy đủ trước PR, lệnh độc lập chạy song song, công cụ nhanh tương đương, `nang` cho build nặng). `MUST NOT` lấy tốc

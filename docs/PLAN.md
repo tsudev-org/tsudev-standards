@@ -910,6 +910,9 @@ nhật ký cho lượt dùng khoá ký). Run 47356722974 đã duyệt.
       `templates/lien-tuc-khoa/README.md`, SECURITY_BASELINE 12.6 theo hai mức; danh sách việc KHÔNG tự động được (XD-0003 mục 2.6).
 - [ ] Sửa `check-network-egress.sh`: URL template literal `https://sub.${DOMAIN}` bị đọc thành máy chủ `sub` (báo nhầm; AKB
       `LES-20261204-2132-0ef3`, từ qulythuchi) + ca kiểm thử.
+- [x] 05/12/2026 (chủ dự án yêu cầu, gộp vào bản `13.38.0`): `AGENT_PROTOCOL.md` v2.28.0 mục 6.5 điểm 4a - hỏi giao diện/bố cục ⇒ MỘT tệp HTML
+      tạm chứa mọi mẫu, lưu Downloads + tự mở trình duyệt; `scripts/mau-giao-dien.sh` (đồng bộ xuống repo con), khung
+      `templates/mau-giao-dien/khung.html`, `DESIGN_SYSTEM.md` v4.6.0, `AGENTS.md`, `00-INDEX.md`, `AGENTS.downstream.md`. CHANGELOG ghi lúc phát hành.
 - [ ] Phát hành `13.38.0`, phiếu con, trả lời XD-0003/HD-0015/HD-0016/HD-0017.
 
 Nghiệm thu: cổng kiểm đạt; `kiem-quyen-claude.py --tep templates/claude-permissions.json` 0 vấn đề; công cụ mới từ chối Environment ký.
