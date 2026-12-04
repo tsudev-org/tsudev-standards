@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q10 TM10 đợt 2 + KN-0013, `13.26.1`, nhánh `docs/tm10-dot-2-kn-0013`)**: 301 `files`/`disk`/`lotus` soạn xong ở `tsumind-infra` PR #22
+> (nháp), CHƯA áp. 👤 [OWNER] token `cloudflare.env` thiếu quyền ruleset (mã 10000): thêm Single Redirect, Transform Rules, Zone WAF, Config Rules
+> = Edit cho cả hai zone. Worktree `~/projects/.wt-infra-tm10` giữ tới khi áp xong. KN-0012 đã phản biện, chờ chạy thử build thật. TM6 chờ `LO-0003`.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ có quyền token thì áp PR #22; chưa có ⇒ Q11 ACC1 bước 3.
+
 > **04/12/2026 (Q10 TM9b phần điều phối, `13.26.0`, nhánh `feat/tm9b-goi-tsumind`)**: `PACKAGING` v1.5.0 mục 2.3 + phiếu `DP-0006` + 8 con.
 > 👤 [OWNER] G8: duyệt sửa/đóng/nộp PR ở `microsoft/winget-pkgs` (5 gói chờ duyệt còn tên `tsudev.*`; TsuDisk có 8 PR, cần giữ một).
 > Phiếu chờ: `KN-0012` (projects-00 xin phản biện tmux/hàng đợi build). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ KN-0012 rồi Q10 TM10.
