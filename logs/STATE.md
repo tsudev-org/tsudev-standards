@@ -7,7 +7,8 @@
 > ở `tsudev`, `qulythuchi`, `sound-db`, `wedding-sumy` (chưa có phiên chạy ở các repo đó, hook đầu phiên sẽ nhắc). `DISK_AND_WSL_SAFETY` 1.1.1 sửa mục
 > `[general]`. 👤 XK3 nhóm C: thu hồi OAuth "GitHub CLI" rồi `gh auth login` lại 3 tài khoản; PAT winget mới; khoá VirusTotal mới; xác nhận
 > Resend/Neon cũ đã thu hồi; nhóm D theo kế hoạch riêng. Phiếu mới nhận, CHƯA xử lý: `KN-0016` (`logs/handover/20261204_KN-0016_tsudisk-don-build-chong-day.md`) (chống đầy ổ do build Rust, dọn worktree).
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ có PAT/khoá mới thì nạp vào secret (XK3), rồi KN tsudisk, `LO-0007`, `KN-0014`.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ có PAT/khoá mới thì nạp vào secret (XK3), rồi `KN-0016` (tsudisk), `KN-0015` (.github: ruleset, cổng tên, mẫu Apple), `KN-0017` (scoop-bucket:
+> báo nhầm cổng bản quyền/`--tep-nhay-cam`), `KN-0018` (homebrew-tap: tap khi macOS dừng, DNS `sound.`/`pkg.tsumind.com`), `LO-0007`, `KN-0014`.
 
 > **04/12/2026 (KN-0012 + BG-0001 XONG, `13.28.0`, nhánh `docs/kn-0012-terminal-tai-may`)**: `DISK_AND_WSL_SAFETY` v1.1.0 mục 5 "Terminal và
 > tải máy" (`nang` MUST cho build/test nặng, tmux + `da`, `.wslconfig`); `scripts/terminal/` (bản gốc, README, `test-nang.sh` 8 ca).
