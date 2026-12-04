@@ -71,7 +71,7 @@
   Nâng sớm ⇒ người dùng bị khoá mà không có bản để cập nhật - lỗi nghiêm trọng nhất của chuẩn này.
 - **Chốt chặn theo nền tảng (`MUST`, mục 2.1.1):** một kênh phục vụ nhiều hệ điều hành mà các nền tảng không luôn ra bản cùng lúc
   ⇒ khai `platforms`; không có bản cho một nền tảng thì nền tảng đó KHÔNG bị khoá.
-- Máy chủ sản phẩm/tsudev.com đọc cùng bản kê. Mọi lượt gọi API của app gửi header
+- Máy chủ sản phẩm/tsumind.com đọc cùng bản kê. Mọi lượt gọi API của app gửi header
   `X-Tsu-App: <ma-san-pham>/<phiên bản>/<kênh>`; phiên bản < `latest` của kênh ⇒ `426`
   `{"error":"update_required","latest":"<phiên bản>","url":"<url>"}`. Header thiếu/sai ⇒ `400`.
 
@@ -129,12 +129,12 @@ mà không có gì để cập nhật. Cách khai:
 ### 2.3. Modal "Phiên bản không chính thức"
 
 Hiện khi kiểm chữ ký của chính gói cài đặt thất bại ở nền tảng có cơ chế cục bộ (Authenticode/`PackageManager` chữ ký APK khác khoá ghim; v2.0.0: không còn chứng thực máy chủ). Hai nút: **Tải bản chính
-thức** (mở trang tải trên tsudev.com) và **Xuất dữ liệu**.
+thức** (mở trang tải trên tsumind.com) và **Xuất dữ liệu**.
 
 | | vi | en |
 | --- | --- | --- |
 | Tiêu đề | Phiên bản không chính thức | Unofficial version |
-| Thân | Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với hệ thống TsuMIND. Hãy tải bản chính thức tại tsudev.com. | This app has been modified or was not downloaded from an official source, so it cannot connect to TsuMIND. Please download the official version from tsudev.com. |
+| Thân | Ứng dụng này đã bị sửa đổi hoặc không được tải từ nguồn chính thức nên không thể kết nối với hệ thống TsuMIND. Hãy tải bản chính thức tại tsumind.com. | This app has been modified or was not downloaded from an official source, so it cannot connect to TsuMIND. Please download the official version from tsumind.com. |
 | Nút chính | Tải bản chính thức | Download official version |
 | Nút phụ | Xuất dữ liệu | Export data |
 
@@ -149,7 +149,7 @@ Bản đã cài không có mã kiểm bản kê thì không thể tự hiện mo
 
 ### 2.5. Chuyển tiếp sản phẩm có cơ chế riêng
 
-Sản phẩm đã có cơ chế riêng nhẹ hơn chuẩn (vd. TsuFiles `files.tsudev.com/phien-ban.json` chỉ khoá dưới `toiThieu`, thẻ nhắc có "Để sau"):
+Sản phẩm đã có cơ chế riêng nhẹ hơn chuẩn (vd. TsuFiles `files.tsumind.com/phien-ban.json` chỉ khoá dưới `toiThieu`, thẻ nhắc có "Để sau"):
 
 - `MUST` giữ đường cũ phục vụ được cho bản đã cài (không 404, không đổi định dạng) tới khi Phase TM11 gỡ tài nguyên cũ; nâng `toiThieu`
   của đường cũ cùng lúc với bản kê chung.
@@ -304,7 +304,7 @@ ngoài Tauri, AppImage). Mẫu đã chạy: tsutmylink ADR-0011 + `crates/tmylin
   thực lại. Không đạt ⇒ `403 untrusted_client`, thu hồi `jkt`, ghi nhật ký kiểm toán (không ghi dữ liệu cá nhân thừa).
 - **Tín hiệu phía app** (root/jailbreak, Frida/Xposed, trình gỡ lỗi, giả lập): `MAY` thu bằng mã của chính repo, gửi
   kèm yêu cầu chứng thực như tín hiệu; `MUST NOT` là căn cứ duy nhất (vượt được) và `MUST NOT` làm treo/thoát app.
-- Mã chứng thực phía máy chủ dùng chung: một mô-đun ở tsudev.com (Workers) - repo sản phẩm không tự viết lại.
+- Mã chứng thực phía máy chủ dùng chung: một mô-đun ở tsumind.com (Workers) - repo sản phẩm không tự viết lại.
 
 ## 4. Máy chủ tệp tĩnh (v2.0.0)
 
@@ -375,7 +375,7 @@ hệ thống khi người dùng chưa chọn (`DISTRIBUTION_TRUST` mục 3).
 ## 7. Triển khai
 
 Phiếu toàn hệ `20261125-INT1`. **Hạn chót mỗi repo = bản phát hành kế tiếp** (phiếu CN1): không phát hành bản mới thiếu cổng.
-Pipeline phát hành thêm/nâng mục sản phẩm trong bản kê chỉ SAU KHI đo URL tải được (mục 2.1). Thứ tự: (1) tsudev.com: bản kê có chữ ký + mô-đun chứng thực + `426`/`403`; (2) thư viện
+Pipeline phát hành thêm/nâng mục sản phẩm trong bản kê chỉ SAU KHI đo URL tải được (mục 2.1). Thứ tự: (1) tsumind.com: bản kê có chữ ký + mô-đun chứng thực + `426`/`403`; (2) thư viện
 dùng chung: `tsumind_ui` (modal + kiểm bản kê + Key Attestation), `@tsumind/ui` (modal web/PWA), .NET/Rust dùng chung;
 (3) từng repo. App iOS dùng App Attest khi có H1.
 

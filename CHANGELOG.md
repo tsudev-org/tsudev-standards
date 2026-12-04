@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.27.0 - 04/12/2026
+
+MINOR (phiếu HD-0006, chủ dự án 04/12/2026): **ưu tiên tên TsuMIND và tên miền `https://tsumind.com` ở mọi dự án**.
+
+- `docs/NAMING_CONVENTION.md` v1.5.0 mục 21: quy tắc ưu tiên, đổi thẳng không cần cầu nối (chưa có người dùng thật), danh sách phần phải giữ.
+- Tài liệu, mẫu, `tokens/` và script đổi sang `tsumind.com`, `tsumind-org`, `com.tsumind.*`. Giữ tên cũ ở chỗ địa chỉ mới chưa chạy
+  (`pkg.tsudev.com`, một số địa chỉ email).
+- `docs/CROSS_DEVICE_LOGIN.md`: mã QR phát với `https://tsumind.com/x/`.
+- `scripts/gh-ra-quet.sh`: báo tên cũ trong mô tả, trang chủ, nhãn của repo GitHub.
+- Phiếu `HD-0007` + 27 phiếu con cho các repo còn tên cũ.
+
 ## 13.26.1 - 04/12/2026
 
 PATCH (phiếu KN-0013, Phase TM10): **Environment riêng cho khoá updater**.

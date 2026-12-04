@@ -1,13 +1,13 @@
-# tsudev-standards
+# tsumind-standards
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17429/badge)](https://www.bestpractices.dev/projects/17429)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/tsumind-standards/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind-standards)
 
-**Nguồn chân lý** của hệ sinh thái [TsuMIND](https://tsudev.com): quy ước, tài
+**Nguồn chân lý** của hệ sinh thái [TsuMIND](https://tsumind.com): quy ước, tài
 liệu chuẩn, design token và script đồng bộ dùng chung cho mọi project, tool, và
 phần mềm.
 
-Một sản phẩm của [TsuMIND](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
 Mọi repo con (`tsumind`, `tsuswico`, ...) mang một **bản sao chỉ-đọc** tại
 `.standards/` và đồng bộ xuống từ đây. Không sửa ngược.

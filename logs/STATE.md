@@ -3,6 +3,21 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (HD-0006 + TM10 đợt 3, `13.27.0`, nhánh `feat/hd-0006-ten-mien-tsumind`)**: `NAMING_CONVENTION` mục 21 ưu tiên TsuMIND + `tsumind.com`;
+> phiếu `HD-0007` + 27 con. 301 bật thêm 10 host (`tsumind-infra` PR #23, #24 đã gộp); `disk` chờ `LO-0006`. Trang chủ/mô tả/nhãn repo GitHub đã đổi.
+> 👤 Token `cloudflare-tsumind-20261201` hết hạn 03/01/2027 (không phải 90 ngày), thiếu quyền Email Routing.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0014`, rồi Q11 ACC1 bước 3 (`BG-0001` làm ở phiên mở tại `~/projects`).
+
+> **04/12/2026 (chốt trước khi khởi động lại WSL, nhánh `docs/state-tm10-truoc-khoi-dong-lai`, chưa mở PR)**: PR #266 đã gộp (`ce1d0c9`), release
+> `v13.26.1` đã ra, AKB đã đồng bộ. `tsumind-infra` PR #22 còn nháp, CI xanh, 301 CHƯA áp, chờ 👤 thêm quyền token (chi tiết ở khối dưới).
+> KN-0012: sau khi khởi động lại, phiên `projects-00` thử tiếp mục 8 của phiếu.
+> Phiếu mới nhận, CHƯA xử lý: `HD-0006` (ưu tiên cao: mọi dự án dùng `tsumind.com` + tên TsuMIND, `ECOSYSTEM_IDENTITY.md` còn MUST `tsudev.com`),
+> `KN-0014` (fuzz Rust trong CI, lệnh duyệt PR bị từ chối), `BG-0001` (thử tmux + `nang` sau khởi động lại, làm ở phiên mở tại `~/projects`).
+> Đã gửi: `DP-0007` ở `tsulink/logs/handover/` (nâng cấp toàn diện TsuLink; tệp chưa commit, phiên tsulink chưa chạy nên chưa nhắn).
+> Tin chưa kiểm lại, đối chiếu khi làm Q4: `DP-0003.tsutmylink` xong (PR #22 của repo đó), `DP-0005.tsutmylink` không áp dụng; `LO-0003` đã lên
+> production phần khoá ký ở `/security` + `hreflang`, phần TM6 còn lại ở mục 7 phiếu TM56 (repo website, nhánh `chore/tm7-b9c-docs`).
+> **Bước tiếp**: "tiếp hàng đợi" ⇒ `HD-0006` trước; có quyền token thì áp PR #22; rồi Q11 ACC1 bước 3. Gộp nhánh này cùng PR kế tiếp.
+
 > **04/12/2026 (Q10 TM10 đợt 2 + KN-0013, `13.26.1`, nhánh `docs/tm10-dot-2-kn-0013`)**: 301 `files`/`disk`/`lotus` soạn xong ở `tsumind-infra` PR #22
 > (nháp), CHƯA áp. 👤 [OWNER] token `cloudflare.env` thiếu quyền ruleset (mã 10000): thêm Single Redirect, Transform Rules, Zone WAF, Config Rules
 > = Edit cho cả hai zone. Worktree `~/projects/.wt-infra-tm10` giữ tới khi áp xong. KN-0012 đã phản biện, chờ chạy thử build thật. TM6 chờ `LO-0003`.
