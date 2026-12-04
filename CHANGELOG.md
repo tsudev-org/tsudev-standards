@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.37.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, ADR-0021): **sản phẩm chỉ tiếng Việt; tốc độ xây dựng là tiêu chí ưu tiên, chỉ cắt lãng phí**.
+
+- `docs/adr/0021-chi-tieng-viet-uu-tien-toc-do.md` (mới): bỏ "tối thiểu vi + en"; bản đã phát hành gỡ EN ở lần phát hành kế, fork giữ bản
+  dịch upstream; ngưỡng gợi ý thêm ngôn ngữ đo bằng số liệu cửa hàng/Releases (không telemetry).
+- `docs/PRODUCT_POLICY.md` v6.0.0 mục 1, 4.1, 5.1, 8: một tệp chuỗi `vi`, không dò ngôn ngữ hệ thống, không `hreflang`, test hệ thống `en` ⇒
+  vẫn tiếng Việt.
+- `docs/AGENT_PROTOCOL.md` v2.27.0 mục 6.5: tiêu chí bảo mật > đúng đắn > **tốc độ xây dựng** > ...; điểm 5 "tốc độ = cắt lãng phí".
+- ADR-0009 mục 2.2, `APP_INTEGRITY.md` v2.4.1 (modal cập nhật chỉ bắt buộc chuỗi vi), `STORE_SUBMISSION.md` v1.3.3, `APPLE_CICD.md`, `NAMING_CONVENTION.md` v1.7.0 (tên/tagline EN tuỳ chọn), `AGENTS.md`, `00-INDEX.md`.
+- Phiếu `HD-0018` + 15 phiếu con. 👤 Chủ dự án thêm đoạn ở phiếu `HD-0018` mục 3 vào `~/.claude/CLAUDE.md`.
+
 ## 13.36.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026 chốt giao diện): **tmux tối giản, chỉ báo cửa sổ cần người xem**.
