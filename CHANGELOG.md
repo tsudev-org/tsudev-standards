@@ -8,6 +8,13 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.31.0 - 04/12/2026
+
+MINOR (phiếu KN-0021 từ tsulink): **thư viện Rust có biên FFI phải dựng `panic = "unwind"`**.
+
+- `docs/TESTING_QUALITY.md` v2.4.0 mục 5: `catch_unwind` vô hiệu khi bản phát hành đặt `abort`; cách chặn lúc biên dịch và cách kiểm.
+- `docs/APP_INTEGRITY.md` v2.4.0 mục 5.2: ngoại lệ tương ứng cho dòng gia cố Rust, trước đây bắt `abort` cho mọi crate.
+
 ## 13.30.0 - 04/12/2026
 
 MINOR (phiếu KN-0019, KN-0018): **lọc dữ liệu Release trước khi sinh manifest; kho gói ở `pkg.tsumind.com`**.
