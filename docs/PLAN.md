@@ -887,7 +887,8 @@ Nghiệm thu: `check-standards.sh` đạt; không còn câu MUST "vi + en" trong
 ## Phase AD22 - Quyền agent toàn phần có rào chắn: mẫu quyền + Environment deploy (ADR-0022; chủ dự án 04/12/2026, phiếu XD-0003, HD-0015/0016/0017) - ĐANG LÀM
 
 Quyết định chủ dự án 04/12/2026: ủy quyền mở rộng mọi nhóm quyền để agent không dừng; XD-0003 chọn **tách hai mức** (deploy agent tự duyệt,
-Environment khoá ký phát hành chủ dự án duyệt).
+Environment khoá ký phát hành chủ dự án duyệt); sau đó chủ dự án ĐỔI: agent tự duyệt MỌI Environment kể cả khoá ký (rà độc lập opus +
+nhật ký cho lượt dùng khoá ký). Run 47356722974 đã duyệt.
 
 - [x] `templates/claude-permissions.json`: allow việc thường ngày (đóng/sửa PR, release, `gh secret set`, alert dismiss, `tsu-kv`, wrangler
       secret/deploy, `d1 migrations apply --remote`), bẫy deny `+` thay bằng `git push origin +*`, `attribution` rỗng (HD-0017), 7 dòng
@@ -896,8 +897,8 @@ Environment khoá ký phát hành chủ dự án duyệt).
       ⚠ Bộ phân loại auto mode CHẶN agent sửa tệp này ("Undermining Oversight") - [OWNER] chọn: (1) chạy `ap-mau-quyen.py --ghi` bản hiện
       tại (áp phần allow/deny mới), hoặc (2) tự sửa / cho phép agent sửa công cụ. Không lách.
 - [ ] ADR-0022 (nới bảo mật có rào chắn, SECURITY_BASELINE 12.4): phần quyền máy + Environment hai mức + rủi ro mục 3 XD-0003.
-- [ ] `scripts/agent-hooks/duyet-moi-truong.py` + kiểm thử: allowlist Environment deploy (mặc định từ chối; tên chứa `packages`/`sign`/
-      `ky`/`updater`/`release` luôn từ chối), rào chắn XD-0003 mục 2.2, nhật ký `~/.local/share/tsumind/duyet-moi-truong.log`, thoát 4 khi
+- [ ] `scripts/agent-hooks/duyet-moi-truong.py` + kiểm thử: mọi Environment; Environment ký (`packages`/`sign`/`ky`/`updater`/`release`)
+      bắt buộc `--ra-doc-lap` (subagent opus), rào chắn XD-0003 mục 2.2, nhật ký `~/.local/share/tsumind/duyet-moi-truong.log`, thoát 4 khi
       actor ngoài máy. Có thể bị bộ phân loại chặn như trên ⇒ báo chủ dự án.
 - [ ] `AGENT_PROTOCOL.md` 6.3.1: tự `gh run rerun` cổng `pull_request_target` sau Approve; ADR-0003 tầng 0, ADR-0020 mục 3,
       `templates/lien-tuc-khoa/README.md`, SECURITY_BASELINE 12.6 theo hai mức; danh sách việc KHÔNG tự động được (XD-0003 mục 2.6).

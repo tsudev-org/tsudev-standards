@@ -5,7 +5,7 @@
 
 > **04/12/2026 (Phase AD22 ĐANG LÀM, nhánh `feat/adr-0022-quyen-agent-toan-phan`)**: chủ dự án ủy quyền mở rộng mọi nhóm quyền; XD-0003
 > (linux-packages, CAO NHẤT) chốt **tách hai mức**: Environment deploy agent tự duyệt qua `duyet-moi-truong.py`, Environment khoá ký
-> (`packages`...) chủ dự án duyệt - run 47356722974 chờ 👤. Mẫu quyền đã sửa (chưa áp). ⚠ Bộ phân loại chặn agent sửa `ap-mau-quyen.py` ⇒
+> (`packages`...) - chủ dự án sau đó ủy quyền agent tự duyệt cả Environment ký; run 47356722974 đã duyệt. Mẫu quyền đã sửa (chưa áp). ⚠ Bộ phân loại chặn agent sửa `ap-mau-quyen.py` ⇒
 > [OWNER] chọn cách áp (PLAN AD22). Đã dán đoạn ADR-0021 vào `~/.claude/CLAUDE.md`. XK3 nhóm C: chờ 👤 bấm Copy khoá ("bắt đầu PAT"/"bắt đầu VT").
 > Phiếu mới: `HD-0019` (tsudisk, URL + thuật ngữ giao diện) - chủ dự án chốt **A (URL tiếng Anh)**, làm sau AD22.
 > **Bước tiếp**: /clear rồi "tiếp AD22", sau đó `HD-0019`.

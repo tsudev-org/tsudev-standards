@@ -62,3 +62,7 @@ này khi chủ dự án duyệt ADR, kèm phương án giữ người duyệt ch
   (mặc định từ chối). (b) Environment chứa **khoá ký phát hành** (`packages`, updater, ký mã): VẪN chủ dự án duyệt; agent báo một dòng kèm
   link run. Mục 4 (tự `gh run rerun` cổng `pull_request_target` sau Approve) làm cùng đợt. Run 47356722974 (`packages`) thuộc mức (b) ⇒ chờ
   chủ dự án. Thực hiện ở Phase `AD22` (`docs/PLAN.md`), ngữ cảnh mới.
+- 04/12/2026 (sau đó), chủ dự án ĐỔI quyết định bằng văn bản trong phiên điều phối: agent **tự duyệt mọi Environment, kể cả khoá ký**, và tự
+  làm mọi bước tiếp theo. Run 47356722974 đã được phiên điều phối duyệt sau khi kiểm rào chắn (nhánh `main`, actor `tsumind-tsudev`,
+  `workflow_dispatch`, head = PR #43 đã gộp, đang là đầu `main`). `duyet-moi-truong.py` (AD22) phủ cả Environment ký, kèm rà độc lập opus
+  cho lượt dùng khoá ký + nhật ký; khoá riêng vẫn không chạm, không tạo/xoay khoá ký.
