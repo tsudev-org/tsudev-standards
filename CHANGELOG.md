@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.32.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, phiếu KN-0016, HD-0008): **dọn bản build và tệp lỗi thời; chốt cách ký `.tsulic`**.
+
+- `docs/DISK_AND_WSL_SAFETY.md` v1.2.0 mục 6: `MUST` xoá worktree, bản build, tệp không còn dùng; danh sách không được xoá; chặn phình ở repo
+  Rust. `AGENTS.md` mục 2 và `docs/AGENT_PROTOCOL.md` v2.24.0 mục 5 trỏ về đó.
+- `docs/PRODUCT_POLICY.md` v5.5.0 mục 7.4: chữ ký tính trên byte payload, lược đồ đóng, chặn khoá bậc nhỏ; vector `templates/tsulic/vectors.json`.
+- `docs/CERTIFICATION.md` mục 6: thêm `homebrew-tap` (17470, passing).
+
 ## 13.31.0 - 04/12/2026
 
 MINOR (phiếu KN-0021 từ tsulink): **thư viện Rust có biên FFI phải dựng `panic = "unwind"`**.

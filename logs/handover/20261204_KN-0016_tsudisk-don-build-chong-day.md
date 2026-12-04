@@ -5,7 +5,7 @@
 - **Loại**: KN (kinh nghiệm dùng lại được, tác động toàn hệ)
 - **Từ**: `tsudisk` (phiên tsudisk-1c, 04/12/2026, chủ dự án ủy quyền chọn phương án)
 - **Tới**: bộ quy ước `tsumind-standards` (phiên điều phối) ⇒ lan xuống mọi repo qua sync
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (phần bộ quy ước)
 - **Liên quan**: phiếu DD1 26/11 (`tsucwico/logs/handover/20261126-DD1_don-o-dia-toan-may.md`, mục 3 chưa làm), AKB `LES-20261126-2231-b6f6`
 
 > **⛔ ĐÍNH CHÍNH 04/12/2026 (tsudisk báo lại, phiên bộ quy ước ghi)**: KHÔNG bật sparse VHD, KHÔNG chạy `bat-sparse-wsl.ps1`, không đưa vào
@@ -24,14 +24,14 @@
 ## 2. Việc / đề xuất cụ thể
 
 - ~~👤 Chủ dự án chạy script bật sparse VHD~~ - **HUỶ**, xem đính chính đầu phiếu.
-- [ ] Bộ quy ước thêm mục "Chống đầy ổ đĩa máy dev" (gợi ý `FREE_TIER_STACK.md` hoặc `TESTING_QUALITY.md`), MUST cho repo Rust:
+- [x] Bộ quy ước thêm mục "Chống đầy ổ đĩa máy dev" (gợi ý `FREE_TIER_STACK.md` hoặc `TESTING_QUALITY.md`), MUST cho repo Rust:
       - `Cargo.toml` workspace: `[profile.dev] debug = "line-tables-only"` (giữ số dòng trong backtrace, `target/debug` nhỏ ~40-60%);
         `[profile.dev.package."*"] debug = false` (thư viện phụ thuộc không cần debuginfo). Repo cần gỡ lỗi sâu thì ghi lý do trong `AGENTS.md`.
       - Fuzz: `fuzz/target` chỉ giữ một target triple; `cargo fuzz` xong việc dài ⇒ `cargo clean --manifest-path fuzz/Cargo.toml` nếu > 3 GB.
       - Build chéo (`x86_64-pc-windows-msvc`, `aarch64-linux-android`) chỉ khi phát hành; xong ⇒ `cargo clean --target <triple>`.
       - Repo không ai làm > 14 ngày ⇒ `cargo clean` toàn bộ (ghi STATE).
-- [ ] Mọi repo: worktree `.claude/worktrees/*`, `ubnd-wt-*`, `.wt-*` xong việc phải `git worktree remove` (mỗi cái kéo theo `target/`/`node_modules` riêng).
-- [ ] Ghi vào `AGENT_PROTOCOL.md` đóng phiên: "dọn build của nhánh đã gộp" không bắt buộc, nhưng KHÔNG để lại worktree.
+- [x] Mọi repo: worktree `.claude/worktrees/*`, `ubnd-wt-*`, `.wt-*` xong việc phải `git worktree remove` (mỗi cái kéo theo `target/`/`node_modules` riêng).
+- [x] Ghi vào `AGENT_PROTOCOL.md` đóng phiên: "dọn build của nhánh đã gộp" không bắt buộc, nhưng KHÔNG để lại worktree.
 
 ## 3. Bằng chứng
 
@@ -57,3 +57,7 @@ sửa `Cargo.toml` là việc của agent từng repo ⇒ đi qua bộ quy ướ
 - ~~Ổ C trống >= 100 GB sau khi bật sparse~~ (huỷ); các repo Rust build lại với profile mới; bộ quy ước có mục chống đầy; repo Rust đã sync áp dụng.
 
 ## 7. Kết quả (phiên nhận điền)
+
+- **Đã làm**: `DISK_AND_WSL_SAFETY.md` mục 6 (bộ quy ước v13.32.0), gồm profile Rust, fuzz, build chéo, worktree và mốc 14 ngày. Khác đề nghị:
+  dọn khi đóng phiên là `MUST` theo yêu cầu chủ dự án 04/12/2026. Từng repo Rust áp profile khi đồng bộ bản này.
+- **Ngày**: 04/12/2026
