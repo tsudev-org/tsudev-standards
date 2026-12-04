@@ -1,0 +1,78 @@
+# Terminal và tải máy cho máy WSL (`da`, `nang`, tmux)
+
+Bản gốc của bộ công cụ ở `docs/DISK_AND_WSL_SAFETY.md` mục 5. Nguồn: phiếu `KN-0012` (lý do chọn, phản biện) và `BG-0001` (chạy thử
+A, B đạt 04/12/2026). Sửa công cụ thì sửa ở đây rồi cài lại; KHÔNG sửa tay bản đã cài trong `~/.local/bin`.
+
+| Tệp | Cài vào | Vai trò |
+| --- | --- | --- |
+| `nang` | `~/.local/bin/nang` | Hàng đợi build/test nặng: mỗi lúc một lệnh trên cả máy (`flock`), hạ ưu tiên CPU (`CPUWeight=30`), trần RAM (mặc định 7G, `-r`) |
+| `da` | `~/.local/bin/da` | Chọn dự án trong `~/projects` bằng `fzf`, mỗi dự án một phiên tmux (● = đang mở) |
+| `tmux.conf` | `~/.config/tmux/tmux.conf` | F9 chọn dự án, F8 quay lại, tiền tố `Ctrl+Space` (để `Ctrl+B` cho Claude Code), chuột, thanh trạng thái có tải máy |
+| `test-nang.sh` | - | 8 ca của `KN-0012` mục 8; cần systemd `--user`, thiếu thì BỎ QUA |
+
+## 1. Cài đặt (không cần sudo)
+
+```bash
+cd ~/projects/tsudev-standards/tsudev-standards   # hoặc .standards/ của repo con
+command -v tmux flock systemd-run                  # tmux >= 3.3 (Ubuntu có sẵn); thiếu tmux ⇒ việc 👤: sudo apt install tmux
+
+# fzf từ gói Ubuntu, giải nén vào ~/.local/bin (không cần sudo)
+d=$(mktemp -d) && (cd "$d" && apt-get download fzf && dpkg -x fzf_*.deb x) && install -m 755 "$d"/x/usr/bin/fzf ~/.local/bin/fzf && rm -rf "$d"
+
+# Sao lưu cấu hình tmux cũ nếu có, rồi cài
+[ -e ~/.config/tmux/tmux.conf ] && cp ~/.config/tmux/tmux.conf ~/.config/tmux/tmux.conf.bak-$(date +%Y%m%d)
+install -d ~/.local/bin ~/.config/tmux
+install -m 755 scripts/terminal/nang scripts/terminal/da ~/.local/bin/
+install -m 644 scripts/terminal/tmux.conf ~/.config/tmux/tmux.conf
+tmux source-file ~/.config/tmux/tmux.conf 2>/dev/null || true   # nếu tmux đang chạy
+
+bash scripts/terminal/test-nang.sh                 # phải 0 trượt
+```
+
+`~/.local/bin` phải nằm trong `PATH` (Ubuntu tự thêm khi thư mục tồn tại lúc đăng nhập).
+
+**Việc 👤 của chủ dự án (một lần mỗi máy):**
+
+1. `sudo loginctl enable-linger "$USER"` - phiên tmux sống khi đóng mọi cửa sổ (máy không có polkit nên agent không tự bật được).
+2. Sửa `%UserProfile%\.wslconfig` theo `DISK_AND_WSL_SAFETY.md` mục 5.3, rồi `wsl --shutdown` khi MỌI phiên đã bàn giao.
+
+## 2. Dùng
+
+```bash
+da                  # mở danh sách dự án; trong tmux bấm F9
+da tsulink          # nhảy thẳng nếu chỉ một dự án khớp
+nang cargo build --release          # build nặng: xếp hàng, mã thoát giữ nguyên
+nang -r 10G ./gradlew assembleRelease   # build Android/liên kết Rust lớn: nới trần RAM
+nang -c 600 flutter test            # chờ lượt tối đa 600 giây (mặc định 1800)
+```
+
+| Mã thoát | Nghĩa |
+| --- | --- |
+| mã của lệnh | Lệnh đã chạy xong, mã giữ nguyên |
+| `75` | Hết hạn chờ lượt - lệnh **CHƯA chạy**, không phải build lỗi |
+| `137` | Bị giết, thường do vượt trần RAM - chạy lại với `-r` lớn hơn |
+| `2` | Sai cú pháp `nang` |
+
+Gọi lồng (`nang` trong script đã chạy qua `nang`) tự chạy thẳng nhờ biến `NANG_GIU`. KHÔNG dùng `nang` cho lệnh chờ mạng (`ci-cho.sh`,
+`gh`, `git push`, `akb sync`) và KHÔNG gắn vào git hook.
+
+Xem build nào đang giữ lượt: `cat "$XDG_RUNTIME_DIR/nang.lock"`; đơn vị đang chạy: `systemctl --user list-units 'nang-*'`.
+
+## 3. Hoàn tác
+
+```bash
+rm -f ~/.local/bin/nang ~/.local/bin/da ~/.local/bin/fzf
+rm -f ~/.config/tmux/tmux.conf
+b=$(ls -t ~/.config/tmux/tmux.conf.bak-* 2>/dev/null | head -1); [ -n "$b" ] && mv "$b" ~/.config/tmux/tmux.conf
+tmux kill-server     # chỉ khi chắc không còn phiên nào cần giữ (tắt MỌI phiên tmux)
+```
+
+👤 Chủ dự án: `sudo loginctl disable-linger "$USER"`; khôi phục `.wslconfig` từ bản sao (`.wslconfig.bak-<ngày>`) rồi `wsl --shutdown` khi mọi
+phiên đã bàn giao.
+
+## 4. Bẫy đã gặp
+
+- `tmux.conf` đặt `WSL_INTEROP=/run/WSL/1_interop` để lệnh `.exe` còn chạy sau khi cửa sổ mở tmux đầu tiên đã đóng.
+- Windows khởi động lại ⇒ mất mọi phiên tmux (giới hạn, không phải lỗi). Vào lại: `da`, rồi `claude --continue`; thư mục không còn tệp
+  hội thoại thì `--continue` báo "No conversation found" ⇒ mở `claude` mới.
+- `git clone --local` sang `/tmp` báo "Invalid cross-device link" (khác hệ tệp) ⇒ thêm `--no-hardlinks`.

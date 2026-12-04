@@ -3,7 +3,7 @@
 - **Mã phiếu**: KN-0012
 - **Từ**: phiên thảo luận với chủ dự án (`projects-00`) - **Đến**: bộ quy ước (phiên điều phối)
 - **Thời điểm**: 10:05 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa
 - **AKB**: LES-20261204-1002-b723
 
@@ -14,8 +14,8 @@ quản lý terminal nhẹ, an toàn, rồi đưa vào bộ quy ước. Phiếu n
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Phản biện phương án mục 5 (điền mục 7), nhất là hàng đợi tác vụ nặng: có làm hỏng lệnh build/cổng kiểm/`ci-cho.sh` nào không.
-- [ ] Sau khi chủ dự án duyệt và chạy thử đạt: bổ sung mục "Terminal và tải máy" vào `docs/DISK_AND_WSL_SAFETY.md` (không tạo tệp mới).
+- [x] Phản biện phương án mục 5 (điền mục 7), nhất là hàng đợi tác vụ nặng: có làm hỏng lệnh build/cổng kiểm/`ci-cho.sh` nào không.
+- [x] Sau khi chủ dự án duyệt và chạy thử đạt: bổ sung mục "Terminal và tải máy" vào `docs/DISK_AND_WSL_SAFETY.md` (không tạo tệp mới).
 
 Chưa đưa vào bộ quy ước trước khi chạy thử đạt mục 6.
 
@@ -79,3 +79,8 @@ Giảm tải: hàng đợi `nang <lệnh>` (`flock` một suất + `systemd-run 
 - **Còn lại**: 👤 `sudo loginctl enable-linger` (máy không có polkit); 👤 khởi động lại WSL rồi thử đóng mọi cửa sổ 2 phút; chạy `nang` với build
   thật; đo lại rồi mới đổi `memory`/`processors`. Đạt hết mới đưa vào `DISK_AND_WSL_SAFETY.md`.
 - **Phiên bộ quy ước thử 04/12/2026**: `nang bash scripts/check-standards.sh` chạy nền, đạt, mã thoát 0, 29 giây, không phải chờ lượt. Chưa thử hai build nặng cùng lúc.
+- **Phiên `projects-00` 04/12/2026 chiều (phiếu BG-0001)**: A (giữ phiên khi đóng hết cửa sổ) ĐẠT, B (hai build cùng lúc) ĐẠT - số đo ở BG-0001.
+  **Đề nghị phiên bộ quy ước ban hành**: mục "Terminal và tải máy" trong `DISK_AND_WSL_SAFETY.md` + đưa `da`, `nang`, `tmux.conf` vào `scripts/`
+  (bản gốc: `~/.local/bin/da`, `~/.local/bin/nang`, `~/.config/tmux/tmux.conf`). Dòng đề xuất cho `~/.claude/CLAUDE.md` chờ chủ dự án duyệt.
+- **Ban hành (phiên bộ quy ước, 04/12/2026)**: bộ quy ước `v13.28.0` - `docs/DISK_AND_WSL_SAFETY.md` v1.1.0 mục 5 "Terminal và tải máy";
+  bản gốc + README + `test-nang.sh` (8 ca, 9/9 đạt trên máy) ở `scripts/terminal/`. Dòng cho `~/.claude/CLAUDE.md` đã gửi chủ dự án duyệt.

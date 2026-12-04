@@ -3,7 +3,7 @@
 - **Mã phiếu**: BG-0001
 - **Từ**: phiên `projects-00` - **Đến**: phiên kiểm tra kế tiếp, mở ở `~/projects`
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: vừa
 - **AKB**: LES-20261204-1002-b723
 
@@ -43,4 +43,16 @@
 ## 4. Kết quả (phiên nhận điền)
 
 - **Đã làm**:
-- **Ngày**:
+  - **A ĐẠT**: chủ dự án thấy ● trước `tsulink`; nhật ký systemd cho thấy pane tmux chạy liền 15:53-16:07 (14 phút) qua lúc đóng hết cửa sổ;
+    `Linger=yes`; `.wslconfig` có hai mốc idle `-1`. Lúc 16:07 Windows khởi động lại (`LastBootUpTime` 16:07:39) nên tmux mất phiên - đúng
+    giới hạn đã biết, không phải lỗi. Thêm: `claude --continue` báo "No conversation found" ở thư mục không còn tệp hội thoại (app-la-ban: 0 tệp
+    `.jsonl`) - dùng `claude` mở phiên mới.
+  - **B ĐẠT**: `nang cargo check --locked` cho bản sao `tsulink` và `tsuguard` gọi cách nhau 2 giây. Bản thứ hai in "đang chờ lượt"; 63/64 mẫu
+    có đúng 1 build chạy, không lúc nào 2; cả hai mã thoát 0 (tsulink 137 s; tsuguard 195 s gồm khoảng 137 s chờ); load tối đa 4,10 (4 luồng),
+    áp lực CPU avg10 tối đa 9%; khoá nhả sau cùng. Bản sao đã xoá. Ổ C: còn 35 GB. Ghi chú: `git clone --local` lỗi "Invalid cross-device link"
+    vì /tmp khác hệ tệp - dùng `--no-hardlinks`.
+  - **C**: đề xuất ban hành gửi phiên bộ quy ước (tin nhắn); `.wslconfig` đề xuất `memory=9GB`, `processors=3` (chừa 1 luồng cho giao diện Windows; giá trị 8
+    hiện tại bị WSL cắt còn 4) - chủ dự án duyệt.
+- **Ngày**: 04/12/2026
+- **Ban hành (phiên bộ quy ước, 04/12/2026)**: `v13.28.0`, `docs/DISK_AND_WSL_SAFETY.md` mục 5 + `scripts/terminal/`. Công thức `.wslconfig`
+  ghi ở mục 5.3 (máy 16 GB/4 luồng: `memory=9GB`, `processors=3`) - đổi trên máy này vẫn là việc 👤.

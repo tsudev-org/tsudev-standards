@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (KN-0012 + BG-0001 XONG, `13.28.0`, nhánh `docs/kn-0012-terminal-tai-may`)**: `DISK_AND_WSL_SAFETY` v1.1.0 mục 5 "Terminal và
+> tải máy" (`nang` MUST cho build/test nặng, tmux + `da`, `.wslconfig`); `scripts/terminal/` (bản gốc, README, `test-nang.sh` 8 ca).
+> 👤 Duyệt dòng `nang` cho `~/.claude/CLAUDE.md` (agent không tự sửa); đổi `.wslconfig` `memory=9GB`, `processors=3` rồi `wsl --shutdown` khi
+> mọi phiên đã bàn giao. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `LO-0007`, `KN-0014`, rồi Q11 ACC1 bước 3.
+
 > **04/12/2026 (HD-0006 XONG: `v13.27.0` PR #267, `v13.27.1` PR #268 định danh Apple do chủ dự án duyệt)**: phiếu `LO-0007` mở (`ci-cho.sh` thoát 1
 > không in lỗi dù check xanh, tái hiện ở #267 và #268 - đọc thẳng check-run cho tới khi sửa). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `LO-0007`,
 > `KN-0014`, rồi Q11 ACC1 bước 3.

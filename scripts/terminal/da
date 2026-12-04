@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# da [từ khoá] - nhảy tới dự án trong ~/projects, mỗi dự án một phiên tmux (● = đang mở).
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+[ -t 0 ] && [ -t 1 ] || { echo "da: chỉ chạy trong terminal" >&2; exit 2; }
+goc="${DA_GOC:-$HOME/projects}"
+ten_phien() { printf '%s' "$1" | tr './: ' '____'; }
+
+mo=$(tmux list-sessions -F '#S' 2>/dev/null || true)
+chon=$(
+  find "$goc" -mindepth 1 -maxdepth 3 \
+    \( -name node_modules -o -name luu-tru -o \( -name '.*' ! -name .git \) \) -prune \
+    -o -name .git -printf '%P\n' | sed 's#/\.git$##' | sort |
+  while IFS= read -r r; do
+    if grep -qxF -- "$(ten_phien "$r")" <<<"$mo"; then echo "0 ● $r"; else echo "1   $r"; fi
+  done | sort -s -k1,1 | cut -c3- |
+  fzf --exact --query="${*:-}" --select-1 --exit-0 --reverse --prompt='Dự án> '
+) || exit 0
+r="${chon:2}"; s=$(ten_phien "$r")
+tmux has-session -t "=$s" 2>/dev/null || tmux new-session -d -s "$s" -c "$goc/$r"
+if [ -n "${TMUX:-}" ]; then tmux switch-client -t "=$s"; else exec tmux attach-session -t "=$s"; fi
