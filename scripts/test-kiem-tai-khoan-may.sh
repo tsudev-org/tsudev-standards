@@ -32,6 +32,9 @@ expect vai-duyet       0 '^nguoi-duyet$'    bash "$k" --vai-tro nguyentrangtinhs
 # --tep-nhay-cam (ADR-0005 mục 2.3)
 expect tep-thuong      0 'không tệp nhạy'   nc src/main.rs docs/README.md package.json design-tokens.json docs/design.md
 expect tep-standards   0 'MANIFEST'         nc .standards/scripts/check-naming.sh .standards/VERSION
+expect phieu-md        0 'không tệp nhạy'   nc logs/handover/20261204_KN-0019_loc-tag-release.md logs/handover/x_ban-quyen.md
+expect phieu-khong-md  1 'NHẠY CẢM'         nc logs/handover/release.sh
+expect phieu-noi-khac  1 'NHẠY CẢM'         nc docs/release.md
 expect tep-trong       2 'không có tệp'     nc ''
 for t in .github/workflows/ci.yml .github/CODEOWNERS docs/CODEOWNERS .github/rulesets/main.json LICENSE NOTICE.md \
          config/ban-quyen.json scripts/bao-ve-ban-quyen.mjs scripts/check-naming.sh .gitleaks.toml .github/dependabot.yml \

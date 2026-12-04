@@ -8,6 +8,14 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.29.1 - 04/12/2026
+
+PATCH (chủ dự án yêu cầu 04/12/2026, phiếu KN-0017, HD-0002): **bớt dừng Phase vì cổng báo nhầm**.
+
+- `scripts/kiem-tai-khoan-may.sh --tep-nhay-cam`: phiếu `logs/handover/*.md` không còn bị coi là nhạy cảm chỉ vì tên tệp; thêm 3 ca test.
+  Nới một cổng ⇒ PR này chờ chủ dự án duyệt; máy chỉ nhận sau khi chủ dự án cài lại bản cạnh `duyet-pr.py`.
+- `docs/AGENT_PROTOCOL.md` mục 6.6 điểm 5: gom mọi dòng `!` thành một khối cuối Phase, không dừng ở từng lệnh bị chặn.
+
 ## 13.29.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, ADR-0019, phiếu XK3): **agent tự xoay bí mật; bảo mật ưu tiên tuyệt đối**.
