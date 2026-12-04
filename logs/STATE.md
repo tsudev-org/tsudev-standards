@@ -3,11 +3,21 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (tin từ tsudisk)**: `LO-0006` ĐÓNG - `disk.tsumind.com` chuẩn, được bật 301 `disk.tsudev.com` từ 19:00 05/12/2026. ⚠ TM10: app
+> đã cài GET `tsudev.com/.well-known/tsudev/versions.json` và coi 3xx là lỗi ⇒ PHẢI miễn trừ đường này khi bật 301 cho `tsudev.com` (phiếu
+> `LO-0006` mục 7 ở tsudisk). `KN-0020` (tsudisk): đã trả lời - dùng `duyet-pr.py`; đóng khi phiên đó xác nhận.
+
+> **04/12/2026 (XK3 kiểm kê bổ sung, nhánh `docs/xk3-kiem-ke-bo-sung`)**: `XK-0001` (tsudev) mở rộng thành mọi secret của 4 Worker + Render;
+> `XK-0004` (wedding-sumy) thêm 3 tệp `.env`/bản sao lưu đã lộ. 👤 Mở phiên ở `~/projects/tsudev` gõ "tiếp XK-0001" (Phase xoay riêng, agent tự
+> làm nhóm A/B theo ADR-0019); `wedding-sumy` tương tự với `XK-0004`. 👤 Áp mẫu quyền (1 thay đổi, thu hẹp):
+> `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`; dán 2 đoạn `CLAUDE.md` (ADR-0019, `nang`).
+
 > **04/12/2026 (ADR-0019 + XK3 đợt 1, `13.29.0`, nhánh `feat/adr-0019-agent-tu-xoay`)**: agent tự xoay nhóm A/B; XK3 ĐANG XOAY, phiếu con `XK-0001..0004`
 > ở `tsudev`, `qulythuchi`, `sound-db`, `wedding-sumy` (chưa có phiên chạy ở các repo đó, hook đầu phiên sẽ nhắc). `DISK_AND_WSL_SAFETY` 1.1.1 sửa mục
 > `[general]`. 👤 XK3 nhóm C: thu hồi OAuth "GitHub CLI" rồi `gh auth login` lại 3 tài khoản; PAT winget mới; khoá VirusTotal mới; xác nhận
 > Resend/Neon cũ đã thu hồi; nhóm D theo kế hoạch riêng. Phiếu mới nhận, CHƯA xử lý: `KN-0016` (`logs/handover/20261204_KN-0016_tsudisk-don-build-chong-day.md`) (chống đầy ổ do build Rust, dọn worktree).
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ có PAT/khoá mới thì nạp vào secret (XK3), rồi `KN-0016` (tsudisk), `KN-0015` (.github: ruleset, cổng tên, mẫu Apple), `KN-0017` (scoop-bucket:
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0019` TRƯỚC (bảo mật: `tag_name` Release chèn thẳng vào manifest - lọc phiên bản/mã băm
+> trong `PACKAGING.md`, báo scoop-bucket/winget/linux-packages); có PAT/khoá mới thì nạp vào secret (XK3), rồi `KN-0016` (tsudisk), `KN-0015` (.github: ruleset, cổng tên, mẫu Apple), `KN-0017` (scoop-bucket:
 > báo nhầm cổng bản quyền/`--tep-nhay-cam`), `KN-0018` (homebrew-tap: tap khi macOS dừng, DNS `sound.`/`pkg.tsumind.com`), `LO-0007`, `KN-0014`.
 
 > **04/12/2026 (KN-0012 + BG-0001 XONG, `13.28.0`, nhánh `docs/kn-0012-terminal-tai-may`)**: `DISK_AND_WSL_SAFETY` v1.1.0 mục 5 "Terminal và
