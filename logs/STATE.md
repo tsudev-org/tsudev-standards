@@ -3,12 +3,18 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
+> ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
+> `HD-0018.<repo>` (chưa nhắn phiên nào - hook đầu phiên các repo sẽ thấy). 👤 Dán đoạn `HD-0018` mục 3 vào `~/.claude/CLAUDE.md`.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-0016` + `HD-0015` + `HD-0017` (mẫu quyền, không dấu vết AI), `HD-0014`, `KN-0015`, `KN-0017`,
+> `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+
 > **04/12/2026 (tmux tối giản, `13.36.0`, nhánh `feat/tmux-toi-gian-can-xem`)**: chủ dự án chốt thanh tmux tối giản, ở dưới; báo "● N cần xem"
 > (`can-xem`), bảo mật cấu hình tmux, `da` chống trùng repo; `test-tmux.sh` 17 ca đạt; đã cài vào máy + nạp lại (bản cũ `tmux.conf.bak-20261204`).
 > 👤 Nối `can-xem` vào Claude Code theo `scripts/terminal/README.md` (agent không sửa cấu hình hook). Phiếu mới nhận: `HD-0014` (scoop-bucket:
 > kiểm hồ sơ bảo mật + tự nộp OpenSSF mọi dự án, thêm scoop-bucket 17475 vào `CERTIFICATION.md` mục 6).
 > Phiếu mới cùng chủ đề: `HD-0016` (linux-packages) + `HD-0015` (tsudev-ui-flutter: `templates/claude-permissions.json` + autoMode, bẫy deny `git push * +*`) - ủy quyền tự duyệt toàn bộ; chủ dự án duyệt làm hết "như đã liệt kê" (mục 7 HD-0016).
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-0016` + `HD-0015` gộp một Phase (ADR sửa ADR-0004, mẫu quyền, phiếu con), `HD-0014`, `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-0016` + `HD-0015` gộp một Phase (ADR sửa ADR-0004, mẫu quyền, phiếu con), `HD-0017` (tsudisk, ưu tiên cao: cưỡng chế không dấu vết AI - attribution rỗng, hook `dau-vet-ai-guard.py`, cổng `check-dau-vet-ai.sh`, deny mẫu quyền; làm chung đợt mẫu quyền), `HD-0014`, `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
 
 > **04/12/2026 (ADR-0020, `13.35.0`, nhánh `feat/adr-0020-tu-gop-toan-phan`)**: agent tự duyệt + gộp mọi PR của máy kể cả làn C (`duyet-pr.py
 > --ra-doc-lap --gop`), PR ngoài máy thoát 4 ⇒ báo ngay. Đã phát hành 13.34.0, 13.34.1. `[OWNER]` gộp PR ADR-0020 (bản công cụ trên máy
