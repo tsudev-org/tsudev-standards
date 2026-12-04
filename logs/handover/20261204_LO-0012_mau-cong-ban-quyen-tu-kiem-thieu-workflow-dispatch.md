@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0012
 - **Từ**: scoop-bucket (phiên tiếp Phase TM9b) - **Đến**: tsumind-standards
 - **Thời điểm**: 20:20 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: thấp
 - **AKB**: không
 
@@ -15,8 +15,8 @@ thì mất dòng `workflow_dispatch:`. Mục 5h của `check-standards.sh` (GIT_
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Thêm `workflow_dispatch:` vào `templates/ban-quyen/bao-ve-ban-quyen-tu-kiem.yml` (ngay sau khối `pull_request.paths`), nâng bản vá.
-- [ ] (Tuỳ chọn) Rà các mẫu workflow khác trong `templates/` có `pull_request` mà thiếu `workflow_dispatch`.
+- [x] Thêm `workflow_dispatch:` vào `templates/ban-quyen/bao-ve-ban-quyen-tu-kiem.yml` (ngay sau khối `pull_request.paths`), nâng bản vá.
+- [x] (Tuỳ chọn) Rà các mẫu workflow khác trong `templates/` có `pull_request` mà thiếu `workflow_dispatch`.
 
 ## 3. Bằng chứng
 
@@ -39,6 +39,6 @@ thì mất dòng `workflow_dispatch:`. Mục 5h của `check-standards.sh` (GIT_
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: bộ quy ước v13.33.1 - thêm `workflow_dispatch:` vào mẫu; mục 5h ở bản trung tâm kiểm mọi mẫu workflow trong `templates/` (đã rà: chỉ mẫu này thiếu).
+- **Ngày**: 04/12/2026
+- **Ghi chú cho phiên gửi**: không phải làm gì; đồng bộ 13.33.1 thì 5d tự đạt.

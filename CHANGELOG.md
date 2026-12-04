@@ -8,6 +8,13 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.33.1 - 04/12/2026
+
+PATCH (phiếu LO-0012 từ scoop-bucket): **mẫu cổng bản quyền tự đạt mục 5h**.
+
+- `templates/ban-quyen/bao-ve-ban-quyen-tu-kiem.yml`: thêm `workflow_dispatch:`; repo con chép nguyên văn nay đạt cả 5d lẫn 5h.
+- `scripts/check-standards.sh` mục 5h: ở bản trung tâm, trượt khi mẫu workflow chạy cho `pull_request` thiếu `workflow_dispatch`.
+
 ## 13.33.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, phiếu HD-0009): **gặp tên cũ của sản phẩm thì đổi sang tên hệ TsuMIND**.
