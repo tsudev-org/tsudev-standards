@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (ADR-0019 + XK3 đợt 1, `13.29.0`, nhánh `feat/adr-0019-agent-tu-xoay`)**: agent tự xoay nhóm A/B; XK3 ĐANG XOAY, phiếu con `XK-0001..0004`
+> ở `tsudev`, `qulythuchi`, `sound-db`, `wedding-sumy` (chưa có phiên chạy ở các repo đó, hook đầu phiên sẽ nhắc). `DISK_AND_WSL_SAFETY` 1.1.1 sửa mục
+> `[general]`. 👤 XK3 nhóm C: thu hồi OAuth "GitHub CLI" rồi `gh auth login` lại 3 tài khoản; PAT winget mới; khoá VirusTotal mới; xác nhận
+> Resend/Neon cũ đã thu hồi; nhóm D theo kế hoạch riêng. Phiếu mới nhận, CHƯA xử lý: `KN-0016` (`logs/handover/20261204_KN-0016_tsudisk-don-build-chong-day.md`) (chống đầy ổ do build Rust, dọn worktree).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ có PAT/khoá mới thì nạp vào secret (XK3), rồi KN tsudisk, `LO-0007`, `KN-0014`.
+
 > **04/12/2026 (KN-0012 + BG-0001 XONG, `13.28.0`, nhánh `docs/kn-0012-terminal-tai-may`)**: `DISK_AND_WSL_SAFETY` v1.1.0 mục 5 "Terminal và
 > tải máy" (`nang` MUST cho build/test nặng, tmux + `da`, `.wslconfig`); `scripts/terminal/` (bản gốc, README, `test-nang.sh` 8 ca).
 > 👤 Duyệt dòng `nang` cho `~/.claude/CLAUDE.md` (agent không tự sửa); đổi `.wslconfig` `memory=9GB`, `processors=3` rồi `wsl --shutdown` khi

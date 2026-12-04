@@ -1,4 +1,4 @@
-# AN TOÀN Ổ ĐĨA, VHDX VÀ WSL - mọi sản phẩm và agent TsuMIND (v1.1.0)
+# AN TOÀN Ổ ĐĨA, VHDX VÀ WSL - mọi sản phẩm và agent TsuMIND (v1.1.1)
 
 > Bài học từ sự cố 27-28/11/2026 (phiếu `logs/handover/20261128-WR1_*`): `ext4.vhdx` của WSL bị hỏng sau một script thu nhỏ
 > VHDX chạy dở trên ổ `C:` còn 7% trống; 346 tệp giữ nguyên kích thước nhưng toàn byte 0, kể cả object git cũ hàng tháng.
@@ -7,7 +7,7 @@
 
 | Mục | Nội dung |
 | --- | --- |
-| **Phiên bản** | 1.1.0 (04/12/2026, bộ quy ước v13.28.0, phiếu `KN-0012`, `BG-0001`) |
+| **Phiên bản** | 1.1.1 (04/12/2026, bộ quy ước v13.29.0, phiếu `KN-0012`, `BG-0001`) |
 | **Áp dụng** | Mã mới và bản phát hành kế tiếp của sản phẩm có thao tác ghi lên ổ đĩa/phân vùng/VHDX; mọi phiên agent; mục 5 cho mọi lập trình viên, agent và máy WSL |
 | **Liên quan** | `SECURITY_BASELINE.md` mục 12.2 (bí mật lúc lưu trữ), `AGENT_PROTOCOL.md` mục 6, `TESTING_QUALITY.md` |
 
@@ -133,14 +133,16 @@ Mỗi nguyên tắc D1-D4 sản phẩm đã cài `MUST` có test tích hợp tro
 ### 5.3. Cấu hình máy WSL (việc 👤 của chủ dự án, một lần mỗi máy)
 
 1. `sudo loginctl enable-linger "$USER"`: không có linger, systemd tắt phiên tmux khi đóng cửa sổ cuối cùng.
-2. `%UserProfile%\.wslconfig`, mục `[wsl2]`:
+2. `%UserProfile%\.wslconfig` (`instanceIdleTimeout` thuộc mục `[general]`, KHÔNG phải `[wsl2]` - đặt sai mục thì WSL bỏ qua):
 
    ```ini
    [wsl2]
    memory=9GB            ; máy 16 GB: khoảng 55-60% RAM Windows, chừa Windows >= 6 GB
    processors=3          ; số luồng logic - 1 (tối thiểu 2), chừa 1 luồng cho giao diện Windows
-   instanceIdleTimeout=-1
    vmIdleTimeout=-1
+
+   [general]
+   instanceIdleTimeout=-1
    ```
 
    Công thức: `memory` = RAM Windows x 0,55-0,6 làm tròn xuống, nhưng chừa Windows ít nhất 6 GB; `processors` = số luồng logic - 1.
@@ -154,5 +156,6 @@ Mỗi nguyên tắc D1-D4 sản phẩm đã cài `MUST` có test tích hợp tro
 
 | Phiên bản | Ngày | Thay đổi |
 | --- | --- | --- |
+| 1.1.1 | 04/12/2026 | Mục 5.3: `instanceIdleTimeout` nằm ở `[general]` (theo `.wslconfig` đã chạy đạt ở BG-0001) |
 | 1.1.0 | 04/12/2026 | Mục 5 "Terminal và tải máy": hàng đợi `nang`, tmux + `da`, cấu hình `.wslconfig`/linger (phiếu KN-0012, BG-0001) |
 | 1.0.0 | 02/12/2026 | Tạo mới từ phiếu WR1 (sự cố VHDX 27-28/11/2026) |

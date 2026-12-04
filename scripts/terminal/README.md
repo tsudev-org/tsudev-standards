@@ -34,7 +34,7 @@ bash scripts/terminal/test-nang.sh                 # phải 0 trượt
 **Việc 👤 của chủ dự án (một lần mỗi máy):**
 
 1. `sudo loginctl enable-linger "$USER"` - phiên tmux sống khi đóng mọi cửa sổ (máy không có polkit nên agent không tự bật được).
-2. Sửa `%UserProfile%\.wslconfig` theo `DISK_AND_WSL_SAFETY.md` mục 5.3, rồi `wsl --shutdown` khi MỌI phiên đã bàn giao.
+2. Sửa `%UserProfile%\.wslconfig` theo `DISK_AND_WSL_SAFETY.md` mục 5.3 (`instanceIdleTimeout` ở `[general]`, `vmIdleTimeout` ở `[wsl2]`), rồi `wsl --shutdown` khi MỌI phiên đã bàn giao.
 
 ## 2. Dùng
 

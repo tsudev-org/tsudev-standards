@@ -1,6 +1,6 @@
 # PHIẾU - XK3: giai đoạn B (xoay bí mật) CHƯA làm - bí mật có từ thời máy nhiễm vẫn còn nguyên trên WSL
 
-- **Mã phiếu**: 20261202-XK3 - **Từ/Đến**: phiên điều phối → chủ dự án + phiên repo sở hữu - **Trạng thái**: MỞ - **Mức**: CAO
+- **Mã phiếu**: 20261202-XK3 - **Từ/Đến**: phiên điều phối → chủ dự án + phiên repo sở hữu - **Trạng thái**: ĐANG XOAY - **Mức**: CAO
 - **Căn cứ**: `SECURITY_BASELINE.md` 12.3, runbook sự cố tsuguard (`docs/INCIDENT-RUNBOOK.md` giai đoạn B), phiếu tsuguard `TG1`
 
 ## 1. Hiện trạng (đo 02/12/2026, CHỈ ngày sửa tệp + sổ hạn - không xem giá trị)
@@ -25,4 +25,20 @@ Token tạo SAU 29/11 (`~/.config/tsumind/*` ngày 30/11-02/12, `lotus-share-ci`
 
 ## 3. Kết quả
 
--
+### 3.1. Phân nhóm theo ADR-0019 (phiên bộ quy ước, 04/12/2026, chủ dự án ủy quyền xoay XK3)
+
+Kiểm kê lại 04/12 (chỉ ngày tệp + tên khoá qua `noleak-inspect.py`, không xem giá trị):
+
+| Bí mật | Nhóm | Hiện trạng / việc | Ai |
+| --- | --- | --- | --- |
+| `neon.env`, `resend.env` (`~/.config/tsudev`) | B/C | Tệp cũ đã mất, thay bằng `~/.config/tsumind/neon-tsumind.env` (03/12), `resend.env` (01/12, khoá chỉ gửi thư - đúng tối thiểu quyền, nên không liệt kê/thu hồi được khoá khác qua API) | 👤 xác nhận trên dashboard: Resend đã xoá khoá tạo trước 29/11; Neon đã đặt lại mật khẩu role sau 29/11 |
+| `keys/edge.env`, `keys/console.env` | A | Phiếu con `XK-0001` ở `tsudev/logs/handover/` (mã đã hỗ trợ `EDGE_SIGNING_KEY_PREV`); `console-access.env` chỉ là định danh Access, không cần xoay | Phiên `tsudev` |
+| `qulythuchi-rp.jwk` | A | Phiếu con `XK-0002` ở `qulythuchi` | Phiên `qulythuchi` |
+| `sounddb/rp-private.jwk` | A | Phiếu con `XK-0003` ở `sound-db` | Phiên `sound-db` |
+| `resend-wedding.env` | C | Phiếu con `XK-0004` ở `wedding-sumy` (tài khoản khách) | 👤 tạo khoá + phiên `wedding-sumy` |
+| `winget.env` (`WINGET_TOKEN`, PAT cổ điển) | C | Dùng làm secret `WINGET_TOKEN` ở `tsucwico`, `tsuswico`, `tsufiles`, `tsuswico-pro3` | 👤 tạo PAT fine-grained (chỉ repo fork `winget-pkgs`, Contents + Pull requests: write, hạn <= 90 ngày), nạp bằng `tsu-nhan-bi-mat`; agent `gh secret set` cho 4 repo + sổ hạn; 👤 thu hồi PAT cũ |
+| `virustotal.env` (`VT_API_KEY`) | C | Dùng ở `app-la-ban/tools/build/kiem-virustotal.sh` + secret CI | 👤 lấy khoá mới ở trang API key của VirusTotal; agent cập nhật tệp + secret |
+| OAuth "GitHub CLI" của 3 tài khoản | C | Token `gh` trên máy | 👤 GitHub → Settings → Applications → Authorized OAuth Apps → GitHub CLI → **Revoke** (huỷ mọi token của app này), RỒI `gh auth login` lại từng tài khoản; cuối cùng `gh auth switch --user tsumind-tsudev` (ADR-0005). Làm theo thứ tự này: đăng nhập trước rồi mới huỷ thì token mới cũng bị huỷ |
+| `android/upload.jks`, `keys/versions-signing-2026.env`, `keys/tsu-versions-2026.env`, `keys/id.env`, `doc-cccd.jks`, `signpath-applicant.json` | D | Giữ nguyên quy tắc: agent KHÔNG xoay | 👤 theo kế hoạch chuyển khoá từng repo (Play: yêu cầu đặt lại upload key) |
+
+Đóng XK3 khi: 4 phiếu con `ĐÓNG`, các dòng 👤 nhóm C xong, nhóm D có kế hoạch được chủ dự án chốt.
