@@ -7,8 +7,8 @@
 > (`can-xem`), bảo mật cấu hình tmux, `da` chống trùng repo; `test-tmux.sh` 17 ca đạt; đã cài vào máy + nạp lại (bản cũ `tmux.conf.bak-20261204`).
 > 👤 Nối `can-xem` vào Claude Code theo `scripts/terminal/README.md` (agent không sửa cấu hình hook). Phiếu mới nhận: `HD-0014` (scoop-bucket:
 > kiểm hồ sơ bảo mật + tự nộp OpenSSF mọi dự án, thêm scoop-bucket 17475 vào `CERTIFICATION.md` mục 6).
-> Phiếu mới: `20261204-HD-linux-packages` (ủy quyền tự duyệt toàn bộ; chủ dự án duyệt làm hết "như đã liệt kê" - mục 7 phiếu).
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-linux-packages` (ADR sửa ADR-0004 + phiếu con), `HD-0014`, `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+> Phiếu mới cùng chủ đề: `HD-0016` (linux-packages) + `HD-0015` (tsudev-ui-flutter: `templates/claude-permissions.json` + autoMode, bẫy deny `git push * +*`) - ủy quyền tự duyệt toàn bộ; chủ dự án duyệt làm hết "như đã liệt kê" (mục 7 HD-0016).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `HD-0016` + `HD-0015` gộp một Phase (ADR sửa ADR-0004, mẫu quyền, phiếu con), `HD-0014`, `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
 
 > **04/12/2026 (ADR-0020, `13.35.0`, nhánh `feat/adr-0020-tu-gop-toan-phan`)**: agent tự duyệt + gộp mọi PR của máy kể cả làn C (`duyet-pr.py
 > --ra-doc-lap --gop`), PR ngoài máy thoát 4 ⇒ báo ngay. Đã phát hành 13.34.0, 13.34.1. `[OWNER]` gộp PR ADR-0020 (bản công cụ trên máy

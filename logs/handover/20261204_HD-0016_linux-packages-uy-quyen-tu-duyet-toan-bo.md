@@ -1,6 +1,6 @@
 # PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - HD: chủ dự án ủy quyền agent tự duyệt + gộp MỌI PR bằng `nguyentrangtinhsu`, kể cả tệp nhạy cảm
 
-- **Mã phiếu**: 20261204-HD-linux-packages (`HD` - đổi hợp đồng dùng chung; quyết định của chủ dự án, chuyển tiếp nguyên văn)
+- **Mã phiếu**: HD-0016
 - **Từ**: `tsumind-org/linux-packages` (phiên linux-packages) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 04/12/2026
 - **Trạng thái**: MỞ
