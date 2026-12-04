@@ -8,6 +8,12 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.34.1 - 04/12/2026
+
+PATCH (tin từ linux-packages): **tên tệp khoá kho gói mới**.
+
+- `docs/PACKAGING.md` v1.6.1: `tsumind-archive-keyring.gpg`/`.asc`, `rpm/tsumind.repo` trên `pkg.tsumind.com` (đã đo 200); lệnh thêm kho dùng tên mới.
+
 ## 13.34.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, phiếu KN-0022, LO-0012): **bị chặn ⇒ phiếu; mẫu cổng bản quyền tự đạt mục 5h**.
