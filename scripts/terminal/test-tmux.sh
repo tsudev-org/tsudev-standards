@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # test-tmux.sh - kiểm tmux.conf + can-xem trên máy chủ tmux RIÊNG (socket riêng), không đụng phiên đang chạy.
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 2
 command -v tmux >/dev/null || { echo "BỎ QUA: thiếu tmux"; exit 0; }
 sock="tsutest-$$"; T() { tmux -L "$sock" "$@"; }
 trap 'T kill-server 2>/dev/null' EXIT
@@ -36,5 +36,5 @@ khong "can-xem xoa gỡ cờ" "$(sr b:1)" "cần xem"
 cx
 T select-window -t a:2
 khong "chọn tới cửa sổ thì tự gỡ cờ" "$(sr b:1)" "cần xem"
-TMUX_PANE= ./can-xem; ok "ngoài tmux: im lặng thoát 0" $? 0
+TMUX_PANE='' ./can-xem; ok "ngoài tmux: im lặng thoát 0" $? 0
 echo "--- $dat đạt, $truot trượt"; [ "$truot" = 0 ]
