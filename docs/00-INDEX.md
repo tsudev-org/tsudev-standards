@@ -34,6 +34,8 @@
   ký) sau rà độc lập bằng subagent opus; PR của tài khoản ngoài máy báo chủ dự án ngay.
 - [ADR-0021](adr/0021-chi-tieng-viet-uu-tien-toc-do.md) - **sản phẩm chỉ tiếng Việt** tới khi có người dùng ổn định (bản vi/en gỡ EN
   ở lần phát hành kế, fork giữ bản dịch upstream); **tốc độ xây dựng** là tiêu chí ưu tiên, chỉ cắt lãng phí (04/12/2026, `v13.37.0`)
+- [ADR-0022](adr/0022-quyen-agent-toan-phan-co-rao-chan.md) - **quyền agent toàn phần có rào chắn**: mẫu quyền máy + `autoMode.allow`,
+  agent tự duyệt MỌI Environment (kể cả khoá ký, rà độc lập opus + nhật ký) qua `duyet-moi-truong.py` (04/12/2026, `v13.38.0`)
 - Các ADR khác: [`adr/`](adr/) (0001-0007, 0013-0017).
 
 ## Đọc theo vai trò
