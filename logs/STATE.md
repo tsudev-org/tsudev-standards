@@ -7,7 +7,8 @@
 > (linux-packages, CAO NHẤT) chốt **tách hai mức**: Environment deploy agent tự duyệt qua `duyet-moi-truong.py`, Environment khoá ký
 > (`packages`...) chủ dự án duyệt - run 47356722974 chờ 👤. Mẫu quyền đã sửa (chưa áp). ⚠ Bộ phân loại chặn agent sửa `ap-mau-quyen.py` ⇒
 > [OWNER] chọn cách áp (PLAN AD22). Đã dán đoạn ADR-0021 vào `~/.claude/CLAUDE.md`. XK3 nhóm C: chờ 👤 bấm Copy khoá ("bắt đầu PAT"/"bắt đầu VT").
-> **Bước tiếp**: /clear rồi "tiếp AD22".
+> Phiếu mới: `HD-0019` (tsudisk, URL + thuật ngữ giao diện) - chủ dự án chốt **A (URL tiếng Anh)**, làm sau AD22.
+> **Bước tiếp**: /clear rồi "tiếp AD22", sau đó `HD-0019`.
 
 > **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
 > ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
