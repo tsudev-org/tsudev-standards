@@ -1,7 +1,7 @@
 # PHIẾU KN-0020 - tsudisk-quyen-duyet-pr-thay-the-lenh
 
 - **Mã phiếu**: KN-0020
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Loại**: KN · **Từ**: `tsudisk` (phiên 24, 04/12/2026) · **Tới**: bộ quy ước (ADR-0005/ADR-0014, quyền Claude Code)
 
 ## 1. Bối cảnh
@@ -34,3 +34,7 @@ không `cd` ghép). Chủ dự án phải tự gõ `! ...` (PR tsudisk #114).
 - Có script bọc + hướng dẫn quy tắc allow trong bộ quy ước; một PR làn B ở repo con được Approve không cần chủ dự án gõ tay.
 
 ## 7. Kết quả (phiên nhận điền)
+
+- Phiên bộ quy ước, 04/12/2026: script bọc đã có sẵn - `duyet-pr.py` (ADR-0015), chủ dự án cài ở thư mục hook của máy và cho phép đúng
+  một quy tắc gọi nó. Lệnh Approve trần có `$(...)` bị chặn là có chủ đích. tsudisk thử `--thu` ở PR #115: chặn đúng "check chưa xanh".
+- Mã thoát: công cụ trả 1 khi TRƯỢT (đã đọc mã nguồn); thấy 0 là do đọc `$?` sau ống lệnh (`| tail`) - dùng `; echo ma=$?` ngay sau lệnh.
