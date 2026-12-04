@@ -1,9 +1,12 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.24.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.25.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.25.0** (04/12/2026, bộ quy ước v13.34.0, chủ dự án 04/12/2026, phiếu KN-0022): mục 7.2 điểm 8 - bị chặn bởi việc mình không tự làm
+> được ⇒ phiếu `XD` cho phiên làm được, ngay trong phiên phát hiện.
+
 > **v2.24.0** (04/12/2026, bộ quy ước v13.32.0, chủ dự án 04/12/2026): mục 5 điểm 4 - dọn bản build và tệp lỗi thời khi đóng phiên.
 
 > **v2.23.1** (04/12/2026, bộ quy ước v13.24.0, phiếu KN-0007 + KN-0008): mục 6.3.1 điểm 4c - lệnh ghi (duyệt/gộp/đẩy) đứng riêng, KHÔNG
@@ -563,7 +566,7 @@ Mục đích: các phiên của mọi dự án TsuMIND **học hỏi lẫn nhau*
 | --- | --- | --- |
 | `WEB` | Website sản phẩm: dựng mới, ra mắt, đổi tên/URL/tagline/`/og-image.png`/biểu tượng/màu bản sắc, đổi trạng thái nền tảng (ADR-0009), phát hành phiên bản người dùng thấy được, ngừng sản phẩm | Website chính `tsumind-org/tsumind` (thư mục máy `~/projects/tsudev`, đổi thành `~/projects/tsumind` theo `TSUMIND_MIGRATION.md`) |
 | `KN` | Kinh nghiệm dùng lại được: lỗi khó/CI đỏ/bẫy môi trường và cách sửa, mẹo tối ưu, mẫu kiến trúc - bảo mật mà dự án khác có thể gặp | Bộ quy ước `tsumind-standards` (phiên điều phối), kèm ID AKB |
-| `XD` | Xung đột giữa các phiên/repo (hợp đồng API, định dạng tệp, phiên bản thư viện, tên, cổng kiểm, khoá tệp) và cách đã xử lý hoặc cần phân xử | Repo bên kia + bộ quy ước |
+| `XD` | Bị chặn bởi việc của repo/phiên khác (điểm 8); xung đột giữa các phiên/repo (hợp đồng API, định dạng tệp, phiên bản thư viện, tên, cổng kiểm, khoá tệp) và cách đã xử lý hoặc cần phân xử | Repo bên kia + bộ quy ước |
 | `HD` | Đổi hợp đồng dùng chung: thư viện/gói nội bộ, gói token, định dạng tệp, bản kê phiên bản, API giữa sản phẩm | Mọi repo đang dùng |
 | `LO` | Lỗi phát hiện ở repo khác (kèm bằng chứng tái hiện) | Repo có lỗi |
 
@@ -592,6 +595,14 @@ Mục đích: các phiên của mọi dự án TsuMIND **học hỏi lẫn nhau*
    quy ước") hoặc ghi lý do không đưa.
 6. Trước khi tự mò một lỗi/việc lạ, phiên `SHOULD` `akb search` và xem phiếu `KN` trong `logs/handover/` của bộ quy ước - có
    cách đã kiểm chứng thì dùng lại và ghi nguồn.
+8. **Bị chặn bởi việc mình không tự làm được** (`MUST`, chủ dự án 04/12/2026, phiếu KN-0022): việc thuộc repo khác, cần quyền/tài khoản khác
+   hoặc hạ tầng của phiên điều phối ⇒ **ngay trong phiên phát hiện** tạo phiếu `XD` ở repo làm được + `SendMessage`. Ghi chú trong phiếu
+   hay STATE của chính mình không thay được phiếu gửi đi: bên làm được không đọc tới.
+   - Đã có phiếu giao việc đó ⇒ vẫn gửi phiếu `XD` ngắn trỏ tới phiếu sẵn có: ai đang chờ, việc gì bị chặn, cần báo lại khi nào. Không giao lại
+     việc, không chép nội dung.
+   - Dòng chờ trong STATE/PLAN ghi mã phiếu đã gửi (vd. `chờ XD-0002`).
+   - Phiên nhận làm xong ⇒ điền "Kết quả" và nhắn lại phiên gửi; quá 7 ngày theo điểm 3.
+   - Việc của chủ dự án vẫn theo `[OWNER]`/dòng `!` (mục 6.6 điểm 5), không cần phiếu.
 7. **Dọn phiếu đóng** (`SHOULD`, ADR-0017 mục 2.4): phiên của từng repo định kỳ chạy `tsu-phieu don --kiem`, đọc danh sách rồi
    `tsu-phieu don --xoa` + commit: phiếu đóng hẳn, commit cuối > 30 ngày, không được phiếu chưa đóng/STATE/PLAN đang mở nhắc tới ⇒ xoá
    khỏi cây, ghi `logs/handover/DA-DON.tsv` (mã, đường dẫn, SHA ⇒ `git show <sha>:<đường dẫn>`). Không xoá lịch sử git.

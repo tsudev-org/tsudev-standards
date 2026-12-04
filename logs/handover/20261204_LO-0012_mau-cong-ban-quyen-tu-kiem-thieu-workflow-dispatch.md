@@ -39,6 +39,6 @@ thì mất dòng `workflow_dispatch:`. Mục 5h của `check-standards.sh` (GIT_
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**: bộ quy ước v13.33.1 - thêm `workflow_dispatch:` vào mẫu; mục 5h ở bản trung tâm kiểm mọi mẫu workflow trong `templates/` (đã rà: chỉ mẫu này thiếu).
+- **Đã làm**: bộ quy ước v13.34.0 - thêm `workflow_dispatch:` vào mẫu; mục 5h ở bản trung tâm kiểm mọi mẫu workflow trong `templates/` (đã rà: chỉ mẫu này thiếu).
 - **Ngày**: 04/12/2026
-- **Ghi chú cho phiên gửi**: không phải làm gì; đồng bộ 13.33.1 thì 5d tự đạt.
+- **Ghi chú cho phiên gửi**: không phải làm gì; đồng bộ 13.34.0 thì 5d tự đạt.

@@ -3,7 +3,7 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
-> **04/12/2026 (LO-0012 XONG, `13.33.1`, nhánh `fix/lo-0012-mau-workflow-dispatch`)**: mẫu cổng bản quyền có `workflow_dispatch`. Đã phát hành
+> **04/12/2026 (LO-0012 + KN-0022 XONG, `13.34.0`, nhánh `fix/lo-0012-mau-workflow-dispatch`)**: mẫu cổng bản quyền có `workflow_dispatch`; bị chặn ⇒ phiếu `XD`. Đã phát hành
 > 13.31.0, 13.32.0, 13.33.0 (#279 do chủ dự án gộp: lớp kiểm soát chặn agent gộp PR sửa cổng kiểm). PR sửa cổng/mẫu cổng ⇒ chủ dự án gộp.
 > **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
 
