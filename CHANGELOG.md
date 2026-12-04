@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.26.0 - 04/12/2026
+
+MINOR (Phase TM9b): **gói winget/Scoop tên `tsumind`**.
+
+- `docs/PACKAGING.md` v1.5.0: mã winget mới theo khuôn `tsumind.<TenChuan>`; mục 2.3 cầu nối `tsudev.*` ⇒ `tsumind.*` theo FAQ của
+  `microsoft/winget-pkgs`, thay câu sai "winget không có cơ chế đổi tên". Manifest mã cũ giữ, không xoá.
+- `docs/TSUMIND_MIGRATION.md` mục 0.5: dòng winget khớp quy định trên.
+- Phiếu `DP-0006` + 8 phiếu con, hạn soạn 18/12/2026.
+
 ## 13.25.1 - 04/12/2026
 
 PATCH (phiếu KN-0010 từ tsuscan, KN-0011 từ tsuguard):

@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q10 TM9b phần điều phối, `13.26.0`, nhánh `feat/tm9b-goi-tsumind`)**: `PACKAGING` v1.5.0 mục 2.3 + phiếu `DP-0006` + 8 con.
+> 👤 [OWNER] G8: duyệt sửa/đóng/nộp PR ở `microsoft/winget-pkgs` (5 gói chờ duyệt còn tên `tsudev.*`; TsuDisk có 8 PR, cần giữ một).
+> Phiếu chờ: `KN-0012` (projects-00 xin phản biện tmux/hàng đợi build). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ KN-0012 rồi Q10 TM10.
+
 > **04/12/2026 (KN-0010 + KN-0011 XONG, `13.25.1`, nhánh `fix/kn-0010-0011-tsuguard-allowlist-lien-ket`)**: `gh-ra-quet.sh` in vị trí phát hiện
 > tsuguard; `SECURITY_BASELINE` 3.14.3 (allowlist hai máy quét); `INSTALL_LOCATIONS` 1.1.1 (liên kết mọi chặng). Chủ dự án ủy quyền 04/12
 > tự làm tiếp tới hết Phase (push/PR/duyệt/gộp). **Bước tiếp**: Q10 TM9b (winget/Scoop `tsumind-*`).
