@@ -8,6 +8,22 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.25.0 - 04/12/2026
+
+MINOR (Phase TM9a, P7-T03, D-06): **Tuyên bố liên tục khoá ký** khi đổi tên TsuDEV ⇒ TsuMIND.
+
+- `docs/DISTRIBUTION_TRUST.md` v1.6.0 mục 2.1: mỗi sản phẩm có khoá ký phát hành công bố `<ma>.json` liệt kê mọi khoá CÔNG KHAI
+  (`minisign`/Tauri, `ed25519`, `openpgp`) + vân tay, `changed: false`, ký bằng chính từng khoá (`<ma>.json.<id>.sig`) trong CI có
+  Environment `production`; công bố ở `tsumind.com/.well-known/tsumind/key-continuity/` + `/security`. Không dùng để xoay khoá (P7-T08).
+- `scripts/kiem-lien-tuc-khoa.py` (đồng bộ xuống repo con): kiểm khuôn, tính lại vân tay, kiểm từng chữ ký trên đúng byte tệp
+  (Ed25519 RFC 8032 thuần Python - không cần gói ngoài; minisign cả prehash `ED` lẫn `Ed` + chữ ký toàn cục; dạng base64 của Tauri;
+  OpenPGP qua `gpg` thư mục khoá tạm, so vân tay khoá chính); `--nhap` (thoát 3 khi thiếu chữ ký), `--van-tay`; từ chối tệp có dấu hiệu
+  khoá riêng/trường `private`/`secret`/`password`.
+- `scripts/test-kiem-lien-tuc-khoa.py`: 55 ca (vector RFC 8032, đối chiếu `cryptography`, `minisign` CLI, `gpg`; sửa tệp sau ký, khoá/id
+  khác, trusted comment bị sửa, vân tay lệch, `changed: true`...), nối `check-standards.sh`.
+- `templates/lien-tuc-khoa/`: mẫu tuyên bố (khoá giả), workflow ký bằng khoá updater Tauri sẵn có (actionlint + zizmor sạch), README 5 bước.
+- Phiếu `DP-0005` + 15 phiếu con (14 repo sản phẩm + website chính), hạn soạn 18/12/2026. `docs/PLAN.md` tách TM9a/TM9b.
+
 ## 13.24.1 - 04/12/2026
 
 PATCH (phiếu LO-0002 từ tsulink, ưu tiên cao): **`ci-cho.sh` không còn báo XANH sớm** khi một workflow (vd. CI) chưa tạo check-run
