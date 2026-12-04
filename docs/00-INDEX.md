@@ -29,6 +29,8 @@
   giao diện/bố cục (G) và lựa chọn quan trọng (Q). Chi tiết: [`AGENT_PROTOCOL.md`](AGENT_PROTOCOL.md) mục 6.5.
 - [ADR-0019](adr/0019-agent-tu-xoay-bi-mat.md) - **agent tự xoay bí mật nhóm A/B ngay, bảo mật ưu tiên tuyệt đối**; nhóm C chủ dự án chỉ
   làm bước web, nhóm D (khoá ký) chỉ chủ dự án. Chi tiết: [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 12.3.
+- [ADR-0020](adr/0020-agent-tu-duyet-gop-ca-lan-c.md) - **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C** (cổng, workflow, cấu hình
+  ký) sau rà độc lập bằng subagent opus; PR của tài khoản ngoài máy báo chủ dự án ngay.
 - Các ADR khác: [`adr/`](adr/) (0001-0007, 0013-0017).
 
 ## Đọc theo vai trò

@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.35.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, ADR-0020): **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C**.
+
+- `docs/adr/0020-agent-tu-duyet-gop-ca-lan-c.md`: nhóm DỪNG của ADR-0014 2.3 thành làn C - tự gộp sau khi có kết luận rà độc lập của
+  subagent opus; PR của tài khoản không đăng nhập trên máy vẫn báo chủ dự án ngay.
+- `scripts/agent-hooks/duyet-pr.py`: thêm `--ra-doc-lap`, `--gop` (Approve rồi gộp, ghim head SHA, xoá nhánh); PR ngoài máy thoát 4; bỏ
+  thoát 3. Kiểm thử 37 ca.
+- `docs/AGENT_PROTOCOL.md` v2.26.0, `docs/GIT_WORKFLOW.md`, `AGENTS.md`, ADR-0014/0015/0018, `docs/PLAN.md`: một cách làm duy nhất.
+- 👤 Có hiệu lực sau khi chủ dự án cài lại bản sao công cụ và chạy `ap-mau-quyen.py --ghi`.
+
 ## 13.34.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, phiếu KN-0022, LO-0012): **bị chặn ⇒ phiếu; mẫu cổng bản quyền tự đạt mục 5h**.

@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (ADR-0020, `13.35.0`, nhánh `feat/adr-0020-tu-gop-toan-phan`)**: agent tự duyệt + gộp mọi PR của máy kể cả làn C (`duyet-pr.py
+> --ra-doc-lap --gop`), PR ngoài máy thoát 4 ⇒ báo ngay. Đã phát hành 13.34.0, 13.34.1. `[OWNER]` gộp PR ADR-0020 (bản công cụ trên máy
+> còn cũ nên tự chặn), rồi cài bản sao công cụ + `ap-mau-quyen.py --ghi`.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.
+
 > **04/12/2026 (LO-0012 + KN-0022 XONG, `13.34.0`, nhánh `fix/lo-0012-mau-workflow-dispatch`)**: mẫu cổng bản quyền có `workflow_dispatch`; bị chặn ⇒ phiếu `XD`. Đã phát hành
 > 13.31.0, 13.32.0, 13.33.0 (#279 do chủ dự án gộp: lớp kiểm soát chặn agent gộp PR sửa cổng kiểm). PR sửa cổng/mẫu cổng ⇒ chủ dự án gộp.
 > **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0015`, `KN-0017` (mục 1, 3), `KN-0018`, `LO-0007`, `KN-0014`; XK3 chờ 👤 nhóm C.

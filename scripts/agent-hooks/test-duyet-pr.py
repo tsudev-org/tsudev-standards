@@ -28,7 +28,7 @@ def diff_cua(tep: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0):
+def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0, ra_doc_lap="", gop=False, merge_rc=0):
     pr = pr or {"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean",
                 "head": {"sha": SHA}, "base": {"repo": {"default_branch": "main"}}}
     runs = [{"name": "build", "status": "completed", "conclusion": "success"}] if runs is None else runs
@@ -60,19 +60,34 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
             return 0, diff_cua(tep)
         if cmd[:4] == ["gh", "api", "-X", "POST"]:
             return reviews_rc, "{}"
+        if cmd[:4] == ["gh", "api", "-X", "PUT"]:
+            return merge_rc, "{}"
+        if cmd[:4] == ["gh", "api", "-X", "DELETE"]:
+            return 0, ""
+        if cmd[:2] == ["gh", "api"] and cmd[-1] == "repos/tsumind-org/x":
+            return 0, json.dumps({"allow_squash_merge": False, "allow_merge_commit": True})
         raise AssertionError(f"lệnh lạ {cmd}")
 
     goc = m.chay
     m.chay = gia
     try:
-        rc = m.main(["--repo", "tsumind-org/x", "--pr", "7"] + (["--da-ra", da_ra] if da_ra else []))
+        rc = m.main(["--repo", "tsumind-org/x", "--pr", "7"] + (["--da-ra", da_ra] if da_ra else [])
+                    + (["--ra-doc-lap", ra_doc_lap] if ra_doc_lap else []) + (["--gop"] if gop else []))
     finally:
         m.chay = goc
     approve = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "POST"]]
     if rc == 0:
         assert approve and approve[0][1] == m.NGUOI_DUYET and f"commit_id={SHA}" in approve[0][0], "Approve phải dùng nhãn người duyệt + đúng SHA"
-    elif not reviews_rc:
+    elif not reviews_rc and not merge_rc:
         assert not approve, "trượt mà vẫn gọi Approve"
+    gop_goi = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "PUT"]]
+    if gop_goi:
+        assert gop and approve, "gộp mà chưa Approve hoặc không có --gop"
+        assert gop_goi[0][1] == m.TAI_KHOAN_AGENT and f"sha={SHA}" in gop_goi[0][0] and "merge_method=merge" in gop_goi[0][0], \
+            "gộp phải bằng tài khoản agent, ghim SHA, theo cài đặt repo"
+        assert not any("--admin" in x for g in goi for x in g[0]), "không bao giờ --admin"
+    elif gop and rc == 0:
+        raise AssertionError("có --gop, Approve đạt mà không gộp")
     return ten, rc == mong, rc, mong
 
 
@@ -88,7 +103,7 @@ RA = "đã rà toàn diff: không nới quyền, không bí mật, không shell 
 CAC_CA = [
     ca("PR thường, check xanh ⇒ Approve", 0),
     ca("máy sai tài khoản ⇒ trượt", 1, may=1),
-    ca("PR ngoài máy ⇒ trượt", 1, pr_may=1),
+    ca("PR ngoài máy ⇒ báo ngay (4)", 4, pr_may=1),
     ca("PR nháp ⇒ trượt", 1, pr={"state": "open", "draft": True, "user": {"login": "tsumind-tsudev"}, "head": {"sha": SHA}}),
     ca("PR xung đột ⇒ trượt", 1, pr={"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "dirty", "head": {"sha": SHA}}),
     ca("tác giả là người duyệt ⇒ trượt", 1, pr={"state": "open", "draft": False, "user": {"login": "nguyentrangtinhsu"}, "head": {"sha": SHA}}),
@@ -104,21 +119,30 @@ CAC_CA = [
     ca("script cổng (làn B) thiếu --da-ra ⇒ trượt", 1, tep={"scripts/check-x.sh": (["a"], [])}),
     ca("script cổng (làn B) có --da-ra ⇒ Approve", 0, tep={"scripts/check-x.sh": (["a"], [])}, da_ra=RA),
     ca("--da-ra quá ngắn ⇒ trượt", 1, tep={"scripts/check-x.sh": (["a"], [])}, da_ra="ok"),
-    ca("CODEOWNERS ⇒ DỪNG", 3, tep={".github/CODEOWNERS": (["* @x"], [])}, da_ra=RA),
-    ca("ruleset ⇒ DỪNG", 3, tep={".github/rulesets/main.json": (["{}"], [])}, da_ra=RA),
-    ca("khoá ký ⇒ DỪNG", 3, tep={"keys/release.pfx": (["x"], [])}, da_ra=RA),
-    ca("tauri.conf.json (updater) ⇒ DỪNG", 3, tep={"src-tauri/tauri.conf.json": (["x"], [])}, da_ra=RA),
-    ca("hook agent (gồm duyet-pr.py) ⇒ DỪNG", 3, tep={"scripts/agent-hooks/duyet-pr.py": (["x"], [])}, da_ra=RA),
-    ca("cấu hình quyền Claude ⇒ DỪNG", 3, tep={".claude/settings.json": (["x"], [])}, da_ra=RA),
+    ca("CODEOWNERS thiếu rà độc lập ⇒ trượt", 1, tep={".github/CODEOWNERS": (["* @x"], [])}, da_ra=RA),
+    ca("ruleset thiếu rà độc lập ⇒ trượt", 1, tep={".github/rulesets/main.json": (["{}"], [])}, da_ra=RA),
+    ca("khoá ký thiếu rà độc lập ⇒ trượt", 1, tep={"keys/release.pfx": (["x"], [])}, da_ra=RA),
+    ca("tauri.conf.json (updater) thiếu rà độc lập ⇒ trượt", 1, tep={"src-tauri/tauri.conf.json": (["x"], [])}, da_ra=RA),
+    ca("hook agent (gồm duyet-pr.py) thiếu rà độc lập ⇒ trượt", 1, tep={"scripts/agent-hooks/duyet-pr.py": (["x"], [])}, da_ra=RA),
+    ca("cấu hình quyền Claude thiếu rà độc lập ⇒ trượt", 1, tep={".claude/settings.json": (["x"], [])}, da_ra=RA),
     ca("tài liệu phát hành .md ⇒ không DỪNG", 0, tep={"docs/RELEASE.md": (["x"], [])}, da_ra=RA),
     ca("workflow đổi bước thường ⇒ Approve (làn B)", 0, tep={".github/workflows/ci.yml": (["      run: npm test"], ["      run: npm t"])}, da_ra=RA),
-    ca("workflow thêm permissions ⇒ DỪNG", 3, tep={".github/workflows/ci.yml": (["permissions:", "  contents: write"], [])}, da_ra=RA),
-    ca("workflow dùng secrets ⇒ DỪNG", 3, tep={".github/workflows/ci.yml": (["  TOKEN: ${{ secrets.X }}"], [])}, da_ra=RA),
-    ca("workflow pull_request_target ⇒ DỪNG", 3, tep={".github/workflows/ci.yml": (["on: pull_request_target"], [])}, da_ra=RA),
-    ca("workflow action mới ⇒ DỪNG", 3, tep={".github/workflows/ci.yml": (["      - uses: evil/act@0123456789abcdef"], [])}, da_ra=RA),
+    ca("workflow thêm permissions thiếu rà độc lập ⇒ trượt", 1, tep={".github/workflows/ci.yml": (["permissions:", "  contents: write"], [])}, da_ra=RA),
+    ca("workflow dùng secrets thiếu rà độc lập ⇒ trượt", 1, tep={".github/workflows/ci.yml": (["  TOKEN: ${{ secrets.X }}"], [])}, da_ra=RA),
+    ca("workflow pull_request_target thiếu rà độc lập ⇒ trượt", 1, tep={".github/workflows/ci.yml": (["on: pull_request_target"], [])}, da_ra=RA),
+    ca("workflow action mới thiếu rà độc lập ⇒ trượt", 1, tep={".github/workflows/ci.yml": (["      - uses: evil/act@0123456789abcdef"], [])}, da_ra=RA),
     ca("workflow nâng SHA action cũ ⇒ Approve", 0,
        tep={".github/workflows/ci.yml": (["      - uses: actions/checkout@1111"], ["      - uses: actions/checkout@0000"])}, da_ra=RA),
     ca("GitHub từ chối Approve ⇒ lỗi 2", 2, reviews_rc=1),
+    ca("làn C CODEOWNERS có rà độc lập ⇒ Approve", 0, tep={".github/CODEOWNERS": (["* @x"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("làn C workflow secrets có rà độc lập + gộp ⇒ gộp", 0,
+       tep={".github/workflows/ci.yml": (["  TOKEN: ${{ secrets.X }}"], [])}, da_ra=RA, ra_doc_lap=RA, gop=True),
+    ca("làn C chỉ có --da-ra ⇒ trượt", 1, tep={"keys/release.pfx": (["x"], [])}, da_ra=RA),
+    ca("làn C rà độc lập quá ngắn ⇒ trượt", 1, tep={"keys/release.pfx": (["x"], [])}, da_ra=RA, ra_doc_lap="ok"),
+    ca("PR thường + gộp ⇒ gộp", 0, gop=True),
+    ca("GitHub từ chối gộp ⇒ trượt 1", 1, gop=True, merge_rc=1),
+    ca("PR ngoài máy + gộp ⇒ 4, không Approve, không gộp", 4, pr_may=1, gop=True),
+    ca("check đỏ + gộp ⇒ không gộp", 1, gop=True, runs=[{"name": "build", "status": "completed", "conclusion": "failure"}]),
 ]
 
 dat = sum(1 for c in CAC_CA if c[1])
