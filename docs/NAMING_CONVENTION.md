@@ -675,8 +675,10 @@ phép, dòng bản quyền của chính chủ dự án (`tsudev` → `TsuMIND`).
 
 **KHÔNG ĐƯỢC đổi hay xoá**:
 
-1. Dòng bản quyền, văn bản giấy phép và phần ghi công của tác giả gốc, ví dụ `Copyright 2022-2026 Tien Do Nam`. MIT và Apache-2.0 buộc giữ; thay
-   bằng TsuMIND là vi phạm giấy phép. Mẫu đúng: `lotus-share/NOTICE` dùng tên sản phẩm mới và vẫn ghi công tác giả gốc.
+1. Dòng bản quyền và văn bản giấy phép của tác giả gốc, ví dụ `Copyright 2022-2026 Tien Do Nam`. MIT và Apache-2.0 buộc giữ khi sản phẩm còn
+   mã của họ; xoá hẳn hoặc thay bằng TsuMIND là vi phạm giấy phép. **Được chuyển chỗ**: `LICENSE` chỉ ghi TsuMIND, dòng gốc chép nguyên văn kèm
+   toàn văn giấy phép sang `THIRD-PARTY-NOTICES`, và tệp này `MUST` đi kèm mã nguồn lẫn mọi bản phát hành. Chép xong mới xoá ở `LICENSE`, trong
+   cùng commit. Thông báo bản quyền ở đầu tệp mã giữ nguyên tại chỗ.
 2. Câu ghi nguồn gốc ("Dựa trên LocalSend"), liên kết tới dự án gốc, tên giao thức và định danh cần để tương thích với dự án gốc.
 3. Mã kế thừa nguyên văn ở repo còn gộp bản mới từ dự án gốc (`.standards-upstream`): đổi khi sửa dòng đó, không đổi hàng loạt.
 
