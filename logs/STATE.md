@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (XK3 kiểm kê bổ sung, nhánh `docs/xk3-kiem-ke-bo-sung`)**: `XK-0001` (tsudev) mở rộng thành mọi secret của 4 Worker + Render;
+> `XK-0004` (wedding-sumy) thêm 3 tệp `.env`/bản sao lưu đã lộ. 👤 Mở phiên ở `~/projects/tsudev` gõ "tiếp XK-0001" (Phase xoay riêng, agent tự
+> làm nhóm A/B theo ADR-0019); `wedding-sumy` tương tự với `XK-0004`. 👤 Áp mẫu quyền (1 thay đổi, thu hẹp):
+> `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`; dán 2 đoạn `CLAUDE.md` (ADR-0019, `nang`).
+
 > **04/12/2026 (ADR-0019 + XK3 đợt 1, `13.29.0`, nhánh `feat/adr-0019-agent-tu-xoay`)**: agent tự xoay nhóm A/B; XK3 ĐANG XOAY, phiếu con `XK-0001..0004`
 > ở `tsudev`, `qulythuchi`, `sound-db`, `wedding-sumy` (chưa có phiên chạy ở các repo đó, hook đầu phiên sẽ nhắc). `DISK_AND_WSL_SAFETY` 1.1.1 sửa mục
 > `[general]`. 👤 XK3 nhóm C: thu hồi OAuth "GitHub CLI" rồi `gh auth login` lại 3 tài khoản; PAT winget mới; khoá VirusTotal mới; xác nhận
