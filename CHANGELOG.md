@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.29.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, ADR-0019, phiếu XK3): **agent tự xoay bí mật; bảo mật ưu tiên tuyệt đối**.
+
+- `docs/adr/0019-agent-tu-xoay-bi-mat.md`: bí mật chia nhóm A (tự sinh) / B (tạo + thu hồi qua API) - agent tự xoay ngay, không chờ ủy quyền
+  từng bí mật; C (cần đăng nhập web) - chủ dự án chỉ làm bước web; D (khoá ký phát hành) - giữ chỉ chủ dự án. Rào chắn: không gián đoạn dịch
+  vụ (chồng khoá), CSPRNG, phạm vi không rộng hơn, thu hồi cũ sau kiểm chứng, dòng kiểm toán trong phiếu `XK`.
+- `docs/SECURITY_BASELINE.md` v3.15.0 mục 12.3 điểm 3-4; ADR-0003 ghi chú sửa đổi; mẫu `docs/templates/XOAY_KHOA.md` theo nhóm A-D.
+- Phiếu `20261202-XK3` ĐANG XOAY: phân nhóm từng bí mật, phiếu con `XK-0001` (tsudev), `XK-0002` (qulythuchi), `XK-0003` (sound-db),
+  `XK-0004` (wedding-sumy).
+- `docs/DISK_AND_WSL_SAFETY.md` v1.1.1 mục 5.3: sửa `instanceIdleTimeout` sang mục `[general]` (bản 1.1.0 ghi nhầm `[wsl2]`).
+
 ## 13.28.0 - 04/12/2026
 
 MINOR (phiếu KN-0012, BG-0001): **Terminal và tải máy cho máy WSL**.
