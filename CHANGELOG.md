@@ -8,6 +8,14 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.33.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, phiếu HD-0009): **gặp tên cũ của sản phẩm thì đổi sang tên hệ TsuMIND**.
+
+- `docs/NAMING_CONVENTION.md` v1.6.0 mục 21.3: bảng tên cũ, phạm vi đổi, phần phải giữ. `LICENSE` chỉ ghi TsuMIND;
+  dòng bản quyền của tác giả gốc chuyển nguyên văn sang `THIRD-PARTY-NOTICES`.
+- `scripts/check-naming.sh`: biến `NAMING_OLD` quét tên cũ; mặc định tắt, các kiểm hiện có không đổi.
+
 ## 13.32.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, phiếu KN-0016, HD-0008): **dọn bản build và tệp lỗi thời; chốt cách ký `.tsulic`**.
