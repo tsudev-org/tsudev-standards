@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (HD-0006 XONG: `v13.27.0` PR #267, `v13.27.1` PR #268 định danh Apple do chủ dự án duyệt)**: phiếu `LO-0007` mở (`ci-cho.sh` thoát 1
+> không in lỗi dù check xanh, tái hiện ở #267 và #268 - đọc thẳng check-run cho tới khi sửa). **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `LO-0007`,
+> `KN-0014`, rồi Q11 ACC1 bước 3.
+
 > **04/12/2026 (HD-0006 + TM10 đợt 3, `13.27.0`, nhánh `feat/hd-0006-ten-mien-tsumind`)**: `NAMING_CONVENTION` mục 21 ưu tiên TsuMIND + `tsumind.com`;
 > phiếu `HD-0007` + 27 con. 301 bật thêm 10 host (`tsumind-infra` PR #23, #24 đã gộp); `disk` chờ `LO-0006`. Trang chủ/mô tả/nhãn repo GitHub đã đổi.
 > 👤 Token `cloudflare-tsumind-20261201` hết hạn 03/01/2027 (không phải 90 ngày), thiếu quyền Email Routing.
