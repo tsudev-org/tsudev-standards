@@ -7,7 +7,9 @@ A, B đạt 04/12/2026). Sửa công cụ thì sửa ở đây rồi cài lại;
 | --- | --- | --- |
 | `nang` | `~/.local/bin/nang` | Hàng đợi build/test nặng: mỗi lúc một lệnh trên cả máy (`flock`), hạ ưu tiên CPU (`CPUWeight=30`), trần RAM (mặc định 7G, `-r`) |
 | `da` | `~/.local/bin/da` | Chọn dự án trong `~/projects` bằng `fzf`, mỗi dự án một phiên tmux (● = đang mở) |
-| `tmux.conf` | `~/.config/tmux/tmux.conf` | F9 chọn dự án, F8 quay lại, tiền tố `Ctrl+Space` (để `Ctrl+B` cho Claude Code), chuột, thanh trạng thái có tải máy |
+| `tmux.conf` | `~/.config/tmux/tmux.conf` | F9 chọn dự án, F8 quay lại, tiền tố `Ctrl+Space` (để `Ctrl+B` cho Claude Code), `Ctrl+Space r` nạp lại; thanh tối giản không màu nền, chỉ báo cửa sổ cần xem |
+| `can-xem` | `~/.local/bin/can-xem` | Gọi từ Claude Code: đánh dấu cửa sổ tmux "cần xem" (● vàng), `can-xem xoa` gỡ |
+| `test-tmux.sh` | - | 17 ca: nạp `tmux.conf`, tuỳ chọn bảo mật, đếm/gỡ "cần xem"; chạy trên máy chủ tmux riêng |
 | `test-nang.sh` | - | 8 ca của `KN-0012` mục 8; cần systemd `--user`, thiếu thì BỎ QUA |
 
 ## 1. Cài đặt (không cần sudo)
@@ -22,12 +24,24 @@ d=$(mktemp -d) && (cd "$d" && apt-get download fzf && dpkg -x fzf_*.deb x) && in
 # Sao lưu cấu hình tmux cũ nếu có, rồi cài
 [ -e ~/.config/tmux/tmux.conf ] && cp ~/.config/tmux/tmux.conf ~/.config/tmux/tmux.conf.bak-$(date +%Y%m%d)
 install -d ~/.local/bin ~/.config/tmux
-install -m 755 scripts/terminal/nang scripts/terminal/da ~/.local/bin/
+install -m 755 scripts/terminal/nang scripts/terminal/da scripts/terminal/can-xem ~/.local/bin/
 install -m 644 scripts/terminal/tmux.conf ~/.config/tmux/tmux.conf
 tmux source-file ~/.config/tmux/tmux.conf 2>/dev/null || true   # nếu tmux đang chạy
 
 bash scripts/terminal/test-nang.sh                 # phải 0 trượt
+bash scripts/terminal/test-tmux.sh                 # phải 0 trượt
 ```
+
+**Hook "cần xem" (👤 chủ dự án tự thêm, agent không sửa cấu hình hook của Claude Code):** gõ `/hooks` trong Claude Code, hoặc thêm vào
+`~/.claude/settings.json` mục `hooks` (giữ nguyên các hook đang có):
+
+```json
+"Notification":     [{ "hooks": [{ "type": "command", "command": "$HOME/.local/bin/can-xem" }] }],
+"Stop":             [{ "hooks": [{ "type": "command", "command": "$HOME/.local/bin/can-xem" }] }],
+"UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "$HOME/.local/bin/can-xem xoa" }] }]
+```
+
+Chưa thêm hook thì vẫn có báo qua chuông: trong Claude Code `/config` ⇒ kênh thông báo `terminal_bell`.
 
 `~/.local/bin` phải nằm trong `PATH` (Ubuntu tự thêm khi thư mục tồn tại lúc đăng nhập).
 

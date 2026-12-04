@@ -17,5 +17,15 @@ chon=$(
   fzf --exact --query="${*:-}" --select-1 --exit-0 --reverse --prompt='Dự án> '
 ) || exit 0
 r="${chon:2}"; s=$(ten_phien "$r")
-tmux has-session -t "=$s" 2>/dev/null || tmux new-session -d -s "$s" -c "$goc/$r"
+if ! tmux has-session -t "=$s" 2>/dev/null; then
+  # Chống hai agent cùng sửa một repo: đã có Claude Code chạy trong repo này ngoài tmux thì hỏi lại.
+  n=$(for p in $(pgrep -x claude 2>/dev/null); do readlink "/proc/$p/cwd" 2>/dev/null; done |
+      grep -c -e "^$goc/$r\$" -e "^$goc/$r/" || true)
+  if [ "${n:-0}" -gt 0 ]; then
+    printf '⚠ Đã có %s phiên Claude Code chạy trong %s (ngoài tmux).\n  Hai agent cùng repo dễ giẫm chân: dùng worktree + logs/LOCKS.md.\n' "$n" "$r"
+    read -r -p "Vẫn mở phiên tmux mới? [c/K] " tl
+    [ "$tl" = c ] || [ "$tl" = C ] || exit 0
+  fi
+  tmux new-session -d -s "$s" -c "$goc/$r"
+fi
 if [ -n "${TMUX:-}" ]; then tmux switch-client -t "=$s"; else exec tmux attach-session -t "=$s"; fi

@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.36.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026 chốt giao diện): **tmux tối giản, chỉ báo cửa sổ cần người xem**.
+
+- `scripts/terminal/tmux.conf`: bỏ nền xanh lá mặc định; thanh không màu nền, chữ xám mờ, phần đang chọn có màu nhấn; tắt báo hoạt động,
+  "● N cần xem" tính trên mọi phiên; bảo mật `set-clipboard external`, `allow-rename off`, không plugin; `Ctrl+Space r` nạp lại.
+- `scripts/terminal/can-xem` (mới): gọi từ sự kiện `Notification`/`Stop`/`UserPromptSubmit` của Claude Code, đánh dấu/gỡ "cần xem".
+- `scripts/terminal/da`: hỏi lại khi đã có Claude Code chạy trong repo đó ngoài tmux.
+- `scripts/terminal/test-tmux.sh` (mới): 17 ca trên máy chủ tmux riêng.
+- `docs/DISK_AND_WSL_SAFETY.md` v1.3.0 mục 5.2 điểm 4-6.
+- 👤 Chủ dự án tự nối `can-xem` vào Claude Code theo `scripts/terminal/README.md` (agent không tự sửa cấu hình đó).
+
 ## 13.35.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, ADR-0020): **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C**.
