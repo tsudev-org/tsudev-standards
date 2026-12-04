@@ -8,6 +8,10 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.27.1 - 04/12/2026
+
+PATCH (phiếu HD-0006): `scripts/apple/` đổi định danh Apple sang `com.tsumind.*` (iOS chưa nộp cửa hàng nên đổi thẳng).
+
 ## 13.27.0 - 04/12/2026
 
 MINOR (phiếu HD-0006, chủ dự án 04/12/2026): **ưu tiên tên TsuMIND và tên miền `https://tsumind.com` ở mọi dự án**.
