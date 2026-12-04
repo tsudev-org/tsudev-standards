@@ -1,6 +1,6 @@
 # repo	app_dir	bundle_id	extensions (phẩy; - = không có). Dòng bắt đầu bằng # bị bỏ qua.
-tsudev-org/lotus-share	app	com.tsudev.lotusshare	com.tsudev.lotusshare.ShareExtension
-tsudev-org/qulythuchi	apps/app	com.tsudev.qulythuchi	com.tsudev.qulythuchi.QuickWidget
-tsudev-org/sound-db	apps/app	com.tsudev.sounddb	-
-tsudev-org/tsuscan	apps/app	com.tsudev.tsuscan	-
-tsudev-tsudev/app-la-ban	app	com.tsudev.laban	-
+tsumind-org/lotus-share	app	com.tsumind.lotusshare	com.tsumind.lotusshare.ShareExtension
+tsumind-org/qulythuchi	apps/app	com.tsumind.qulythuchi	com.tsumind.qulythuchi.QuickWidget
+tsumind-org/sound-db	apps/app	com.tsumind.sounddb	-
+tsumind-org/tsuscan	apps/app	com.tsumind.tsuscan	-
+tsumind-tsudev/app-la-ban	app	com.tsumind.laban	-
