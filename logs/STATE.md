@@ -8,7 +8,11 @@
 > (`packages`...) - chủ dự án sau đó ủy quyền agent tự duyệt cả Environment ký; run 47356722974 đã duyệt. Mẫu quyền đã sửa (chưa áp). ⚠ Bộ phân loại chặn agent sửa `ap-mau-quyen.py` ⇒
 > [OWNER] chọn cách áp (PLAN AD22). Đã dán đoạn ADR-0021 vào `~/.claude/CLAUDE.md`. XK3 nhóm C: chờ 👤 bấm Copy khoá ("bắt đầu PAT"/"bắt đầu VT").
 > Phiếu mới: `HD-0019` (tsudisk, URL + thuật ngữ giao diện) - chủ dự án chốt **A (URL tiếng Anh)**, làm sau AD22.
-> **Bước tiếp**: /clear rồi "tiếp AD22", sau đó `HD-0019`.
+> **05/12/2026 (AD22 tiếp)**: xong mục 6.5 điểm 4a (hỏi giao diện ⇒ một tệp HTML chứa mọi mẫu, Downloads + tự mở trình duyệt; `scripts/mau-giao-dien.sh`,
+> khung `templates/mau-giao-dien/khung.html`), sửa cổng egress URL nội suy (64/64 ca), ADR-0022; XK3 ghi `XK-0003` ĐÓNG (sound-db). [OWNER] dán
+> đoạn quy tắc mẫu giao diện vào `~/.claude/CLAUDE.md` để có hiệu lực ngay trước khi phát hành `13.38.0`.
+> **Bước tiếp**: /clear rồi "tiếp AD22": `duyet-moi-truong.py` + kiểm thử (có thể bị bộ phân loại chặn ⇒ báo), `AGENT_PROTOCOL.md` 6.3.1 + ADR-0003/0020 +
+> `lien-tuc-khoa/README.md` + 12.6, `ap-mau-quyen.py` (chờ [OWNER]), phát hành `13.38.0` (CHANGELOG gồm mục 6.5 điểm 4a); sau đó `HD-0019`.
 
 > **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
 > ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
