@@ -8,6 +8,13 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.30.0 - 04/12/2026
+
+MINOR (phiếu KN-0019, KN-0018): **lọc dữ liệu Release trước khi sinh manifest; kho gói ở `pkg.tsumind.com`**.
+
+- `docs/PACKAGING.md` v1.6.0 mục 4 điểm 2: `MUST` lọc phiên bản và mã băm theo danh sách cho phép, kèm test ca chèn mã.
+- Kho APT/RPM đổi sang `pkg.tsumind.com`; host cũ giữ song song, không 301. Tên tệp khoá và `rpm/tsudev.repo` chưa đổi.
+
 ## 13.29.1 - 04/12/2026
 
 PATCH (chủ dự án yêu cầu 04/12/2026, phiếu KN-0017, HD-0002): **bớt dừng Phase vì cổng báo nhầm**.

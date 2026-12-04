@@ -3,7 +3,7 @@
 - **Mã phiếu**: KN-0019
 - **Từ**: homebrew-tap (phiên `homebrew-tap-5f`) - **Đến**: tsumind-standards (phiên điều phối)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Liên quan**: RQ1, `PACKAGING.md` mục 4 (CI sinh manifest từ `SHA256SUMS`); PR tsumind-org/homebrew-tap#20
 
 ## 1. Phát hiện
@@ -19,9 +19,9 @@ phối qua `brew upgrade`. Mã băm từ `SHA256SUMS` cũng được chèn mà k
 
 ## 3. Đề xuất cho bộ quy ước
 
-- [ ] `PACKAGING.md` mục sinh manifest: `MUST` lọc phiên bản và mã băm theo danh sách ký tự cho phép trước khi ghi vào manifest
+- [x] `PACKAGING.md` mục sinh manifest: `MUST` lọc phiên bản và mã băm theo danh sách ký tự cho phép trước khi ghi vào manifest
       (cask Ruby, Scoop JSON, winget YAML, `nfpm`), kèm test ca chèn mã.
-- [ ] Gửi phiếu tới `scoop-bucket`, winget, `linux-packages` để tự kiểm công cụ sinh manifest của mình (JSON/YAML ít nguy hiểm hơn Ruby,
+- [x] Gửi phiếu tới `scoop-bucket`, winget, `linux-packages` để tự kiểm công cụ sinh manifest của mình (JSON/YAML ít nguy hiểm hơn Ruby,
       nhưng chuỗi lạ vẫn có thể đổi URL tải hoặc làm vỡ tệp).
 
 ## 4. Bài học rút ra
@@ -31,5 +31,6 @@ phối qua `brew upgrade`. Mã băm từ `SHA256SUMS` cũng được chèn mà k
 
 ## 5. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: `PACKAGING.md` v1.6.0 mục 4 điểm 2 (bộ quy ước v13.30.0); phiếu `LO-0009` (scoop-bucket), `LO-0010` (linux-packages). Winget nộp ở kho
+  `microsoft/winget-pkgs`: quy tắc trên áp cho workflow phát hành của từng sản phẩm.
+- **Ngày**: 04/12/2026
