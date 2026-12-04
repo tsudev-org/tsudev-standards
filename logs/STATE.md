@@ -3,6 +3,9 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (LO-0002 XONG, v13.24.1)**: `ci-cho.sh` không báo XANH sớm khi workflow chưa tạo check-run (3 lớp chặn, test 33 ca).
+> PR #260 (13.24.0) đã Approve qua `duyet-pr.py` + gộp + release `v13.24.0`. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q10 TM6.
+
 > **04/12/2026 (5 phiếu XONG, v13.24.0)**: KN-0006/7/8/9 + XD-0001 ĐÃ XỬ LÝ - APP_INTEGRITY 2.3.0 (mô tả gói ký 2.7.1), INSTALL_LOCATIONS
 > 1.1.0 (gốc `tsumind/` chung, phương án A), AGENT_PROTOCOL 2.23.1 (6.3.1 điểm 4c), BRAND_ASSETS 4.7.0, TESTING_QUALITY 2.3.1,
 > SECURITY_BASELINE 3.14.2. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q10 TM6.

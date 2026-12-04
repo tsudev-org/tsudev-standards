@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # test-ci-cho.sh - test scripts/ci-cho.sh bằng `gh`/`curl` giả (không gọi mạng). Chạy: ./scripts/test-ci-cho.sh
 # Ca: xanh, đỏ (in job + dòng lỗi), check ứng dụng ngoài không tính, 0 run ⇒ dispatch đúng workflow một lần, hết trần + sự cố ⇒ 3,
-# check mới nhất theo tên (KN4: đỏ cũ/xanh mới, xanh cũ/đỏ mới, run trùng), chờ run trễ sau dispatch (KN4), thiếu check bắt buộc ⇒ 5.
+# check mới nhất theo tên (KN4: đỏ cũ/xanh mới, xanh cũ/đỏ mới, run trùng), chờ run trễ sau dispatch (KN4), thiếu check bắt buộc ⇒ 5,
+# workflow còn xếp hàng chưa có check ⇒ không XANH sớm (LO-0002).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SCRIPT="$HERE/ci-cho.sh"
@@ -36,7 +37,8 @@ if [[ "$1" == api ]]; then
     */commits/*/status) echo '{"statuses":[]}' | jq -r "$q" ;;
     */commits/*/check-runs*) s="${url#*/commits/}"; s="${s%%/*}"
       f="$FX/$s.json"; [[ -f "$f" ]] || echo '{"check_runs":[]}' > "$f"; jq -r "$q" "$f" ;;
-    */actions/runs*) echo '{"workflow_runs":[{"id":1,"conclusion":"failure"}]}' | jq -r "$q" ;;
+    */actions/runs*) s="${url#*head_sha=}"; s="${s%%&*}"   # run đang chạy gắn SHA: $FX/runs-<sha>.json (LO-0002)
+      f="$FX/runs-$s.json"; [[ -f "$f" ]] || f=/dev/null; { cat "$f" 2>/dev/null; [[ -s "$f" ]] || echo '{"workflow_runs":[]}'; } | jq -r "$q" ;;
     *) echo '[]' ;;
   esac
   exit 0
@@ -96,6 +98,7 @@ expect 3 "hết trần, 0 run, GitHub sự cố ⇒ thoát 3" "Actions=major_out
 cr sha4 "{\"name\":\"build\",\"status\":\"in_progress\",\"conclusion\":null,$A}"
 expect 2 "check còn chạy ⇒ chờ tới trần (không báo xanh sớm)" "HẾT TRẦN" env HAN_CHO=0 "$SCRIPT" 4
 expect 4 "tham số lạ ⇒ thoát 4" - "$SCRIPT" --la
+expect 4 "HAN_CHO lẻ ⇒ thoát 4, không treo" "số giây nguyên" env HAN_CHO=0.5 "$SCRIPT" 1
 
 # KN4 lỗi 1: kết luận theo check-run MỚI NHẤT theo tên (ruleset chỉ xét bản mới nhất).
 ck() { # ck <tên> <kết luận> <started_at> <id>
@@ -124,15 +127,29 @@ rm -f "$T/fx/sau-kich.json" "$T/fx/tre.json"
 
 # Tuỳ chọn KN4: check bắt buộc của ruleset chưa có ⇒ thoát 5.
 echo '[{"type":"required_status_checks","parameters":{"required_status_checks":[{"context":"build"},{"context":"Quét bảo mật"}]}}]' > "$T/fx/rules.json"
-expect 5 "thiếu check bắt buộc của ruleset ⇒ thoát 5, in tên" "Quét bảo mật" "$SCRIPT" 1
+expect 5 "thiếu check bắt buộc của ruleset ⇒ thoát 5, in tên" "Quét bảo mật" env TRE=0 "$SCRIPT" 1
+expect 2 "thiếu check bắt buộc ⇒ chờ thêm tới TRE, không kết luận sớm (LO-0002)" "còn đòi: build,Quét bảo mật|còn đòi: Quét bảo mật" env TRE=999 HAN_CHO=1 NHIP=0.2 "$SCRIPT" 1
 echo '[{"type":"required_status_checks","parameters":{"required_status_checks":[{"context":"build"}]}}]' > "$T/fx/rules.json"
 expect 0 "đủ check bắt buộc ⇒ XANH" "XANH 1" "$SCRIPT" 1
 echo '{"contexts":["build","Quét secret (gitleaks)"]}' > "$T/fx/protection.json"
-expect 5 "thiếu check bắt buộc của bảo vệ nhánh cổ điển ⇒ thoát 5" "Quét secret" "$SCRIPT" 1
+expect 5 "thiếu check bắt buộc của bảo vệ nhánh cổ điển ⇒ thoát 5" "Quét secret" env TRE=0 "$SCRIPT" 1
 rm -f "$T/fx/protection.json"
 echo blocked > "$T/fx/ms"
 expect 0 "xanh nhưng PR vẫn blocked (sự cố) ⇒ LƯU Ý, mã 0" "LƯU Ý: GitHub vẫn chặn gộp #1" "$SCRIPT" 1
 rm -f "$T/fx/ms"
+
+echo '[]' > "$T/fx/rules.json"   # ruleset không đòi check riêng: cô lập lớp (a) khỏi lớp (c)
+# LO-0002: workflow CodeQL xong (3 check xanh) nhưng workflow CI còn xếp hàng, chưa tạo check-run ⇒ KHÔNG báo XANH.
+cr sha11 "$(ck "Analyze (rust)" success 2026-12-04T01:00:00Z 111),$(ck "Analyze (js)" success 2026-12-04T01:00:00Z 112)"
+echo '{"workflow_runs":[{"id":1,"name":"CodeQL","status":"completed"},{"id":2,"name":"CI","status":"queued"}]}' > "$T/fx/runs-sha11.json"
+expect 2 "LO-0002: check xanh nhưng còn workflow run xếp hàng ⇒ chưa xong" "còn 1 workflow run chưa xong" env HAN_CHO=1 NHIP=0.2 "$SCRIPT" 11
+if run env HAN_CHO=1 NHIP=0.2 "$SCRIPT" 11 2>&1 | grep -q "XANH 11"; then FAILN=$((FAILN+1)); echo "  HỎNG LO-0002 vẫn báo XANH sớm"
+else PASS=$((PASS+1)); echo "  ok   LO-0002: không in XANH khi còn run xếp hàng"; fi
+echo '{"workflow_runs":[{"id":1,"name":"CodeQL","status":"completed"},{"id":2,"name":"CI","status":"completed"}]}' > "$T/fx/runs-sha11.json"
+expect 0 "LO-0002: mọi run xong ⇒ XANH" "XANH 11 .* 2 check" "$SCRIPT" 11
+echo '{"workflow_runs":[{"id":3,"name":"Deploy","status":"waiting"}]}' > "$T/fx/runs-sha11.json"
+expect 0 "run 'waiting' (chờ duyệt environment) không chặn mãi" "XANH 11" "$SCRIPT" 11
+rm -f "$T/fx/runs-sha11.json"
 
 # LO1: repo fork có `upstream`, chưa set-default ⇒ lấy REPO từ origin, không theo `gh repo view`; PR không có ⇒ mã 4.
 git -C "$T/repo" remote add origin git@github.com:org/fork.git
