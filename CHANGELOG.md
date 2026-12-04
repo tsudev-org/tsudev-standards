@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.25.1 - 04/12/2026
+
+PATCH (phiếu KN-0010 từ tsuscan, KN-0011 từ tsuguard):
+
+- `scripts/gh-ra-quet.sh --sau`: in vị trí từng phát hiện tsuguard (luật, tệp:dòng, commit 12 ký tự; không in `masked`/`context`) + gợi ý khi
+  `.gitleaks.toml` có allowlist mà thiếu `.tsuguard.toml`. `scripts/test-gh-ra-quet.sh` 22 ⇒ 25 ca.
+- `docs/SECURITY_BASELINE.md` v3.14.3 mục 4.5 điểm 5: hai máy quét một allowlist - repo có `[[allowlists]]` gitleaks `MUST` khai
+  `.tsuguard.toml` cùng PR; cấm dùng `fingerprint` tsuguard (HMAC theo khoá từng máy).
+- `docs/INSTALL_LOCATIONS.md` v1.1.1 mục 5: kiểm "không theo liên kết" ở MỌI chặng đường dẫn dưới `<sp>/`, test thư mục con là liên kết.
+- Phiếu DP-0005: tsuguard không áp dụng (chưa phát hành, chưa có khoá ký).
+
 ## 13.25.0 - 04/12/2026
 
 MINOR (Phase TM9a, P7-T03, D-06): **Tuyên bố liên tục khoá ký** khi đổi tên TsuDEV ⇒ TsuMIND.
