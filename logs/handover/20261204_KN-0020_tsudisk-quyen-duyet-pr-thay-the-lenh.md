@@ -37,4 +37,6 @@ không `cd` ghép). Chủ dự án phải tự gõ `! ...` (PR tsudisk #114).
 
 - Phiên bộ quy ước, 04/12/2026: script bọc đã có sẵn - `duyet-pr.py` (ADR-0015), chủ dự án cài ở thư mục hook của máy và cho phép đúng
   một quy tắc gọi nó. Lệnh Approve trần có `$(...)` bị chặn là có chủ đích. tsudisk thử `--thu` ở PR #115: chặn đúng "check chưa xanh".
-- Mã thoát: công cụ trả 1 khi TRƯỢT (đã đọc mã nguồn); thấy 0 là do đọc `$?` sau ống lệnh (`| tail`) - dùng `; echo ma=$?` ngay sau lệnh.
+- Mã thoát: công cụ trả 1 khi TRƯỢT (đã đọc mã nguồn); tsudisk báo thấy 0, nguyên nhân CHƯA xác minh
+  (có thể do đọc `$?` sau ống lệnh `| tail`) - dùng `; echo ma=$?` ngay sau lệnh.
+- **Còn hở**: PR làn B (cần `--da-ra`) vẫn bị bộ phân loại Claude Code chặn dù đã có quy tắc allow (đo ở PR #273) - chủ dự án chạy dòng `!`.
