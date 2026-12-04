@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.24.1 - 04/12/2026
+
+PATCH (phiếu LO-0002 từ tsulink, ưu tiên cao): **`ci-cho.sh` không còn báo XANH sớm** khi một workflow (vd. CI) chưa tạo check-run
+trong lúc workflow khác (CodeQL) đã xong.
+
+- `scripts/ci-cho.sh`: chỉ kết luận XANH khi (a) không còn workflow run `queued`/`in_progress`/`pending`/`requested` gắn SHA
+  (`actions/runs?head_sha=` - chỉ dùng để CHẶN, lỗi API thì bỏ qua lớp này; run `waiting` chờ duyệt environment không chặn); (b) xanh ổn định
+  2 nhịp liên tiếp cùng số check; (c) PR thiếu check bắt buộc của ruleset ⇒ chờ thêm tới `TRE` giây rồi mới thoát 5. `HAN_CHO`/`TRE`/
+  `CI_CHO_SAU_KICH` phải là số giây nguyên (giá trị lẻ trước đây làm vòng chờ không bao giờ hết trần) - sai ⇒ thoát 4.
+- `scripts/test-ci-cho.sh`: 28 ⇒ 33 ca (run xếp hàng chặn XANH, mọi run xong ⇒ XANH, run `waiting` không chặn, thiếu check bắt buộc chờ thêm,
+  tham số lẻ ⇒ 4).
+
 ## 13.24.0 - 04/12/2026
 
 MINOR (5 phiếu: KN-0006 tsuscan, KN-0007 tsutmylink, KN-0008 tsufiles, KN-0009 tsutmylink, XD-0001 tsuguard).
