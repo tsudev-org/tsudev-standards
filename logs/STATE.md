@@ -3,6 +3,10 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (tin từ tsudisk)**: `LO-0006` ĐÓNG - `disk.tsumind.com` chuẩn, được bật 301 `disk.tsudev.com` từ 19:00 05/12/2026. ⚠ TM10: app
+> đã cài GET `tsudev.com/.well-known/tsudev/versions.json` và coi 3xx là lỗi ⇒ PHẢI miễn trừ đường này khi bật 301 cho `tsudev.com` (phiếu
+> `LO-0006` mục 7 ở tsudisk). `KN-0020` (tsudisk): đã trả lời - dùng `duyet-pr.py`; đóng khi phiên đó xác nhận.
+
 > **04/12/2026 (XK3 kiểm kê bổ sung, nhánh `docs/xk3-kiem-ke-bo-sung`)**: `XK-0001` (tsudev) mở rộng thành mọi secret của 4 Worker + Render;
 > `XK-0004` (wedding-sumy) thêm 3 tệp `.env`/bản sao lưu đã lộ. 👤 Mở phiên ở `~/projects/tsudev` gõ "tiếp XK-0001" (Phase xoay riêng, agent tự
 > làm nhóm A/B theo ADR-0019); `wedding-sumy` tương tự với `XK-0004`. 👤 Áp mẫu quyền (1 thay đổi, thu hẹp):
