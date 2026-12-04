@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q10 TM9a, bộ quy ước `13.25.0`, nhánh `feat/tm9a-lien-tuc-khoa`)**: Tuyên bố liên tục khoá ký (P7-T03) - `DISTRIBUTION_TRUST`
+> v1.6.0 mục 2.1, cổng `kiem-lien-tuc-khoa.py` (55 ca), mẫu `templates/lien-tuc-khoa/`, phiếu `DP-0005` + 15 phiếu con (hạn soạn 18/12).
+> Phiếu mới chờ: `KN-0010` (tsuscan: `gh-ra-quet.sh` in rule/path tsuguard; repo có allowlist `.gitleaks.toml` phải có `.tsuguard.toml`).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ KN-0010 (nhỏ) rồi Q10 TM9b (winget/Scoop `tsumind-*`); TM6 chờ `LO-0003`.
+
 > **04/12/2026 (Q10 TM6 - đã đo, chờ phiếu)**: website gốc đạt phần HTTP/chuyển hướng/trang pháp lý/SEO cơ bản; còn thiếu Tuyên bố liên tục
 > khoá trên `/security`, `hreflang`, link sản phẩm `*.tsudev.com` ⇒ phiếu `LO-0003` ở `~/projects/tsudev/logs/handover/` + đã nhắn `tsudev-67`.
 > Hook báo "JWT" khi đo lại là tham số `meta` công khai của trang Cloudflare Access (như TM5), không phải bí mật. **Bước tiếp**: /clear rồi
