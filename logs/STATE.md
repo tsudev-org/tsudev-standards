@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Q10 TM6 - đã đo, chờ phiếu)**: website gốc đạt phần HTTP/chuyển hướng/trang pháp lý/SEO cơ bản; còn thiếu Tuyên bố liên tục
+> khoá trên `/security`, `hreflang`, link sản phẩm `*.tsudev.com` ⇒ phiếu `LO-0003` ở `~/projects/tsudev/logs/handover/` + đã nhắn `tsudev-67`.
+> Hook báo "JWT" khi đo lại là tham số `meta` công khai của trang Cloudflare Access (như TM5), không phải bí mật. **Bước tiếp**: /clear rồi
+> "tiếp hàng đợi" ⇒ Q10 TM9 (song song chờ `LO-0003`; nghiệm thu TM6 khi phiếu HOÀN THÀNH).
+
 > **04/12/2026 (LO-0002 XONG, v13.24.1)**: `ci-cho.sh` không báo XANH sớm khi workflow chưa tạo check-run (3 lớp chặn, test 33 ca).
 > PR #260 (13.24.0) đã Approve qua `duyet-pr.py` + gộp + release `v13.24.0`. **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ Q10 TM6.
 
