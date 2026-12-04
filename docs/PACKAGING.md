@@ -1,4 +1,4 @@
-# PHÂN PHỐI VÀ CÀI ĐẶT BẰNG LỆNH (v1.6.1)
+# PHÂN PHỐI VÀ CÀI ĐẶT BẰNG LỆNH (v1.6.2)
 
 > Mọi app/tool TsuMIND có bản cài cho máy tính `SHOULD` cài được bằng **một lệnh terminal** qua trình quản lý gói
 > chính thống của từng hệ điều hành, với gói do chính TsuMIND đóng gói, ký và kiểm. Tài liệu này quy định kênh,
@@ -37,7 +37,7 @@ sẽ thành bản cũ có lỗ hổng mà người dùng vẫn tải.
 | Kênh | Khuôn | Ví dụ |
 | --- | --- | --- |
 | winget `PackageIdentifier` | `tsumind.<TenChuan>` (từ v1.5.0; bảng tên chuẩn `NAMING_CONVENTION.md`) | `tsumind.TsuTramon`, `tsumind.TsuFiles` |
-| Scoop, Homebrew, APT, RPM | `tsumind-<ten>` chữ thường, gạch nối ASCII; gói đã công bố `tsudev-<ten>` giữ theo mục 2.2 | `tsumind-<ten>` |
+| Scoop, Homebrew, APT, RPM | `tsumind-<ten>` chữ thường, gạch nối ASCII; gói đã công bố `tsudev-<ten>` giữ theo mục 2.2; khuôn mới chỉ áp cho gói tạo mới | gói mới `tsumind-<ten>`; đang có `tsudev-files`, `tsudev-sound-db` |
 | Scoop, Homebrew, APT, RPM - sản phẩm có **thương hiệu riêng** (mục 2.1) | tên thương hiệu chữ thường, gạch nối ASCII | `tsuswico`, `tsucontact`, `lotus-share` |
 | Android `applicationId` | `com.tsumind.<ten>`; mã đã phát hành `com.tsudev.<ten>` đổi theo `TSUMIND_MIGRATION.md` mục 0.5 | `com.tsumind.lotus` |
 
@@ -167,9 +167,11 @@ Không viết tay manifest từng kênh rồi để lệch nhau. Tệp sinh ra g
 ```bash
 curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null
 echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list
-sudo apt update && sudo apt install tsumind-<ten>
+sudo apt update && sudo apt install lotus-share
 ```
 
+- Tên gói in trên website lấy từ `https://pkg.tsumind.com/catalog.json`, không suy từ khuôn: gói `tsudev-*` đang đóng băng theo ADR-0009 giữ
+  tên tới khi Linux mở lại (phiếu LO-0013).
 - Kho giữ **3 phiên bản gần nhất** mỗi gói; bản cũ hơn vẫn tải được từ GitHub Releases.
 - Đẩy lên R2 qua **API tương thích S3** bằng khóa R2 phạm vi một bucket (không dùng token Cloudflare toàn tài khoản).
 

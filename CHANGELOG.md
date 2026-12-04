@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.35.0 - 04/12/2026
+
+MINOR (chủ dự án 04/12/2026, ADR-0020): **agent tự duyệt và tự gộp mọi PR của máy, kể cả làn C**.
+
+- `docs/adr/0020-agent-tu-duyet-gop-ca-lan-c.md`: nhóm DỪNG của ADR-0014 2.3 thành làn C - tự gộp sau khi có kết luận rà độc lập của
+  subagent opus; PR của tài khoản không đăng nhập trên máy vẫn báo chủ dự án ngay.
+- `scripts/agent-hooks/duyet-pr.py`: thêm `--ra-doc-lap`, `--gop` (Approve rồi gộp, ghim head SHA, xoá nhánh); PR ngoài máy thoát 4; bỏ
+  thoát 3. Kiểm thử 37 ca.
+- `docs/AGENT_PROTOCOL.md` v2.26.0, `docs/GIT_WORKFLOW.md`, `AGENTS.md`, ADR-0014/0015/0018, `docs/PLAN.md`: một cách làm duy nhất.
+- `docs/PACKAGING.md` v1.6.2 (phiếu LO-0013): ví dụ cài dùng `lotus-share`; gói `tsudev-*` đóng băng giữ tên, khuôn `tsumind-<ten>` chỉ cho gói mới.
+- 👤 Có hiệu lực sau khi chủ dự án cài lại bản sao công cụ và chạy `ap-mau-quyen.py --ghi`.
 ## 13.34.1 - 04/12/2026
 
 PATCH (tin từ linux-packages): **tên tệp khoá kho gói mới**.
