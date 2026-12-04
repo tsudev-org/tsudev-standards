@@ -1,9 +1,11 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.23.1)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.24.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.24.0** (04/12/2026, bộ quy ước v13.32.0, chủ dự án 04/12/2026): mục 5 điểm 4 - dọn bản build và tệp lỗi thời khi đóng phiên.
+
 > **v2.23.1** (04/12/2026, bộ quy ước v13.24.0, phiếu KN-0007 + KN-0008): mục 6.3.1 điểm 4c - lệnh ghi (duyệt/gộp/đẩy) đứng riêng, KHÔNG
 > tiền tố `cd ... &&`; cập nhật nhánh PR bằng `update-branch`/merge thay đẩy đè; `--match-head-commit` cần SHA đủ 40 ký tự.
 
@@ -288,7 +290,8 @@ hoặc (c) ngữ cảnh sắp cạn.
    sau đọc xong làm tiếp được **không cần hỏi lại**, kể cả khi máy tắt đột ngột.
 3. Nhả toàn bộ khóa của mình trong `logs/LOCKS.md`.
 4. Dọn tàn dư: xóa file tạm, không để thay đổi chưa commit nằm ngoài phạm vi bàn
-   giao. Cây làm việc sạch để phiên sau không tốn "chi phí chết".
+   giao. Cây làm việc sạch để phiên sau không tốn "chi phí chết". Xoá worktree, bản build và tệp lỗi thời của mình theo
+   `DISK_AND_WSL_SAFETY.md` mục 6 (`MUST`).
 5. **AKB** (`KNOWLEDGE_BASE.md` mục 7): lỗi/bài học/quyết định dùng lại được đã ghi thành `ISS`/`LES`/`DEC`;
    điền `SES`, `akb close <SES-ID> "<tóm tắt>"`, `akb sync --project <slug>`. Phiếu bàn giao trỏ tới ID AKB thay vì
    chép lại tri thức.

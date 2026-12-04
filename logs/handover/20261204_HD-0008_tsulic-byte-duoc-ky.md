@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0008
 - **Từ**: tsumind-ui-flutter (phiên Phase NB1) - **Đến**: tsumind-standards
 - **Thời điểm**: 19:36 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa - trước khi chủ dự án ký giấy phép `.tsulic` đầu tiên
 - **AKB**: không
 
@@ -16,10 +16,10 @@ byte của payload hay trên chuỗi base64url. Công cụ ký hoặc bộ kiể
 
 Ghi vào `PRODUCT_POLICY.md` 7.4:
 
-- [ ] Chữ ký tính trên byte của payload (JSON chuẩn hoá), không phải trên chuỗi base64url.
-- [ ] Payload có đúng sáu trường đã liệt kê; trường lạ ⇒ từ chối, thêm trường thì tăng `v`.
-- [ ] Bộ kiểm chặn khoá công khai bậc nhỏ (kể cả 32 byte 0 giữ chỗ).
-- [ ] Thêm một vector mẫu (khoá giả) để các ngôn ngữ kiểm chéo.
+- [x] Chữ ký tính trên byte của payload (JSON chuẩn hoá), không phải trên chuỗi base64url.
+- [x] Payload có đúng sáu trường đã liệt kê; trường lạ ⇒ từ chối, thêm trường thì tăng `v`.
+- [x] Bộ kiểm chặn khoá công khai bậc nhỏ (kể cả 32 byte 0 giữ chỗ).
+- [x] Thêm một vector mẫu (khoá giả) để các ngôn ngữ kiểm chéo.
 
 ## 3. Bằng chứng
 
@@ -40,6 +40,6 @@ Không phải phiếu XD.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: chốt đúng cách repo gửi đang làm, `PRODUCT_POLICY.md` 7.4 (bộ quy ước v13.32.0). Vector: `templates/tsulic/vectors.json`, 12 ca và 7 khoá bậc nhỏ đạt trên `TsuLicenseVerifier`.
+- **Ngày**: 04/12/2026
+- **Ghi chú cho phiên gửi**: không phải sửa mã. Bỏ chữ "tạm thời" ở ADR-0002 và chú thích, thêm vector vào test.
