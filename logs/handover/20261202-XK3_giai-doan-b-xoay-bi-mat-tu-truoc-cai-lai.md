@@ -42,3 +42,15 @@ Kiểm kê lại 04/12 (chỉ ngày tệp + tên khoá qua `noleak-inspect.py`, 
 | `android/upload.jks`, `keys/versions-signing-2026.env`, `keys/tsu-versions-2026.env`, `keys/id.env`, `doc-cccd.jks`, `signpath-applicant.json` | D | Giữ nguyên quy tắc: agent KHÔNG xoay | 👤 theo kế hoạch chuyển khoá từng repo (Play: yêu cầu đặt lại upload key) |
 
 Đóng XK3 khi: 4 phiếu con `ĐÓNG`, các dòng 👤 nhóm C xong, nhóm D có kế hoạch được chủ dự án chốt.
+
+### 3.2. Kiểm kê bổ sung (04/12/2026 chiều, chủ dự án ủy quyền làm tiếp)
+
+- **Ngoài bảng 1, đã lộ**: `~/.config/tsudev/wedding-sumy.env.bak-20261123` (11/10) + `wedding-sumy/.env` (23/11), `.env.local` (17/07):
+  DB, `ADMIN_PASSWORD`, `SESSION_SECRET`, Upstash, Turnstile, Resend ⇒ đã ghi vào `XK-0004` (mục 1b).
+- **Phạm vi XK-0001 rộng hơn**: Worker `tsudev`, `tsudev-console`, `tsudev-id`, `tsudev-newsroom-cron` còn giữ khoá OAuth GitHub/Google,
+  `INTERNAL_*`, `NEON_API_KEY`, `TELEGRAM_BOT_TOKEN`... (chỉ tên, qua API) ⇒ đã ghi vào `XK-0001` mục 1b kèm nhóm A/B/C và cách đặt bằng
+  API với token tầng 1 (không `wrangler login`). `console-env-sync.sh` của repo đó còn dùng đăng nhập wrangler chung - sửa trong cùng Phase.
+- `ubnd-oidc.env` (30/11, sau mốc) không thuộc diện; lưu ý tên `.env` nhưng nội dung là khoá PEM - phiên `ubnd*` nên đổi đuôi `.pem`.
+- Chưa xoay được trong phiên này: nhóm A của `XK-0001` là thao tác production nhiều Worker + Render của repo khác ⇒ làm thành Phase riêng ở
+  phiên `~/projects/tsudev` với ngữ cảnh mới (AGENT_PROTOCOL 4.2), không làm ở cuối ngữ cảnh phiên bộ quy ước.
+
