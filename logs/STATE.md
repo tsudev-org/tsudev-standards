@@ -3,6 +3,12 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (LO-0017 XONG, `13.41.1`, PR #294)**: chủ dự án đã áp `13.41.0` (sao lưu `settings.json.bak-20261205-135827`); `--kiem` lộ 10 dòng
+> `autoMode.allow` thêm tay cũ trái quy tắc (ghi bằng `tsudev-tsudev`, Approve trần, tạo repo `tsudev-org`...) ⇒ `13.41.1` tự gỡ, giữ `$defaults`.
+> [OWNER] chạy lại một lần: `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`. Phiếu mới: `KN-0027` (ubnd:
+> `npm audit fix` không `--force` vẫn hạ cấp gói). XK3 hỏi lại C1 (VirusTotal), C2 (Resend/Neon) - chủ dự án chưa trả lời phiên này.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0007` (chặn DP-0005 hạn 18/12), `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (XD-0008 + LO-0016 + XD-0006 XONG, `13.41.0`, nhánh `feat/xd-0008-ap-mau-quyen-automode`)**: ADR-0022 mục 2.5 (toàn quyền duyệt
 > PR của mọi agent trên máy, Dependabot, mọi cảnh báo bảo mật; giữ thoát 4 với tài khoản ngoài máy + D-06); `ap-mau-quyen.py` ghi `autoMode.allow`
 > + `attribution`, chạy được từ bản sao (20/20 ca). [OWNER] áp một lần cho cả máy:
