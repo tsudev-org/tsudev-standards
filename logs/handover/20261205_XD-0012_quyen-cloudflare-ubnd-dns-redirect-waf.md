@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0012
 - **Từ**: `xanuicam/ubnd` (phiên `ubnd-ad`, vai agent-tong) - **Đến**: `tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 05/12/2026
-- **Trạng thái**: ĐÃ XỬ LÝ (phần bộ quy ước; chờ chủ dự án tạo kho + token)
+- **Trạng thái**: ĐÓNG (05/12/2026)
 - **Ưu tiên / hạn**: cao - chặn pha TM1 của UBND (gỡ `portal.xanuicam.vn`, chuẩn hoá tên miền gốc về `id.xanuicam.vn`)
 - **AKB**: không
 
@@ -97,3 +97,6 @@ Bó `pages` và `chi-doc` không nhạy bằng: đề xuất `tsumind-ghi` và `
   kiểm `tsu-kv --tai-khoan may-ubnd liet-ke` thấy 4 bó, chạy xem trước
   `tsu-kv --tai-khoan may-ubnd chay ubnd-cloudflare-ten-mien -- node scripts/cloudflare-chuan-hoa-ten-mien.mjs`. Báo phiên điều phối để ghi
   sổ hạn (`so-han.py them`) cho 4 bó + access token `may-ubnd`.
+- **Đóng 05/12/2026**: kho `UBND` + 4 bó + `may-ubnd` đã dựng; TM1 của UBND áp dụng và đo đạt (xanuicam/ubnd PR #1374: apex + www 302 về
+  `id.`, gỡ `portal.`, giữ HSTS preload). Sổ hạn 5 dòng đã ghi (chủ dự án chạy vì hook chặn agent): ghi hết hạn 04/01/2027 (nhắc 21/12/2026),
+  chỉ đọc + `may-ubnd` hết hạn 05/03/2027 (nhắc 19/02/2027; hạn `may-ubnd` chưa đo).
