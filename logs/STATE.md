@@ -987,6 +987,9 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - **`13.44.0`** (HD-0037): lớp `tmylink` đổi sang hồng phấn trầm H 7 C 0.06 (`#8A5D66` / `#CA98A1`) - chủ dự án chọn sau khi
+  hồng san hô `#C9304F` trượt cổng (cách `danger` tối 13°). Phiếu ĐÃ XỬ LÝ; nhắn tsutmylink sau khi có thẻ. Còn nhận: XD-0011 (sigstore em-dash),
+  DP-0008 (lịch Play Console sau 25/12).
 - 21/11/2026 - **`v5.0.0`** (MAJOR): bản sắc riêng từng sản phẩm. Token nền v3.0.0 (đen tuyền, gỡ `warm`, thêm
   `accent`/`glow`/`icon-*`/`radius-control`); `tokens/products/*.json` + `products.css` cho 11 sản phẩm (màu đo từ
   logo, bố cục, bo góc, hoạ tiết, font); `gen-product-palette.mjs`, `check-products.mjs`, `color-lib.mjs`.
