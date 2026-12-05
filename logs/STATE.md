@@ -988,8 +988,9 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 ## Đã hoàn thành (mới nhất trên cùng)
 
 - 05/12/2026 - **`13.44.1`** (XD-0011 từ tsumind): cổng gạch ngang miễn bó Sigstore `*.sigstore.json` (đúng đuôi, JSON hợp lệ, mediaType
-  sigstore bundle, gạch dài chỉ trong `checkpoint.envelope`), AGENTS.md mục 7.1 ngoại lệ 4, test `test-sigstore-exempt.sh` (7 ca) vào CI. Sau gộp: thẻ +
-  Release `v13.44.1`, nhắn tsumind sync để chạy lại #504. Hàng đợi: DP-0008.
+  sigstore bundle, gạch dài chỉ trong `checkpoint.envelope`), AGENTS.md mục 7.1 ngoại lệ 4, test `test-sigstore-exempt.sh` (7 ca) vào CI. PR #304 đã gộp
+  (rà opus ĐẠT, góp ý siết đã làm), thẻ + Release `v13.44.1`, đã nhắn tsudev-5d sync rồi chạy lại #504. AKB LES-20261205-1832-9270 (chạy
+  `duyet-pr.py` bản hook đã cài - bản repo thiếu `kiem-tai-khoan-may.sh` cạnh nó, báo nhầm "tài khoản active sai"). Hàng đợi: DP-0008.
 - 05/12/2026 - DP-0009 ĐÃ XỬ LÝ: không cần ADR/luật mới; bị chặn do ghép `cd`/pipe vào lệnh `duyet-pr.py --gop` (lệnh duyệt/gộp phải đứng riêng).
   Hàng đợi: XD-0011 (hạn 18/12) ⇒ DP-0008.
 - 05/12/2026 - **`13.44.0`** (HD-0037): lớp `tmylink` đổi sang hồng phấn trầm H 7 C 0.06 (`#8A5D66` / `#CA98A1`) - chủ dự án chọn sau khi
