@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0016
 - **Từ**: `tsumind-org/linux-packages` (phiên linux-packages) - **Đến**: `tsumind-org/tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG phía bộ quy ước (`13.38.0`); áp máy chờ [OWNER]
 - **Ưu tiên**: cao - chủ dự án muốn mọi task/Phase ở `~/projects/*` không dừng vì chờ duyệt
 
 ## 1. Quyết định của chủ dự án (04/12/2026, trong phiên linux-packages)
@@ -63,3 +63,9 @@ Agent hỏi lại phạm vi (đã nêu rủi ro: cổng `Bảo vệ bản quyề
 - Giới hạn không đổi: `~/.claude/CLAUDE.md`, cấu hình quyền/hook Claude Code do chủ dự án tự sửa (hook máy chặn agent, ủy quyền trong chat
   không thay được); khoá ký phát hành, token nền tảng ngoài phạm vi.
 - Mục 3 ghi "đã ghi tạm vào CLAUDE.md" nhưng tin nhắn của phiên gửi nói bị chặn - cần phiên linux-packages đính chính.
+- 05/12/2026 (bản `13.38.0`, ADR-0022): mục 1-3 - ADR-0020 + ADR-0022 phủ (tự duyệt/gộp mọi PR của máy, làn C rà độc lập opus, nhật ký
+  `duyet-pr.log` là sổ kiểm toán, PR ngoài máy thoát 4); mở rộng thêm: agent tự duyệt MỌI Environment kể cả khoá ký qua
+  `duyet-moi-truong.py`. Mục 4 - mẫu quyền allow đóng PR Dependabot + dismiss cảnh báo kèm lý do (secret scanning thật vẫn thu hồi trước,
+  9.2). Mục 5 - giữ `auto` + hook. Mục 6 - phiếu con `HD-0025.<repo>` cho 9 repo có Environment (phiếu mẹ `HD-0025`); repo khác nhận qua
+  đồng bộ `13.38.0`. Báo động giả `noleak-inspect` với `tai-khoan-may.tsv`: hook máy là việc chủ dự án (12.9), chưa sửa.
+  [OWNER] còn: cài bản sao công cụ + áp mẫu quyền.

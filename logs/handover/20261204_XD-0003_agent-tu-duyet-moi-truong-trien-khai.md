@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0003
 - **Từ**: `tsumind-org/linux-packages` (phiên linux-packages, Phase KL) - **Đến**: `tsumind-standards` (phiên điều phối)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: ĐANG LÀM (đã chốt phương án)
+- **Trạng thái**: XONG phía bộ quy ước (`13.38.0`); áp máy chờ [OWNER]
 - **Ưu tiên / hạn**: **CAO NHẤT - làm trước mọi việc khác trong hàng đợi** (chủ dự án yêu cầu), để mọi phiên trên máy áp dụng ngay
 - **AKB**: không
 
@@ -66,3 +66,9 @@ này khi chủ dự án duyệt ADR, kèm phương án giữ người duyệt ch
   làm mọi bước tiếp theo. Run 47356722974 đã được phiên điều phối duyệt sau khi kiểm rào chắn (nhánh `main`, actor `tsumind-tsudev`,
   `workflow_dispatch`, head = PR #43 đã gộp, đang là đầu `main`). `duyet-moi-truong.py` (AD22) phủ cả Environment ký, kèm rà độc lập opus
   cho lượt dùng khoá ký + nhật ký; khoá riêng vẫn không chạm, không tạo/xoay khoá ký.
+- 05/12/2026, phiên điều phối: XONG phía bộ quy ước, bản `13.38.0`. ADR-0022 (rủi ro mục 3 + đường lùi `prevent_self_review`);
+  `scripts/agent-hooks/duyet-moi-truong.py` (34 ca kiểm thử, rào chắn mục 2.2, Environment ký bắt `--ra-doc-lap`, thoát 4 actor ngoài máy,
+  `--input-da-chot` vì REST không trả input của lượt chạy); `AGENT_PROTOCOL.md` 6.3.1 điểm 4d (rerun `pull_request_target`) + 4f;
+  ADR-0003 tầng 0, ADR-0020 mục 3, `SECURITY_BASELINE.md` 12.6, `templates/lien-tuc-khoa/README.md`. Phiếu con
+  `HD-0025.linux-packages` (đồng bộ `13.38.0`, dùng công cụ từ lượt kế). [OWNER] còn: cài bản sao công cụ + áp mẫu quyền
+  (`! python3 ~/.claude/hooks/ap-mau-quyen.py --ghi`) - thiếu dòng `autoMode.allow` thì bộ phân loại vẫn chặn.

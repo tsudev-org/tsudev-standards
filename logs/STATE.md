@@ -20,6 +20,13 @@
 > (đã có trong mẫu, chờ [OWNER] áp);
 > `KN-0024` (PR xếp chồng #54 gộp nhầm vào nhánh gốc) ⇒ thêm rào chắn `duyet-pr.py --gop` từ chối khi base khác nhánh mặc định (làm cùng `duyet-moi-truong.py`).
 
+> **05/12/2026 (AD22 XONG, `13.38.0`, PR từ nhánh `feat/adr-0022-quyen-agent-toan-phan`)**: VERSION/CHANGELOG/MANIFEST, cổng kiểm đạt; thêm deny
+> HD-0017 mục 2.6 vào mẫu quyền; phiếu mẹ `HD-0025` + 9 phiếu con `HD-0025.<repo>` (linux-packages, tsudisk, qulythuchi, sound-db, tsutmylink,
+> tsutramon, quansu-xanuicam, homebrew-tap, scoop-bucket; bỏ `ubnd*`); điền Kết quả XD-0003, HD-0015/0016/0017, KN-0024, XD-0006. Phần còn lại
+> của HD-0017 (hook + cổng dấu vết AI) ⇒ Phase `DV1`. [OWNER] vẫn: cài bản sao công cụ + áp mẫu quyền (`autoMode`/`attribution` thêm tay
+> hoặc cho phép agent sửa `ap-mau-quyen.py`). `logs/lanes/` (README rỗng, không rõ nguồn) để nguyên, không commit.
+> **Bước tiếp**: gộp PR `13.38.0` + gắn thẻ `v13.38.0` + GitHub Release; rồi `HD-0022` (ưu tiên), `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (AD22 tiếp, ngữ cảnh 2)**: xong `duyet-moi-truong.py` (34 ca, cổng 6d, mẫu quyền allow + `autoMode.allow`), KN-0024 vào
 > `duyet-pr.py --gop` (từ chối base khác nhánh mặc định + kiểm commit gộp nằm trong `main`, 40/40), `AGENT_PROTOCOL` v2.29.0 4d/4e/4f,
 > `SECURITY_BASELINE` v3.16.0, ADR-0003/0020/0022, `lien-tuc-khoa/README.md`. [OWNER] `ap-mau-quyen.py` chưa ghi khối `autoMode` (tsudev-ui-flutter báo

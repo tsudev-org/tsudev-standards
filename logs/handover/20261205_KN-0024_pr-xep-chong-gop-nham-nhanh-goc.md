@@ -1,7 +1,7 @@
 # PHIẾU KN-0024 - PR xếp chồng gộp nhầm vào nhánh gốc đã gộp
 
 - **Mã phiếu**: KN-0024
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG (`13.38.0`)
 - **Loại**: KN · **Từ**: `tsudev-ui-flutter` (05/12/2026) · **Tới**: bộ quy ước (`GIT_WORKFLOW.md`, `duyet-pr.py`) + AKB
 
 ## 1. Bối cảnh
@@ -26,3 +26,7 @@ Mã TL3 vắng khỏi `main` cho tới khi PR #55 đưa lại.
 - `MERGED` + `baseRefName` hiện tại không chứng minh mã đã lên `main`; phải kiểm tổ tiên của `main`.
 
 ## 7. Kết quả (phiên nhận điền)
+
+- 05/12/2026, phiên điều phối (`13.38.0`): `duyet-pr.py --gop` từ chối khi base khác nhánh mặc định và sau gộp kiểm commit gộp là tổ tiên
+  của nhánh mặc định (40/40 ca); `AGENT_PROTOCOL.md` v2.29.0 mục 6.3.1 điểm 4e (gộp PR gốc, chờ PR con đổi đích + CI chạy lại);
+  `GIT_WORKFLOW.md` 4.5 đã có quy tắc base `main` từ v2.7.0. Có hiệu lực khi chủ dự án cài lại bản sao công cụ.

@@ -8,6 +8,30 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.38.0 - 05/12/2026
+
+MINOR (chủ dự án 04-05/12/2026, ADR-0022, phiếu XD-0003): **quyền agent toàn phần có rào chắn; agent tự duyệt mọi Environment, kể cả khoá ký**.
+
+- `docs/adr/0022-quyen-agent-toan-phan-co-rao-chan.md` (mới): nới bảo mật có chủ dự án duyệt (`SECURITY_BASELINE.md` 12.4), rủi ro + biện
+  pháp bù + đường lùi; danh sách việc KHÔNG tự động được (mục 2.4).
+- `scripts/agent-hooks/duyet-moi-truong.py` (mới, 34 ca kiểm thử, cổng 6d): duyệt `pending_deployments` chỉ khi lượt chạy từ mã đã gộp qua PR
+  có Approve, actor trên máy (khác ⇒ thoát 4), workflow không đổi, `--input-da-chot` khi có input; Environment ký bắt `--ra-doc-lap`; nhật ký.
+- `scripts/agent-hooks/duyet-pr.py` (phiếu KN-0024): `--gop` từ chối PR xếp chồng (base khác nhánh mặc định) và kiểm commit gộp nằm trong
+  nhánh mặc định (40 ca).
+- `templates/claude-permissions.json`: allow việc thường ngày (đóng/sửa PR, release, `gh secret set`, dismiss cảnh báo có lý do, `tsu-kv`,
+  wrangler deploy/secret, `d1 migrations apply --remote`), deny hẹp `git push origin +*` thay bẫy `+`, deny HD-0017 mục 2.6 (`git clean -fdx`,
+  `filter-repo`, `gh repo transfer/archive/--visibility`, tên cũ trong `tsumind-org`, `bws` trực tiếp, đọc `~/.config/tsumind`), 8 dòng
+  `autoMode.allow`, `attribution` rỗng (HD-0017).
+- `docs/AGENT_PROTOCOL.md` v2.29.0: mục 6.5 điểm 4a (hỏi giao diện/bố cục ⇒ một tệp HTML chứa mọi mẫu, lưu Downloads + tự mở trình duyệt;
+  `scripts/mau-giao-dien.sh`, khung `templates/mau-giao-dien/khung.html`); 6.3.1 điểm 4d (tự `gh run rerun` cổng `pull_request_target` sau
+  Approve), 4e (PR xếp chồng), 4f (duyệt Environment).
+- `docs/SECURITY_BASELINE.md` v3.16.0 mục 12.6, ADR-0003 tầng 0, ADR-0020 mục 3, `templates/lien-tuc-khoa/README.md`, `DESIGN_SYSTEM.md` v4.6.0,
+  `AGENTS.md`, `00-INDEX.md`, `templates/AGENTS.downstream.md`, `scripts/agent-hooks/README.md` (giới hạn auto mode, XD-0006).
+- `scripts/check-network-egress.sh`: URL nội suy `https://sub.${DOMAIN}` không còn bị đọc thành máy chủ `sub` (64 ca).
+- Phiếu `HD-0025` + 9 phiếu con cho repo có Environment.
+- 👤 Có hiệu lực sau khi chủ dự án cài lại bản sao công cụ và áp mẫu quyền; `ap-mau-quyen.py` chưa ghi `autoMode`/`attribution` (bộ phân loại
+  chặn agent sửa) ⇒ thêm tay từ mẫu hoặc cho phép agent sửa.
+
 ## 13.37.0 - 04/12/2026
 
 MINOR (chủ dự án 04/12/2026, ADR-0021): **sản phẩm chỉ tiếng Việt; tốc độ xây dựng là tiêu chí ưu tiên, chỉ cắt lãng phí**.

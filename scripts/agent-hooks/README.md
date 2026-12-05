@@ -79,3 +79,6 @@ quyền là việc của CHỦ DỰ ÁN; agent chỉ soạn đề xuất (`SECUR
   `tsu-kv chay`) - token đó do chủ dự án cấp theo ADR-0003 nên hook cho qua; lệnh ghi viết trong script/heredoc python cũng không bị thấy.
 - `PostToolUse` chỉ báo sau khi output đã vào ngữ cảnh; nó buộc agent dừng, không lặp lại và báo chủ dự án.
 - Mẫu chung `TEN_SECRET=gia_tri_dai` chỉ dùng để chặn commit/PR (test giả hay khớp mẫu này).
+- **Auto mode** (XD-0006): quy tắc trong `permissions.allow` KHÔNG đủ cho `duyet-pr.py --gop`/`duyet-moi-truong.py` - bộ phân loại vẫn chặn
+  `[Undermining Oversight]` khi thiếu dòng `autoMode.allow` mô tả công cụ (mẫu ở `templates/claude-permissions.json`). Bị chặn ⇒ không thử
+  lại, không lách; ghi `[OWNER]` kèm lệnh áp mẫu quyền cho chủ dự án.
