@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.44.0 - 05/12/2026
+
+MINOR (phiếu HD-0037 từ tsutmylink, chủ dự án chọn 05/12/2026): **đổi màu lớp bản sắc `tmylink`** từ đồng thau trầm (H 87) sang **hồng phấn
+trầm** H 7, C 0.06 - Sáng `#8A5D66`, Tối `#CA98A1`, sinh bằng `gen-product-palette.mjs`; bố cục `tai-lieu`, hình `chuan`, hoạ tiết `song-cheo`,
+phông giữ nguyên.
+
+- Hồng san hô `#C9304F` đề xuất trong phiếu trượt cổng `check-products.mjs`: Tối cách `danger` (`#F87171`) 13° < 15°, cách TsuContact sát 20°;
+  quét H 0-15, C 0.06-0.26 không sắc tươi nào đạt ⇒ chủ dự án chọn sắc hợp lệ duy nhất.
+- Sửa `tokens/products/tmylink.json`, `tokens/products.css`, `DESIGN_SYSTEM.md` mục 1.2 (dòng `tmylink`), ADR-0016 mục 2 điểm 4 (dòng cập nhật).
+- Repo tsutmylink sync bản này để nhận màu (Phase MAU-0001 của repo đó).
+
 ## 13.43.1 - 05/12/2026
 
 PATCH (ADR-0023 mục 3 điểm 3, chủ dự án ủy quyền 05/12/2026 sau khi tự Approve + gộp #299):
