@@ -16,6 +16,9 @@
 > tệp đã ký cần `.prettierignore` ⇒ `PACKAGING.md` + mẫu `lien-tuc-khoa`; đã nhận 05/12, chưa làm).
 > `HD-0022` (tsulink, CHẶN mã tsulink ADR-0010): `LOCAL_SYNC.md` mục 2 ghi nhóm khoá lai `X25519MLKEM768` + gạch "Thay khoá thiết bị",
 > bài học ghim `kx_groups` (rustls 0.23.48 đổi mặc định ring sang P-384) - nhận 05/12, ưu tiên ngay sau AD22.
+> Từ tsudev-ui-flutter 05/12 (gộp vào AD22): phiếu `20261205_XD-0004_automode-chan-duyet-pr-py...` = thêm bằng chứng cho mục `autoMode.allow`
+> (đã có trong mẫu, chờ [OWNER] áp) - ⚠ MÃ TRÙNG `XD-0004` (đã cấp cho phiếu qulythuchi ở `tsudev`), đã nhờ phiên gửi cấp lại mã qua `tsu-phieu`;
+> `KN-0024` (PR xếp chồng #54 gộp nhầm vào nhánh gốc) ⇒ thêm rào chắn `duyet-pr.py --gop` từ chối khi base khác nhánh mặc định (làm cùng `duyet-moi-truong.py`).
 
 > **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
 > ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
