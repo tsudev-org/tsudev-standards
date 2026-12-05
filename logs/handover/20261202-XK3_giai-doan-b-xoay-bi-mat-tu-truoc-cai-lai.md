@@ -54,3 +54,37 @@ Kiểm kê lại 04/12 (chỉ ngày tệp + tên khoá qua `noleak-inspect.py`, 
 - Chưa xoay được trong phiên này: nhóm A của `XK-0001` là thao tác production nhiều Worker + Render của repo khác ⇒ làm thành Phase riêng ở
   phiên `~/projects/tsudev` với ngữ cảnh mới (AGENT_PROTOCOL 4.2), không làm ở cuối ngữ cảnh phiên bộ quy ước.
 
+### 3.3. Việc còn lại nhóm C - CHECKLIST cho phiên sau (05/12/2026)
+
+> Mọi phiên mở thấy phiếu này (hook nhắc đầu phiên): đọc mục này, **hỏi chủ dự án đúng câu ở cột "Hỏi"**, làm phần agent, đánh `[x]` + ngày,
+> cập nhật dòng tương ứng ở bảng 3.1, commit qua PR. Không xem/in giá trị bí mật; nhận khoá chỉ qua `tsu-nhan-bi-mat` (>= `13.39.1`, đọc cả
+> lịch sử Win+V) hoặc `tsu-kv`. Lệnh bị auto mode chặn (thu hồi token, `gh auth switch`) ⇒ viết script vào scratchpad, chủ dự án chạy `! bash <script>`.
+> Đã xong 05/12: `WINGET_TOKEN` (tài khoản riêng `nttslinux`), OAuth `gh` 4 tài khoản. Bài học: AKB `LES-20261205-1233-301e`.
+
+- [ ] **C1. VirusTotal `VT_API_KEY`** - chờ bộ phận hỗ trợ VirusTotal đặt lại khoá (yêu cầu gửi 05/12/2026 qua `virustotal.com/gui/contact-us/support`,
+      trả lời về email của tài khoản GitHub đăng nhập VirusTotal; tài khoản miễn phí KHÔNG có nút đặt lại).
+  - Hỏi: "VirusTotal đã trả lời/đặt lại khoá chưa?" Chưa sau 7 ngày (12/12/2026) ⇒ đề nghị chủ dự án nhắc lại qua nút chat của VirusTotal,
+    hoặc tạo tài khoản VirusTotal mới bằng email khác rồi xoá tài khoản cũ.
+  - Rồi: chủ dự án mở trang API key trên Edge, bấm Copy, gõ "bắt đầu VT". Agent KHÔNG mở trang API key bằng Playwright (bản đọc trang chứa khoá).
+  - Agent: script đọc stdin một lần (`IFS= read -r T`), ghi `~/.config/tsudev/virustotal.env` (`VT_API_KEY=...`, umask 077, chmod 600 - đường
+    dẫn `app-la-ban/tools/build/kiem-virustotal.sh` đang đọc) và `printf '%s' "$T" | gh secret set VT_API_KEY -R tsumind-org/<repo>` cho
+    **tsudisk, tsufiles** (secret repo hiện có); chạy bằng
+    `tsu-nhan-bi-mat --tu-phut 30 --min 64 --max 64 --mau '^[0-9a-f]{64}$' --stdout | <script>`; kiểm khoá mới bằng
+    `GET https://www.virustotal.com/api/v3/users/tsudev` (header `x-apikey` đưa qua `curl -H @-`, không đặt trong tham số dòng lệnh) ⇒ 200.
+  - Kiểm thêm: workflow của tsucwico, tsuswico, tsutramon, tsucontact, sound-db, qulythuchi, lotus-share dùng `secrets.VT_API_KEY` nhưng repo
+    không có secret ⇒ có thể là secret của org (token `tsumind-tsudev` thiếu `admin:org` nên không liệt kê được) - hỏi chủ dự án; có thì cập nhật cả
+    secret org (chủ dự án `! gh auth refresh -h github.com -s admin:org` cho `tsumind-tsudev` rồi `gh secret set VT_API_KEY -o tsumind-org --visibility selected ...`).
+  - Ghi sổ hạn (`so-han.py them ... khong-han` - khoá VirusTotal không có hạn, ghi chú "xoay khi nghi lộ").
+  - Lưu ý cho chủ dự án: trang khoá miễn phí ghi "Must not be used in business workflows, commercial products or services".
+  - Xong khi: API 200 bằng khoá mới, secret tsudisk + tsufiles (+ org nếu có) mới đặt, khoá cũ đã bị VirusTotal vô hiệu.
+- [ ] **C2. Resend + Neon (xác nhận dashboard)** - tệp cũ đã mất, khoá mới đã dùng từ 01-03/12.
+  - Hỏi: "Trên Resend, mọi API key tạo TRƯỚC 29/11/2026 đã xoá chưa? Trên Neon, mật khẩu role đã đặt lại SAU 29/11/2026 chưa?"
+  - Chủ dự án xác nhận ⇒ agent ghi ngày vào dòng `neon.env`, `resend.env` bảng 3.1. Chưa ⇒ hướng dẫn: Resend → API Keys → xoá khoá cũ;
+    Neon → Roles → Reset password, rồi nạp lại qua `tsu-kv`/`tsu-nhan-bi-mat` và cập nhật nơi dùng (hỏi phiên repo dùng Neon).
+- [ ] **C3. `resend-wedding.env` + `.env` cũ của wedding-sumy** - phiếu con `XK-0004` ở `~/projects/wedding-sumy/logs/handover/20261204_XK-0004_xoay-resend.md`.
+  - Phiên bộ quy ước KHÔNG làm hộ: kiểm trạng thái phiếu con; còn MỞ ⇒ nhắc chủ dự án mở phiên ở `~/projects/wedding-sumy` gõ "tiếp XK-0004".
+  - Xong khi: `XK-0004` ĐÓNG.
+- [ ] **C4. Phiếu con còn mở** - `XK-0001` ở `~/projects/tsudev/logs/handover/20261204_XK-0001_xoay-cloudflare-render.md` (nhóm A đã xoay 05/12;
+      kiểm nhóm B/C trong phiếu đó) + `XD-0007` (tuyên bố liên tục khoá, hàng đợi bộ quy ước). Kiểm trạng thái, không sửa repo khác.
+- [ ] **Nhóm D** (khoá ký) - KHÔNG thuộc agent; chỉ hỏi chủ dự án đã có kế hoạch chuyển khoá từng repo chưa và ghi lại.
+- [ ] **Đóng XK3** khi C1-C4 xong + 4 phiếu con ĐÓNG + nhóm D có kế hoạch chủ dự án chốt: đổi "Trạng thái" đầu phiếu thành `ĐÓNG`, ghi STATE.
