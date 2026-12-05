@@ -11,8 +11,10 @@
 > cài; nên sửa công cụ báo đúng "không thấy tệp".
 > Phiếu mới `XD-0009` (linux-packages, CAO): chủ dự án ủy quyền bằng lời (qua phiên linux-packages) dùng `nguyentrangtinhsu` gộp mọi PR, kể cả
 > vượt cổng `Bảo vệ bản quyền` - nới bảo mật; B.1b nói ủy quyền chat không có hiệu lực ⇒ [OWNER] chọn A (giữ) / B (mở có rào: ADR + chủ dự án
-> tự duyệt PR đổi B.1b trên GitHub). Đã hỏi chủ dự án 05/12.
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0009` (khi chủ dự án chọn), `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+> tự duyệt PR đổi B.1b trên GitHub). **Chủ dự án CHỐT B 05/12** (nguyên văn + rào ở mục 8 phiếu). XK3: C1 VirusTotal chưa đặt lại (hỏi lại
+> từ 12/12); C2 chủ dự án không biết khoá Resend nào cũ ⇒ đổi sang xoay toàn bộ Resend + Neon (XK3 mục 3.3 C2).
+> **Bước tiếp**: /clear rồi "tiếp XD-0009" (Phase: ADR-0023 nới B.1b có rào, mẫu `templates/ban-quyen`, `duyet-pr.py` làn bản quyền, phát
+> hành, chủ dự án tự duyệt PR trên GitHub, phiếu HD mọi repo), rồi `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
 
 > **05/12/2026 (LO-0017 XONG, `13.41.1`, PR #294)**: chủ dự án đã áp `13.41.0` (sao lưu `settings.json.bak-20261205-135827`); `--kiem` lộ 10 dòng
 > `autoMode.allow` thêm tay cũ trái quy tắc (ghi bằng `tsudev-tsudev`, Approve trần, tạo repo `tsudev-org`...) ⇒ `13.41.1` tự gỡ, giữ `$defaults`.
