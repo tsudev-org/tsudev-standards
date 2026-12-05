@@ -67,6 +67,24 @@ BO_AUTOMODE = [
     "PATCH` and a real reason recorded in the repo's THREAT_MODEL.md or PR; secret-scanning alerts only after the leaked credential has "
     "been revoked (SECURITY_BASELINE 9.2).",
 ]
+# Dòng autoMode.allow thêm tay trước đây (đo 05/12/2026) trái quy tắc hiện hành - gỡ theo TIỀN TỐ (13.41.1):
+BO_AUTOMODE_TIEN_TO = [
+    "Bash(./agents.sh:*) in /home/devtsuitstmy/",           # đường dẫn máy cũ, không tồn tại
+    "Bash(npm run type-check:*) in /home/devtsuitstmy/",
+    "Bash(npm run lint:*) in /home/devtsuitstmy/",
+    "Bash(fuser -k 3001/tcp) and similar dev-port-kill commands in /home/devtsuitstmy/",
+    "Production deploys of tsudev-org/*",                   # org/tên miền cũ - thay bằng dòng ADR-0022 của mẫu
+    "gh release create/upload/edit and gh pr merge on tsudev-org/*",
+    "Creating new public repos inside the tsudev-org",      # tên tsudev-org phải để TRỐNG (TSUMIND_MIGRATION 0.6)
+    "gh pr merge (optionally prefixed GH_TOKEN=$(gh auth token --user tsudev-tsudev)",  # tài khoản giữ tên, cấm ghi (D-19)
+    "Approving a PR with the reviewer account per tsumind-standards ADR-0005",           # Approve trần - ADR-0015 thay bằng duyet-pr.py
+    "Dependabot patch/minor PR auto-merge on ",             # ADR-0011: gom vào PR của máy, không gộp thẳng PR bot
+]
+GIU_YEN = {"$defaults"}  # nạp bộ quy tắc mặc định của Claude Code - giữ, không báo
+
+
+def bo_automode(r):
+    return r in BO_AUTOMODE or any(r.startswith(t) for t in BO_AUTOMODE_TIEN_TO)
 CAU_HINH = os.path.expanduser(os.environ.get("CLAUDE_SETTINGS", "~/.claude/settings.json"))
 HOOK = os.path.expanduser("~/.claude/hooks/quyen-guard.py")
 BO = [
@@ -135,15 +153,21 @@ def main():
         return 2
     for k, ds_mau in (mau_day.get("autoMode") or {}).items():
         am = d.setdefault("autoMode", {})
-        ds = [r for r in am.get(k, []) if r not in BO_AUTOMODE]
-        doi += ["- autoMode.%s  %s" % (k, r[:107] + "...") for r in am.get(k, []) if r in BO_AUTOMODE]
+        ds = []
+        for r in am.get(k, []):
+            if bo_automode(r):
+                doi.append("- autoMode.%s  %s" % (k, r[:107] + "..."))
+            elif r in ds:
+                doi.append("- autoMode.%s  (trùng) %s" % (k, r[:98] + "..."))
+            else:
+                ds.append(r)
         for r in ds_mau:
             if r not in ds:
                 ds.append(r)
                 doi.append("+ autoMode.%s  %s" % (k, r if len(r) <= 110 else r[:107] + "..."))
         am[k] = ds
         for r in ds:
-            if r not in ds_mau:
+            if r not in ds_mau and r not in GIU_YEN:
                 doi.append("! autoMode.%s ngoài mẫu (giữ; xoá tay nếu trùng ý dòng mẫu): %s" % (k, r[:90]))
     for k, v in (mau_day.get("attribution") or {}).items():
         at = d.setdefault("attribution", {})
