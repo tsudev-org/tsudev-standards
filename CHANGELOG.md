@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.43.1 - 05/12/2026
+
+PATCH (ADR-0023 mục 3 điểm 3, chủ dự án ủy quyền 05/12/2026 sau khi tự Approve + gộp #299):
+
+- `templates/claude-permissions.json` > `autoMode.allow`: thêm dòng làn bản quyền (ADR-0023 mục 4) để bộ phân loại auto mode không chặn
+  `duyet-pr.py --gop` ở làn này. `kiem-quyen-claude.py`: 0 vấn đề.
+- `kiem-tai-khoan-may.sh`: tra login thật của các nhãn `gh` SONG SONG; `ghi-github-guard.py`: giới hạn chờ script kiểm 25 ⇒ 60 giây (vẫn
+  fail-closed). Mạng chậm 05/12/2026 làm script mất 32-42 giây ⇒ hook chặn nhầm MỌI lệnh ghi GitHub (kể cả đẩy thẻ `v13.43.0`).
+- Chủ dự án chạy `ap-mau-quyen.py --ghi` để cài cả ba lên máy.
+
 ## 13.43.0 - 05/12/2026
 
 MINOR, NỚI bảo mật có chủ dự án duyệt (phiếu XD-0009 từ linux-packages, phương án B): **làn bản quyền** -

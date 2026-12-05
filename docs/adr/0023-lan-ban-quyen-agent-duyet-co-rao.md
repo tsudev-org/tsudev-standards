@@ -78,7 +78,7 @@ Approve nếu qua được cả rà độc lập opus. Bù: làn C vẫn soi ri�
 2. Mẫu `templates/ban-quyen/`: `AGENTS-B1b.md` (đoạn thi hành B.1b mới, cố ý không chứa dấu hiệu bản quyền để PR thay đoạn đó ở repo con
    đi được làn bản quyền), README, ghi chú `ban-quyen.example.json`, câu báo trượt của `bao-ve-ban-quyen.mjs` (chép nguyên văn ở repo con là
    PR chạm chính cổng ⇒ chủ dự án duyệt tay, gom một đợt).
-3. `[OWNER]` (bộ phân loại auto mode chặn agent sửa mẫu quyền - `[Undermining Oversight]`, 05/12/2026): thêm vào
+3. XONG `13.43.1` (chủ dự án ủy quyền agent thêm 05/12/2026). Trước đó `[OWNER]` (bộ phân loại auto mode chặn agent sửa mẫu quyền - `[Undermining Oversight]`, 05/12/2026): thêm vào
    `templates/claude-permissions.json` > `autoMode.allow` dòng ở mục 4, rồi `ap-mau-quyen.py --ghi` để cài bản `duyet-pr.py` mới + dòng đó.
 4. Chủ dự án tự tay Approve PR bộ quy ước mang ADR này; sau đó phiếu `HD` gửi mọi repo có cổng để thay đoạn B.1b theo `AGENTS-B1b.md`.
 
