@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (HD-0022 XONG, `13.39.0`, nhánh `docs/hd-0022-local-sync-thay-khoa`)**: `LOCAL_SYNC.md` v1.1.0 - nhóm khoá lai `X25519MLKEM768`,
+> thay khoá thiết bị (OID `2.25.1047...1057`), siết thêm 4 điểm (ghi trong Kết quả phiếu). Phiếu mới nhận: `KN-0025` (linux-packages: lượt chờ duyệt
+> Environment bị bỏ quên chặn concurrency; `gh run cancel` bị auto mode chặn ở phiên đó - không làm hộ).
+> **Bước tiếp**: gộp PR + thẻ `v13.39.0` + Release, nhắn tsulink; rồi `KN-0025`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **04/12/2026 (Phase AD22 ĐANG LÀM, nhánh `feat/adr-0022-quyen-agent-toan-phan`)**: chủ dự án ủy quyền mở rộng mọi nhóm quyền; XD-0003
 > (linux-packages, CAO NHẤT) chốt **tách hai mức**: Environment deploy agent tự duyệt qua `duyet-moi-truong.py`, Environment khoá ký
 > (`packages`...) - chủ dự án sau đó ủy quyền agent tự duyệt cả Environment ký; run 47356722974 đã duyệt. Mẫu quyền đã sửa (chưa áp). ⚠ Bộ phân loại chặn agent sửa `ap-mau-quyen.py` ⇒

@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.39.0 - 05/12/2026
+
+MINOR (phiếu HD-0022 từ tsulink): **`LOCAL_SYNC.md` v1.1.0 - nhóm khoá lai hậu lượng tử + thay khoá thiết bị**.
+
+- Mục 2: trao đổi khoá TLS `X25519MLKEM768` ưu tiên, `X25519` dự phòng, `MUST` ghim tường minh `kx_groups` + test (bài học rustls
+  0.23.48 đổi mặc định qua bản vá phụ thuộc).
+- Mục 2, gạch mới "Thay khoá thiết bị" (`tsulink` ADR-0010): phần mở rộng X.509 không tới hạn `TsuLinkRotation`, OID bộ quy ước cấp
+  `2.25.104718960851444369875132782593149105057`, chuỗi chữ ký khoá cũ tối đa 4 bước, chuyển nguyên tử giữ quyền/con trỏ, vân tay đã
+  thay/đã gỡ không làm gốc chuỗi. Bộ quy ước siết thêm: khoá đích không trùng vân tay đã thay/đã gỡ/thiết bị khác, không hạ thuật toán,
+  phần mở rộng tối đa 8 KiB + fuzz, thông báo thay khoá cho người dùng là `MUST`.
+- Mục 10: kiểm thử nhóm khoá lai và thay khoá (chuỗi đúng/sai, tắt giữa chừng, vector chéo `rotation-vector-1`).
+
 ## 13.38.0 - 05/12/2026
 
 MINOR (chủ dự án 04-05/12/2026, ADR-0022, phiếu XD-0003): **quyền agent toàn phần có rào chắn; agent tự duyệt mọi Environment, kể cả khoá ký**.
