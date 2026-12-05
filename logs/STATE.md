@@ -8,8 +8,7 @@
 > Cổng kiểm đạt. Rà opus lần 1 CHẶN 2 lối lọt Dependabot (tiêu đề sửa được; commit giả email) + 5 điểm ⇒ đã sửa hết (`c8bac6a`, test 91/91).
 > Rà lần 2 BỊ CẮT do hết hạn mức Opus (mở lại 00:20) ⇒ CHƯA gộp. **Bước tiếp ngay**: rà opus lần 2 `git diff 21325a5..c8bac6a` + toàn PR #308, ĐẠT ⇒ gộp + thẻ. Bộ phân loại auto mode CHẶN: sửa `templates/claude-permissions.json` (Undermining Oversight),
 > `gh pr merge` trần và `duyet-pr.py --gop` tsufiles #222 (rà opus ĐẠT, chủ dự án đã Approve) ⇒ để chủ dự án quyết.
-> 👤 [OWNER]: (1) thay dòng `autoMode.allow` ADR-0023 bằng ADR-0024 mục 4 + thêm dòng cũ vào `BO_AUTOMODE` của `ap-mau-quyen.py`, rồi `--ghi` +
-> cài lại hook; (2) `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi`; (3) gộp tsufiles #222, linux-packages
+> Mẫu quyền ADR-0024 ĐÃ SỬA (`ecbcdd8`, chủ dự án ủy quyền 05/12). 👤 [OWNER]: (1) sau khi #308 gộp: `ap-mau-quyen.py --ghi` + cài lại hook; (2) `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi`; (3) gộp tsufiles #222, linux-packages
 > #55 (cổng đã xanh, CLEAN); (4) sửa dòng ADR-0005 trong `~/.claude/CLAUDE.md`. linux-packages #44 XUNG ĐỘT (cần phiên linux-packages).
 > Phiếu nhận mới: `XD-0015` (tsudev-5d: Approve mất khi update-branch - đã trả lời: ADR-0024 cho agent tự Approve lại, không nới cổng), `DP-0008`
 > (qulythuchi: Play Console sau 25/12 + quy trình agent thao tác - hạn trước 25/12). Quyết định chủ dự án (qua qulythuchi): agent mọi repo tự
