@@ -28,7 +28,7 @@ def diff_cua(tep: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0, ra_doc_lap="", gop=False, merge_rc=0):
+def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0, ra_doc_lap="", gop=False, merge_rc=0, so_sanh="identical"):
     pr = pr or {"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean",
                 "head": {"sha": SHA}, "base": {"repo": {"default_branch": "main"}}}
     runs = [{"name": "build", "status": "completed", "conclusion": "success"}] if runs is None else runs
@@ -61,7 +61,9 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
         if cmd[:4] == ["gh", "api", "-X", "POST"]:
             return reviews_rc, "{}"
         if cmd[:4] == ["gh", "api", "-X", "PUT"]:
-            return merge_rc, "{}"
+            return merge_rc, json.dumps({"sha": "b" * 40})
+        if cmd[:2] == ["gh", "api"] and "/compare/" in cmd[-1]:
+            return 0, json.dumps({"status": so_sanh})
         if cmd[:4] == ["gh", "api", "-X", "DELETE"]:
             return 0, ""
         if cmd[:2] == ["gh", "api"] and cmd[-1] == "repos/tsumind-org/x":
@@ -78,7 +80,7 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
     approve = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "POST"]]
     if rc == 0:
         assert approve and approve[0][1] == m.NGUOI_DUYET and f"commit_id={SHA}" in approve[0][0], "Approve phải dùng nhãn người duyệt + đúng SHA"
-    elif not reviews_rc and not merge_rc:
+    elif not reviews_rc and not merge_rc and so_sanh == "identical":
         assert not approve, "trượt mà vẫn gọi Approve"
     gop_goi = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "PUT"]]
     if gop_goi:
@@ -142,6 +144,13 @@ CAC_CA = [
     ca("PR thường + gộp ⇒ gộp", 0, gop=True),
     ca("GitHub từ chối gộp ⇒ trượt 1", 1, gop=True, merge_rc=1),
     ca("PR ngoài máy + gộp ⇒ 4, không Approve, không gộp", 4, pr_may=1, gop=True),
+    ca("PR xếp chồng (base khác main) + gộp ⇒ trượt, không Approve", 1, gop=True,
+       pr={"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean", "head": {"sha": SHA},
+           "base": {"ref": "chore/x", "repo": {"default_branch": "main"}}}),
+    ca("PR xếp chồng không --gop ⇒ Approve", 0,
+       pr={"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean", "head": {"sha": SHA},
+           "base": {"ref": "chore/x", "repo": {"default_branch": "main"}}}),
+    ca("gộp xong commit không nằm trong main ⇒ trượt 1", 1, gop=True, so_sanh="diverged"),
     ca("check đỏ + gộp ⇒ không gộp", 1, gop=True, runs=[{"name": "build", "status": "completed", "conclusion": "failure"}]),
 ]
 

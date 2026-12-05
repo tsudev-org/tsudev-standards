@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""duyet-moi-truong.py - agent tự duyệt lượt chạy đang chờ Environment (deploy, khoá ký) qua rào chắn TẤT ĐỊNH (ADR-0022, XD-0003).
+
+Chủ dự án 04/12/2026 ủy quyền agent tự duyệt MỌI Environment kể cả Environment chứa khoá ký phát hành, bù bằng rào chắn máy + rà độc
+lập (subagent opus) + nhật ký. Như `duyet-pr.py`: chủ dự án CÀI bản sao vào `~/.claude/hooks/` (agent không ghi được) và cho phép đúng
+một quy tắc `Bash(python3 ~/.claude/hooks/duyet-moi-truong.py *)`. Agent không sửa được rào chắn ⇒ không tự nới được.
+
+Rào chắn (thiếu một ⇒ KHÔNG duyệt):
+  1. `kiem-tai-khoan-may.sh` (cạnh tệp này) OK - tài khoản active là `agent`.
+  2. `actor` và `triggering_actor` của lượt chạy có vai trò `agent`/`nguoi-duyet` trong `tai-khoan-may.tsv`; khác ⇒ thoát 4, BÁO NGAY.
+  3. Lượt chạy đang `waiting`; sự kiện `push`/`schedule`/`workflow_dispatch`/`release` (không `pull_request*`, `workflow_run`,
+     `repository_dispatch`...); `head_branch` là nhánh mặc định (sự kiện `release`: `head_branch` là thẻ, bỏ qua tên nhánh nhưng rào chắn 4
+     vẫn áp); `head_repository` là chính repo.
+  4. `head_sha` nằm trong nhánh mặc định (so sánh `identical`/`ahead`) và thuộc một PR ĐÃ GỘP vào nhánh mặc định có ít nhất một Approve.
+  5. Tệp workflow của lượt chạy (`path`) giống hệt nhau ở `head_sha` và đầu nhánh mặc định (không ai đổi workflow sau commit đó).
+  6. Workflow khai `workflow_dispatch` có `inputs:` ⇒ bắt buộc `--input-da-chot "<giá trị đã chốt + nguồn: phiếu/STATE>"` (>= 20 ký tự).
+     REST API không trả input của lượt chạy, nên rào chắn này là cam kết có ghi nhật ký, không phải đối chiếu máy.
+  7. Mọi Environment đang chờ có `current_user_can_approve`; `--ly-do` (>= 20 ký tự) luôn bắt buộc.
+  8. Environment KÝ (tên khớp `packages|sign|ky|updater|release|publish`, hoặc khai thêm bằng `--moi-truong-ky <tên>`) ⇒ bắt buộc thêm `--ra-doc-lap "<kết luận subagent opus
+     rà độc lập workflow + diff đã gộp>"` (>= 40 ký tự).
+Duyệt bằng tài khoản `agent` (`POST .../pending_deployments`, `state=approved`), chỉ các Environment đã kiểm. Không bao giờ chạm khoá
+riêng, không tạo/xoay khoá. Nhật ký kiểm toán: `~/.local/share/tsumind/duyet-moi-truong.log` (TSV, không bí mật); phiên gọi ghi thêm một
+dòng STATE `Environment <tên>, run <id>, lý do`.
+
+Chạy:  python3 ~/.claude/hooks/duyet-moi-truong.py --repo <o/r> --run <id> --ly-do "<lý do>" [--ra-doc-lap "<kết luận>"]
+                [--input-da-chot "<giá trị + nguồn>"] [--moi-truong-ky <tên> ...] [--thu]
+       --thu: chỉ kiểm rào chắn, không duyệt.
+Mã thoát: 0 đã duyệt (hoặc --thu đạt), 1 trượt rào chắn, 2 lỗi dùng/mạng/GitHub từ chối, 4 lượt chạy do tài khoản ngoài máy - báo ngay.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+TAI_KHOAN_AGENT = "tsumind-tsudev"
+HERE = os.path.dirname(os.path.abspath(__file__))
+KIEM = os.path.join(HERE, "kiem-tai-khoan-may.sh")
+NHAT_KY = os.path.expanduser("~/.local/share/tsumind/duyet-moi-truong.log")
+SU_KIEN_DUOC = {"push", "schedule", "workflow_dispatch", "release"}
+VAI_MAY = {"agent", "nguoi-duyet"}
+MOI_TRUONG_KY = re.compile(r"packages|sign|(^|[-_])ky($|[-_])|updater|release|publish", re.I)
+
+
+class TruotRaoChan(Exception):
+    def __init__(self, ly_do: str, ma: int = 1):
+        super().__init__(ly_do)
+        self.ma = ma
+
+
+def chay(cmd: list[str], token_user: str | None = None, nhap: str | None = None) -> tuple[int, str]:
+    """Chạy lệnh, trả (mã thoát, stdout). token_user: đặt GH_TOKEN của nhãn đó cho tiến trình con (không in)."""
+    env = dict(os.environ)
+    if token_user:
+        r = subprocess.run(["gh", "auth", "token", "--user", token_user], capture_output=True, text=True)
+        if r.returncode != 0 or not r.stdout.strip():
+            raise TruotRaoChan(f"không lấy được token nhãn {token_user} (gh auth)", 2)
+        env["GH_TOKEN"] = r.stdout.strip()
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env, input=nhap)
+    return r.returncode, r.stdout
+
+
+def gh_json(path: str):
+    ma, out = chay(["gh", "api", "-H", "Accept: application/vnd.github+json", path], token_user=TAI_KHOAN_AGENT)
+    if ma != 0:
+        raise TruotRaoChan(f"gh api {path} lỗi (mã {ma})", 2)
+    return json.loads(out or "null")
+
+
+def vai_tro(login: str) -> str:
+    _, out = chay(["bash", KIEM, "--vai-tro", login])
+    return out.strip()
+
+
+def noi_dung_tep(repo: str, path: str, ref: str) -> str | None:
+    try:
+        d = gh_json(f"repos/{repo}/contents/{path}?ref={ref}")
+    except TruotRaoChan:
+        return None
+    if not isinstance(d, dict) or "content" not in d:
+        return None
+    return base64.b64decode(d["content"]).decode("utf-8", "replace")
+
+
+def co_input_dispatch(wf: str) -> bool:
+    """Workflow khai `workflow_dispatch:` kèm khối `inputs:` (đọc thô, đủ cho rào chắn - nghi ngờ thì coi là có)."""
+    m = re.search(r"^([ \t]*)workflow_dispatch[ \t]*:[ \t]*(.*)$", wf, re.M)
+    if not m:
+        return False
+    if m.group(2).strip() not in ("", "{}", "null", "~"):
+        return True
+    thut = len(m.group(1))
+    for dong in wf[m.end():].splitlines()[1:]:
+        if not dong.strip() or dong.lstrip().startswith("#"):
+            continue
+        if len(dong) - len(dong.lstrip()) <= thut:
+            break
+        if re.match(r"^\s*inputs\s*:", dong):
+            return True
+    return False
+
+
+def ghi_nhat_ky(repo: str, run: int, moi_truong: str, kq: str, ly_do: str) -> None:
+    try:
+        os.makedirs(os.path.dirname(NHAT_KY), mode=0o700, exist_ok=True)
+        with open(NHAT_KY, "a", encoding="utf-8") as f:
+            f.write("\t".join([time.strftime("%Y-%m-%dT%H:%M:%S%z"), repo, str(run), moi_truong or "-", kq,
+                               ly_do.replace("\t", " ").replace("\n", " ")[:400]]) + "\n")
+    except OSError:
+        pass
+
+
+def kiem(repo: str, run_id: int, ly_do: str, ra_doc_lap: str, input_da_chot: str,
+         them_ky: tuple[str, ...] = ()) -> tuple[list[dict], str]:
+    """Kiểm mọi rào chắn. Trả (danh sách Environment sẽ duyệt, nội dung bình luận)."""
+    if len(ly_do.strip()) < 20:
+        raise TruotRaoChan("cần --ly-do \"<lý do duyệt, >= 20 ký tự>\"")
+    ma, _ = chay(["bash", KIEM])
+    if ma != 0:
+        raise TruotRaoChan("kiem-tai-khoan-may.sh không OK (tài khoản active sai / danh sách lệch)")
+    run = gh_json(f"repos/{repo}/actions/runs/{run_id}")
+    for k in ("actor", "triggering_actor"):
+        login = (run.get(k) or {}).get("login") or ""
+        if vai_tro(login) not in VAI_MAY:
+            raise TruotRaoChan(f"lượt chạy do tài khoản ngoài máy ({k} `{login or '-'}`) - KHÔNG duyệt, BÁO NGAY chủ dự án", 4)
+    if run.get("status") != "waiting":
+        raise TruotRaoChan(f"lượt chạy không ở trạng thái chờ duyệt (status `{run.get('status')}`)")
+    su_kien = run.get("event") or ""
+    if su_kien not in SU_KIEN_DUOC:
+        raise TruotRaoChan(f"sự kiện `{su_kien}` không được tự duyệt (chỉ {', '.join(sorted(SU_KIEN_DUOC))})")
+    if ((run.get("head_repository") or {}).get("full_name") or "") != repo:
+        raise TruotRaoChan("mã của lượt chạy không thuộc chính repo (fork)")
+    r = gh_json(f"repos/{repo}")
+    mac_dinh = r.get("default_branch") or "main"
+    if su_kien != "release" and run.get("head_branch") != mac_dinh:
+        raise TruotRaoChan(f"lượt chạy trên nhánh `{run.get('head_branch')}`, không phải nhánh mặc định `{mac_dinh}`")
+    sha = run.get("head_sha") or ""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise TruotRaoChan("head_sha không hợp lệ", 2)
+    ss = gh_json(f"repos/{repo}/compare/{sha}...{mac_dinh}").get("status")
+    if ss not in ("identical", "ahead"):
+        raise TruotRaoChan(f"head_sha {sha[:12]} không nằm trong `{mac_dinh}` (so sánh: {ss})")
+    prs = gh_json(f"repos/{repo}/commits/{sha}/pulls") or []
+    pr_gop = [p for p in prs if p.get("merged_at") and (p.get("base") or {}).get("ref") == mac_dinh]
+    pr_duyet = None
+    for p in pr_gop:
+        reviews = gh_json(f"repos/{repo}/pulls/{p['number']}/reviews?per_page=100") or []
+        if any(v.get("state") == "APPROVED" for v in reviews):
+            pr_duyet = p["number"]
+            break
+    if pr_duyet is None:
+        raise TruotRaoChan(f"head_sha {sha[:12]} không thuộc PR đã gộp vào `{mac_dinh}` có Approve")
+    path = run.get("path") or ""
+    path = path.split("@", 1)[0]
+    if not re.fullmatch(r"\.github/workflows/[A-Za-z0-9_.\-/]+\.ya?ml", path):
+        raise TruotRaoChan(f"đường dẫn workflow lạ `{path}`")
+    wf_cu, wf_moi = noi_dung_tep(repo, path, sha), noi_dung_tep(repo, path, mac_dinh)
+    if wf_cu is None or wf_cu != wf_moi:
+        raise TruotRaoChan(f"workflow `{path}` đã đổi sau {sha[:12]} hoặc không đọc được - không duyệt")
+    if su_kien == "workflow_dispatch" and co_input_dispatch(wf_cu) and len(input_da_chot.strip()) < 20:
+        raise TruotRaoChan("workflow có input `workflow_dispatch` - cần --input-da-chot \"<giá trị đã chốt + nguồn phiếu/STATE>\"")
+    cho = gh_json(f"repos/{repo}/actions/runs/{run_id}/pending_deployments") or []
+    if not cho:
+        raise TruotRaoChan("không có Environment nào đang chờ duyệt")
+    moi = []
+    for d in cho:
+        env = d.get("environment") or {}
+        if not d.get("current_user_can_approve"):
+            raise TruotRaoChan(f"tài khoản agent không có quyền duyệt Environment `{env.get('name')}`")
+        moi.append(env)
+    ky = [e["name"] for e in moi if MOI_TRUONG_KY.search(e.get("name") or "") or (e.get("name") or "") in them_ky]
+    if ky and len(ra_doc_lap.strip()) < 40:
+        raise TruotRaoChan(f"Environment KÝ ({', '.join(ky)}) - cần --ra-doc-lap \"<kết luận subagent opus rà độc lập, >= 40 ký tự>\"")
+    noi_dung = (f"Duyệt qua duyet-moi-truong.py (ADR-0022): run {run_id}, {su_kien} trên {mac_dinh} @ {sha[:12]} (PR #{pr_duyet} đã "
+                f"Approve), workflow {path} không đổi. Lý do: {ly_do.strip()}"
+                + (f". Input đã chốt: {input_da_chot.strip()}" if input_da_chot.strip() else "")
+                + (f". Environment ký {', '.join(ky)} - rà độc lập: {ra_doc_lap.strip()}" if ky else ""))
+    return moi, noi_dung
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Agent tự duyệt Environment của lượt chạy qua rào chắn tất định (ADR-0022).")
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--run", required=True, type=int)
+    ap.add_argument("--ly-do", default="", help="lý do duyệt (bắt buộc, >= 20 ký tự)")
+    ap.add_argument("--ra-doc-lap", default="", help="kết luận rà độc lập của subagent opus (bắt buộc với Environment ký)")
+    ap.add_argument("--input-da-chot", default="", help="giá trị input workflow_dispatch đã chốt + nguồn")
+    ap.add_argument("--moi-truong-ky", action="append", default=[], help="tên Environment ký thêm (chỉ siết, không nới)")
+    ap.add_argument("--thu", action="store_true", help="chỉ kiểm rào chắn, không duyệt")
+    a = ap.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", a.repo):
+        print("LỖI: --repo phải dạng owner/repo", file=sys.stderr)
+        return 2
+    try:
+        moi, noi_dung = kiem(a.repo, a.run, a.ly_do, a.ra_doc_lap, a.input_da_chot, tuple(a.moi_truong_ky))
+    except TruotRaoChan as e:
+        nhan = {1: "TRƯỢT", 2: "LỖI", 4: "NGOÀI-MÁY"}.get(e.ma, "TRƯỢT")
+        print(f"{nhan}: {e}", file=sys.stderr)
+        ghi_nhat_ky(a.repo, a.run, "-", nhan, str(e))
+        return e.ma
+    ten = ",".join(e.get("name") or "?" for e in moi)
+    if a.thu:
+        ghi_nhat_ky(a.repo, a.run, ten, "THU-DAT", noi_dung)
+        print(f"ĐẠT (thử, chưa duyệt): {a.repo} run {a.run} - Environment {ten}")
+        return 0
+    than = json.dumps({"environment_ids": [e["id"] for e in moi], "state": "approved", "comment": noi_dung[:1000]})
+    ma, _ = chay(["gh", "api", "-X", "POST", f"repos/{a.repo}/actions/runs/{a.run}/pending_deployments", "--input", "-"],
+                 token_user=TAI_KHOAN_AGENT, nhap=than)
+    if ma != 0:
+        print("LỖI: GitHub từ chối lượt duyệt Environment", file=sys.stderr)
+        ghi_nhat_ky(a.repo, a.run, ten, "LỖI", "GitHub từ chối POST pending_deployments")
+        return 2
+    ghi_nhat_ky(a.repo, a.run, ten, "DUYET", noi_dung)
+    print(f"ĐÃ DUYỆT: {a.repo} run {a.run} - Environment {ten}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

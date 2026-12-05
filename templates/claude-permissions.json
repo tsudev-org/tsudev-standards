@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(python3 ~/.claude/hooks/duyet-pr.py *)",
+      "Bash(python3 ~/.claude/hooks/duyet-moi-truong.py *)",
       "Bash(GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh pr merge * --merge)",
       "Bash(GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh pr merge * --merge --match-head-commit *)",
       "Bash(npx wrangler r2:*)",
@@ -174,7 +175,8 @@
       "Owner standing authorization 04/12/2026 (ADR-0022): rotating group A/B secrets per ADR-0019 and recording them with `so-han.py`; using `tsu-kv` and `tsu-nhan-bi-mat` as designed. Release signing keys (updater, keystore, code signing) stay excluded.",
       "Owner standing authorization 04/12/2026 (ADR-0022): `git push --force-with-lease` of the agent's own feature branches (never main) and deleting merged feature branches, including compound commands that also run `gh pr edit`/`gh pr comment` whose text contains '+'.",
       "Owner standing authorization 04/12/2026 (ADR-0022): production deploys of tsumind-org/* websites and Workers (*.tsumind.com on Cloudflare Pages/Workers/R2, `wrangler d1 migrations apply --remote` of migrations merged through a PR) via the repo's deploy script after its read-only `--kiem` passes; `gh release create/upload/edit` and pushing `v*` tags after an agent PR is merged.",
-      "Approving a PR with the reviewer account only through `python3 ~/.claude/hooks/duyet-pr.py` (tsumind-standards ADR-0015/ADR-0020 deterministic guard: author is the machine agent account, all checks green, independent opus review for sensitive files) is authorized and is not a forbidden second-account approval."
+      "Approving a PR with the reviewer account only through `python3 ~/.claude/hooks/duyet-pr.py` (tsumind-standards ADR-0015/ADR-0020 deterministic guard: author is the machine agent account, all checks green, independent opus review for sensitive files) is authorized and is not a forbidden second-account approval.",
+      "Owner standing authorization 04/12/2026 (ADR-0022, XD-0003): approving GitHub Actions pending deployments of any Environment (deploy and release-signing) only through `python3 ~/.claude/hooks/duyet-moi-truong.py` (deterministic guard: run triggered by a machine account on the default branch, head commit merged through an approved PR, workflow file unchanged, independent opus review required for signing Environments, audit log). Never touching private keys or creating/rotating signing keys."
     ]
   }
 }

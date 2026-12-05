@@ -903,7 +903,9 @@ nhật ký cho lượt dùng khoá ký). Run 47356722974 đã duyệt.
       chặn `[Undermining Oversight]` dù có allow ⇒ dòng `autoMode.allow` về `duyet-pr.py` + thay câu `hard_deny` là BẮT BUỘC, không chỉ
       allow. PR #44 chờ, phiên điều phối KHÔNG gộp hộ (không chuyển quyền giữa phiên).
 - [x] (05/12/2026 `docs/adr/0022-quyen-agent-toan-phan-co-rao-chan.md`, chỉ mục) ADR-0022 (nới bảo mật có rào chắn, SECURITY_BASELINE 12.4): phần quyền máy + Environment hai mức + rủi ro mục 3 XD-0003.
-- [ ] `scripts/agent-hooks/duyet-moi-truong.py` + kiểm thử: mọi Environment; Environment ký (`packages`/`sign`/`ky`/`updater`/`release`)
+- [x] (05/12/2026: 34 ca kiểm thử, cổng 6d; mẫu quyền allow + dòng `autoMode.allow`; thêm sự kiện `release`, `--moi-truong-ky`,
+      `--input-da-chot` thay `--input k=v` vì REST không trả input - ADR-0022 2.2 sửa theo; KN-0024: `duyet-pr.py --gop` từ chối base khác
+      nhánh mặc định + kiểm commit gộp nằm trong nhánh mặc định, 40/40) `scripts/agent-hooks/duyet-moi-truong.py` + kiểm thử: mọi Environment; Environment ký (`packages`/`sign`/`ky`/`updater`/`release`)
       bắt buộc `--ra-doc-lap` (subagent opus), rào chắn XD-0003 mục 2.2, nhật ký `~/.local/share/tsumind/duyet-moi-truong.log`, thoát 4 khi
       actor ngoài máy. Có thể bị bộ phân loại chặn như trên ⇒ báo chủ dự án.
 - [ ] `AGENT_PROTOCOL.md` 6.3.1: tự `gh run rerun` cổng `pull_request_target` sau Approve; ADR-0003 tầng 0, ADR-0020 mục 3,

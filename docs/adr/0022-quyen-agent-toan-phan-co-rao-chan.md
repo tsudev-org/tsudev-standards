@@ -44,11 +44,13 @@ Bài học `XD-0003` mục 4: "toàn quyền tự động" chỉ có hiệu lự
 Mọi agent được tự duyệt `pending_deployments` của MỌI Environment (deploy và khoá ký) **chỉ qua** `scripts/agent-hooks/duyet-moi-truong.py`
 (bản sao chủ dự án cài như `duyet-pr.py`). Công cụ trượt (không duyệt) khi thiếu một rào chắn:
 
-1. Lượt chạy trên nhánh mặc định; `head_sha` là commit đã gộp qua PR có Approve (hoặc đầu nhánh mặc định đã qua ruleset ADR-0011).
+1. Lượt chạy trên nhánh mặc định (sự kiện `release`: thẻ); `head_sha` nằm trong nhánh mặc định và thuộc PR đã gộp vào đó có Approve.
 2. `actor` và `triggering_actor` thuộc `~/.local/share/tsumind/tai-khoan-may.tsv`; khác ⇒ **thoát 4**, báo chủ dự án ngay (như ADR-0020 2.3.1).
 3. Sự kiện `push`/`schedule`/`workflow_dispatch`/`release`; `pull_request*` ⇒ từ chối.
 4. Tệp workflow của lượt chạy không đổi kể từ commit đã gộp đó.
-5. `workflow_dispatch` có input ⇒ input khớp giá trị đã chốt trong phiếu/STATE (vd. SHA-256 tuyên bố) truyền qua `--input k=v`.
+5. `workflow_dispatch` có input ⇒ bắt buộc `--input-da-chot "<giá trị đã chốt + nguồn phiếu/STATE>"` (vd. SHA-256 tuyên bố). REST API
+   không trả input của lượt chạy, nên đây là cam kết có ghi nhật ký (hậu kiểm được), không phải đối chiếu máy; agent kích hoạt lượt chạy
+   bằng đúng giá trị đó.
 6. **Environment ký** (tên chứa `packages`, `sign`, `ky`, `updater`, `release`, hoặc khai trong `--moi-truong-ky`) ⇒ bắt buộc `--ra-doc-lap`:
    subagent `model: "opus"` đã đọc diff workflow + lượt chạy và kết luận không có bước ngoài mục đích (rò khoá, ký nội dung ngoài bản dựng).
 7. Ghi nhật ký `~/.local/share/tsumind/duyet-moi-truong.log` (giờ, repo, run, Environment, actor, sha, lý do) và một dòng STATE.
