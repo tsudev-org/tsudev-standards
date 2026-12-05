@@ -12,7 +12,8 @@
 > `--kiem` chỉ còn `tsufiles-assets` (không có luật PR - tạo tay; sửa câu báo "chạy lại --ghi" sai cho ca này); mẫu quyền ADR-0024 đã áp lên máy,
 > còn cài hook sau khi #308 gộp; sổ hạn 5 token UBND (XD-0012) bị hook chặn agent ghi ⇒ chủ dự án tự chạy `so-han.py them`; (3) gộp tsufiles #222, linux-packages
 > #55 (cổng đã xanh, CLEAN); (4) sửa dòng ADR-0005 trong `~/.claude/CLAUDE.md`. linux-packages #44 XUNG ĐỘT (cần phiên linux-packages).
-> Phiếu nhận mới: `XD-0015` (tsudev-5d: Approve mất khi update-branch - đã trả lời: ADR-0024 cho agent tự Approve lại, không nới cổng), `DP-0008`
+> XD-0012 ĐÓNG 05/12. Phiếu nhận mới: `KN-0028` (qulythuchi: quy tắc lệnh duyệt/gộp chạy đứng riêng + hook gợi ý khi ghép + rà mẫu quyền,
+> gộp vào BQ24 - khớp quan sát phiên này: lệnh ghép bị bộ phân loại chặn), `XD-0015` (tsudev-5d: Approve mất khi update-branch - đã trả lời: ADR-0024 cho agent tự Approve lại, không nới cổng), `DP-0008`
 > (qulythuchi: Play Console sau 25/12 + quy trình agent thao tác - hạn trước 25/12). Quyết định chủ dự án (qua qulythuchi): agent mọi repo tự
 > đổi dòng Copyright tsudev → TsuMIND ⇒ đưa vào phiếu HD toàn hệ. **Bước tiếp**: rà opus #308 ⇒ sửa ⇒ gộp + thẻ `v13.46.0`; phiếu HD mọi repo
 > (sync 13.46.0, gỡ "chờ chủ dự án", đổi Copyright, đổi tên check `Quy ước tsudev`); Kết quả XD-0013 + nhắn tsuscan; DP-0008; rồi hàng đợi cũ.
