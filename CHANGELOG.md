@@ -8,6 +8,15 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.46.1 - 05/12/2026
+
+PATCH (phiếu LO-0018 từ tsudev): **mẫu cổng bản quyền khôi phục rào chắn đã lùi**.
+
+- `templates/ban-quyen/bao-ve-ban-quyen-tu-kiem.yml`: thêm lại `'.github/workflows/bao-ve-ban-quyen*'` vào `on.pull_request.paths` - PR chỉ
+  sửa workflow cổng (loại PR rủi ro nhất) nay cũng chạy `node --test`; khôi phục chú thích vì sao tách workflow (job skipped trùng tên
+  `Bảo vệ bản quyền` được tính ĐẠT cho required check). Giữ `workflow_dispatch` (LO-0012).
+- `templates/ban-quyen/bao-ve-ban-quyen.yml`: bỏ dòng trống thừa cuối tệp (prettier repo con đổi ⇒ lệch nguyên văn ở cổng 5d).
+
 ## 13.46.0 - 05/12/2026
 
 MINOR (bàn giao BG-0004, phiếu XD-0013 từ tsuscan; chủ dự án chọn "Giữ cả 4 rào chắn" 05/12/2026): **toàn quyền agent mọi repo**.
