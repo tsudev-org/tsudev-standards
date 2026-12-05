@@ -987,6 +987,9 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - **Chủ dự án chốt "toàn quyền agent, giữ 4 rào chắn"** (Zero Secret Exposure; khoá ký/updater; không `--admin`/force-push/
+  xoá-đổi tên repo, CI xanh; cảnh báo bảo mật sửa rồi đóng). Gộp phiếu XD-0013 (tsuscan). **Bước tiếp**: phiên mới làm theo
+  `logs/handover/20261205_BG-0004_toan-quyen-agent-giu-4-rao-chan.md` (ADR-0024, `duyet-pr.py`, mẫu quyền, ruleset, phiếu HD mọi repo).
 - 05/12/2026 - **`13.45.0`** (XD-0012 từ ubnd, chủ dự án chọn "tổ chức Free riêng"): ADR-0007 mục 3 điểm 9 kho khách, ADR-0003 mục
   4.3 ngoại lệ zone khách do agent dự án vận hành, `tsu-kv` tài khoản `may-ubnd` chỉ dùng trong `xanuicam/ubnd`. 👤 [OWNER]: tạo tổ chức
   Bitwarden Free `UBND` + project `ubnd-ha-tang` + machine account `may-ubnd` + 4 token Cloudflare (`scripts/kv/README.md` mục 1.4), rồi
