@@ -15,6 +15,7 @@ spec = importlib.util.spec_from_file_location("duyet_pr", os.path.join(HERE, "du
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 m.NHAT_KY = os.path.join(tempfile.mkdtemp(), "duyet-pr.log")
+m.ngu = lambda _giay: None  # không chờ thật khi chờ cổng bản quyền
 m.KIEM = os.path.join(os.path.dirname(HERE), "kiem-tai-khoan-may.sh")  # phân loại tệp thật (không cần mạng)
 
 SHA = "a" * 40
@@ -28,12 +29,22 @@ def diff_cua(tep: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0, ra_doc_lap="", gop=False, merge_rc=0, so_sanh="identical"):
+def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0, ra_doc_lap="", gop=False, merge_rc=0, so_sanh="identical",
+       cfg_bq=None, sau_chay_lai="success", rerun_rc=0, tep_api=None, cfg_loi=False, sha_doi=False, cong_trung=False):
     pr = pr or {"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean",
                 "head": {"sha": SHA}, "base": {"repo": {"default_branch": "main"}}}
     runs = [{"name": "build", "status": "completed", "conclusion": "success"}] if runs is None else runs
     tep = {"src/a.ts": (["x"], ["y"])} if tep is None else tep
     goi = []
+    da_chay_lai = []
+    doc_pr = []
+    run_bq = [{"id": 2, "name": m.CHECK_BAN_QUYEN, "status": "completed", "conclusion": sau_chay_lai,
+               "details_url": "https://github.com/tsumind-org/x/actions/runs/123/job/9"}]
+    if tep_api is None:
+        tep_api_ = [{"filename": k, "status": "modified",
+                     "patch": "@@ -1 +1 @@\n" + "\n".join([f"-{d}" for d in b] + [f"+{d}" for d in t])} for k, (t, b) in tep.items()]
+    else:
+        tep_api_ = tep_api
     kiem_that = m.chay.__wrapped__ if hasattr(m.chay, "__wrapped__") else None
 
     def gia(cmd, token_user=None, nhap=None):
@@ -47,9 +58,25 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
         if cmd[:2] == ["gh", "api"] and "-X" not in cmd:
             path = cmd[-1]
             if path.endswith(f"/pulls/7"):
+                doc_pr.append(1)
+                if sha_doi and len(doc_pr) > 1:
+                    return 0, json.dumps(dict(pr, head={"sha": "c" * 40}))
                 return 0, json.dumps(pr)
+            if "/pulls/7/files" in path:
+                return 0, json.dumps(tep_api_)
+            if "/check-runs" in path and "check_name=" in path:
+                if da_chay_lai:
+                    return 0, json.dumps({"check_runs": run_bq})
+                return 0, json.dumps({"check_runs": [dict(r, id=1, details_url="https://github.com/tsumind-org/x/actions/runs/123/job/1")
+                                                     for r in runs if r["name"] == m.CHECK_BAN_QUYEN]})
             if "/check-runs" in path:
-                return 0, json.dumps({"check_runs": runs})
+                return 0, json.dumps({"check_runs": runs + ([dict(runs[-1])] if cong_trung else [])})
+            if "config/ban-quyen.json" in path:
+                if cfg_loi:
+                    return 1, ""
+                if cfg_bq is None:
+                    return 1, json.dumps({"message": "Not Found", "status": "404"})
+                return 0, json.dumps({"content": base64.b64encode(json.dumps(cfg_bq).encode()).decode()})
             if path.endswith("/status"):
                 return 0, json.dumps({"statuses": statuses or []})
             if "check-ghim-duyet.txt" in path:
@@ -58,6 +85,10 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
                 return 0, json.dumps({"content": base64.b64encode(ghim.encode()).decode()})
         if cmd[:3] == ["gh", "pr", "diff"]:
             return 0, diff_cua(tep)
+        if cmd[:4] == ["gh", "api", "-X", "POST"] and cmd[4].endswith("/actions/runs/123/rerun"):
+            assert token_user == m.TAI_KHOAN_AGENT, "chạy lại cổng bằng tài khoản agent"
+            da_chay_lai.append(1)
+            return rerun_rc, ""
         if cmd[:4] == ["gh", "api", "-X", "POST"]:
             return reviews_rc, "{}"
         if cmd[:4] == ["gh", "api", "-X", "PUT"]:
@@ -77,12 +108,18 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
                     + (["--ra-doc-lap", ra_doc_lap] if ra_doc_lap else []) + (["--gop"] if gop else []))
     finally:
         m.chay = goc
-    approve = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "POST"]]
+    approve = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "POST"] and g[0][4].endswith("/reviews")]
     if rc == 0:
         assert approve and approve[0][1] == m.NGUOI_DUYET and f"commit_id={SHA}" in approve[0][0], "Approve phải dùng nhãn người duyệt + đúng SHA"
-    elif not reviews_rc and not merge_rc and so_sanh == "identical":
+    elif not reviews_rc and not merge_rc and so_sanh == "identical" and sau_chay_lai == "success" and not rerun_rc:
         assert not approve, "trượt mà vẫn gọi Approve"
+    if rc != 0 and (sau_chay_lai != "success" or rerun_rc):
+        assert not gop_goi_truoc(goi), "cổng bản quyền chưa xanh lại mà vẫn gộp"
     gop_goi = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "PUT"]]
+    if da_chay_lai:
+        assert approve, "chạy lại cổng mà chưa Approve"
+    if gop_goi and any(r["name"] == m.CHECK_BAN_QUYEN and r.get("conclusion") == "failure" for r in runs):
+        assert da_chay_lai and sau_chay_lai == "success", "gộp khi cổng bản quyền chưa xanh lại"
     if gop_goi:
         assert gop and approve, "gộp mà chưa Approve hoặc không có --gop"
         assert gop_goi[0][1] == m.TAI_KHOAN_AGENT and f"sha={SHA}" in gop_goi[0][0] and "merge_method=merge" in gop_goi[0][0], \
@@ -93,6 +130,10 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
     return ten, rc == mong, rc, mong
 
 
+def gop_goi_truoc(goi):
+    return [g for g in goi if g[0][:4] == ["gh", "api", "-X", "PUT"]]
+
+
 def chay_that(cmd, token_user=None, nhap=None):
     import subprocess
     r = subprocess.run(cmd, capture_output=True, text=True, input=nhap)
@@ -101,6 +142,9 @@ def chay_that(cmd, token_user=None, nhap=None):
 
 m.chay.__wrapped__ = chay_that
 
+BQ_DO = [{"name": "build", "status": "completed", "conclusion": "success"},
+         {"name": "Bảo vệ bản quyền", "status": "completed", "conclusion": "failure"}]
+WF = {".github/workflows/ci.yml": (["      run: npm test"], ["      run: npm t"])}
 RA = "đã rà toàn diff: không nới quyền, không bí mật, không shell ghép chuỗi"
 CAC_CA = [
     ca("PR thường, check xanh ⇒ Approve", 0),
@@ -113,9 +157,12 @@ CAC_CA = [
     ca("check đang chạy ⇒ trượt", 1, runs=[{"name": "build", "status": "in_progress"}]),
     ca("không có check ⇒ trượt", 1, runs=[]),
     ca("status cũ đỏ ⇒ trượt", 1, statuses=[{"context": "ci/x", "state": "failure"}]),
-    ca("check ghim duyệt đỏ, có trong danh sách main ⇒ Approve", 0,
+    ca("check ghim khác bản quyền đỏ, có trong danh sách main ⇒ Approve", 0,
        runs=[{"name": "build", "status": "completed", "conclusion": "success"},
-             {"name": "Bảo vệ bản quyền", "status": "completed", "conclusion": "failure"}], ghim="# ghim\nBảo vệ bản quyền\n"),
+             {"name": "Duyệt đúng SHA", "status": "completed", "conclusion": "failure"}], ghim="# ghim\nDuyệt đúng SHA\n"),
+    ca("bản quyền trong danh sách ghim vẫn phải qua làn bản quyền (thiếu rà độc lập ⇒ trượt)", 1,
+       runs=[{"name": "build", "status": "completed", "conclusion": "success"},
+             {"name": "Bảo vệ bản quyền", "status": "completed", "conclusion": "failure"}], ghim="# ghim\nBảo vệ bản quyền\n", da_ra=RA),
     ca("check ghim duyệt đỏ, KHÔNG có danh sách ⇒ trượt", 1,
        runs=[{"name": "Bảo vệ bản quyền", "status": "completed", "conclusion": "failure"}]),
     ca("script cổng (làn B) thiếu --da-ra ⇒ trượt", 1, tep={"scripts/check-x.sh": (["a"], [])}),
@@ -151,6 +198,44 @@ CAC_CA = [
        pr={"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean", "head": {"sha": SHA},
            "base": {"ref": "chore/x", "repo": {"default_branch": "main"}}}),
     ca("gộp xong commit không nằm trong main ⇒ trượt 1", 1, gop=True, so_sanh="diverged"),
+    # Làn bản quyền (ADR-0023, XD-0009)
+    ca("BQ: workflow thường, cổng đỏ, đủ rà ⇒ Approve + chạy lại cổng", 0, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: + gộp, cổng xanh lại ⇒ gộp", 0, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA, gop=True),
+    ca("BQ: + gộp, cổng vẫn đỏ ⇒ không gộp", 1, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA, gop=True, sau_chay_lai="failure"),
+    ca("BQ: chạy lại cổng lỗi ⇒ không gộp", 1, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA, gop=True, rerun_rc=1),
+    ca("BQ: thiếu --ra-doc-lap ⇒ trượt", 1, runs=BQ_DO, tep=WF, da_ra=RA),
+    ca("BQ: cổng đang chạy ⇒ trượt (chờ)", 1, runs=[{"name": "Bảo vệ bản quyền", "status": "in_progress"}], tep=WF, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: LICENSE ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"LICENSE": (["x"], ["y"])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: NOTICE.md ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"NOTICE.md": (["x"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: chính cổng ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"scripts/bao-ve-ban-quyen.mjs": (["x"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: cấu hình cổng (nguoi_duyet) ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"config/ban-quyen.json": (['"a"'], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: workflow cổng ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={".github/workflows/bao-ve-ban-quyen.yml": (["x"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: FUNDING.yml (kênh ủng hộ) ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={".github/FUNDING.yml": (["x"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: xoá dòng Copyright ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"src/a.ts": ([""], ["// Copyright 2026 TsuMIND"])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: thêm dòng © ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"web/index.html": (["<p>© TsuMIND</p>"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: dấu hiệu riêng của repo (nhánh mặc định) ⇒ chủ dự án (3)", 3, runs=BQ_DO,
+       tep={"README.md": (["Một sản phẩm của TsuMIND"], [])}, da_ra=RA, ra_doc_lap=RA,
+       cfg_bq={"dau_hieu_bao_ve": ["sản phẩm của TsuMIND"]}),
+    ca("BQ: không đủ quyền chủ dự án + gộp ⇒ không Approve không gộp", 3, runs=BQ_DO, tep={"LICENSE": (["x"], [])},
+       da_ra=RA, ra_doc_lap=RA, gop=True),
+    # Ca lọt rào do rà độc lập opus tìm ra (05/12/2026)
+    ca("BQ: đổi tên LICENSE đi chỗ khác (không dòng +/-) ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA,
+       tep_api=[{"filename": "docs/giay-phep.txt", "previous_filename": "LICENSE", "status": "renamed", "patch": ""}]),
+    ca("BQ: đổi tên cấu hình cổng ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA,
+       tep_api=[{"filename": "config/x.json", "previous_filename": "config/ban-quyen.json", "status": "renamed", "patch": ""}]),
+    ca("BQ: xoá dòng `-- Copyright` (Lua/SQL) ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep={"db/a.sql": ([], ["-- Copyright 2026 TsuMIND"])},
+       da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: đường dẫn có dấu tiếng Việt/khoảng trắng ⇒ vẫn soi dấu hiệu (3)", 3, runs=BQ_DO,
+       tep={"docs/bản quyền b/x.md": (["© TsuMIND"], [])}, da_ra=RA, ra_doc_lap=RA),
+    ca("BQ: tệp không có patch (nhị phân) ⇒ chủ dự án (3)", 3, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA,
+       tep_api=[{"filename": "assets/logo.png", "status": "modified"}]),
+    ca("BQ: lỗi đọc cấu hình (không phải 404) ⇒ lỗi 2, không Approve", 2, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA, cfg_loi=True),
+    ca("BQ: head SHA đổi giữa lúc kiểm và Approve ⇒ trượt", 1, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA, sha_doi=True),
+    ca("BQ: hai check trùng tên cổng ⇒ trượt", 1, runs=BQ_DO, tep=WF, da_ra=RA, ra_doc_lap=RA, cong_trung=True),
+    ca("đổi tên workflow (không dòng +/-) thiếu --da-ra ⇒ trượt (làn B theo tên cũ)", 1,
+       tep_api=[{"filename": "docs/ci.yml", "previous_filename": ".github/workflows/ci.yml", "status": "renamed", "patch": ""}]),
+    ca("tệp ngoặc kép git bỏ sót nhưng API có (CODEOWNERS) thiếu rà độc lập ⇒ trượt", 1, tep={}, da_ra=RA,
+       tep_api=[{"filename": ".github/CODEOWNERS", "status": "modified", "patch": "@@ -1 +1 @@\n+* @x"}]),
     ca("check đỏ + gộp ⇒ không gộp", 1, gop=True, runs=[{"name": "build", "status": "completed", "conclusion": "failure"}]),
 ]
 

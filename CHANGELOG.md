@@ -8,6 +8,24 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.43.0 - 05/12/2026
+
+MINOR, NỚI bảo mật có chủ dự án duyệt (phiếu XD-0009 từ linux-packages, phương án B): **làn bản quyền** -
+[ADR-0023](docs/adr/0023-lan-ban-quyen-agent-duyet-co-rao.md). Hiệu lực khi chủ dự án tự tay Approve PR này trên GitHub.
+
+- `duyet-pr.py`: check `Bảo vệ bản quyền` đỏ (mọi check khác xanh) không còn làm trượt cứng; công cụ xét làn bản quyền - bắt buộc `--da-ra`
+  + `--ra-doc-lap` (opus), Approve, tự chạy lại lượt cổng (`pull_request_target` không tự chạy lại), `--gop` chờ cổng xanh (<= 300 giây) rồi
+  mới gộp. PR chạm `LICENSE*`/`NOTICE*`/`COPYING*`/`TRADEMARKS*`/`AUTHORS*`, dòng thêm/bỏ có dấu hiệu bản quyền (mặc định + `dau_hieu_bao_ve`
+  đọc từ nhánh mặc định), chính cổng/`config/ban-quyen.json`, kênh ủng hộ ⇒ **thoát 3** (`CHỦ-DỰ-ÁN`), không Approve. Tên cổng trong
+  `check-ghim-duyet.txt` không còn miễn được rào nội dung (vá lối lọt cũ). Làn này đọc `pulls/{n}/files` (tên cũ + mới, `patch`), tệp không
+  có patch ⇒ thoát 3, kiểm lại head SHA trước Approve, check trùng tên cổng ⇒ trượt. Rà độc lập opus lần 1 CHẶN 3 lối lọt (đổi tên giấy phép,
+  dòng `-- Copyright`, đường dẫn trong ngoặc kép) - đã sửa. Mọi làn nay phân loại cả tên cũ lẫn mới từ API (vá lối đổi tên workflow có sẵn). Rà lần 2 ĐẠT. Kiểm thử 41 ⇒ 67 ca.
+- `templates/ban-quyen/`: `AGENTS-B1b.md` (đoạn thi hành B.1b mới cho repo con, không chứa dấu hiệu bản quyền), README mục "Ai Approve",
+  ghi chú `ban-quyen.example.json`, câu báo trượt của `bao-ve-ban-quyen.mjs` (repo con chép lại = PR chạm chính cổng ⇒ chủ dự án duyệt).
+- `AGENT_PROTOCOL.md` v2.30.0 (6.3, 6.3.1 điểm 4d), `SECURITY_BASELINE.md` v3.17.0 (12.5), ADR-0001 ghi bị thay một phần.
+- `[OWNER]`: bộ phân loại auto mode chặn agent sửa `templates/claude-permissions.json` ⇒ chủ dự án thêm dòng `autoMode.allow` ở ADR-0023
+  mục 4 rồi chạy `ap-mau-quyen.py --ghi` (cài `duyet-pr.py` mới vào `~/.claude/hooks/`).
+
 ## 13.42.0 - 05/12/2026
 
 MINOR (phiếu XD-0007 từ tsumind, chặn DP-0005 hạn 18/12): **tuyên bố liên tục khoá khi khoá cũ đã coi như lộ** - chốt phương án A.

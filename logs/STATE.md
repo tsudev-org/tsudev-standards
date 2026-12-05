@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (XD-0009 / Phase BQ23, `13.43.0`, nhánh `feat/xd-0009-lan-ban-quyen`)**: ADR-0023 làn bản quyền trong `duyet-pr.py` (thoát 3
+> cho phần của chủ dự án; tự chạy lại cổng; chờ lượt mới xanh rồi gộp), mẫu B.1b `templates/ban-quyen/AGENTS-B1b.md`, AGENT_PROTOCOL v2.30.0,
+> SECURITY_BASELINE v3.17.0. Test 67/67, cổng kiểm đạt. Rà opus lần 1 CHẶN 3 lối lọt ⇒ đã sửa (đọc `pulls/{n}/files`), lần 2 ĐẠT. PR chờ chủ dự án Approve tay.
+> 👤 [OWNER]: (1) thêm dòng `autoMode.allow` ADR-0023 mục 4 vào `templates/claude-permissions.json` (bộ phân loại chặn agent sửa);
+> (2) tự tay Approve PR này trên GitHub (kênh hợp lệ duy nhất đổi B.1b); (3) `ap-mau-quyen.py --ghi`.
+> Chờ: linux-packages #55, tsumind #503 (tsudev-5d xin nhắn khi phát hành). **Bước tiếp**: sau khi gộp - thẻ `v13.43.0`, phiếu HD mọi repo
+> có cổng, nhắn linux-packages + tsudev-5d; rồi `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (XD-0007 XONG, `13.42.0`, nhánh `feat/xd-0007-lien-tuc-khoa-khi-lo`)**: chốt phương án A - khuôn tuyên bố `v: 2` (xoay khoá,
 > khoá nghi lộ KHÔNG ký, `trust_anchors` https + sigstore bắt buộc, kiểm bằng cosign), `kiem-lien-tuc-khoa.py` 99 ca, DISTRIBUTION_TRUST v1.7.0.
 > ĐÃ GỘP #296, thẻ `v13.42.0` + Release. Rà độc lập opus lần 1 CHẶN 2 lỗi (khoá mới trùng khoá lộ; neo không kiểm được) ⇒ sửa, lần 2 ĐẠT;
