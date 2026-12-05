@@ -162,7 +162,9 @@ def bang_tai_khoan(cwd):
                            "~/.claude/hooks/ - scripts/agent-hooks/README.md)")
     try:
         env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
-        r = subprocess.run(["bash", sc], capture_output=True, text=True, timeout=25, env=env)
+        # 60 giây: `gh auth status` tự kiểm từng token qua mạng; mạng chậm đo 05/12/2026 tới 32-42 giây ⇒ 25 giây chặn nhầm mọi lệnh
+        # ghi. Vẫn fail-closed khi quá hạn.
+        r = subprocess.run(["bash", sc], capture_output=True, text=True, timeout=60, env=env)
     except Exception as e:
         return 2, {}, "", "chạy %s lỗi: %s" % (sc, type(e).__name__)
     vai, active = {}, ""

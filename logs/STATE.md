@@ -3,6 +3,13 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (BQ23 tiếp, `13.43.1`, PR #300)**: chủ dự án tự Approve + gộp #299 (`7a8aa13`); thẻ `v13.43.0` + Release đã tạo. Chủ dự án ủy
+> quyền agent thêm dòng `autoMode.allow` ADR-0023 mục 4 ⇒ đã thêm. Sự cố: mạng chậm làm `kiem-tai-khoan-may.sh` mất 32-42 giây > 25 giây của
+> `ghi-github-guard.py` ⇒ hook chặn nhầm MỌI lệnh ghi GitHub (fail-closed) ⇒ tra nhãn song song + chờ 60 giây. PR #300 sửa rào chắn ⇒ để chủ
+> dự án Approve. 👤 [OWNER]: Approve #300, rồi `ap-mau-quyen.py --ghi`. **Bước tiếp**: sau khi cài - thẻ `v13.43.1`, phiếu HD repo có cổng
+> (đoạn B.1b theo `templates/ban-quyen/AGENTS-B1b.md`), nhắn tsudev-5d (tsumind #503) + linux-packages (#55). Hàng đợi thêm `XD-0010`
+> (tsuscan, thấp: khoá `tsudev.pagesize.*` ở DATA_TABLE.md mục 5 trái NAMING_CONVENTION mục 21).
+
 > **05/12/2026 (XD-0009 / Phase BQ23, `13.43.0`, nhánh `feat/xd-0009-lan-ban-quyen`)**: ADR-0023 làn bản quyền trong `duyet-pr.py` (thoát 3
 > cho phần của chủ dự án; tự chạy lại cổng; chờ lượt mới xanh rồi gộp), mẫu B.1b `templates/ban-quyen/AGENTS-B1b.md`, AGENT_PROTOCOL v2.30.0,
 > SECURITY_BASELINE v3.17.0. Test 67/67, cổng kiểm đạt. Rà opus lần 1 CHẶN 3 lối lọt ⇒ đã sửa (đọc `pulls/{n}/files`), lần 2 ĐẠT. PR chờ chủ dự án Approve tay.
