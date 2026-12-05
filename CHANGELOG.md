@@ -8,6 +8,17 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.39.1 - 05/12/2026
+
+PATCH (chủ dự án 05/12/2026: "mọi agent đọc được token đã Copy"): **`tsu-nhan-bi-mat` + `tsu-clip.ps1` đọc lịch sử Win+V**.
+
+- Lỗi gặp khi xoay `WINGET_TOKEN` (XK3): người dùng chụp màn hình sau khi Copy ⇒ clipboard thành ảnh, công cụ chỉ đọc clipboard hiện hành
+  nên chờ hết giờ; nội dung mới không khớp khuôn bị bỏ qua im lặng; PowerShell quá 20 giây khi CPU Windows 100% ⇒ thoát ngay.
+- `tsu-clip.ps1`: lệnh `scan <unix>` (ứng viên một dòng từ clipboard + mục văn bản Win+V từ mốc), `meta` (chỉ siêu dữ liệu).
+- `tsu-nhan-bi-mat`: đọc cả Win+V từ lúc bật, `--tu-phut N`, báo lý do bỏ qua (độ dài, tiền tố khớp), báo trạng thái sau 20 giây, PowerShell
+  chờ 45 giây (`TSU_PS_GIAY`) + tự kiểm thử lại 3 lần; vẫn xoá mục đã nhận khỏi clipboard và Win+V.
+- Phiếu XK3: `WINGET_TOKEN` đã xoay (tài khoản riêng `nttslinux`), XK-0001 nhóm A đã xoay.
+
 ## 13.39.0 - 05/12/2026
 
 MINOR (phiếu HD-0022 từ tsulink): **`LOCAL_SYNC.md` v1.1.0 - nhóm khoá lai hậu lượng tử + thay khoá thiết bị**.
