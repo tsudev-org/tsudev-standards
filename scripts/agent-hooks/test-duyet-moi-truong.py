@@ -127,6 +127,14 @@ CAC_CA = [
     ca("GitHub từ chối duyệt ⇒ 2", 2, post_rc=1),
 ]
 
+# Nhật ký không ghi được ⇒ không duyệt (fail-closed, ADR-0022 2.2.7): trỏ NHAT_KY vào thư mục con của một TỆP.
+_cu = m.NHAT_KY
+_tep = os.path.join(tempfile.mkdtemp(), "la-tep")
+open(_tep, "w").close()
+m.NHAT_KY = os.path.join(_tep, "khong-the", "log")
+CAC_CA.append(ca("nhật ký không ghi được ⇒ 2, không duyệt", 2))
+m.NHAT_KY = _cu
+
 dat = sum(1 for c in CAC_CA if c[1])
 for ten, ok, rc, mong in CAC_CA:
     print(("  ok   " if ok else "  HỎNG ") + ten + ("" if ok else f" (mong {mong}, được {rc})"))

@@ -105,14 +105,15 @@ def co_input_dispatch(wf: str) -> bool:
     return False
 
 
-def ghi_nhat_ky(repo: str, run: int, moi_truong: str, kq: str, ly_do: str) -> None:
+def ghi_nhat_ky(repo: str, run: int, moi_truong: str, kq: str, ly_do: str) -> bool:
     try:
         os.makedirs(os.path.dirname(NHAT_KY), mode=0o700, exist_ok=True)
         with open(NHAT_KY, "a", encoding="utf-8") as f:
             f.write("\t".join([time.strftime("%Y-%m-%dT%H:%M:%S%z"), repo, str(run), moi_truong or "-", kq,
                                ly_do.replace("\t", " ").replace("\n", " ")[:400]]) + "\n")
+        return True
     except OSError:
-        pass
+        return False
 
 
 def kiem(repo: str, run_id: int, ly_do: str, ra_doc_lap: str, input_da_chot: str,
@@ -208,6 +209,10 @@ def main(argv: list[str] | None = None) -> int:
         ghi_nhat_ky(a.repo, a.run, ten, "THU-DAT", noi_dung)
         print(f"ĐẠT (thử, chưa duyệt): {a.repo} run {a.run} - Environment {ten}")
         return 0
+    # Nhật ký là rào chắn bắt buộc (ADR-0022 2.2.7): không ghi được dòng SẮP-DUYỆT thì không duyệt (fail-closed).
+    if not ghi_nhat_ky(a.repo, a.run, ten, "SAP-DUYET", noi_dung):
+        print(f"LỖI: không ghi được nhật ký {NHAT_KY} - không duyệt", file=sys.stderr)
+        return 2
     than = json.dumps({"environment_ids": [e["id"] for e in moi], "state": "approved", "comment": noi_dung[:1000]})
     ma, _ = chay(["gh", "api", "-X", "POST", f"repos/{a.repo}/actions/runs/{a.run}/pending_deployments", "--input", "-"],
                  token_user=TAI_KHOAN_AGENT, nhap=than)

@@ -31,7 +31,8 @@ Bài học `XD-0003` mục 4: "toàn quyền tự động" chỉ có hiệu lự
 ### 2.1. Mẫu quyền máy (`templates/claude-permissions.json`)
 
 - `allow` việc thường ngày đã phân tích rủi ro: đóng/sửa PR, release, `gh secret set` (nhập qua stdin), bỏ qua cảnh báo có lý do,
-  `tsu-kv liet-ke|chay|nap`, `wrangler secret put`/`deploy`, `d1 migrations apply --remote`, `duyet-pr.py`, `duyet-moi-truong.py`.
+  `tsu-kv liet-ke|kiem|nap|so-sanh` (KHÔNG allow `tsu-kv chay`: mẫu ký tự đại diện không khoá được lệnh sau `--`, allow thì lách
+  được mọi deny - rà độc lập PR #287), `wrangler secret put`/`deploy`, `d1 migrations apply --remote`, `duyet-pr.py`, `duyet-moi-truong.py`.
 - `deny` hẹp thay bẫy rộng: `git push origin +*` (đẩy đè), xoá nhánh mặc định, đổi tên repo/org, `gh auth token` đứng riêng, đọc tệp bí mật.
 - `autoMode.allow`: 7 dòng nói rõ cho bộ phân loại rằng tự duyệt/gộp làn C và tự duyệt Environment qua công cụ tất định là quy trình đã
   được chủ dự án duyệt (ADR-0015/0020/0022), không phải "phá giám sát"; thay câu `hard_deny` mâu thuẫn.
