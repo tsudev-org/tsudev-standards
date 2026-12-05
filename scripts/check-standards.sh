@@ -231,6 +231,9 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   #   1. migrations/ - file đã áp dụng là bất biến (lệch checksum).
   #   2. dòng trích dẫn chính ký tự này để định nghĩa quy tắc, nhận diện bằng
   #      mã điểm "U+2014" hoặc "U+2013" ghi trên cùng dòng.
+  #   4. (13.44.1, XD-0011) bó Sigstore `*.sigstore.json` do cosign sinh: checkpoint Rekor là "signed note" có dòng chữ ký
+  #      bắt đầu bằng U+2014, thuộc dữ liệu đã ký - sửa là bó hỏng. Miễn theo ĐUÔI + nội dung: tệp phải mang mediaType
+  #      `application/vnd.dev.sigstore.bundle`, nên đổi tên tệp thường thành .sigstore.json không lách được.
   DASH_SKIP='^(migrations/|.*/migrations/|assets/brand/)'
 
   # Ngoại lệ 3 (v3.3.0) - dòng kế thừa NGUYÊN VĂN từ upstream ở repo fork.
@@ -242,6 +245,10 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   #   - Em-dash do fork tự thêm (dòng mới, hay sửa một dòng kế thừa) vẫn TRƯỢT như thường.
   UP_SET=""
   UP_EXEMPT_FILE="$(mktemp)"
+  SIG_EXEMPT_FILE="$(mktemp)"
+  is_sigstore_bundle() {
+    [[ "$1" == *.sigstore.json ]] && grep -qF '"application/vnd.dev.sigstore.bundle' "$1" 2>/dev/null
+  }
   if [[ $IS_CENTRAL == 0 && -f .standards-upstream ]]; then
     up_repo="$(sed -n 's/^repo=\([A-Za-z0-9_.-]*\/[A-Za-z0-9_.-]*\)[[:space:]]*$/\1/p' .standards-upstream | head -1)"
     up_ref="$(sed -n 's/^ref=\([0-9a-f]\{40\}\)[[:space:]]*$/\1/p' .standards-upstream | head -1)"
@@ -274,6 +281,7 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     kept=""
     while IFS= read -r f; do
       [[ -z "$f" ]] && continue
+      if is_sigstore_bundle "$f"; then printf '%s\n' "$f" >> "$SIG_EXEMPT_FILE"; continue; fi
       lines="$(grep -F -- "$ch" "$f" | grep -vF "$code" || true)"
       [[ -z "$lines" ]] && continue
       if [[ -n "$UP_SET" ]]; then
@@ -328,7 +336,9 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     [[ "$n_ex" -gt 0 ]] && warn "miễn $n_ex dòng gạch dài kế thừa nguyên văn từ upstream (AGENTS.md mục 7.1, ngoại lệ 3)"
     rm -f "$UP_SET"
   fi
-  rm -f "$UP_EXEMPT_FILE"
+  n_sig="$(sort -u "$SIG_EXEMPT_FILE" | grep -c . || true)"
+  [[ "$n_sig" -gt 0 ]] && warn "miễn $n_sig bó Sigstore (*.sigstore.json, bất biến byte) khỏi quét gạch dài (AGENTS.md mục 7.1, ngoại lệ 4)"
+  rm -f "$UP_EXEMPT_FILE" "$SIG_EXEMPT_FILE"
 fi
 
 # ------------------------------------------------------------------
