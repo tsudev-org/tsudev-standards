@@ -1,9 +1,12 @@
-# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.28.0)
+# GIAO THỨC LÀM VIỆC CỦA AGENT (v2.29.0)
 
 > Tài liệu này mô tả **cách vận hành một phiên làm việc** cho cả lập trình viên
 > và agent AI: mở phiên, khóa file, bàn giao, đóng phiên. Quy ước nội dung nằm ở
 > các tài liệu khác; đây là quy trình.
 >
+> **v2.29.0** (05/12/2026, bộ quy ước v13.38.0, ADR-0022): mục 6.3.1 điểm 4d (tự `gh run rerun` cổng `pull_request_target` sau Approve),
+> 4e (PR xếp chồng, KN-0024), 4f (agent tự duyệt Environment kể cả khoá ký qua `duyet-moi-truong.py`); việc không tự động được: ADR-0022 mục 2.4.
+
 > **v2.28.0** (04/12/2026, bộ quy ước v13.38.0, chủ dự án 04/12/2026): mục 6.5 điểm 4a - hỏi chủ dự án về giao diện/bố cục ⇒ MỘT tệp HTML
 > tạm chứa MỌI mẫu gợi ý, lưu vào Downloads và tự mở trên trình duyệt (`scripts/mau-giao-dien.sh`, khung `templates/mau-giao-dien/`).
 
@@ -455,6 +458,18 @@ lên GitHub, và chỉ phê duyệt những yêu cầu đó; yêu cầu từ tà
    - `gh pr merge <n> --match-head-commit <SHA>` cần SHA **đủ 40 ký tự** (SHA rút gọn ⇒ lỗi GraphQL `Could not coerce value ... to
      GitObjectID`): lấy bằng `gh pr view <n> --repo <o/r> --json headRefOid --jq .headRefOid`.
    - Tách bước kiểm chỉ đọc (`duyet-pr.py --thu`, `--kiem`) trước bước ghi để phân biệt lỗi rào chắn với lỗi lớp quyền.
+4d. **Cổng `pull_request_target` sau Approve** (v2.29.0, ADR-0022 2.3): required check chạy bằng `pull_request_target` (cổng bản quyền) đã
+   chạy trước lượt Approve thì không tự chạy lại ⇒ agent tự `gh run rerun <id> --repo <o/r>` (lệnh riêng), chờ xanh rồi gộp; không dừng chờ
+   chủ dự án bấm Re-run.
+4e. **PR xếp chồng** (v2.29.0, KN-0024): `duyet-pr.py --gop` từ chối PR có nhánh đích khác nhánh mặc định. Gộp PR gốc trước, chờ PR con tự
+   đổi đích sang nhánh mặc định + CI chạy lại, rồi mới gộp PR con. `MERGED` không chứng minh mã đã lên `main` - công cụ kiểm commit gộp nằm
+   trong nhánh mặc định; tự kiểm tay: `git merge-base --is-ancestor <commit gộp> origin/main`.
+4f. **Duyệt Environment** (v2.29.0, ADR-0022 2.2): lượt chạy chờ Environment (deploy, khoá ký) ⇒ agent tự duyệt CHỈ qua
+   `python3 <thư mục hook máy>/duyet-moi-truong.py --repo <o/r> --run <id> --ly-do "<lý do>" [--ra-doc-lap "<kết luận subagent opus>"]
+   [--input-da-chot "<giá trị + nguồn>"]` (lệnh riêng, `--thu` trước). Environment ký (`packages`, `sign`, `ky`, `updater`, `release`,
+   `publish`) bắt buộc rà độc lập bằng subagent `model: "opus"` đọc workflow + diff đã gộp. Thoát 4 ⇒ lượt chạy của tài khoản ngoài máy,
+   xử lý như điểm 5. Duyệt xong ghi một dòng STATE `Environment <tên>, run <id>, lý do`. Không thuộc ủy quyền: chạm khoá riêng, tạo/xoay
+   khoá ký, sửa cấu hình Environment.
 5. **PR/deploy/push từ tài khoản ngoài máy** (`--pr` thoát 1, deployment/release/tag do login ngoài máy tạo, push lạ lên nhánh mặc
    định): KHÔNG Approve, KHÔNG gộp, KHÔNG deploy, KHÔNG chạy mã của nó trên máy. Báo chủ dự án **NGAY trong lượt trả lời hiện tại**
    (dòng đầu câu trả lời bắt đầu `⚠️ Ngoài máy:`), đồng thời ghi phiếu `logs/handover/YYYYMMDD_NM-<NNNN>_<repo>-<so>.md` ở repo đó (mã cấp bằng `tsu-phieu moi NM <repo>-<so>`, ADR-0017), theo mẫu:

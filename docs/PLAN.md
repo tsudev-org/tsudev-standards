@@ -908,7 +908,7 @@ nhật ký cho lượt dùng khoá ký). Run 47356722974 đã duyệt.
       nhánh mặc định + kiểm commit gộp nằm trong nhánh mặc định, 40/40) `scripts/agent-hooks/duyet-moi-truong.py` + kiểm thử: mọi Environment; Environment ký (`packages`/`sign`/`ky`/`updater`/`release`)
       bắt buộc `--ra-doc-lap` (subagent opus), rào chắn XD-0003 mục 2.2, nhật ký `~/.local/share/tsumind/duyet-moi-truong.log`, thoát 4 khi
       actor ngoài máy. Có thể bị bộ phân loại chặn như trên ⇒ báo chủ dự án.
-- [ ] `AGENT_PROTOCOL.md` 6.3.1: tự `gh run rerun` cổng `pull_request_target` sau Approve; ADR-0003 tầng 0, ADR-0020 mục 3,
+- [x] (05/12/2026: `AGENT_PROTOCOL.md` v2.29.0 điểm 4d/4e/4f, `SECURITY_BASELINE.md` v3.16.0, ADR-0003/0020, `lien-tuc-khoa/README.md`; danh sách việc không tự động được ở ADR-0022 mục 2.4) `AGENT_PROTOCOL.md` 6.3.1: tự `gh run rerun` cổng `pull_request_target` sau Approve; ADR-0003 tầng 0, ADR-0020 mục 3,
       `templates/lien-tuc-khoa/README.md`, SECURITY_BASELINE 12.6 theo hai mức; danh sách việc KHÔNG tự động được (XD-0003 mục 2.6).
 - [x] (05/12/2026: `INTERP_RE` - tiền tố trước nội suy đạt khi khớp đầu một miền đã khai, còn lại báo "máy chủ động"; +4 ca kiểm thử, 64/64) Sửa `check-network-egress.sh`: URL template literal `https://sub.${DOMAIN}` bị đọc thành máy chủ `sub` (báo nhầm; AKB
       `LES-20261204-2132-0ef3`, từ qulythuchi) + ca kiểm thử.

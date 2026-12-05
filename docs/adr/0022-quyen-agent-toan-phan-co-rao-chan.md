@@ -85,7 +85,7 @@ Mỗi việc ghi `[OWNER]` vào STATE kèm lệnh một dòng, rồi làm việc
 - **Phương án đã cân nhắc, chủ dự án không chọn**: giữ người duyệt cho riêng Environment chứa khoá ký (an toàn hơn, nhưng mọi bản phát hành
   dừng chờ người).
 - **Đường lùi**: thêm chủ dự án làm người duyệt bắt buộc của Environment ký (`prevent_self_review`) là tắt được ngay ủy quyền này mà không
-  cần sửa công cụ; công cụ thoát 3 khi API báo `current_user_can_approve: false`.
+  cần sửa công cụ; công cụ trượt (thoát 1) khi API báo `current_user_can_approve: false`.
 
 ## 4. Hệ quả
 

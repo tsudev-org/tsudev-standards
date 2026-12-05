@@ -20,6 +20,14 @@
 > (đã có trong mẫu, chờ [OWNER] áp);
 > `KN-0024` (PR xếp chồng #54 gộp nhầm vào nhánh gốc) ⇒ thêm rào chắn `duyet-pr.py --gop` từ chối khi base khác nhánh mặc định (làm cùng `duyet-moi-truong.py`).
 
+> **05/12/2026 (AD22 tiếp, ngữ cảnh 2)**: xong `duyet-moi-truong.py` (34 ca, cổng 6d, mẫu quyền allow + `autoMode.allow`), KN-0024 vào
+> `duyet-pr.py --gop` (từ chối base khác nhánh mặc định + kiểm commit gộp nằm trong `main`, 40/40), `AGENT_PROTOCOL` v2.29.0 4d/4e/4f,
+> `SECURITY_BASELINE` v3.16.0, ADR-0003/0020/0022, `lien-tuc-khoa/README.md`. [OWNER] `ap-mau-quyen.py` chưa ghi khối `autoMode` (tsudev-ui-flutter báo
+> 05/12: chủ dự án đã `--ghi` bản 2289ce8, chỉ thêm allow) - bộ phân loại chặn agent sửa công cụ này ⇒ chủ dự án tự thêm tay 8 dòng `autoMode.allow`
+> từ `templates/claude-permissions.json` hoặc cho phép agent sửa. Phiếu mới: `LO-0014` (tsudisk, ưu tiên thấp: `--tep-nhay-cam` bắt nhầm `License*.cs`).
+> **Bước tiếp**: /clear rồi "tiếp AD22" ⇒ phát hành `13.38.0` (CHANGELOG: mục 6.5 điểm 4a, ADR-0022, `duyet-moi-truong.py`, KN-0024, egress), phiếu con
+> cho repo có Environment, trả lời XD-0003/HD-0015/0016/0017/KN-0024/XD-0006; sau đó `HD-0022`, `HD-0019`, `KN-0023`, `LO-0014`.
+
 > **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
 > ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
 > `HD-0018.<repo>` (chưa nhắn phiên nào - hook đầu phiên các repo sẽ thấy). 👤 Dán đoạn `HD-0018` mục 3 vào `~/.claude/CLAUDE.md`.
