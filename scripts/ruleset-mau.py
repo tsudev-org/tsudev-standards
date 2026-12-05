@@ -6,9 +6,13 @@ Chỉ SIẾT, không bao giờ nới: với mỗi ruleset nhánh có luật `pul
 chặn xoá/force-push, tên check) giữ nguyên. Hook `quyen-guard.py` chặn agent ghi ruleset (ADR-0011 2.5 điểm 4) ⇒ agent chạy `--kiem`
 (chỉ đọc), chủ dự án chạy `--ghi`. Trước khi ghi công cụ chép ruleset cũ vào `~/.local/share/tsumind/ruleset-sao-luu/` (đảo lại được).
 
+`--doi-check CU=MOI` (lặp được): đổi tên check bắt buộc trong luật `required_status_checks` (giữ `integration_id`, không bớt check
+nào - chỉ đổi tên, không nới). Dùng khi repo con đổi tên job (vd. `Quy ước tsudev` -> `Quy ước TsuMIND`, NAMING_CONVENTION mục 21):
+repo con mở PR đổi tên job, chủ dự án chạy `--ghi --repo <tên> --doi-check ...`, PR đó chạy check tên mới rồi gộp.
+
 Điều kiện tiên quyết (ADR-0011 2.4): tài khoản người duyệt có quyền `write` trở lên trên repo - thiếu ⇒ bỏ qua repo đó, báo.
 
-Chạy:  python3 scripts/ruleset-mau.py [--org tsumind-org] [--repo <tên> ...] (--kiem | --ghi)
+Chạy:  python3 scripts/ruleset-mau.py [--org tsumind-org] [--repo <tên> ...] [--doi-check CU=MOI ...] (--kiem | --ghi)
        GH_TOKEN của tài khoản admin org: đặt sẵn `GH_TOKEN=$(gh auth token --user tsumind-tsudev)` trước lệnh.
        --tu-kiem: kiểm thử hàm biến đổi (không mạng).
 Mã thoát: 0 khớp mẫu / đã ghi xong, 1 còn repo lệch (với --kiem) hoặc ghi lỗi, 2 lỗi dùng/mạng.
@@ -42,10 +46,17 @@ def gh_json(path: str, trang: bool = False):
     return json.loads(out or "null")
 
 
-def bien_doi(rs: dict) -> tuple[dict, list[str]]:
-    """Trả (ruleset mới chỉ gồm khoá PUT nhận, danh sách thay đổi). Không có luật pull_request ⇒ danh sách rỗng."""
+def bien_doi(rs: dict, doi_check: dict[str, str] | None = None) -> tuple[dict, list[str]]:
+    """Trả (ruleset mới chỉ gồm khoá PUT nhận, danh sách thay đổi). Không có luật pull_request và không đổi tên check ⇒ rỗng."""
     moi = {k: copy.deepcopy(rs[k]) for k in GIU_KHOA if k in rs}
     doi: list[str] = []
+    for luat in moi.get("rules", []):
+        if luat.get("type") != "required_status_checks" or not doi_check:
+            continue
+        for c in luat.get("parameters", {}).get("required_status_checks", []):
+            if c.get("context") in doi_check:
+                doi.append(f"check `{c['context']}` -> `{doi_check[c['context']]}`")
+                c["context"] = doi_check[c["context"]]
     co_pr = False
     for luat in moi.get("rules", []):
         if luat.get("type") != "pull_request":
@@ -61,7 +72,7 @@ def bien_doi(rs: dict) -> tuple[dict, list[str]]:
                 p[k] = True
                 doi.append(f"{k} -> true")
     if not co_pr:
-        return moi, []
+        return moi, doi
     if moi.get("bypass_actors"):
         doi.append("bỏ bypass " + ",".join(sorted({str(b.get("actor_type")) for b in moi["bypass_actors"]})))
         moi["bypass_actors"] = []
@@ -87,7 +98,17 @@ def tu_kiem() -> int:
             ok = ok and moi["rules"][0]["parameters"]["required_approving_review_count"] == 2  # không bao giờ hạ
         print(("ĐẠT " if ok else "TRƯỢT ") + json.dumps(doi, ensure_ascii=False))
         hong += not ok
-    print(f"{len(ca) - hong}/{len(ca)} đạt")
+    # Đổi tên check: giữ integration_id, không bớt check, không chạm ruleset không có check đó.
+    rs = {"name": "c", "rules": [{"type": "required_status_checks", "parameters": {"required_status_checks": [
+        {"context": "Quy ước tsudev", "integration_id": 15368}, {"context": "CodeQL"}]}}]}
+    moi, doi = bien_doi(rs, {"Quy ước tsudev": "Quy ước TsuMIND"})
+    ds = moi["rules"][0]["parameters"]["required_status_checks"]
+    ok = (len(doi) == 1 and ds[0] == {"context": "Quy ước TsuMIND", "integration_id": 15368} and ds[1] == {"context": "CodeQL"}
+          and rs["rules"][0]["parameters"]["required_status_checks"][0]["context"] == "Quy ước tsudev"
+          and bien_doi(rs, {"Khác": "X"})[1] == [])
+    print(("ĐẠT " if ok else "TRƯỢT ") + json.dumps(doi, ensure_ascii=False))
+    hong += not ok
+    print(f"{len(ca) + 1 - hong}/{len(ca) + 1} đạt")
     return 1 if hong else 0
 
 
@@ -95,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Đưa ruleset về mẫu ADR-0011 2.1 (chỉ siết).")
     ap.add_argument("--org", default="tsumind-org")
     ap.add_argument("--repo", action="append", default=[])
+    ap.add_argument("--doi-check", action="append", default=[], metavar="CU=MOI")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--kiem", action="store_true")
     g.add_argument("--ghi", action="store_true")
@@ -102,12 +124,22 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.tu_kiem:
         return tu_kiem()
+    doi_check: dict[str, str] = {}
+    for x in a.doi_check:
+        cu, sep, moi_ten = x.partition("=")
+        if not sep or not cu.strip() or not moi_ten.strip():
+            print(f"LỖI: --doi-check cần dạng CU=MOI, nhận `{x}`", file=sys.stderr)
+            return 2
+        doi_check[cu.strip()] = moi_ten.strip()
+    if doi_check and not a.repo:
+        print("LỖI: --doi-check cần --repo (đổi tên check từng repo, cùng lúc PR đổi tên job)", file=sys.stderr)
+        return 2
     try:
         repos = a.repo or [r["name"] for r in gh_json(f"orgs/{a.org}/repos?per_page=100&type=all", trang=True) if not r.get("archived")]
     except RuntimeError as e:
         print(f"LỖI: {e}", file=sys.stderr)
         return 2
-    lech = loi = 0
+    lech = loi = tay = 0
     for ten in repos:
         repo = f"{a.org}/{ten}"
         try:
@@ -132,11 +164,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{repo} #{tom['id']}: LỖI ĐỌC ({str(e)[:80]})")
                 loi += 1
                 continue
-            moi, doi = bien_doi(rs)
+            moi, doi = bien_doi(rs, doi_check)
             co_pr = any(x.get("type") == "pull_request" for x in rs.get("rules", []))
             if co_pr and rs.get("enforcement") != "active":
                 print(f"{repo} #{tom['id']} `{rs.get('name')}`: LỆCH - enforcement `{rs.get('enforcement')}` (cần active, sửa tay)")
                 lech += 1
+                tay += 1
             bao_ve = bao_ve or (co_pr and rs.get("enforcement") == "active")
             if not doi:
                 print(f"{repo} #{tom['id']} `{rs.get('name')}`: khớp mẫu")
@@ -163,9 +196,12 @@ def main(argv: list[str] | None = None) -> int:
         if not bao_ve:
             print(f"{repo}: LỆCH - không có ruleset nhánh `active` nào có luật pull_request (tạo theo ADR-0011 2.1, sửa tay)")
             lech += 1
+            tay += 1
     if a.ghi:
         return 1 if loi else 0
-    print(f"{lech} ruleset lệch mẫu" + (" - chủ dự án chạy lại với --ghi" if lech else ""))
+    sua_duoc = lech - tay
+    print(f"{lech} ruleset lệch mẫu" + (f" - {sua_duoc} sửa bằng --ghi (chủ dự án chạy)" if sua_duoc else "")
+          + (f"; {tay} phải sửa tay trên GitHub (--ghi không sửa được)" if tay else ""))
     return 1 if lech else 0
 
 

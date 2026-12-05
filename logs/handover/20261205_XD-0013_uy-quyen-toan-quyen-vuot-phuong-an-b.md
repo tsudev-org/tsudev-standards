@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0013
 - **Từ**: tsuscan (phiên agent-scan) - **Đến**: tsumind-standards (phiên điều phối)
 - **Thời điểm**: 05/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: cao - chủ dự án muốn mọi task/Phase ở `~/projects/*` không dừng vì quyền
 - **AKB**: không
 
@@ -52,4 +52,12 @@ chủ dự án ngay lần hỏi đầu.
 ## 5. Kết quả (phiên nhận điền)
 
 - **Đã làm**:
-- **Ngày**:
+  - Điểm 1: chủ dự án chọn "Giữ cả 4 rào chắn" 05/12/2026 (BG-0004) ⇒ ADR-0024, bộ quy ước `v13.46.0` (#308): `duyet-pr.py` bỏ thoát 3, làn
+    bản quyền thành làn C, làn Dependabot kể cả MAJOR; B.1b chuẩn mới ở `templates/ban-quyen/AGENTS-B1b.md`.
+  - Điểm 2: chủ dự án chạy `ruleset-mau.py --ghi` 05/12/2026 - 14 ruleset về mẫu ADR-0011 (1 người duyệt, bỏ duyệt cũ, 0 bypass). Đổi tên
+    check: `ruleset-mau.py --doi-check` (`v13.47.0`); đo 06/12 còn tsuscan, sound-db, tsusync đòi `Quy ước tsudev`.
+  - Điểm 3: mẫu quyền ADR-0024 đã sửa (`ecbcdd8`); 👤 [OWNER] còn `ap-mau-quyen.py --ghi` + cài lại hook `duyet-pr.py` (bản trên máy cũ
+    hơn repo, đo 06/12/2026).
+  - Điểm 4: giữ nguyên (4 rào chắn ADR-0024 mục 2).
+  - Phiếu HD-0039 (gốc) + phiếu con mỗi repo; phiếu con tsuscan gồm gộp PR #27 và đổi tên check.
+- **Ngày**: 06/12/2026

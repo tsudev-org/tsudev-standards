@@ -8,6 +8,16 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.47.0 - 06/12/2026
+
+MINOR (Phase BQ24, phiếu HD-0039): **đổi tên check bắt buộc bằng một lệnh**.
+
+- `scripts/ruleset-mau.py --doi-check CU=MOI` (lặp được, bắt buộc kèm `--repo`): đổi tên check trong luật `required_status_checks`, giữ
+  `integration_id`, không bớt check nào (chỉ đổi tên, không nới). Thứ tự: repo con mở PR đổi tên job, chủ dự án chạy `--ghi --repo <r>
+  --doi-check "Quy ước tsudev=Quy ước TsuMIND"`, PR chạy check tên mới rồi gộp. Đo 06/12/2026: còn tsuscan, sound-db, tsusync. Tự kiểm 4/4.
+- Phiếu HD-0039 (gốc) + 20 phiếu con: đồng bộ, đổi dòng bản quyền `tsudev` -> `TsuMIND` (NAMING 21.3), gỡ ghi chú "chờ chủ dự án" theo ADR-0024, gộp PR đang treo, B.1b + mẫu cổng 13.46.1 ở repo có
+  cổng, đổi tên check `Quy ước tsudev`. Trả lời XD-0013, XD-0015 (giữ Approve ghim SHA; agent duyệt lại sau `update-branch`).
+
 ## 13.46.1 - 05/12/2026
 
 PATCH (phiếu LO-0018 từ tsudev): **mẫu cổng bản quyền khôi phục rào chắn đã lùi**.
