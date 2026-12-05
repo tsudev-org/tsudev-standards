@@ -4,9 +4,15 @@
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
 > **05/12/2026 (XD-0007 XONG, `13.42.0`, nhánh `feat/xd-0007-lien-tuc-khoa-khi-lo`)**: chốt phương án A - khuôn tuyên bố `v: 2` (xoay khoá,
-> khoá nghi lộ KHÔNG ký, `trust_anchors` https + sigstore/pinned-in-app/signed-git-tag), `kiem-lien-tuc-khoa.py` 80 ca, DISTRIBUTION_TRUST v1.7.0.
-> XK3: đã hỏi lại C1 (VirusTotal), C2 (Resend/Neon) đầu phiên.
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+> khoá nghi lộ KHÔNG ký, `trust_anchors` https + sigstore bắt buộc, kiểm bằng cosign), `kiem-lien-tuc-khoa.py` 99 ca, DISTRIBUTION_TRUST v1.7.0.
+> ĐÃ GỘP #296, thẻ `v13.42.0` + Release. Rà độc lập opus lần 1 CHẶN 2 lỗi (khoá mới trùng khoá lộ; neo không kiểm được) ⇒ sửa, lần 2 ĐẠT;
+> ghim sigstore `tsumind-org/<product>@refs/heads/main`. Đã nhắn tsumind. XK3: đã hỏi lại C1 (VirusTotal), C2 (Resend/Neon) đầu phiên.
+> Bẫy: chạy `duyet-pr.py` từ `scripts/agent-hooks/` của repo ⇒ báo giả "kiem-tai-khoan-may.sh không OK" (không có tệp cạnh nó) - dùng bản đã
+> cài; nên sửa công cụ báo đúng "không thấy tệp".
+> Phiếu mới `XD-0009` (linux-packages, CAO): chủ dự án ủy quyền bằng lời (qua phiên linux-packages) dùng `nguyentrangtinhsu` gộp mọi PR, kể cả
+> vượt cổng `Bảo vệ bản quyền` - nới bảo mật; B.1b nói ủy quyền chat không có hiệu lực ⇒ [OWNER] chọn A (giữ) / B (mở có rào: ADR + chủ dự án
+> tự duyệt PR đổi B.1b trên GitHub). Đã hỏi chủ dự án 05/12.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0009` (khi chủ dự án chọn), `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
 
 > **05/12/2026 (LO-0017 XONG, `13.41.1`, PR #294)**: chủ dự án đã áp `13.41.0` (sao lưu `settings.json.bak-20261205-135827`); `--kiem` lộ 10 dòng
 > `autoMode.allow` thêm tay cũ trái quy tắc (ghi bằng `tsudev-tsudev`, Approve trần, tạo repo `tsudev-org`...) ⇒ `13.41.1` tự gỡ, giữ `$defaults`.
