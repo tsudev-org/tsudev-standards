@@ -1,7 +1,7 @@
 # PHIẾU XD-0006 - auto mode chặn `duyet-pr.py --gop` dù đã có quy tắc allow
 
 - **Mã phiếu**: XD-0006
-- **Trạng thái**: XONG phía bộ quy ước (`13.38.0`); nghiệm thu chờ [OWNER] áp `autoMode.allow`
+- **Trạng thái**: XONG (`13.38.0`; tiêu chí đạt 05/12, PR tsumind-ui-flutter #56, #57)
 - **Loại**: XD · **Từ**: `tsudev-ui-flutter` (05/12/2026) · **Tới**: bộ quy ước (HD-0015, ADR-0015/ADR-0020, mẫu quyền máy)
 
 ## 1. Bối cảnh
@@ -38,3 +38,6 @@ Nhưng bộ phân loại auto mode vẫn từ chối `duyet-pr.py --repo tsumind
   README `agent-hooks` mục "Giới hạn đã biết" ghi rõ allow trong `permissions` không đủ ở auto mode. `ap-mau-quyen.py` chưa ghi khối
   `autoMode` (bộ phân loại chặn agent sửa công cụ này) ⇒ [OWNER] thêm tay các dòng `autoMode.allow` từ mẫu, hoặc cho phép agent sửa
   `ap-mau-quyen.py`. Tiêu chí xong (PR làn B gộp ở auto mode) kiểm sau khi áp.
+- 05/12/2026 (tsudev-ui-flutter báo): chủ dự án đã tự thêm tay một dòng `autoMode.allow` cho `duyet-pr.py` lúc 09:48 05/12 (có sao lưu);
+  sau đó `duyet-pr.py --gop` chạy được ở auto mode (tsumind-ui-flutter PR #56, #57) ⇒ **tiêu chí xong ĐẠT**. Lưu ý khi sửa `ap-mau-quyen.py`
+  ghi `autoMode`: kiểm trùng dòng `duyet-pr.py` đã thêm tay (ghi vào mục [OWNER] của Phase AD22).
