@@ -3,10 +3,16 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (XD-0008 + LO-0016 + XD-0006 XONG, `13.41.0`, nhánh `feat/xd-0008-ap-mau-quyen-automode`)**: ADR-0022 mục 2.5 (toàn quyền duyệt
+> PR của mọi agent trên máy, Dependabot, mọi cảnh báo bảo mật; giữ thoát 4 với tài khoản ngoài máy + D-06); `ap-mau-quyen.py` ghi `autoMode.allow`
+> + `attribution`, chạy được từ bản sao (20/20 ca). [OWNER] áp một lần cho cả máy:
+> `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi` (rồi cài lại bản sao hook theo README nếu muốn).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0007` (chặn DP-0005 hạn 18/12), `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (HD-0031 XONG, `13.40.0`, nhánh `docs/hd-0031-local-sync-chuoi-khong-long-nhau`)**: `LOCAL_SYNC.md` v1.2.0 - lời thay khoá ở chứng thư
 > thứ hai, chứng thư đầu cuối trơn (mô phỏng 10 lần: đứng ~1,9 KB), siết 6 điểm (Kết quả phiếu). XK3 hỏi đầu phiên: C1 VirusTotal chưa trả lời; C2 chủ dự án
 > chưa biết khoá Resend nào tạo trước 29/11 (đã hướng dẫn xem cột Created) - hỏi lại phiên sau.
-> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0007` (chặn DP-0005 hạn 18/12), `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0008` + `LO-0016` + `XD-0006` (gộp một Phase: ủy quyền duyệt mọi PR/Dependabot/cảnh báo, nới ADR-0005/0022, mẫu quyền, `ap-mau-quyen.py` từ bản sao sai GOC), `XD-0007` (chặn DP-0005 hạn 18/12), `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
 
 > **05/12/2026 (XK3 nhóm C, `13.39.1`)**: `WINGET_TOKEN` xoay sang tài khoản riêng `nttslinux` (tsudisk `packages` + tsucontact), PAT cũ thu hồi;
 > OAuth `gh` của 4 tài khoản xoay xong, active `tsumind-tsudev`; `tsu-nhan-bi-mat` đọc lịch sử Win+V (v13.39.1). **Việc còn lại: CHECKLIST `XK3` mục 3.3 (C1-C4) - mọi phiên đầu phiên hỏi chủ dự án theo đó.** Còn: VirusTotal chờ hỗ trợ trả lời,

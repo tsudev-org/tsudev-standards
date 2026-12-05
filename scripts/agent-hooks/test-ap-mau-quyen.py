@@ -2,13 +2,14 @@
 """Kiểm thử ap-mau-quyen.py (HD-0002) trên tệp cấu hình GIẢ trong thư mục tạm (biến CLAUDE_SETTINGS) - không chạm cấu hình máy."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 
 TOOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ap-mau-quyen.py")
-MAU = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "templates",
-                   "claude-permissions.json")
+GOC_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MAU = os.path.join(GOC_REPO, "templates", "claude-permissions.json")
 fail = 0
 
 
@@ -24,7 +25,8 @@ def chay(p, *a):
     return subprocess.run([sys.executable, "-I", TOOL, *a], capture_output=True, text=True, env=env)
 
 
-mau = json.load(open(MAU, encoding="utf-8"))["permissions"]
+mau_day = json.load(open(MAU, encoding="utf-8"))
+mau = mau_day["permissions"]
 with tempfile.TemporaryDirectory() as d:
     p = os.path.join(d, "settings.json")
     goc = {"env": {"X": "1"}, "permissions": {
@@ -54,6 +56,44 @@ with tempfile.TemporaryDirectory() as d:
     ca("sau --ghi, --kiem thoát 0", r.returncode == 0)
     r = chay(p, "--ghi")
     ca("chạy lại --ghi không đổi gì (idempotent)", json.load(open(p)) == sau)
+    ca("--ghi thêm đủ autoMode.allow của mẫu (XD-0006)",
+       set(mau_day["autoMode"]["allow"]) <= set(sau.get("autoMode", {}).get("allow", [])))
+    ca("--ghi đặt attribution theo mẫu (HD-0017)", sau.get("attribution") == mau_day["attribution"])
+
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, "settings.json")
+    tay = "Dòng thêm tay cho duyet-pr.py (XD-0006)"
+    json.dump({"autoMode": {"allow": [tay]}, "attribution": {"commit": "x"}}, open(p, "w"))
+    r = chay(p, "--ghi")
+    sau = json.load(open(p))
+    ca("dòng autoMode.allow thêm tay được giữ + báo", tay in sau["autoMode"]["allow"] and "ngoài mẫu" in r.stdout)
+    ca("attribution khác mẫu được sửa", sau["attribution"] == mau_day["attribution"])
+    cu = ("Owner standing authorization 04/12/2026 (ADR-0022): dismissing Dependabot, code-scanning and secret-scanning alerts with "
+          "`gh api -X PATCH` and a real reason recorded in the repo's THREAT_MODEL.md or PR; secret-scanning alerts only after the leaked "
+          "credential has been revoked (SECURITY_BASELINE 9.2).")
+    json.dump({"autoMode": {"allow": [cu]}}, open(p, "w"))
+    chay(p, "--ghi")
+    ca("dòng autoMode mẫu cũ (BO_AUTOMODE) được gỡ", cu not in json.load(open(p))["autoMode"]["allow"])
+    sai = {"autoMode": {"allow": "mot chuoi"}}
+    json.dump(sai, open(p, "w"))
+    r = chay(p, "--ghi")
+    ca("autoMode.allow sai kiểu ⇒ thoát 2, không ghi", r.returncode == 2 and json.load(open(p)) == sai)
+
+with tempfile.TemporaryDirectory() as d:  # LO-0016: chạy bản sao ở ~/.claude/hooks/
+    hooks = os.path.join(d, ".claude", "hooks")
+    os.makedirs(hooks)
+    ban_sao = os.path.join(hooks, "ap-mau-quyen.py")
+    shutil.copy(TOOL, ban_sao)
+    p = os.path.join(d, "settings.json")
+    json.dump({}, open(p, "w"))
+    env = dict(os.environ, CLAUDE_SETTINGS=p, HOME=d)
+    r = subprocess.run([sys.executable, "-I", ban_sao], capture_output=True, text=True, env=env)
+    ca("bản sao không thấy repo ⇒ thoát 2, không traceback, có lệnh đúng",
+       r.returncode == 2 and "Traceback" not in r.stderr and "scripts/agent-hooks/ap-mau-quyen.py --ghi" in r.stdout)
+    os.makedirs(os.path.join(d, "projects", "tsudev-standards"))
+    os.symlink(GOC_REPO, os.path.join(d, "projects", "tsudev-standards", "tsudev-standards"))
+    r = subprocess.run([sys.executable, "-I", ban_sao], capture_output=True, text=True, env=env)
+    ca("bản sao dò được repo ở ~/projects ⇒ xem trước thoát 0", r.returncode == 0 and "+ allow" in r.stdout)
 
 print(("ĐẠT" if fail == 0 else "TRƯỢT") + ": %d ca trượt" % fail)
 sys.exit(1 if fail else 0)

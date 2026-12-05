@@ -8,6 +8,20 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.41.0 - 05/12/2026
+
+MINOR (phiếu XD-0008 từ tsumind, LO-0016 từ qulythuchi, phần còn lại của XD-0006): **toàn quyền duyệt PR, Dependabot, cảnh báo bảo mật;
+`ap-mau-quyen.py` ghi `autoMode.allow` + `attribution`**.
+
+- ADR-0022 mục 2.5: chủ dự án ủy quyền agent toàn quyền duyệt PR, đóng Dependabot, xử lý mọi cảnh báo bảo mật. PR của mọi agent trên máy,
+  mọi làn, tự duyệt + gộp qua `duyet-pr.py` (đã có từ ADR-0020, giữ rào chắn CI xanh/đọc diff/rà độc lập làn C); Dependabot MAJOR ⇒ agent
+  tự mở PR nâng cấp; tự đóng PR Dependabot; bỏ qua cảnh báo từng cái một với lý do API + `dismissed_comment` có bằng chứng. Giữ: PR của
+  tài khoản ngoài máy thoát 4, D-06.
+- `ap-mau-quyen.py`: gộp `autoMode.allow` và `attribution` của mẫu (dòng thêm tay ngoài mẫu được giữ + báo); chạy từ bản sao ở
+  `~/.claude/hooks/` thì dò về repo dưới `~/projects`, không thấy ⇒ báo lệnh đúng thay traceback. Kiểm thử 14 ⇒ 22 ca; chỉ nhận gốc thuộc người chạy, không ai khác ghi được; dòng `autoMode` mẫu cũ được gỡ (`BO_AUTOMODE`); `autoMode` sai kiểu ⇒ từ chối.
+- Mẫu quyền: dòng `autoMode.allow` cảnh báo bảo mật nói rõ "xử lý mọi cảnh báo", lý do ghi ở `dismissed_comment`.
+- ADR-0022 bảng 2.4: lệnh áp mẫu đúng đường dẫn repo.
+
 ## 13.40.0 - 05/12/2026
 
 MINOR (phiếu HD-0031 từ tsulink): **`LOCAL_SYNC.md` v1.2.0 - lời thay khoá đi trong chứng thư thứ hai, chứng thư đầu cuối luôn trơn**.
