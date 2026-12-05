@@ -3,6 +3,14 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (BQ23 XONG phần bộ quy ước)**: #300 đã gộp, thẻ + Release `v13.43.1`; chủ dự án đã chạy `ap-mau-quyen.py --ghi` (dòng autoMode
+> ADR-0023 đã vào máy). XD-0009 HOÀN THÀNH; phiếu HD-0032 (gốc) + HD-0033 homebrew-tap, HD-0034 linux-packages (+#55), HD-0035 scoop-bucket,
+> HD-0036 tsumind (+#503). 👤 [OWNER]: cài bản hook mới - `ap-mau-quyen.py` KHÔNG chép tệp hook (`duyet-pr.py`, `ghi-github-guard.py`,
+> `kiem-tai-khoan-may.sh`), phải chạy lệnh `install` ở `scripts/agent-hooks/README.md`. Hook cũ (25 giây) còn chặn nhầm lệnh ghi khi mạng chậm.
+> **Bước tiếp**: sau khi cài - đẩy nhánh `docs/hd-0032-lan-ban-quyen` + PR, nhắn tsudev-5d gộp #503; rồi hàng đợi `KN-0027`, `KN-0025`,
+> `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `XD-0010`, `DV1`. Nên vá: `ap-mau-quyen.py --ghi` tự cài tệp hook hoặc báo rõ bản
+> cài lệch repo (bẫy: tưởng `--ghi` đã cài cả công cụ).
+
 > **05/12/2026 (BQ23 tiếp, `13.43.1`, PR #300)**: chủ dự án tự Approve + gộp #299 (`7a8aa13`); thẻ `v13.43.0` + Release đã tạo. Chủ dự án ủy
 > quyền agent thêm dòng `autoMode.allow` ADR-0023 mục 4 ⇒ đã thêm. Sự cố: mạng chậm làm `kiem-tai-khoan-may.sh` mất 32-42 giây > 25 giây của
 > `ghi-github-guard.py` ⇒ hook chặn nhầm MỌI lệnh ghi GitHub (fail-closed) ⇒ tra nhãn song song + chờ 60 giây. PR #300 sửa rào chắn ⇒ để chủ
