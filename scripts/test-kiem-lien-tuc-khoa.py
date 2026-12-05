@@ -221,7 +221,7 @@ with tempfile.TemporaryDirectory() as td:
     ca("alg lạ ⇒ thoát 1", khuon(lambda x: x["keys"][0].__setitem__("alg", "rsa"))[0] == 1)
     ca("purpose lạ ⇒ thoát 1", khuon(lambda x: x["keys"][0].__setitem__("purpose", "khac"))[0] == 1)
     ca("keys rỗng ⇒ thoát 1", khuon(lambda x: x.__setitem__("keys", []))[0] == 1)
-    ca("v sai ⇒ thoát 1", khuon(lambda x: x.__setitem__("v", 2))[0] == 1)
+    ca("v sai ⇒ thoát 1", khuon(lambda x: x.__setitem__("v", 3))[0] == 1)
     ca("type sai ⇒ thoát 1", khuon(lambda x: x.__setitem__("type", "khac"))[0] == 1)
     ca("ngày sai ⇒ thoát 1", khuon(lambda x: x.__setitem__("effective_date", "30/11/2026"))[0] == 1)
     ca("trường gốc lạ ⇒ thoát 1", khuon(lambda x: x.__setitem__("ghi_chu", "x"))[0] == 1)
@@ -229,6 +229,177 @@ with tempfile.TemporaryDirectory() as td:
     ca("names_from rỗng ⇒ thoát 1", khuon(lambda x: x["rename"].__setitem__("names_from", []))[0] == 1)
     ca("statement quá ngắn ⇒ thoát 1", khuon(lambda x: x.__setitem__("statement", "ngắn"))[0] == 1)
     ca("ed25519 31 byte ⇒ thoát 1", khuon(lambda x: x["keys"][1].__setitem__("public_key", base64.b64encode(b"x" * 31).decode()))[0] == 1)
+
+    ca("v=2 mà không khoá nào đổi ⇒ thoát 1", "v: 1" in khuon(lambda x: x.__setitem__("v", 2))[1])
+
+    # --- Khuôn v2: đổi tên kèm xoay khoá (XD-0007) ------------------------------------------------------------------
+    HAT_D = hashlib.sha256(b"khoa-gia-D-test-token-not-real").digest()
+    pub_d = base64.b64encode(klk.ed25519_khoa_cong_khai(HAT_D)).decode()
+    d2 = d / "v2"
+    d2.mkdir()
+    # cosign GIẢ: đạt khi bó có nội dung "ok" (chỉ thử luồng gọi; cosign thật do CI website chạy)
+    bin_gia = d / "bin"
+    bin_gia.mkdir()
+    (bin_gia / "cosign").write_text('#!/bin/sh\nshift; shift; b="$1"; [ "$(cat "$b")" = ok ]\n', encoding="utf-8")
+    (bin_gia / "cosign").chmod(0o755)
+    os.environ["PATH"] = f"{bin_gia}{os.pathsep}{os.environ.get('PATH', '')}"
+    NEO_SIG = {"type": "sigstore", "identity": "https://github.com/tsumind-org/spgia/.github/workflows/ky.yml@refs/heads/main",
+               "issuer": "https://token.actions.githubusercontent.com"}
+
+    def tuyen_bo_v2(ly_do: str = "compromised_suspected", neo: bool = True) -> dict:
+        cu = khoa("tsu-versions-2026", "ed25519", pub_c, "versions")
+        cu.update(changed=True, status="retiring", reason=ly_do, replaced_by="tsu-versions-2026b", retire_date="2026-12-31")
+        moi = khoa("tsu-versions-2026b", "ed25519", pub_d, "versions")
+        moi.update(changed=True, replaces="tsu-versions-2026")
+        x = tuyen_bo([khoa("spgia-updater", "minisign", pub_a_tauri), cu, moi])
+        x["v"] = 2
+        x["statement"] = ("Đổi tên TsuDEV thành TsuMIND; khoá updater giữ nguyên, khoá bản kê tsu-versions-2026 nghi lộ nên thay "
+                          "bằng tsu-versions-2026b - không tin chữ ký của khoá cũ sau ngày thôi dùng.")
+        if neo:
+            x["trust_anchors"] = [
+                {"type": "https", "url": "https://tsumind.com/.well-known/tsumind/key-continuity/spgia.json"},
+                dict(NEO_SIG),
+                {"type": "pinned-in-app", "apps": ["tsucwico", "tsudisk"], "note": "HD-0029"},
+            ]
+        return x
+
+    def ghi_v2(x: dict, ky: tuple = ("spgia-updater", "tsu-versions-2026b"), bo: str | None = "ok") -> Path:
+        for f in d2.glob("*"):
+            f.unlink()
+        t = d2 / "spgia.json"
+        t.write_text(json.dumps(x, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        m = t.read_bytes()
+        hat = {"tsu-versions-2026": HAT_C, "tsu-versions-2026b": HAT_D}
+        for kid in ky:
+            f = d2 / f"spgia.json.{kid}.sig"
+            if kid == "spgia-updater":
+                f.write_text(minisign_sig(HAT_A, KID_A, m), encoding="utf-8")
+            else:
+                f.write_text(base64.b64encode(klk.ed25519_ky(hat[kid], m)).decode(), encoding="utf-8")
+        if bo is not None:
+            (d2 / "spgia.json.sigstore.json").write_text(bo, encoding="utf-8")
+        return t
+
+    def v2(x: dict, *a, co=True, **kw) -> tuple[int, str]:
+        t = ghi_v2(x, *a, **kw)
+        return chay(*(["--sigstore"] if co else []), str(t))
+
+    ma, out = v2(tuyen_bo_v2())
+    ca("v2 nghi lộ: khoá mới + giữ nguyên ký, khoá cũ không ký, sigstore đạt ⇒ thoát 0", ma == 0 and "2/2" in out and "nghi lộ" in out)
+    ma, out = v2(tuyen_bo_v2(), ky=("spgia-updater", "tsu-versions-2026b", "tsu-versions-2026"))
+    ca("v2 khoá nghi lộ có .sig ⇒ thoát 1", ma == 1 and "KHÔNG được ký" in out)
+    ma, out = v2(tuyen_bo_v2(), ky=("spgia-updater",))
+    ca("v2 thiếu chữ ký khoá mới ⇒ thoát 1", ma == 1 and "tsu-versions-2026b" in out)
+    ma, out = v2(tuyen_bo_v2(neo=False))
+    ca("v2 nghi lộ thiếu trust_anchors ⇒ thoát 1", ma == 1 and "trust_anchors" in out)
+    ma, out = v2(tuyen_bo_v2(), co=False)
+    ca("v2 nghi lộ không --sigstore ⇒ thoát 1 (neo phải được kiểm)", ma == 1 and "--sigstore" in out)
+    ma, out = chay("--nhap", str(ghi_v2(tuyen_bo_v2())))
+    ca("v2 nghi lộ nháp không --sigstore ⇒ thoát 3", ma == 3 and "--sigstore" in out)
+    ma, out = v2(tuyen_bo_v2(), bo="{}")
+    ca("v2 bó sigstore rác ⇒ thoát 1", ma == 1 and "cosign" in out)
+    ma, out = v2(tuyen_bo_v2(), bo=None)
+    ca("v2 neo sigstore thiếu bó ⇒ thoát 1", ma == 1 and "sigstore.json" in out)
+    x = tuyen_bo_v2()
+    x["trust_anchors"] = [x["trust_anchors"][0], x["trust_anchors"][2],
+                          {"type": "signed-git-tag", "repo": "https://github.com/tsumind-org/spgia", "tag": "v1"}]
+    ca("v2 nghi lộ chỉ neo lời khai (không sigstore) ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["trust_anchors"][0]["url"] = "https://evil.example/spgia.json"
+    ca("v2 neo https sai URL ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["trust_anchors"] = x["trust_anchors"][1:]
+    ca("v2 nghi lộ thiếu neo https ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["trust_anchors"].append({"type": "fax"})
+    ca("v2 neo loại lạ ⇒ thoát 1", v2(x)[0] == 1)
+    for ten, idt in (("repo khác trong org", "https://github.com/tsumind-org/khac/.github/workflows/ky.yml@refs/heads/main"),
+                     ("nhánh PR", "https://github.com/tsumind-org/spgia/.github/workflows/ky.yml@refs/pull/1/merge"),
+                     ("nhánh khác main", "https://github.com/tsumind-org/spgia/.github/workflows/ky.yml@refs/heads/dev"),
+                     ("ngoài org", "https://github.com/ai-do/x/.github/workflows/k.yml@refs/heads/main")):
+        x = tuyen_bo_v2()
+        x["trust_anchors"][1]["identity"] = idt
+        ca(f"v2 sigstore danh tính {ten} ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["trust_anchors"][1]["identity"] = "https://github.com/tsumind-org/spgia/.github/workflows/ky.yml@refs/tags/v1.2.0"
+    ca("v2 sigstore danh tính theo thẻ ⇒ thoát 1 (thẻ không có ruleset)", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["rename"]["repo_to"] = "https://github.com/tsumind-org/repo-khac"
+    x["trust_anchors"][1]["identity"] = "https://github.com/tsumind-org/repo-khac/.github/workflows/ky.yml@refs/heads/main"
+    ca("v2 repo_to khác tsumind-org/<product> ⇒ thoát 1", v2(x)[0] == 1)
+    # Rà độc lập phát hiện 1: khoá "mới" = khoá đã lộ đổi id
+    x = tuyen_bo_v2()
+    x["keys"][2].update(public_key=pub_c, fingerprint=klk.van_tay("ed25519", pub_c))
+    ma, out = v2(x)
+    ca("v2 khoá mới trùng khoá công khai khoá nghi lộ ⇒ thoát 1", ma == 1 and "trùng khoá công khai" in out)
+    ca("v1 hai khoá trùng khoá công khai ⇒ thoát 1",
+       khuon(lambda x: x["keys"].append(dict(x["keys"][1], id="ban-sao")))[0] == 1)
+    ma, out = v2(tuyen_bo_v2("routine", neo=False))
+    ca("v2 xoay thường thiếu ký chéo khoá cũ ⇒ thoát 1", ma == 1 and "tsu-versions-2026.sig" in out)
+    ma, out = v2(tuyen_bo_v2("routine", neo=False), ky=("spgia-updater", "tsu-versions-2026b", "tsu-versions-2026"), co=False)
+    ca("v2 xoay thường ký chéo đủ ⇒ thoát 0", ma == 0 and "3/3" in out)
+    x = tuyen_bo_v2()
+    x["keys"][1]["reason"] = "compromised"
+    ma, out = v2(x)
+    ca("v2 compromised mà retiring ⇒ thoát 1", ma == 1 and "retired" in out)
+    x["keys"][1]["status"] = "retired"
+    ca("v2 compromised + retired ⇒ đạt", v2(x)[0] == 0)
+    x = tuyen_bo_v2()
+    x["keys"][2].pop("replaces")
+    ca("v2 khoá mới thiếu replaces ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][1]["replaced_by"] = "spgia-updater"
+    ca("v2 replaced_by trỏ sai ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][2]["purpose"] = "release"
+    ca("v2 khoá mới khác purpose ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][1]["reason"] = "chan"
+    ca("v2 reason lạ ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    del x["keys"][1]["retire_date"]
+    ca("v2 thiếu retire_date ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][1]["retire_date"] = "20261231"
+    ca("v2 retire_date viết liền ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][1]["changed"] = False
+    ca("v2 khoá retiring changed=false ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][0]["status"] = "da-mat"
+    ca("v2 status lạ ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["statement"] = "TsuDEV đổi tên thành TsuMIND; mọi khoá ký liệt kê trong tệp này GIỮ NGUYÊN, không đổi theo tên."
+    ma, out = v2(x)
+    ca("v2 câu 'mọi khoá giữ nguyên' khi có khoá đổi ⇒ thoát 1", ma == 1 and "statement" in out)
+    # Rà độc lập phát hiện 4: trường sai kiểu ⇒ thoát 1, không traceback
+    for ten, sua in (("replaces danh sách", lambda x: x["keys"][2].__setitem__("replaces", ["tsu-versions-2026"])),
+                     ("replaced_by đối tượng", lambda x: x["keys"][1].__setitem__("replaced_by", {"a": 1})),
+                     ("status danh sách", lambda x: x["keys"][1].__setitem__("status", ["retired"])),
+                     ("reason danh sách", lambda x: x["keys"][1].__setitem__("reason", ["routine"])),
+                     ("neo type danh sách", lambda x: x["trust_anchors"][0].__setitem__("type", ["https"]))):
+        x = tuyen_bo_v2()
+        sua(x)
+        try:
+            ca(f"v2 {ten} ⇒ thoát 1", v2(x)[0] == 1)
+        except Exception as e:  # noqa: BLE001
+            ca(f"v2 {ten} ⇒ thoát 1 (ném {e.__class__.__name__})", False)
+    ca("v=true ⇒ thoát 1", khuon(lambda x: x.__setitem__("v", True))[0] == 1)
+    x = tuyen_bo_v2()
+    x["v"] = 2.0
+    ca("v=2.0 ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["trust_anchors"].pop(1)
+    x["keys"][1]["reason"] = "routine"
+    x["trust_anchors"].append(dict(NEO_SIG))
+    ma, out = chay(str(ghi_v2(x, ky=("spgia-updater", "tsu-versions-2026b", "tsu-versions-2026"))))
+    ca("v2 xoay thường có bó sigstore, không --sigstore ⇒ đạt + LƯU Ý", ma == 0 and "CHƯA kiểm" in out)
+    x = tuyen_bo_v2()
+    x["v"] = 1
+    ca("v1 với trường v2 ⇒ thoát 1", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["keys"][0]["reason"] = "routine"
+    ca("v2 khoá active có reason ⇒ thoát 1", v2(x)[0] == 1)
 
     ma, _ = chay(str(d / "khong-co.json"))
     ca("tệp không tồn tại ⇒ thoát 1", ma == 1)

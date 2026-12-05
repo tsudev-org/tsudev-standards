@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (XD-0007 XONG, `13.42.0`, nhánh `feat/xd-0007-lien-tuc-khoa-khi-lo`)**: chốt phương án A - khuôn tuyên bố `v: 2` (xoay khoá,
+> khoá nghi lộ KHÔNG ký, `trust_anchors` https + sigstore/pinned-in-app/signed-git-tag), `kiem-lien-tuc-khoa.py` 80 ca, DISTRIBUTION_TRUST v1.7.0.
+> XK3: đã hỏi lại C1 (VirusTotal), C2 (Resend/Neon) đầu phiên.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `KN-0027`, `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (LO-0017 XONG, `13.41.1`, PR #294)**: chủ dự án đã áp `13.41.0` (sao lưu `settings.json.bak-20261205-135827`); `--kiem` lộ 10 dòng
 > `autoMode.allow` thêm tay cũ trái quy tắc (ghi bằng `tsudev-tsudev`, Approve trần, tạo repo `tsudev-org`...) ⇒ `13.41.1` tự gỡ, giữ `$defaults`.
 > [OWNER] chạy lại một lần: `! python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi`. Phiếu mới: `KN-0027` (ubnd:
