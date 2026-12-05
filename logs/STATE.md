@@ -987,6 +987,10 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - **`13.45.0`** (XD-0012 từ ubnd, chủ dự án chọn "tổ chức Free riêng"): ADR-0007 mục 3 điểm 9 kho khách, ADR-0003 mục
+  4.3 ngoại lệ zone khách do agent dự án vận hành, `tsu-kv` tài khoản `may-ubnd` chỉ dùng trong `xanuicam/ubnd`. 👤 [OWNER]: tạo tổ chức
+  Bitwarden Free `UBND` + project `ubnd-ha-tang` + machine account `may-ubnd` + 4 token Cloudflare (`scripts/kv/README.md` mục 1.4), rồi
+  `cd ~/projects/ubnd && tsu-kv dat-khoa may-ubnd`; báo để ghi sổ hạn 4 bó + access token.
 - 05/12/2026 - **`13.44.1`** (XD-0011 từ tsumind): cổng gạch ngang miễn bó Sigstore `*.sigstore.json` (đúng đuôi, JSON hợp lệ, mediaType
   sigstore bundle, gạch dài chỉ trong `checkpoint.envelope`), AGENTS.md mục 7.1 ngoại lệ 4, test `test-sigstore-exempt.sh` (7 ca) vào CI. PR #304 đã gộp
   (rà opus ĐẠT, góp ý siết đã làm), thẻ + Release `v13.44.1`, đã nhắn tsudev-5d sync rồi chạy lại #504. AKB LES-20261205-1832-9270 (chạy

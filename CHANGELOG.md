@@ -8,6 +8,24 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.45.0 - 05/12/2026
+
+MINOR (phiếu XD-0012 từ ubnd, chủ dự án chọn 05/12/2026): **kho bí mật riêng cho khách** + ngoại lệ "zone khách do agent dự án vận hành".
+
+- ADR-0007 mục 3 điểm 9: khách có token nền tảng dùng thường xuyên ⇒ tổ chức Bitwarden Free RIÊNG của khách (hạn mức Free tính theo tổ chức,
+  0 đồng), machine account riêng chỉ đọc. Giữ nguyên ranh giới cứng điểm 5 (bí mật khách KHÔNG vào tổ chức TsuMIND). Đầu tiên: tổ chức `UBND`,
+  project `ubnd-ha-tang`, tài khoản `may-ubnd`, chỉ repo `xanuicam/ubnd`.
+- ADR-0003 mục 4.3: agent repo khách được dùng nhóm ghi DNS/Redirect/WAF/ruleset của ĐÚNG zone khách khi chủ dự án ủy quyền (ngoại lệ dòng
+  "chỉ phiên điều phối" của mục 4.2); nhóm ghi hạ tầng nhạy của TsuMIND không đổi.
+- `scripts/kv/tsu-kv.py`: bảng `KHACH` (khách -> tài khoản máy, project, tiền tố bó, repo); tài khoản `may-ubnd` ngoài repo `xanuicam/ubnd`
+  (theo `git remote get-url origin`, regex neo đầu chuỗi) bị từ chối trước khi đọc access token; `tao-tep-nhap` từ chối ghép chéo bó/project
+  giữa kho khách và TsuMIND và tệp trộn tổ chức; `dat-khoa` ngoài repo khách vẫn lưu token, báo bỏ qua tự kiểm. Test thêm 14 ca (45/45).
+- `SECURITY_BASELINE.md` v3.18.0 mục 12.6 hàng tầng 1: ghi ngoại lệ zone khách.
+- `scripts/kv/README.md` mục 1.4: các bước chủ dự án tạo kho khách.
+- Rà độc lập opus: ĐẠT; góp ý (ghép chéo `tao-tep-nhap`, neo regex, đồng bộ 12.6, thêm test) đã làm.
+- Đã cân nhắc và loại: đặt bó khách vào `tsumind-dieu-phoi` (phiên UBND phải cầm tài khoản đọc mọi token hạ tầng TsuMIND) hoặc
+  `tsumind-ghi` (đảo ranh giới cứng ADR-0007, mọi phiên agent-ghi đọc được token zone khách).
+
 ## 13.44.1 - 05/12/2026
 
 PATCH (phiếu XD-0011 từ tsumind): **cổng gạch ngang miễn bó Sigstore** `*.sigstore.json`. XD-0007 (`13.42.0`) bắt buộc công bố bó cosign

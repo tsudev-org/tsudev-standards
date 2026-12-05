@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tsu-kv - cổng DUY NHẤT để agent dùng kho bí mật Bitwarden Secrets Manager (ADR-0007). KHÔNG BAO GIỜ in giá trị bí mật.
 
-  tsu-kv [--tai-khoan may-agent-doc|may-agent-ghi|may-dieu-phoi] <lệnh>
+  tsu-kv [--tai-khoan may-agent-doc|may-agent-ghi|may-dieu-phoi|may-ubnd] <lệnh>
     kiem                         đăng nhập thử: in tên + id project đọc được
     liet-ke [--bo <bo>]          tên bí mật, bó, biến, project, ghi chú, độ dài - không giá trị
     chay <bo> [<bo>...] -- <lệnh>   tiêm biến của bó vào môi trường lệnh con (không ghi đĩa) - cách ưu tiên
@@ -10,7 +10,7 @@
     dat-khoa <tai-khoan>         (CHỦ DỰ ÁN, terminal riêng) nhập access token ẩn ⇒ ~/.config/tsumind/bws-<tai-khoan>.env 600
     tao-tep-nhap --ra <tệp.json> <bo>=<project> [...] [--ghi-de]
                                  tạo tệp JSON cho Secrets Manager › Settings › Import data từ tệp `.env` máy (600, không mạng,
-                                 không in giá trị); project: tsumind-doc | tsumind-ghi | tsumind-dieu-phoi
+                                 không in giá trị); project: tsumind-doc | tsumind-ghi | tsumind-dieu-phoi | ubnd-ha-tang
     xoa-tep-nhap <tệp.json>      ghi đè bằng số 0 + xoá tệp nhập - chạy NGAY khi chủ dự án báo đã nhập xong
 
 Bó = tệp ADR-0003 không đuôi (`cloudflare-tsumind-chi-doc`); bí mật trong kho tên `<BO>__<BIEN>` (BO viết hoa, `-` thành `_`).
@@ -31,12 +31,19 @@ HOME = os.environ.get("TSU_KV_HOME") or os.path.expanduser("~")
 CFG_DIR = os.path.join(HOME, ".config", "tsumind")
 BWS_CFG = os.path.join(CFG_DIR, "bws", "config")
 LOG = os.path.join(HOME, ".local", "state", "tsumind", "kv-nhat-ky.tsv")
-TAI_KHOAN = ("may-agent-doc", "may-agent-ghi", "may-dieu-phoi")
+TAI_KHOAN = ("may-agent-doc", "may-agent-ghi", "may-dieu-phoi", "may-ubnd")
 SERVER = "https://vault.bitwarden.com"  # ADR-0007 mục 3.1: vùng US
 BIEN_RE = re.compile(r"^[A-Z_][A-Z0-9_]*$")
 BO_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DUMP = {"printenv", "env", "set", "export", "declare", "compgen", "typeset"}
-PROJECT = ("tsumind-doc", "tsumind-ghi", "tsumind-dieu-phoi")  # ADR-0007 mục 3.2
+# Tài khoản máy của tổ chức Bitwarden KHÁCH (ADR-0007 mục 3 điểm 9, phiếu XD-0012): tài khoản -> repo GitHub được dùng. Cô lập thật nằm
+# ở tổ chức riêng (token TsuMIND không đọc được kho khách và ngược lại); luật repo ở đây chặn dùng nhầm/chéo dự án + để lại nhật ký.
+KHACH = {  # khách -> tài khoản máy, project trong tổ chức riêng, tiền tố bó, repo GitHub được dùng (một nguồn sự thật)
+    "ubnd": {"tai_khoan": "may-ubnd", "project": "ubnd-ha-tang", "tien_to": "ubnd-", "repos": ("xanuicam/ubnd",)},
+}
+TK_KHACH = {k["tai_khoan"]: k["repos"] for k in KHACH.values()}
+PJ_KHACH = {k["project"]: k["tien_to"] for k in KHACH.values()}
+PROJECT = ("tsumind-doc", "tsumind-ghi", "tsumind-dieu-phoi") + tuple(PJ_KHACH)  # ADR-0007 mục 3 điểm 2 + 9
 
 
 class Loi(Exception):
@@ -95,6 +102,11 @@ def kiem_quyen(path, loai="tệp"):
 def access_token(tk):
     if tk not in TAI_KHOAN:
         raise Loi(f"tài khoản lạ `{tk}` - chỉ {', '.join(TAI_KHOAN)} (ADR-0007 mục 3.2)")
+    if tk in TK_KHACH:
+        repo = repo_hien_tai()
+        if repo not in TK_KHACH[tk]:
+            raise Loi(f"`{tk}` là tài khoản kho của khách - chỉ dùng được trong repo {', '.join(TK_KHACH[tk])}"
+                      f" (thư mục hiện tại: {repo or 'không xác định'}; ADR-0007 mục 3 điểm 9, XD-0012)")
     p = os.path.join(CFG_DIR, f"bws-{tk}.env")
     if not os.path.isfile(p):
         raise Loi(f"chưa có {p}. Chủ dự án chạy `tsu-kv dat-khoa {tk}` trong terminal riêng (hướng dẫn ADR-0007 / phiếu KV1 B4).")
@@ -151,6 +163,17 @@ def chuan_bo(bo):
     if not BO_RE.match(b):
         raise Loi(f"tên bó `{bo}` không hợp lệ (vd. cloudflare-tsumind-chi-doc)")
     return b, b.upper().replace("-", "_")
+
+
+def repo_hien_tai():
+    """`owner/ten` (chữ thường) của remote origin ở thư mục hiện tại; rỗng nếu không xác định được."""
+    try:
+        r = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    m = re.match(r"^(?:https://(?:[^@/\s]+@)?|ssh://git@|git@)github\.com[:/]([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?$",
+                 r.stdout.strip()) if r.returncode == 0 else None
+    return m.group(1).lower() if m else ""
 
 
 def lay_bo(tk, bos):
@@ -312,6 +335,9 @@ def lenh_dat_khoa(_tk, a):
     del t
     print(f"đã lưu {p} (600). Kiểm thử:")
     ghi_nhat_ky(tk, "dat-khoa", [], "luu")
+    if tk in TK_KHACH and repo_hien_tai() not in TK_KHACH[tk]:
+        print(f"token ĐÃ LƯU; bỏ qua tự kiểm vì `{tk}` chỉ dùng trong repo {', '.join(TK_KHACH[tk])} - vào repo đó rồi `tsu-kv --tai-khoan {tk} kiem`")
+        return 0
     return lenh_kiem(tk, [])
 
 
@@ -346,6 +372,11 @@ def lenh_tao_tep_nhap(_tk, a):
         if ten_pj not in PROJECT:
             raise Loi(f"project lạ `{ten_pj}` - chỉ {', '.join(PROJECT)} (ADR-0007 mục 3.2)")
         bo, up = chuan_bo(os.path.basename(bo_raw))
+        tien_to = PJ_KHACH.get(ten_pj)
+        if tien_to and not bo.startswith(tien_to):
+            raise Loi(f"`{ten_pj}` là project kho khách - chỉ nhận bó `{tien_to}*`, không nhận `{bo}` (ADR-0007 mục 3 điểm 5, 9)")
+        if not tien_to and any(bo.startswith(t) for t in PJ_KHACH.values()):
+            raise Loi(f"bó `{bo}` của khách không được vào project TsuMIND `{ten_pj}` (ADR-0007 mục 3 điểm 5)")
         nguon = os.path.abspath(os.path.expanduser(bo_raw)) if os.sep in bo_raw else os.path.join(CFG_DIR, bo + ".env")
         if not os.path.isfile(nguon):
             raise Loi(f"không thấy tệp {nguon}")
@@ -354,6 +385,8 @@ def lenh_tao_tep_nhap(_tk, a):
         if not v:
             raise Loi(f"{nguon} không có biến nào")
         pid = pj.setdefault(ten_pj, str(uuid.uuid4()))
+        if len({PJ_KHACH.get(x, "") for x in pj}) > 1 or len([x for x in pj if x in PJ_KHACH]) > 1:
+            raise Loi("tệp nhập trộn kho khách với kho TsuMIND (hoặc nhiều khách) - mỗi tổ chức một tệp riêng (ADR-0007 mục 3 điểm 9)")
         for k in thu_tu:
             if not BIEN_RE.match(k):
                 raise Loi(f"{nguon}: tên biến `{k}` không hợp lệ")
