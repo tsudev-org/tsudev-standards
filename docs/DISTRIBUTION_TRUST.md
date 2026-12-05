@@ -1,4 +1,4 @@
-# PHÂN PHỐI TIN CẬY - CÀI ĐẶT KHÔNG BỊ CHẶN (v1.6.0)
+# PHÂN PHỐI TIN CẬY - CÀI ĐẶT KHÔNG BỊ CHẶN (v1.7.0)
 
 > Mọi sản phẩm TsuMIND phát hành thành tệp cài `MUST` đến tay người dùng qua kênh mà hệ điều hành, trình duyệt và
 > phần mềm diệt virus đã tin, với chữ ký và nguồn gốc kiểm chứng được. Tài liệu này quy định kênh theo từng nền tảng
@@ -134,7 +134,18 @@ là của cùng chủ dự án (rủi ro RK-07), mỗi sản phẩm có khoá k�
    dẫn - đăng song song G7) và tóm tắt vân tay + lệnh kiểm trên `/security` (phiếu `WEB` tới repo website chính).
 4. Cổng: `scripts/kiem-lien-tuc-khoa.py <tệp>` thoát 0 (khuôn, vân tay tính lại, đủ chữ ký đúng từng byte) - website
    chạy trong CI trước khi deploy; repo sản phẩm chạy `--nhap` khi soạn. Sửa tệp sau khi ký ⇒ ký lại toàn bộ.
-5. Không dùng tuyên bố để xoay khoá; xoay khoá là việc riêng, ký chéo khoá cũ ⇒ khoá mới (P7-T08), chủ dự án quyết.
+5. Đổi tên `MUST NOT` kéo theo xoay khoá. Khi chủ dự án ĐÃ quyết xoay khoá (theo kế hoạch hoặc vì nghi lộ) trước lúc công bố,
+   tuyên bố dùng khuôn `v: 2` (từ v1.7.0, phiếu XD-0007) - khai trung thực khoá nào giữ nguyên, khoá nào thôi dùng, khoá nào thay:
+   - Khoá cũ `status: retiring|retired`, `changed: true`, `replaced_by`, `retire_date`, `reason`; khoá mới `changed: true`, `replaces`.
+   - `reason: routine` (khoá cũ còn tin được): khoá cũ `MUST` ký chéo tuyên bố (P7-T08) cùng khoá mới.
+   - `reason: compromised_suspected | compromised`: khoá cũ `MUST NOT` ký - chữ ký của khoá có thể đã lộ không chứng minh gì (người
+     giữ khoá cũ cũng ký chéo sang khoá của họ được) và dễ gây tin nhầm; có tệp `.sig` của nó ⇒ cổng trượt. Thay vào đó tệp `MUST`
+     khai `trust_anchors` gồm neo `https` đúng URL công bố (điểm 3) và ít nhất một neo không phụ thuộc khoá đã lộ: `sigstore`
+     (ký keyless trong CI repo `tsumind-org`, bó `<ma>.json.sigstore.json`, website chạy cổng với `--sigstore`), `pinned-in-app`
+     (bản app đã ghim khoá mới, ví dụ HD-0029) hoặc `signed-git-tag`. Câu tuyên bố `MUST` nói rõ khoá nào thôi dùng và từ ngày nào.
+   - Bài học: tuyên bố chỉ đáng tin khi khoá ký nó còn tin được ⇒ sản phẩm mới `SHOULD` ghim sẵn 2 khoá (hiện hành + dự phòng cất
+     ngoại tuyến) từ bản đầu để lần xoay vì lộ sau này có neo ngay trong app.
+   Khoá ký phát hành (updater, keystore, code signing) vẫn chỉ chủ dự án xoay (`SECURITY_BASELINE.md` 12.3); khuôn chỉ ghi lại việc đã làm.
 6. Sản phẩm chỉ phát hành qua cửa hàng (khoá do cửa hàng giữ) ghi "không áp dụng" trong phiếu, không cần tệp.
 
 ## 3. Chống và gỡ báo nhầm antivirus (MUST)
