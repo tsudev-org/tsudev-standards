@@ -8,6 +8,23 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.46.0 - 05/12/2026
+
+MINOR (bàn giao BG-0004, phiếu XD-0013 từ tsuscan; chủ dự án chọn "Giữ cả 4 rào chắn" 05/12/2026): **toàn quyền agent mọi repo**.
+
+- ADR-0024: agent tự duyệt + gộp MỌI PR của máy kể cả giấy phép/NOTICE/dòng bản quyền/cổng bản quyền (`nguoi_duyet`)/kênh ủng hộ (làn C:
+  `--da-ra` + `--ra-doc-lap` opus) và PR Dependabot kể cả MAJOR; giữ 4 rào chắn (Zero Secret Exposure, khoá ký/updater, không vượt ruleset +
+  CI xanh, cảnh báo bảo mật sửa rồi mới đóng). Thay ADR-0023 mục 2.2, ADR-0011 mục 2.2 điểm 2-3.
+- `scripts/agent-hooks/duyet-pr.py`: bỏ thoát 3 (phần của chủ dự án liệt kê vào lý do làn C + nội dung Approve); giấy phép/bản quyền/kênh
+  ủng hộ thành làn C cả ở repo không có cổng; làn Dependabot (`kiem-tai-khoan-may.sh --pr` thoát 3): mọi commit của `dependabot[bot]`,
+  cần `--da-ra`, MAJOR (`0.x` đổi minor, PR nhóm) thêm `--ra-doc-lap`, commit lạ ⇒ thoát 4; `--pr` không đọc được ⇒ thoát 2 thay vì 4;
+  thiếu `kiem-tai-khoan-may.sh` cạnh công cụ ⇒ báo rõ (AKB LES-20261205-1832-9270). Test 91/91 (rà độc lập opus lần 1 CHẶN 2 lối lọt Dependabot - tiêu đề sửa được, commit giả email - đã sửa: metadata commit + chữ ký GitHub; thêm gộp chỉ khi `clean`, workflow phát hành vào làn C, soi dòng bản quyền mọi PR).
+- `scripts/ruleset-mau.py` (mới): đưa ruleset nhánh mặc định về mẫu ADR-0011 2.1, chỉ siết (1 người duyệt, bỏ duyệt cũ, duyệt sau push cuối,
+  0 bypass), `--kiem` chỉ đọc cho agent, `--ghi` cho chủ dự án (sao lưu ruleset cũ). Đo 05/12/2026: 14 ruleset lệch mẫu (0 người duyệt).
+- `AGENT_PROTOCOL.md` v2.31.0 (6.3, 6.3.1 4d), `SECURITY_BASELINE.md` v3.19.0 (12.5), `templates/ban-quyen/` (B.1b, README), AGENTS.md.
+- `templates/claude-permissions.json`: dòng `autoMode.allow` ADR-0023 thay bằng ADR-0024 mục 4 (chủ dự án ủy quyền agent sửa 05/12/2026);
+  `ap-mau-quyen.py` gỡ dòng cũ khi áp. [OWNER] chạy `ap-mau-quyen.py --ghi` + cài lại hook.
+
 ## 13.45.0 - 05/12/2026
 
 MINOR (phiếu XD-0012 từ ubnd, chủ dự án chọn 05/12/2026): **kho bí mật riêng cho khách** + ngoại lệ "zone khách do agent dự án vận hành".
