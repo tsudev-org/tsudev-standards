@@ -8,7 +8,7 @@ Bitwarden Secrets Manager (gói Free, máy chủ US) giữ token nền tảng; a
 | `tsu-kv.py` | Cổng duy nhất của agent vào kho: `kiem`, `liet-ke`, `chay`, `nap`, `so-sanh` (không bao giờ in giá trị); `dat-khoa` cho chủ dự án; `tao-tep-nhap`/`xoa-tep-nhap` đưa tệp `.env` máy vào kho bằng Import data |
 | `bws.sha256` | Ghim phiên bản + SHA-256 của `bws` (đối chiếu 3 nguồn khi đổi) |
 | `cai-kv.sh` | Cài `bws` (tải bằng `gh release download`, kiểm mã băm ghim + checksum bản phát hành), `tsu-kv`, `tsu-nhan-bi-mat`, cấu hình `bws` (US, không cache phiên) |
-| `tsu-nhan-bi-mat`, `tsu-clip.ps1` | Đường dự phòng qua clipboard Windows (nhận access token lần đầu); trước đây nằm ngoài git và từng mất sau cài lại máy |
+| `tsu-nhan-bi-mat`, `tsu-clip.ps1` | Đường dự phòng qua clipboard Windows (nhận access token lần đầu); trước đây nằm ngoài git và từng mất sau cài lại máy. Từ `13.39.1`: đọc cả lịch sử Win+V (chụp màn hình sau khi Copy không làm mất token), `--tu-phut N` nhận mục đã Copy trước khi bật, báo lý do bỏ qua bằng siêu dữ liệu (độ dài, tiền tố), PowerShell chờ 45 giây + thử lại 3 lần (`TSU_PS_GIAY`) |
 | `test-tsu-kv.py` | Kiểm thử bằng `bws` giả + dữ liệu giả |
 
 ## 1. Chủ dự án làm một lần (khoảng 15 phút)

@@ -8,6 +8,7 @@
 #
 #   tsu-nhan-bi-mat --bien RESEND_API_KEY --tiento re_ --luu ~/.config/tsumind/resend.env
 #   tsu-nhan-bi-mat --min 35 --max 90 --kiem 'curl -sf -H "Authorization: Bearer $TSU_SECRET" https://api.cloudflare.com/client/v4/user/tokens/verify' --bien CLOUDFLARE_DNS_TOKEN --luu ~/.config/tsumind/cloudflare-dns.env
+#   tsu-nhan-bi-mat --tu-phut 30 --tiento ghp_ --stdout | ...   # nhan ca muc da Copy trong 30 phut truoc (lich su Win+V)
 #   tsu-nhan-bi-mat --dung-ngay --bien X --luu TEP   # nhan LUON noi dung DANG co trong clipboard (nguoi dung da Copy truoc khi agent chay lenh)
 #   tsu-nhan-bi-mat --tiento ghp_ --stdout | gh secret set TEN -R org/repo      # khong ghi dia
 #   tsu-nhan-bi-mat --xoa-lich-su ~/.config/tsumind/resend.env ...               # don lich su Win+V theo tep bi mat
@@ -18,7 +19,7 @@ PS1L="$HOME/.local/share/tsumind/tsu-clip.ps1"
 # 02/12/2026: tệp cũ ~/.local/share/tsudev/tsu-clip.ps1 mất sau cài lại máy ⇒ công cụ đọc nhầm thông báo lỗi PowerShell thay clipboard. Kiểm trước.
 [ -f "$PS1L" ] || { printf '[tsu-nhan-bi-mat] thieu %s - khong doc duoc clipboard\n' "$PS1L" >&2; exit 3; }
 PS1F=$(wslpath -w "$PS1L")
-ps(){ timeout 20 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PS1F" "$@" 2>/dev/null | tr -d '\r'; }
+ps(){ timeout "${TSU_PS_GIAY:-45}" powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PS1F" "$@" 2>/dev/null | tr -d '\r'; }
 h(){ printf '%s' "$1" | sha256sum | cut -c1-64; }
 say(){ printf '[tsu-nhan-bi-mat] %s\n' "$*" >&2; }
 val_of(){ sed -n 's/^[A-Za-z_][A-Za-z0-9_]*=//p' "$1" | head -1 | tr -d "\"' \r\n"; }
@@ -31,24 +32,34 @@ case "${1:-}" in
 esac
 while [ $# -gt 0 ]; do case "$1" in
   --bien) BIEN=$2; shift;; --tiento) TIENTO=$2; shift;; --min) MIN=$2; shift;; --max) MAX=$2; shift;;
-  --cho) CHO=$2; shift;; --dung-ngay) DUNGNGAY=1;; --luu) LUU=$2; shift;; --stdout) STDOUT=1;; --kiem) KIEM=$2; shift;; --mau) MAU=$2; shift;;
-  -h|--help) sed -n '2,14p' "$0"; exit 0;; *) say "tham so la: $1"; exit 2;; esac; shift; done
+  --cho) CHO=$2; shift;; --dung-ngay) DUNGNGAY=1;; --tu-phut) TUPHUT=$2; shift;; --luu) LUU=$2; shift;; --stdout) STDOUT=1;; --kiem) KIEM=$2; shift;; --mau) MAU=$2; shift;;
+  -h|--help) sed -n '2,15p' "$0"; exit 0;; *) say "tham so la: $1"; exit 2;; esac; shift; done
 [ -n "$LUU" ] || [ $STDOUT = 1 ] || { say "can --luu TEP hoac --stdout"; exit 2; }
-st=$(ps selftest || true); [[ "$st" == apartment=STA* ]] || { say "PowerShell/clipboard khong san sang: ${st:-khong phan hoi}"; exit 3; }
-goc=$(h "$(ps get || true)");[ "${DUNGNGAY:-0}" = 1 ] && goc=__nhan-ngay__; say "dang cho clipboard toi da ${CHO}s - hay bam Copy tren trang dich vu (KHONG dan vao chat)"
+for _ in 1 2 3; do st=$(ps selftest || true); [[ "$st" == apartment=STA* ]] && break; say "PowerShell chua phan hoi (may ban?) - thu lai"; done  # 05/12/2026: CPU Windows 100% lam selftest qua 20s
+[[ "$st" == apartment=STA* ]] || { say "PowerShell/clipboard khong san sang: ${st:-khong phan hoi}"; exit 3; }
+# 05/12/2026: doc CA lich su Win+V (nguoi dung hay chup man hinh sau khi Copy - anh de len token trong clipboard) va bao ly do
+# bang sieu du lieu khi noi dung moi khong khop khuon (truoc day im lang cho het gio). --tu-phut N: nhan ca muc Copy trong N phut truoc.
+moc=$(( $(date +%s) - ${TUPHUT:-0} * 60 - 2 ))
+goc=$(h "$(ps get || true)"); [ "${DUNGNGAY:-0}" = 1 ] && goc=__nhan-ngay__; [ "${TUPHUT:-0}" -gt 0 ] && goc=__nhan-ngay__
+say "dang cho clipboard toi da ${CHO}s - hay bam Copy tren trang dich vu (KHONG dan vao chat); doc ca lich su Win+V tu $(date -d @$moc +%H:%M:%S)"
+declare -A daxet=(); daxet[$goc]=1; dabao_meta=0
+khop(){ [[ "$1" == "$TIENTO"* ]] && [ ${#1} -ge $MIN ] && [ ${#1} -le $MAX ] && [[ "$1" =~ $MAU ]]; }
 end=$((SECONDS+CHO))
 while [ $SECONDS -lt $end ]; do
-  k=$(ps get | tr -d '\r\n' || true);k=${k#"${k%%[![:space:]]*}"}; k=${k%"${k##*[![:space:]]}"}
-  if [ -n "$k" ] && [ "$(h "$k")" != "$goc" ]; then
-    n=${#k}
-    if [[ "$k" == "$TIENTO"* ]] && [ $n -ge $MIN ] && [ $n -le $MAX ] && [[ "$k" =~ $MAU ]]; then
-      if [ -n "$KIEM" ] && ! TSU_SECRET="$k" bash -c "$KIEM" >/dev/null 2>&1; then say "noi dung moi khong qua buoc kiem tra - van cho"; goc=$(h "$k"); continue; fi
-      if [ -n "$LUU" ]; then mkdir -p "$(dirname "$LUU")"; (umask 077; printf '%s=%s\n' "$BIEN" "$k" > "$LUU"); chmod 600 "$LUU"; say "da luu $BIEN vao $LUU ($n ky tu)"; fi
-      [ $STDOUT = 1 ] && printf '%s' "$k"
-      say "$(ps purge "$(h "$k")")"; unset k; exit 0
+  while IFS=$'\t' read -r nguon k; do
+    [ -n "$k" ] || continue; hk=$(h "$k"); [ -n "${daxet[$hk]:-}" ] && continue; daxet[$hk]=1
+    [ "$nguon" = H ] && tu="lich su Win+V" || tu="clipboard"
+    if ! khop "$k"; then
+      tt=khong; [[ "$k" == "$TIENTO"* ]] && tt=co
+      say "bo qua noi dung moi trong $tu: dai ${#k} (can $MIN-$MAX), tien to '${TIENTO}' khop: $tt"; continue
     fi
-    goc=$(h "$k")
-  fi
+    if [ -n "$KIEM" ] && ! TSU_SECRET="$k" bash -c "$KIEM" >/dev/null 2>&1; then say "noi dung moi trong $tu khop khuon nhung KHONG qua buoc kiem tra - van cho"; continue; fi
+    n=${#k}; say "da nhan bi mat ($n ky tu) tu $tu"
+    if [ -n "$LUU" ]; then mkdir -p "$(dirname "$LUU")"; (umask 077; printf '%s=%s\n' "$BIEN" "$k" > "$LUU"); chmod 600 "$LUU"; say "da luu $BIEN vao $LUU ($n ky tu)"; fi
+    [ $STDOUT = 1 ] && printf '%s' "$k"
+    say "$(ps purge "$hk")"; unset k; exit 0
+  done < <(ps scan "$moc" || true)
+  if [ $dabao_meta = 0 ] && [ $SECONDS -gt 20 ]; then say "sau 20s chua thay - trang thai: $(ps meta || true)"; dabao_meta=1; fi
   sleep 1
 done
 say "het gio - khong thay bi mat moi"; exit 1
