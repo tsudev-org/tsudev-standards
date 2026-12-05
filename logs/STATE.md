@@ -14,6 +14,8 @@
 > **Bước tiếp**: /clear rồi "tiếp AD22": `duyet-moi-truong.py` + kiểm thử (có thể bị bộ phân loại chặn ⇒ báo), `AGENT_PROTOCOL.md` 6.3.1 + ADR-0003/0020 +
 > `lien-tuc-khoa/README.md` + 12.6, `ap-mau-quyen.py` (chờ [OWNER]), phát hành `13.38.0` (CHANGELOG gồm mục 6.5 điểm 4a); sau đó `HD-0019`, `KN-0023` (tsumind: đổi tên gói kho gãy CI bên dùng,
 > tệp đã ký cần `.prettierignore` ⇒ `PACKAGING.md` + mẫu `lien-tuc-khoa`; đã nhận 05/12, chưa làm).
+> `HD-0022` (tsulink, CHẶN mã tsulink ADR-0010): `LOCAL_SYNC.md` mục 2 ghi nhóm khoá lai `X25519MLKEM768` + gạch "Thay khoá thiết bị",
+> bài học ghim `kx_groups` (rustls 0.23.48 đổi mặc định ring sang P-384) - nhận 05/12, ưu tiên ngay sau AD22.
 
 > **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
 > ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
