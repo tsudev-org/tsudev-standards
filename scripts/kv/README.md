@@ -67,6 +67,19 @@ tsu-kv dat-khoa may-dieu-phoi
 Sau đó xoá token khỏi clipboard (Win+V → Clear all) và ghi sổ hạn (agent ghi được: `so-han.py them`, tên token, hạn 90 ngày).
 Không có terminal riêng: báo agent chạy `tsu-nhan-bi-mat` (clipboard, tự dọn Win+V) - đường dự phòng.
 
+**1.4 Kho của khách** (ADR-0007 mục 3 điểm 9, phiếu XD-0012) - bí mật khách KHÔNG vào tổ chức TsuMIND. Ví dụ UBND (`xanuicam.vn`):
+
+1. Thanh bên trái: **New organization** → tên `UBND`, gói **Free**, máy chủ US (cùng `vault.bitwarden.com`). Bật Secrets Manager.
+2. **Projects** → tạo `ubnd-ha-tang`.
+3. **Secrets** → nhập token Cloudflare của tài khoản UBND theo tên bó ở phiếu XD-0012 mục 2: `UBND_CLOUDFLARE_TEN_MIEN__CLOUDFLARE_API_TOKEN`,
+   `UBND_CLOUDFLARE_BAO_VE__...`, `UBND_CLOUDFLARE_PAGES__...`, `UBND_CLOUDFLARE_CHI_DOC__...` (+ `__CLOUDFLARE_ACCOUNT_ID` nếu script cần),
+   ghi chú `han=YYYY-MM-DD`.
+4. **Machine accounts** → `may-ubnd`, quyền **Can read** project `ubnd-ha-tang`; access token hạn 90 ngày.
+5. Terminal WSL riêng, đứng TRONG repo khách (bước tự kiểm cũng qua luật repo): `cd ~/projects/ubnd && tsu-kv dat-khoa may-ubnd`, rồi ghi sổ hạn.
+
+Agent repo `xanuicam/ubnd` dùng: `tsu-kv --tai-khoan may-ubnd chay ubnd-cloudflare-ten-mien -- node scripts/cloudflare-chuan-hoa-ten-mien.mjs`.
+`may-ubnd` gọi từ repo khác bị từ chối trước khi đọc access token.
+
 ## 2. Agent cài và dùng
 
 ```bash

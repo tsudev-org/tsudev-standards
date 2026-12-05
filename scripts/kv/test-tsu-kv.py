@@ -13,7 +13,8 @@ json.dump({"projects": [{"id": "p1", "name": "tsumind-doc"}], "secrets": [
     {"id": "s1", "projectId": "p1", "key": "CLOUDFLARE_TSUMIND_CHI_DOC__CLOUDFLARE_API_TOKEN", "value": V1, "note": "han=2027-03-02"},
     {"id": "s2", "projectId": "p1", "key": "CLOUDFLARE_TSUMIND_CHI_DOC__CLOUDFLARE_ACCOUNT_ID", "value": V2, "note": ""},
     {"id": "s3", "projectId": "p1", "key": "LA__X", "value": V3, "note": ""},
-    {"id": "s4", "projectId": "p1", "key": "khong-quy-uoc", "value": "zzz-not-real", "note": ""}]}, open(FX, "w"))
+    {"id": "s4", "projectId": "p1", "key": "khong-quy-uoc", "value": "zzz-not-real", "note": ""},
+    {"id": "s5", "projectId": "p1", "key": "UBND_CLOUDFLARE_TEN_MIEN__CLOUDFLARE_API_TOKEN", "value": V1, "note": ""}]}, open(FX, "w"))
 FAKE = H + "/bws"
 open(FAKE, "w").write(f"""#!/usr/bin/env python3
 import json, os, sys
@@ -56,6 +57,42 @@ c, o = run("chay", "cloudflare-tsumind-chi-doc", "--", "python3", "-c",
 chk("chay tiêm biến, không lộ access token", c == 0 and sach(o))
 c, o = run("chay", "la", "--", "printenv"); chk("chay printenv bị từ chối", c == 1 and sach(o))
 c, o = run("chay", "la", "--", "env"); chk("chay env bị từ chối", c == 1)
+# Tài khoản kho của khách (XD-0012, ADR-0007 mục 3 điểm 9): `may-ubnd` chỉ dùng được trong repo xanuicam/ubnd.
+fd = os.open(CFG + "/bws-may-ubnd.env", os.O_CREAT | os.O_WRONLY, 0o600); os.write(fd, f"BWS_ACCESS_TOKEN={TOK}\n".encode()); os.close(fd)
+def repo_gia(ten, url):
+    d = os.path.join(H, ten); os.makedirs(d)
+    subprocess.run(["git", "init", "-q", d], check=True)
+    subprocess.run(["git", "-C", d, "remote", "add", "origin", url], check=True)
+    return d
+R_UBND = repo_gia("ubnd", "https://github.com/xanuicam/ubnd.git")
+R_SSH = repo_gia("ubnd-ssh", "git@github.com:xanuicam/ubnd.git")
+R_KHAC = repo_gia("khac", "https://github.com/tsumind-org/tsufiles.git")
+R_GIA = repo_gia("gia", "https://github.com/xanuicam/ubnd-app.git")
+B_UBND = "ubnd-cloudflare-ten-mien"; TKU = ("--tai-khoan", "may-ubnd")
+c, o = run(*TKU, "nap", B_UBND, "--luu", H + "/u1.env", cwd=R_UBND); chk("may-ubnd nạp được trong đúng repo", c == 0 and sach(o))
+c, o = run(*TKU, "kiem", cwd=R_SSH); chk("may-ubnd nhận remote SSH", c == 0)
+c, o = run(*TKU, "nap", B_UBND, "--luu", H + "/u3.env", cwd=R_KHAC)
+chk("may-ubnd bị từ chối ở repo khác", c == 1 and "xanuicam/ubnd" in o and not os.path.exists(H + "/u3.env") and sach(o))
+c, o = run(*TKU, "liet-ke", cwd=R_GIA); chk("may-ubnd từ chối repo tên gần giống", c == 1)
+c, o = run(*TKU, "chay", B_UBND, "--", "true", cwd=H); chk("may-ubnd bị từ chối ngoài git", c == 1 and "không xác định" in o)
+c, o = run("kiem", cwd=R_KHAC); chk("tài khoản TsuMIND không bị luật repo khách ảnh hưởng", c == 0)
+os.makedirs(R_UBND + "/scripts/con")
+c, o = run(*TKU, "kiem", cwd=R_UBND + "/scripts/con"); chk("may-ubnd đạt trong thư mục con của repo", c == 0)
+R_USER = repo_gia("ubnd-user", "https://bot@github.com/XanuiCam/UBND.git")
+c, o = run(*TKU, "kiem", cwd=R_USER); chk("may-ubnd nhận URL có user@ + chữ hoa", c == 0)
+R_EVIL = repo_gia("evil", "https://evil.example/github.com/xanuicam/ubnd")
+c, o = run(*TKU, "kiem", cwd=R_EVIL); chk("may-ubnd từ chối URL giả chèn github.com", c == 1)
+ENV_NOGIT = dict(ENV, PATH="/nonexistent")
+r = subprocess.run([sys.executable, KV, *TKU, "kiem"], env=ENV_NOGIT, capture_output=True, text=True, cwd=R_UBND)
+chk("may-ubnd từ chối khi không có git", r.returncode == 1)
+fd = os.open(CFG + "/ubnd-cloudflare-ten-mien.env", os.O_CREAT | os.O_WRONLY, 0o600); os.write(fd, b"CLOUDFLARE_API_TOKEN=test-token-not-real-ubnd\n"); os.close(fd)
+O2 = CFG + "/bws/nhap-khach.json"
+c, o = run("tao-tep-nhap", "--ra", O2, "ubnd-cloudflare-ten-mien=tsumind-ghi"); chk("tao-tep-nhap: bó khách vào project TsuMIND bị từ chối", c == 1 and not os.path.exists(O2))
+c, o = run("tao-tep-nhap", "--ra", O2, "cloudflare-tsumind-chi-doc=ubnd-ha-tang"); chk("tao-tep-nhap: bó TsuMIND vào project khách bị từ chối", c == 1 and not os.path.exists(O2))
+c, o = run("tao-tep-nhap", "--ra", O2, "ubnd-cloudflare-ten-mien=ubnd-ha-tang", H + "/la.env=tsumind-ghi")
+chk("tao-tep-nhap: trộn kho khách + TsuMIND bị từ chối", c == 1 and "trộn" in o and not os.path.exists(O2))
+c, o = run("tao-tep-nhap", "--ra", O2, "ubnd-cloudflare-ten-mien=ubnd-ha-tang"); chk("tao-tep-nhap: bó khách vào đúng project khách", c == 0 and sach(o))
+run("xoa-tep-nhap", O2)
 os.chmod(CFG + "/bws-may-agent-doc.env", 0o644)
 c, o = run("kiem"); chk("token quyền 644 bị từ chối", c == 1 and "600" in o)
 os.chmod(CFG + "/bws-may-agent-doc.env", 0o600)
