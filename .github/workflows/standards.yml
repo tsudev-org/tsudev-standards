@@ -85,6 +85,9 @@ jobs:
       - name: Ngoại lệ upstream của mục 7.1 hoạt động đúng
         run: ./scripts/test-upstream-exempt.sh
 
+      - name: Ngoại lệ bó Sigstore của mục 7.1 hoạt động đúng (XD-0011)
+        run: ./scripts/test-sigstore-exempt.sh
+
       - name: Cổng mục 3c bắt mã nguồn bị .gitignore giấu (GI1)
         run: ./scripts/test-check-ignored-source.sh
 
