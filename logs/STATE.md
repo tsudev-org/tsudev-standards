@@ -25,7 +25,10 @@
 > tsutramon, quansu-xanuicam, homebrew-tap, scoop-bucket; bỏ `ubnd*`); điền Kết quả XD-0003, HD-0015/0016/0017, KN-0024, XD-0006. Phần còn lại
 > của HD-0017 (hook + cổng dấu vết AI) ⇒ Phase `DV1`. [OWNER] vẫn: cài bản sao công cụ + áp mẫu quyền (`autoMode`/`attribution` thêm tay
 > hoặc cho phép agent sửa `ap-mau-quyen.py`). `logs/lanes/` (README rỗng, không rõ nguồn) để nguyên, không commit.
-> **Bước tiếp**: gộp PR `13.38.0` + gắn thẻ `v13.38.0` + GitHub Release; rồi `HD-0022` (ưu tiên), `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+> Rà độc lập lần 1 CHẶN (`Bash(tsu-kv *)` cho `tsu-kv chay x -- <lệnh>` lách mọi deny) ⇒ đã sửa (bae1d16). Phiếu mới: `LO-0015` (tsudisk: hook
+> `ghi-github-guard` timeout 25s gọi `kiem-tai-khoan-may.sh` quá giờ trên WSL2, chặn nhầm `git push`; đề xuất cache ĐẠT 10 phút + timeout 60s).
+> **Bước tiếp**: gộp PR #287 `13.38.0` + gắn thẻ `v13.38.0` + GitHub Release; rồi `HD-0022` (ưu tiên), `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+> Theo dõi sau: `quyen-guard.py` coi `tsu-kv chay ... --` là lớp bọc (bóc phần sau `--`) để deny áp được cả khi bộ phân loại cho qua.
 
 > **05/12/2026 (AD22 tiếp, ngữ cảnh 2)**: xong `duyet-moi-truong.py` (34 ca, cổng 6d, mẫu quyền allow + `autoMode.allow`), KN-0024 vào
 > `duyet-pr.py --gop` (từ chối base khác nhánh mặc định + kiểm commit gộp nằm trong `main`, 40/40), `AGENT_PROTOCOL` v2.29.0 4d/4e/4f,
