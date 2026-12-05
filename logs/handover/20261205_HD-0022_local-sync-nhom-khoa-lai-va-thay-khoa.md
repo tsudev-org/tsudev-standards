@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0022 (`HD` hợp đồng dùng chung - chuẩn `LOCAL_SYNC.md`)
 - **Từ**: tsulink (phiên Phase N2, phiếu `DP-0007`) - **Đến**: tsumind-standards
 - **Thời điểm**: 08:10 05/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (05/12/2026, bộ quy ước `13.39.0`)
 - **Ưu tiên / hạn**: vừa - chặn Phase N2b của tsulink (thay khoá thiết bị), không chặn phát hành
 - **AKB**: `SES-20261205-0700-e1f8` (tsulink)
 
@@ -19,19 +19,19 @@ tsulink Phase N2 (phiếu `DP-0007` mục N2, "mật mã cho tương lai"):
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] `LOCAL_SYNC.md` mục 2, gạch "Vận chuyển": thêm "Trao đổi khoá: `X25519MLKEM768` ưu tiên, `X25519` dự phòng (tương thích bản
+- [x] `LOCAL_SYNC.md` mục 2, gạch "Vận chuyển": thêm "Trao đổi khoá: `X25519MLKEM768` ưu tiên, `X25519` dự phòng (tương thích bản
       cũ); ghim tường minh, không dựa vào mặc định của nhà cung cấp TLS. Chữ ký chứng thư giữ ECDSA P-256/Ed25519; ML-DSA
       chờ rustls/nền tảng ổn định."
-- [ ] `LOCAL_SYNC.md` mục 2, gạch mới "Thay khoá thiết bị" (tóm tắt ADR-0010 tsulink):
+- [x] `LOCAL_SYNC.md` mục 2, gạch mới "Thay khoá thiết bị" (tóm tắt ADR-0010 tsulink):
   - Khoá cũ ký khoá mới: phần mở rộng X.509 không tới hạn `TsuLinkRotation` trong chứng thư mới, chuỗi tối đa 4 bước, mỗi bước
     = chứng thư cũ + `issued_at` + chữ ký khoá cũ trên `"tsulink-rotate/1" ‖ SHA-256(chứng thư cũ) ‖ SHA-256(SPKI khoá kế) ‖ issued_at`.
   - Bên kia kiểm chuỗi từ vân tay đang ghim, chuyển nguyên tử sang vân tay mới (giữ tên, quyền - không nâng quyền được, con
     trỏ); vân tay cũ vào danh sách đã thay (180 ngày, chỉ để từ chối); vân tay đã thay/đã gỡ không là gốc chuỗi.
   - Mất khoá (cài lại không sao lưu, máy mất) ⇒ ghép đôi lại; máy mất ⇒ gỡ trên các máy còn lại. Không có khôi phục không chứng minh.
   - App hiện thông báo khi một thiết bị đổi khoá; bản cũ không hiểu phần mở rộng ⇒ từ chối như vân tay lạ, ghép đôi lại.
-- [ ] Mục 10 (kiểm thử) thêm: hai bản mới thật sự thương lượng `X25519MLKEM768`; thay khoá đúng chuỗi ⇒ nhận, chuỗi sai/từ vân
+- [x] Mục 10 (kiểm thử) thêm: hai bản mới thật sự thương lượng `X25519MLKEM768`; thay khoá đúng chuỗi ⇒ nhận, chuỗi sai/từ vân
       tay đã gỡ ⇒ từ chối; tắt giữa lúc chuyển ⇒ không mất trạng thái.
-- [ ] OID cho phần mở rộng: tsulink đề xuất UUID-OID `2.25.<uuid>` (không phải đăng ký, chi phí 0) - bộ quy ước chốt.
+- [x] OID cho phần mở rộng: tsulink đề xuất UUID-OID `2.25.<uuid>` (không phải đăng ký, chi phí 0) - bộ quy ước chốt.
 
 ## 3. Bằng chứng
 
@@ -66,6 +66,10 @@ tsulink Phase N2 (phiếu `DP-0007` mục N2, "mật mã cho tương lai"):
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: `LOCAL_SYNC.md` v1.1.0 (bộ quy ước `13.39.0`): mục 2 gạch "Trao đổi khoá TLS" + "Thay khoá thiết bị", mục 10 kiểm thử.
+  Đồng ý thiết kế ADR-0010; OID chốt `2.25.104718960851444369875132782593149105057` (UUID `4ec82364-0466-4744-b0e3-88ea1c6df3a1`).
+- **Ngày**: 05/12/2026
+- **Ghi chú cho phiên gửi**: chuẩn siết thêm, ADR-0010 cần khớp: (1) khoá đích của chuỗi `MUST NOT` là vân tay đã thay/đã gỡ hoặc
+  vân tay của thiết bị khác đã ghép đôi; (2) thuật toán khoá đích chỉ trong danh sách cho phép (không hạ cấp); (3) phần mở rộng
+  > 8 KiB ⇒ từ chối trước khi phân tích; (4) thông báo thay khoá cho người dùng là `MUST` (không chỉ "nên"). Ca kiểm thử tương ứng ở
+  mục 10. Có thể chuyển ADR-0010 sang Chấp nhận và làm Phase N2b.
