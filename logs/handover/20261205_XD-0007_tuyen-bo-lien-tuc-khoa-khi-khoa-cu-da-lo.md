@@ -59,8 +59,9 @@ cũng được). Cần bộ quy ước chốt khuôn:
   1. Khoá cũ khai `changed: true, status: retiring|retired, reason: compromised_suspected, replaced_by, retire_date`; khoá mới
      `changed: true, replaces`. Ký bằng khoá MỚI (và mọi khoá giữ nguyên). Khoá cũ **KHÔNG ký** - có `.sig` của nó thì cổng trượt.
   2. Neo tin cậy `trust_anchors` (bắt buộc khi có khoá nghi lộ): `https` đúng `https://tsumind.com/.well-known/tsumind/key-continuity/tsumind.json`
-     + ít nhất một trong `sigstore` (khuyến nghị: CI `tsumind-org/tsumind` ký keyless, bó `tsumind.json.sigstore.json`, CI website chạy
-     `--sigstore`), `pinned-in-app` (`apps` = các app đã ghim `tsu-versions-2026b` theo HD-0029), `signed-git-tag`.
+     + **`sigstore` bắt buộc**: workflow của `tsumind-org/tsumind` (nhánh `main` hoặc thẻ) ký keyless, bó `tsumind.json.sigstore.json`,
+     CI website chạy `kiem-lien-tuc-khoa.py --sigstore` (cần `cosign`). `pinned-in-app` (app đã ghim `tsu-versions-2026b`, HD-0029) chỉ là
+     lời khai bổ sung. Khoá cũ `compromised_suspected` được `retiring` (máy chủ còn ký bản kê tới `retire_date`).
   3. `kiem-lien-tuc-khoa.py` nhận khuôn mới; `v: 1` giữ nguyên. Câu `statement` còn "mọi khoá ... giữ nguyên" khi có khoá đổi ⇒ trượt.
 - **Ngày**: 05/12/2026
 - **Ghi chú cho phiên gửi**: sau khi đồng bộ `.standards` lên `13.42.0`, sửa `docs/key-continuity/tsumind.json` sang `v: 2`: hai khoá cũ

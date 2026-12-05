@@ -15,10 +15,13 @@ MINOR (phiếu XD-0007 từ tsumind, chặn DP-0005 hạn 18/12): **tuyên bố 
 - `DISTRIBUTION_TRUST.md` v1.7.0 mục 2.1 điểm 5: khuôn `v: 2` ghi lại việc đổi tên KÈM xoay khoá chủ dự án đã quyết. Khoá cũ
   `status: retiring|retired` + `reason` + `replaced_by` + `retire_date`, khoá mới `replaces`. `reason: routine` ⇒ khoá cũ ký chéo (P7-T08);
   `compromised_suspected|compromised` ⇒ khoá cũ KHÔNG ký (chữ ký của khoá có thể đã lộ không chứng minh gì) và tệp phải khai `trust_anchors`:
-  neo `https` đúng URL công bố + ít nhất một trong `sigstore` (keyless CI `tsumind-org`), `pinned-in-app`, `signed-git-tag`.
+  neo `https` đúng URL công bố + neo `sigstore` (keyless CI của chính repo sản phẩm, nhánh `main`/thẻ) được `cosign verify-blob` kiểm; `pinned-in-app`,
+  `signed-git-tag` chỉ là lời khai bổ sung. `compromised` (đã xác nhận) phải `retired`.
 - `kiem-lien-tuc-khoa.py`: nhận `v: 2`; trượt khi khoá nghi lộ có `.sig`, cặp cũ/mới không trỏ khớp hoặc khác `purpose`, thiếu neo, `v: 2` không
   khoá nào đổi, câu tuyên bố còn "mọi khoá giữ nguyên"; cờ `--sigstore` kiểm bó `<ma>.json.sigstore.json` bằng `cosign verify-blob`. `v: 1`
-  giữ nguyên luật cũ. Kiểm thử 55 ⇒ 80 ca.
+  giữ nguyên luật cũ. Mọi khuôn: hai khoá trùng vân tay ⇒ trượt; `v` phải là số nguyên; ngày đúng `YYYY-MM-DD`; trường sai kiểu
+  ⇒ thoát 1 thay vì traceback. Rà độc lập (subagent opus) lần 1 CHẶN 2 lỗi (khoá mới trùng khoá lộ; neo không kiểm được) - đã sửa.
+  Kiểm thử 55 ⇒ 98 ca (cosign giả cho luồng `--sigstore`).
 - `templates/lien-tuc-khoa/README.md`: mục khuôn `v: 2` + lệnh kiểm Sigstore cho người dùng. Khuyến nghị sản phẩm mới ghim sẵn 2 khoá (hiện
   hành + dự phòng ngoại tuyến).
 

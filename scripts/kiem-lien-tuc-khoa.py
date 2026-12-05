@@ -27,8 +27,12 @@ Khuôn `v: 2` (từ 13.42.0, phiếu XD-0007) - đổi tên KÈM xoay khoá. M�
   retiring  đang thôi dùng (máy chủ còn ký tới `retire_date`), retired = đã thôi: `changed: true`, `replaced_by`, `reason`.
             reason `routine` (khoá cũ còn tin được) ⇒ PHẢI ký chéo (P7-T08).
             reason `compromised_suspected` | `compromised` ⇒ KHÔNG được ký (chữ ký của khoá có thể đã lộ không chứng minh gì;
-            có tệp `.sig` cho khoá đó ⇒ trượt) và tệp PHẢI khai `trust_anchors` >= 2 neo không phụ thuộc khoá đó
-            (bắt buộc neo `https` đúng URL công bố + ít nhất một neo `sigstore` | `pinned-in-app` | `signed-git-tag`).
+            có tệp `.sig` cho khoá đó ⇒ trượt) và tệp PHẢI khai `trust_anchors`: neo `https` đúng URL công bố + neo `sigstore`
+            (ghim repo `rename.repo_to`, nhánh main hoặc thẻ) - neo DUY NHẤT công cụ kiểm được bằng mật mã; thoát 0 chỉ khi chạy
+            `--sigstore` và bó hợp lệ (không cờ: nháp thoát 3, chính thức thoát 1). `pinned-in-app`/`signed-git-tag` chỉ là
+            lời khai bổ sung, không thay được sigstore. `compromised` (đã xác nhận) phải `retired`; `retiring` chỉ cho
+            `compromised_suspected` (máy chủ còn ký tới `retire_date` để app cũ chuyển sang khoá mới).
+Mọi khuôn: hai khoá trùng vân tay ⇒ trượt (khoá "mới" không được là khoá cũ đổi id).
 
 Thoát: 0 = đạt; 1 = sai khuôn/vân tay/chữ ký; 2 = lỗi dùng/thiếu công cụ; 3 = (--nhap) khuôn đạt nhưng còn thiếu chữ ký.
 Không bao giờ đọc hay in khoá riêng: tệp chứa dấu hiệu khoá riêng bị từ chối ngay.
@@ -344,17 +348,37 @@ _NEO = {
 }
 
 
+_NGAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def la_ngay(v) -> bool:
+    if not (isinstance(v, str) and _NGAY.match(v)):
+        return False
+    try:
+        _dt.date.fromisoformat(v)
+    except ValueError:
+        return False
+    return True
+
+
+def _chuoi(v) -> str | None:
+    return v if isinstance(v, str) else None
+
+
 def trang_thai(k: dict) -> str:
-    return k.get("status", "active")
+    v = k.get("status", "active")
+    return v if isinstance(v, str) else "?"
 
 
 def phai_ky(k: dict) -> bool:
     """Khoá nào phải ký tuyên bố: khoá đang dùng + khoá cũ thôi dùng theo kế hoạch (ký chéo). Khoá nghi lộ thì KHÔNG."""
-    return not (trang_thai(k) != "active" and k.get("reason") in _LY_DO_LO)
+    return not (trang_thai(k) != "active" and _chuoi(k.get("reason")) in _LY_DO_LO)
 
 
 def co_khoa_lo(du_lieu: dict) -> bool:
-    return any(isinstance(k, dict) and trang_thai(k) != "active" and k.get("reason") in _LY_DO_LO for k in du_lieu.get("keys", []))
+    keys = du_lieu.get("keys")
+    return isinstance(keys, list) and any(
+        isinstance(k, dict) and trang_thai(k) != "active" and _chuoi(k.get("reason")) in _LY_DO_LO for k in keys)
 
 
 def _quet_khoa_rieng(obj, duong="") -> list[str]:
@@ -376,6 +400,8 @@ def kiem_khuon(du_lieu: dict) -> list[str]:
         return ["tệp phải là một đối tượng JSON"]
     loi += _quet_khoa_rieng(du_lieu)
     phien_ban = du_lieu.get("v")
+    if type(phien_ban) is not int:  # loại True (== 1) và 2.0
+        phien_ban = None
     v2 = phien_ban == 2
     thua = set(du_lieu) - (_KHOA_GOC_V2 if v2 else _KHOA_GOC)
     if thua:
@@ -387,10 +413,7 @@ def kiem_khuon(du_lieu: dict) -> list[str]:
     sp = du_lieu.get("product")
     if not isinstance(sp, str) or not _KEBAB.match(sp):
         loi.append("'product' phải là mã sản phẩm kebab-case")
-    ngay = du_lieu.get("effective_date")
-    try:
-        _dt.date.fromisoformat(ngay)  # type: ignore[arg-type]
-    except (TypeError, ValueError):
+    if not la_ngay(du_lieu.get("effective_date")):
         loi.append("'effective_date' phải là ngày YYYY-MM-DD")
     rn = du_lieu.get("rename")
     if not isinstance(rn, dict):
@@ -415,6 +438,7 @@ def kiem_khuon(du_lieu: dict) -> list[str]:
         loi.append("'keys' phải là danh sách khác rỗng")
         return loi
     ids = set()
+    van_tay_da_thay: dict[str, str] = {}
     theo_id: dict[str, dict] = {}
     for i, k in enumerate(keys):
         nhan = f"keys[{i}]"
@@ -454,6 +478,11 @@ def kiem_khuon(du_lieu: dict) -> list[str]:
                 continue
             if k.get("fingerprint") != tinh:
                 loi.append(f"{nhan}.fingerprint không khớp khoá công khai (tính được {tinh})")
+            if tinh in van_tay_da_thay:
+                loi.append(f"{nhan}: trùng khoá công khai với '{van_tay_da_thay[tinh]}' - mỗi khoá chỉ khai một lần, khoá mới phải là"
+                           " khoá khác thật (không đổi id khoá cũ)")
+            else:
+                van_tay_da_thay[tinh] = str(kid)
     if v2:
         loi += _kiem_xoay(du_lieu, keys, theo_id)
     return loi
@@ -468,6 +497,11 @@ def _kiem_xoay(du_lieu: dict, keys: list, theo_id: dict[str, dict]) -> list[str]
             continue
         nhan = f"keys[{i}]"
         tt = trang_thai(k)
+        for f in ("replaces", "replaced_by", "reason", "status", "retire_date"):
+            if f in k and not isinstance(k[f], str):
+                loi.append(f"{nhan}.{f} phải là chuỗi")
+        if any(f in k and not isinstance(k[f], str) for f in ("replaces", "replaced_by", "reason", "status")):
+            continue
         if tt not in _TRANG_THAI:
             loi.append(f"{nhan}.status phải thuộc {sorted(_TRANG_THAI)}")
             continue
@@ -494,9 +528,9 @@ def _kiem_xoay(du_lieu: dict, keys: list, theo_id: dict[str, dict]) -> list[str]
                 loi.append(f"{nhan}: khoá {tt} không có 'replaces'")
             if k.get("reason") not in _LY_DO:
                 loi.append(f"{nhan}.reason phải thuộc {sorted(_LY_DO)}")
-            try:
-                _dt.date.fromisoformat(k.get("retire_date"))  # type: ignore[arg-type]
-            except (TypeError, ValueError):
+            elif k.get("reason") == "compromised" and tt != "retired":
+                loi.append(f"{nhan}: khoá đã xác nhận lộ (compromised) phải 'retired' - không ký tiếp bằng khoá đó")
+            if not la_ngay(k.get("retire_date")):
                 loi.append(f"{nhan}.retire_date phải là ngày YYYY-MM-DD (ngày thôi ký bằng khoá này)")
             moi = theo_id.get(k.get("replaced_by"))  # type: ignore[arg-type]
             if moi is None or trang_thai(moi) != "active" or moi.get("replaces") != k.get("id"):
@@ -508,19 +542,20 @@ def _kiem_xoay(du_lieu: dict, keys: list, theo_id: dict[str, dict]) -> list[str]
         loi.append("'statement' nói mọi khoá giữ nguyên nhưng tệp có khoá đổi - viết lại câu tuyên bố cho đúng")
     neo = du_lieu.get("trust_anchors")
     if neo is not None or co_khoa_lo(du_lieu):
-        loi += _kiem_neo(neo, du_lieu.get("product"), bat_buoc=co_khoa_lo(du_lieu))
+        rn = du_lieu.get("rename") if isinstance(du_lieu.get("rename"), dict) else {}
+        loi += _kiem_neo(neo, du_lieu.get("product"), _chuoi(rn.get("repo_to")) or "", bat_buoc=co_khoa_lo(du_lieu))
     return loi
 
 
-def _kiem_neo(neo, sp, bat_buoc: bool) -> list[str]:
+def _kiem_neo(neo, sp, repo_to: str, bat_buoc: bool) -> list[str]:
     loi: list[str] = []
     if not isinstance(neo, list) or not neo:
-        return ["có khoá nghi lộ ⇒ 'trust_anchors' phải là danh sách >= 2 neo không phụ thuộc khoá đó"] if bat_buoc else [
+        return ["có khoá nghi lộ ⇒ 'trust_anchors' phải là danh sách gồm neo https + sigstore"] if bat_buoc else [
             "'trust_anchors' phải là danh sách khác rỗng"]
     loai: list[str] = []
     for i, n in enumerate(neo):
         nhan = f"trust_anchors[{i}]"
-        if not isinstance(n, dict) or n.get("type") not in _NEO:
+        if not isinstance(n, dict) or _chuoi(n.get("type")) not in _NEO:
             loi.append(f"{nhan}.type phải thuộc {sorted(_NEO)}")
             continue
         t = n["type"]
@@ -530,9 +565,11 @@ def _kiem_neo(neo, sp, bat_buoc: bool) -> list[str]:
         if t == "https" and n.get("url") != _URL_CONG_BO.format(sp=sp):
             loi.append(f"{nhan}.url phải là {_URL_CONG_BO.format(sp=sp)}")
         if t == "sigstore":
-            if not (isinstance(n.get("identity"), str) and n["identity"].startswith("https://github.com/tsumind-org/")
-                    and "/.github/workflows/" in n["identity"] and "@refs/" in n["identity"]):
-                loi.append(f"{nhan}.identity phải là https://github.com/tsumind-org/<repo>/.github/workflows/<tệp>@refs/...")
+            mau = re.compile("^" + re.escape(repo_to) + r"/\.github/workflows/[A-Za-z0-9._-]+\.ya?ml@refs/(heads/main|tags/[A-Za-z0-9._-]+)$")
+            if not (repo_to.startswith("https://github.com/tsumind-org/") and isinstance(n.get("identity"), str)
+                    and mau.match(n["identity"])):
+                loi.append(f"{nhan}.identity phải là {repo_to or '<rename.repo_to>'}/.github/workflows/<tệp>.yml@refs/heads/main"
+                           " (hoặc @refs/tags/<thẻ>) - ghim đúng repo sản phẩm trong tsumind-org")
             if n.get("issuer") != _ISSUER_GITHUB:
                 loi.append(f"{nhan}.issuer phải là {_ISSUER_GITHUB}")
         if t == "pinned-in-app" and not (isinstance(n.get("apps"), list) and n["apps"]
@@ -546,8 +583,9 @@ def _kiem_neo(neo, sp, bat_buoc: bool) -> list[str]:
     if bat_buoc:
         if "https" not in loai:
             loi.append("có khoá nghi lộ ⇒ cần neo 'https' (URL công bố trên tsumind.com)")
-        if not set(loai) & {"sigstore", "pinned-in-app", "signed-git-tag"}:
-            loi.append("có khoá nghi lộ ⇒ cần thêm ít nhất một neo sigstore | pinned-in-app | signed-git-tag ngoài HTTPS")
+        if "sigstore" not in loai:
+            loi.append("có khoá nghi lộ ⇒ cần neo 'sigstore' (neo duy nhất cổng kiểm được bằng mật mã; pinned-in-app/signed-git-tag"
+                       " chỉ là lời khai bổ sung)")
     return loi
 
 
@@ -593,6 +631,9 @@ def kiem_sigstore(tep: Path, du_lieu: dict, bat_buoc: bool, nhap: bool) -> tuple
     if not bo.is_file():
         return ([] if nhap else [f"thiếu bó Sigstore {bo.name} (neo sigstore đã khai)"]), [bo.name], []
     if not bat_buoc:
+        if co_khoa_lo(du_lieu):
+            ly_do = f"có khoá nghi lộ ⇒ bó {bo.name} PHẢI được kiểm - chạy thêm --sigstore"
+            return ([] if nhap else [ly_do]), ([f"{bo.name} (chưa kiểm, cần --sigstore)"] if nhap else []), []
         return [], [], [f"bó {bo.name} có nhưng CHƯA kiểm - CI chạy thêm --sigstore"]
     if not shutil.which("cosign"):
         raise RuntimeError("--sigstore cần cosign trên PATH")
