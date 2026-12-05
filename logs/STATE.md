@@ -1002,6 +1002,8 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - **`13.46.1`** (LO-0018 từ tsudev, ĐÓNG): mẫu `bao-ve-ban-quyen-tu-kiem.yml` thêm lại path workflow cổng + chú thích; bỏ dòng
+  trống cuối `bao-ve-ban-quyen.yml`.
 - 05/12/2026 - **Chủ dự án chốt "toàn quyền agent, giữ 4 rào chắn"** (Zero Secret Exposure; khoá ký/updater; không `--admin`/force-push/
   xoá-đổi tên repo, CI xanh; cảnh báo bảo mật sửa rồi đóng). Gộp phiếu XD-0013 (tsuscan). **Bước tiếp**: phiên mới làm theo
   `logs/handover/20261205_BG-0004_toan-quyen-agent-giu-4-rao-chan.md` (ADR-0024, `duyet-pr.py`, mẫu quyền, ruleset, phiếu HD mọi repo).
