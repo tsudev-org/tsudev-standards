@@ -3,6 +3,15 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **06/12/2026 (Phase BQ24 XONG phần agent, `13.47.0`, nhánh `feat/bq24-doi-ten-check`)**: #308 (`v13.46.0`) + #309 (`v13.46.1`, LO-0018)
+> đã gộp, thẻ + Release đủ. `ruleset-mau.py --doi-check CU=MOI` + sửa câu báo ca phải sửa tay. Phiếu HD-0039 + 20 phiếu con HD-0040..0059
+> (sync, đổi dòng bản quyền, gỡ "chờ chủ dự án", gộp PR treo, B.1b, đổi check `Quy ước tsudev`). XD-0013, XD-0015 ĐÓNG.
+> 👤 [OWNER] còn lại của BQ24: (1) `ap-mau-quyen.py --ghi` + cài lại hook - bản `duyet-pr.py` đã cài trên máy vẫn trước ADR-0024
+> (đo 06/12, chưa có làn C cho giấy phép/Dependabot); (2) sửa dòng ADR-0005 "Tệp nhạy cảm ⇒ chờ chủ dự án" trong CLAUDE.md toàn máy;
+> (3) khi tsuscan/sound-db/tsusync mở PR đổi tên job: `GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi
+> --repo <r> --doi-check "Quy ước tsudev=Quy ước TsuMIND"`; (4) `tsufiles-assets` chưa có ruleset luật PR (tạo tay).
+> **Bước tiếp**: KN-0028 (lệnh duyệt/gộp đứng riêng + hook gợi ý), DP-0008 (hạn trước 25/12), rồi hàng đợi cũ.
+
 > **05/12/2026 (Phase BQ24 / BG-0004 ĐANG LÀM, `13.46.0`, PR #308, nhánh `feat/bg-0004-toan-quyen-agent`)**: ADR-0024 (toàn quyền, giữ 4 rào
 > chắn), `duyet-pr.py` bỏ thoát 3 + làn Dependabot (80/80), `scripts/ruleset-mau.py` (đo: 14 ruleset 0 người duyệt, trái ADR-0011), tài liệu.
 > Cổng kiểm đạt. Rà opus lần 1 CHẶN 2 lối lọt Dependabot (tiêu đề sửa được; commit giả email) + 5 điểm ⇒ đã sửa hết (`c8bac6a`, test 91/91).
