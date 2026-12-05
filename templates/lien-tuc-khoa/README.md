@@ -66,7 +66,7 @@ Dùng khi chủ dự án đã quyết xoay một hay nhiều khoá trước lúc
 | khoá cũ | `changed: true`, `reason` (`routine`/`compromised_suspected`/`compromised`), `replaced_by` trỏ khoá active cùng `purpose`, `retire_date` |
 | khoá mới | `changed: true`, `replaces` trỏ ngược khoá cũ; vân tay khác mọi khoá trong tệp (cổng bắt trùng) |
 | chữ ký | khoá active ký; `routine` thì khoá cũ ký chéo; khoá nghi lộ KHÔNG ký |
-| `trust_anchors` | bắt buộc khi có khoá nghi lộ: `{"type":"https","url":"https://tsumind.com/.well-known/tsumind/key-continuity/<ma>.json"}` + `{"type":"sigstore","identity":"<rename.repo_to>/.github/workflows/<tệp>.yml@refs/heads/main","issuer":"https://token.actions.githubusercontent.com"}` (hoặc `@refs/tags/<thẻ>`). Thêm tuỳ chọn (lời khai, cổng không kiểm): `{"type":"pinned-in-app","apps":["<ma>"]}`, `{"type":"signed-git-tag","repo":"https://github.com/...","tag":"..."}` |
+| `trust_anchors` | bắt buộc khi có khoá nghi lộ: `{"type":"https","url":"https://tsumind.com/.well-known/tsumind/key-continuity/<ma>.json"}` + `{"type":"sigstore","identity":"https://github.com/tsumind-org/<ma>/.github/workflows/<tệp>.yml@refs/heads/main","issuer":"https://token.actions.githubusercontent.com"}` (chỉ `main`; `rename.repo_to` phải là `https://github.com/tsumind-org/<ma>`). Thêm tuỳ chọn (lời khai, cổng không kiểm): `{"type":"pinned-in-app","apps":["<ma>"]}`, `{"type":"signed-git-tag","repo":"https://github.com/...","tag":"..."}` |
 | `v: 2` | chỉ khi có ít nhất một khoá `changed: true`; không xoay ⇒ `v: 1` |
 
 Neo `sigstore`: CI repo ký keyless `cosign sign-blob --bundle <ma>.json.sigstore.json <ma>.json` (OIDC, không khoá dài hạn); website chạy

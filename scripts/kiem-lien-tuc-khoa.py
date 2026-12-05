@@ -28,7 +28,7 @@ Khuôn `v: 2` (từ 13.42.0, phiếu XD-0007) - đổi tên KÈM xoay khoá. M�
             reason `routine` (khoá cũ còn tin được) ⇒ PHẢI ký chéo (P7-T08).
             reason `compromised_suspected` | `compromised` ⇒ KHÔNG được ký (chữ ký của khoá có thể đã lộ không chứng minh gì;
             có tệp `.sig` cho khoá đó ⇒ trượt) và tệp PHẢI khai `trust_anchors`: neo `https` đúng URL công bố + neo `sigstore`
-            (ghim repo `rename.repo_to`, nhánh main hoặc thẻ) - neo DUY NHẤT công cụ kiểm được bằng mật mã; thoát 0 chỉ khi chạy
+            (ghim repo `tsumind-org/<product>` = `rename.repo_to`, chỉ nhánh main) - neo DUY NHẤT công cụ kiểm được bằng mật mã; thoát 0 chỉ khi chạy
             `--sigstore` và bó hợp lệ (không cờ: nháp thoát 3, chính thức thoát 1). `pinned-in-app`/`signed-git-tag` chỉ là
             lời khai bổ sung, không thay được sigstore. `compromised` (đã xác nhận) phải `retired`; `retiring` chỉ cho
             `compromised_suspected` (máy chủ còn ký tới `retire_date` để app cũ chuyển sang khoá mới).
@@ -565,11 +565,14 @@ def _kiem_neo(neo, sp, repo_to: str, bat_buoc: bool) -> list[str]:
         if t == "https" and n.get("url") != _URL_CONG_BO.format(sp=sp):
             loi.append(f"{nhan}.url phải là {_URL_CONG_BO.format(sp=sp)}")
         if t == "sigstore":
-            mau = re.compile("^" + re.escape(repo_to) + r"/\.github/workflows/[A-Za-z0-9._-]+\.ya?ml@refs/(heads/main|tags/[A-Za-z0-9._-]+)$")
-            if not (repo_to.startswith("https://github.com/tsumind-org/") and isinstance(n.get("identity"), str)
-                    and mau.match(n["identity"])):
-                loi.append(f"{nhan}.identity phải là {repo_to or '<rename.repo_to>'}/.github/workflows/<tệp>.yml@refs/heads/main"
-                           " (hoặc @refs/tags/<thẻ>) - ghim đúng repo sản phẩm trong tsumind-org")
+            # Ghim repo = tsumind-org/<product> (không tin repo_to tự khai) và CHỈ nhánh main có bảo vệ: thẻ thường không có ruleset,
+            # ai đẩy được thẻ ở repo đó sẽ chạy workflow tự viết xin id-token (rà độc lập lần 2).
+            repo_ghim = f"https://github.com/tsumind-org/{sp}"
+            mau = re.compile("^" + re.escape(repo_ghim) + r"/\.github/workflows/[A-Za-z0-9._-]+\.ya?ml@refs/heads/main$")
+            if repo_to != repo_ghim:
+                loi.append(f"{nhan}: neo sigstore cần rename.repo_to = {repo_ghim}")
+            elif not (isinstance(n.get("identity"), str) and mau.match(n["identity"])):
+                loi.append(f"{nhan}.identity phải là {repo_ghim}/.github/workflows/<tệp>.yml@refs/heads/main")
             if n.get("issuer") != _ISSUER_GITHUB:
                 loi.append(f"{nhan}.issuer phải là {_ISSUER_GITHUB}")
         if t == "pinned-in-app" and not (isinstance(n.get("apps"), list) and n["apps"]

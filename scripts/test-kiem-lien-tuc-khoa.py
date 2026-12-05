@@ -322,7 +322,11 @@ with tempfile.TemporaryDirectory() as td:
         ca(f"v2 sigstore danh tính {ten} ⇒ thoát 1", v2(x)[0] == 1)
     x = tuyen_bo_v2()
     x["trust_anchors"][1]["identity"] = "https://github.com/tsumind-org/spgia/.github/workflows/ky.yml@refs/tags/v1.2.0"
-    ca("v2 sigstore danh tính theo thẻ ⇒ đạt", v2(x)[0] == 0)
+    ca("v2 sigstore danh tính theo thẻ ⇒ thoát 1 (thẻ không có ruleset)", v2(x)[0] == 1)
+    x = tuyen_bo_v2()
+    x["rename"]["repo_to"] = "https://github.com/tsumind-org/repo-khac"
+    x["trust_anchors"][1]["identity"] = "https://github.com/tsumind-org/repo-khac/.github/workflows/ky.yml@refs/heads/main"
+    ca("v2 repo_to khác tsumind-org/<product> ⇒ thoát 1", v2(x)[0] == 1)
     # Rà độc lập phát hiện 1: khoá "mới" = khoá đã lộ đổi id
     x = tuyen_bo_v2()
     x["keys"][2].update(public_key=pub_c, fingerprint=klk.van_tay("ed25519", pub_c))

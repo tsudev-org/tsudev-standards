@@ -141,8 +141,8 @@ là của cùng chủ dự án (rủi ro RK-07), mỗi sản phẩm có khoá k�
    - `reason: routine` (khoá cũ còn tin được): khoá cũ `MUST` ký chéo tuyên bố (P7-T08) cùng khoá mới.
    - `reason: compromised_suspected | compromised`: khoá cũ `MUST NOT` ký - chữ ký của khoá có thể đã lộ không chứng minh gì (người
      giữ khoá cũ cũng ký chéo sang khoá của họ được) và dễ gây tin nhầm; có tệp `.sig` của nó ⇒ cổng trượt. Thay vào đó tệp `MUST`
-     khai `trust_anchors` gồm neo `https` đúng URL công bố (điểm 3) và neo `sigstore`: CI của chính repo sản phẩm (`rename.repo_to`,
-     nhánh `main` hoặc thẻ) ký keyless, bó `<ma>.json.sigstore.json`; cổng chỉ thoát 0 khi chạy `--sigstore` và `cosign verify-blob`
+     khai `trust_anchors` gồm neo `https` đúng URL công bố (điểm 3) và neo `sigstore`: CI của chính repo sản phẩm (`tsumind-org/<product>` = `rename.repo_to`,
+     chỉ nhánh `main` có bảo vệ - không nhận thẻ) ký keyless, bó `<ma>.json.sigstore.json`; cổng chỉ thoát 0 khi chạy `--sigstore` và `cosign verify-blob`
      đạt - đây là neo duy nhất kiểm được bằng mật mã, không phụ thuộc khoá đã lộ. `pinned-in-app` (bản app đã ghim khoá mới, ví dụ
      HD-0029) và `signed-git-tag` chỉ là lời khai bổ sung, không thay được `sigstore`. Khoá mới `MUST` khác vân tay khoá cũ.
      `compromised` (đã xác nhận lộ) ⇒ khoá cũ `retired`; `retiring` chỉ cho `compromised_suspected` khi máy chủ còn phải ký tới
