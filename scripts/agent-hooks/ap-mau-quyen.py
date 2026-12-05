@@ -80,7 +80,9 @@ BO_AUTOMODE_TIEN_TO = [
     "Approving a PR with the reviewer account per tsumind-standards ADR-0005",           # Approve trần - ADR-0015 thay bằng duyet-pr.py
     "Dependabot patch/minor PR auto-merge on ",             # ADR-0011: gom vào PR của máy, không gộp thẳng PR bot
 ]
-GIU_YEN = {"$defaults"}  # nạp bộ quy tắc mặc định của Claude Code - giữ, không báo
+GIU_YEN = {"$defaults"}  # nạp bộ quy tắc mặc định của Claude Code - giữ, không báo (mẫu cũng chứa, LO-0017)
+# Dòng thêm tay còn lại mà chứa chuỗi này ⇒ cảnh báo mức cao (LO-0017): tên/đường dẫn đã bỏ, chủ dự án xem rồi xoá tay.
+LOI_THOI = ["tsudev-org", "tsudev.com", "--user tsudev-tsudev", "/home/devtsuitstmy"]
 
 
 def bo_automode(r):
@@ -167,7 +169,9 @@ def main():
                 doi.append("+ autoMode.%s  %s" % (k, r if len(r) <= 110 else r[:107] + "..."))
         am[k] = ds
         for r in ds:
-            if r not in ds_mau and r not in GIU_YEN:
+            if r not in ds_mau and r not in GIU_YEN and any(t in r for t in LOI_THOI):
+                doi.append("!! autoMode.%s LỖI THỜI (nhắc tên/đường dẫn đã bỏ - nên xoá tay): %s" % (k, r[:90]))
+            elif r not in ds_mau and r not in GIU_YEN:
                 doi.append("! autoMode.%s ngoài mẫu (giữ; xoá tay nếu trùng ý dòng mẫu): %s" % (k, r[:90]))
     for k, v in (mau_day.get("attribution") or {}).items():
         at = d.setdefault("attribution", {})
