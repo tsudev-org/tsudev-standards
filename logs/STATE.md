@@ -5,7 +5,8 @@
 
 > **05/12/2026 (Phase BQ24 / BG-0004 ĐANG LÀM, `13.46.0`, PR #308, nhánh `feat/bg-0004-toan-quyen-agent`)**: ADR-0024 (toàn quyền, giữ 4 rào
 > chắn), `duyet-pr.py` bỏ thoát 3 + làn Dependabot (80/80), `scripts/ruleset-mau.py` (đo: 14 ruleset 0 người duyệt, trái ADR-0011), tài liệu.
-> Cổng kiểm đạt. Đang chờ rà độc lập opus #308. Bộ phân loại auto mode CHẶN: sửa `templates/claude-permissions.json` (Undermining Oversight),
+> Cổng kiểm đạt. Rà opus lần 1 CHẶN 2 lối lọt Dependabot (tiêu đề sửa được; commit giả email) + 5 điểm ⇒ đã sửa hết (`c8bac6a`, test 91/91).
+> Rà lần 2 BỊ CẮT do hết hạn mức Opus (mở lại 00:20) ⇒ CHƯA gộp. **Bước tiếp ngay**: rà opus lần 2 `git diff 21325a5..c8bac6a` + toàn PR #308, ĐẠT ⇒ gộp + thẻ. Bộ phân loại auto mode CHẶN: sửa `templates/claude-permissions.json` (Undermining Oversight),
 > `gh pr merge` trần và `duyet-pr.py --gop` tsufiles #222 (rà opus ĐẠT, chủ dự án đã Approve) ⇒ để chủ dự án quyết.
 > 👤 [OWNER]: (1) thay dòng `autoMode.allow` ADR-0023 bằng ADR-0024 mục 4 + thêm dòng cũ vào `BO_AUTOMODE` của `ap-mau-quyen.py`, rồi `--ghi` +
 > cài lại hook; (2) `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi`; (3) gộp tsufiles #222, linux-packages
