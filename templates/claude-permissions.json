@@ -203,6 +203,7 @@
   },
   "autoMode": {
     "allow": [
+      "$defaults",
       "Owner standing authorization 04/12/2026 (tsumind-standards ADR-0022): on tsumind-org/*, tsumind-tsudev/* and TsuGameLabs/* the machine agent account may close Dependabot PRs (a MAJOR bump is replaced by a separate upgrade PR), reopen/edit/comment on its own PRs, and create/edit/close issues and labels.",
       "Owner standing authorization 04/12/2026 + 05/12/2026 (ADR-0022 2.5, XD-0008): on tsumind-org/*, tsumind-tsudev/* and TsuGameLabs/*, handling every Dependabot, code-scanning and secret-scanning alert, including dismissing one alert at a time with `gh api -X PATCH`, a standard API reason and a `dismissed_comment` stating the evidence (plus THREAT_MODEL.md for a lasting risk acceptance); a secret-scanning alert for a real credential only after it has been revoked (SECURITY_BASELINE 9.2), a false positive only with evidence.",
       "Owner standing authorization 04/12/2026 (ADR-0022): setting GitHub Actions secrets/variables (`gh secret set`, `gh variable set`) and Cloudflare Worker secrets (`wrangler secret put/bulk`) for tsumind repos, reading the value from stdin, a 600 file, `tsu-kv chay` or `tsu-nhan-bi-mat --stdout` - never echoing it.",

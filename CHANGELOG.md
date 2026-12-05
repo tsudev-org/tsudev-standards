@@ -8,6 +8,14 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.41.1 - 05/12/2026
+
+PATCH (siết bảo mật): `ap-mau-quyen.py` gỡ 10 dòng `autoMode.allow` thêm tay trước đây mà nay trái quy tắc (đo khi chủ dự án áp `13.41.0`):
+gộp PR bằng tài khoản giữ tên `tsudev-tsudev` (D-19), Approve trần bằng token người duyệt (ADR-0015), tạo repo trong `tsudev-org` (tên phải
+để trống), deploy/release theo org/tên miền cũ, gộp thẳng PR Dependabot (ADR-0011), đường dẫn máy cũ `/home/devtsuitstmy`. Gỡ dòng trùng; giữ
+`$defaults` không báo và đưa vào mẫu; dòng thêm tay còn chứa `tsudev-org`/`tsudev.com`/`--user tsudev-tsudev`/`/home/devtsuitstmy`
+⇒ cảnh báo `!! LỖI THỜI` (phiếu LO-0017). Kiểm thử 25 ca.
+
 ## 13.41.0 - 05/12/2026
 
 MINOR (phiếu XD-0008 từ tsumind, LO-0016 từ qulythuchi, phần còn lại của XD-0006): **toàn quyền duyệt PR, Dependabot, cảnh báo bảo mật;

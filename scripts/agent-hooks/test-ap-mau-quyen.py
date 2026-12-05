@@ -74,6 +74,17 @@ with tempfile.TemporaryDirectory() as d:
     json.dump({"autoMode": {"allow": [cu]}}, open(p, "w"))
     chay(p, "--ghi")
     ca("dòng autoMode mẫu cũ (BO_AUTOMODE) được gỡ", cu not in json.load(open(p))["autoMode"]["allow"])
+    xau = ["gh pr merge (optionally prefixed GH_TOKEN=$(gh auth token --user tsudev-tsudev), including x",
+           "Creating new public repos inside the tsudev-org GitHub org only (never under tsudev-tsudev)"]
+    giu = "Dòng hợp lệ thêm tay"
+    json.dump({"autoMode": {"allow": ["$defaults", giu, giu] + xau}}, open(p, "w"))
+    r = chay(p, "--ghi")
+    al = json.load(open(p))["autoMode"]["allow"]
+    ca("gỡ dòng trái quy tắc theo tiền tố (13.41.1)", not any(x in al for x in xau))
+    ca("gỡ dòng trùng, giữ $defaults không báo", al.count(giu) == 1 and "$defaults" in al and "$defaults" not in r.stdout)
+    json.dump({"autoMode": {"allow": ["Viec khac tren tsudev-org/abc"]}}, open(p, "w"))
+    r = chay(p)
+    ca("dòng còn chứa chuỗi lỗi thời ⇒ cảnh báo mức cao (LO-0017)", "!! autoMode.allow LỖI THỜI" in r.stdout)
     sai = {"autoMode": {"allow": "mot chuoi"}}
     json.dump(sai, open(p, "w"))
     r = chay(p, "--ghi")
