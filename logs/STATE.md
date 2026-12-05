@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (XK3 nhóm C, `13.39.1`)**: `WINGET_TOKEN` xoay sang tài khoản riêng `nttslinux` (tsudisk `packages` + tsucontact), PAT cũ thu hồi;
+> OAuth `gh` của 4 tài khoản xoay xong, active `tsumind-tsudev`; `tsu-nhan-bi-mat` đọc lịch sử Win+V (v13.39.1). Còn: VirusTotal chờ hỗ trợ trả lời,
+> `resend-wedding.env`/`XK-0004`, Resend/Neon xác nhận dashboard, nhóm D (khoá ký - chủ dự án). Phiếu nhận chưa làm: `KN-0025`, `KN-0026`, `XD-0007` (tsumind khuyến nghị A).
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0007` (chặn DP-0005 hạn 18/12), `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (HD-0022 XONG, `13.39.0`, nhánh `docs/hd-0022-local-sync-thay-khoa`)**: `LOCAL_SYNC.md` v1.1.0 - nhóm khoá lai `X25519MLKEM768`,
 > thay khoá thiết bị (OID `2.25.1047...1057`), siết thêm 4 điểm (ghi trong Kết quả phiếu). Phiếu mới nhận: `KN-0025` (linux-packages: lượt chờ duyệt
 > Environment bị bỏ quên chặn concurrency; `gh run cancel` bị auto mode chặn ở phiên đó - không làm hộ).
