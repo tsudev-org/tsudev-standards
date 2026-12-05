@@ -3,6 +3,41 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **04/12/2026 (Phase AD22 ĐANG LÀM, nhánh `feat/adr-0022-quyen-agent-toan-phan`)**: chủ dự án ủy quyền mở rộng mọi nhóm quyền; XD-0003
+> (linux-packages, CAO NHẤT) chốt **tách hai mức**: Environment deploy agent tự duyệt qua `duyet-moi-truong.py`, Environment khoá ký
+> (`packages`...) - chủ dự án sau đó ủy quyền agent tự duyệt cả Environment ký; run 47356722974 đã duyệt. Mẫu quyền đã sửa (chưa áp). ⚠ Bộ phân loại chặn agent sửa `ap-mau-quyen.py` ⇒
+> [OWNER] chọn cách áp (PLAN AD22). Đã dán đoạn ADR-0021 vào `~/.claude/CLAUDE.md`. XK3 nhóm C: chờ 👤 bấm Copy khoá ("bắt đầu PAT"/"bắt đầu VT").
+> Phiếu mới: `HD-0019` (tsudisk, URL + thuật ngữ giao diện) - chủ dự án chốt **A (URL tiếng Anh)**, làm sau AD22.
+> **05/12/2026 (AD22 tiếp)**: xong mục 6.5 điểm 4a (hỏi giao diện ⇒ một tệp HTML chứa mọi mẫu, Downloads + tự mở trình duyệt; `scripts/mau-giao-dien.sh`,
+> khung `templates/mau-giao-dien/khung.html`), sửa cổng egress URL nội suy (64/64 ca), ADR-0022; XK3 ghi `XK-0003` ĐÓNG (sound-db). [OWNER] dán
+> đoạn quy tắc mẫu giao diện vào `~/.claude/CLAUDE.md` để có hiệu lực ngay trước khi phát hành `13.38.0`.
+> **Bước tiếp**: /clear rồi "tiếp AD22": `duyet-moi-truong.py` + kiểm thử (có thể bị bộ phân loại chặn ⇒ báo), `AGENT_PROTOCOL.md` 6.3.1 + ADR-0003/0020 +
+> `lien-tuc-khoa/README.md` + 12.6, `ap-mau-quyen.py` (chờ [OWNER]), phát hành `13.38.0` (CHANGELOG gồm mục 6.5 điểm 4a); sau đó `HD-0019`, `KN-0023` (tsumind: đổi tên gói kho gãy CI bên dùng,
+> tệp đã ký cần `.prettierignore` ⇒ `PACKAGING.md` + mẫu `lien-tuc-khoa`; đã nhận 05/12, chưa làm).
+> `HD-0022` (tsulink, CHẶN mã tsulink ADR-0010): `LOCAL_SYNC.md` mục 2 ghi nhóm khoá lai `X25519MLKEM768` + gạch "Thay khoá thiết bị",
+> bài học ghim `kx_groups` (rustls 0.23.48 đổi mặc định ring sang P-384) - nhận 05/12, ưu tiên ngay sau AD22.
+> Từ tsudev-ui-flutter 05/12 (gộp vào AD22): `XD-0006` (cấp lại thay mã trùng XD-0004) = thêm bằng chứng cho mục `autoMode.allow`
+> (đã có trong mẫu, chờ [OWNER] áp);
+> `KN-0024` (PR xếp chồng #54 gộp nhầm vào nhánh gốc) ⇒ thêm rào chắn `duyet-pr.py --gop` từ chối khi base khác nhánh mặc định (làm cùng `duyet-moi-truong.py`).
+
+> **05/12/2026 (AD22 XONG, `13.38.0`, PR từ nhánh `feat/adr-0022-quyen-agent-toan-phan`)**: VERSION/CHANGELOG/MANIFEST, cổng kiểm đạt; thêm deny
+> HD-0017 mục 2.6 vào mẫu quyền; phiếu mẹ `HD-0025` + 9 phiếu con `HD-0025.<repo>` (linux-packages, tsudisk, qulythuchi, sound-db, tsutmylink,
+> tsutramon, quansu-xanuicam, homebrew-tap, scoop-bucket; bỏ `ubnd*`); điền Kết quả XD-0003, HD-0015/0016/0017, KN-0024, XD-0006. Phần còn lại
+> của HD-0017 (hook + cổng dấu vết AI) ⇒ Phase `DV1`. [OWNER] vẫn: cài bản sao công cụ + áp mẫu quyền (`autoMode`/`attribution` thêm tay
+> hoặc cho phép agent sửa `ap-mau-quyen.py`). `logs/lanes/` (README rỗng, không rõ nguồn) để nguyên, không commit.
+> Rà độc lập lần 1 CHẶN (`Bash(tsu-kv *)` cho `tsu-kv chay x -- <lệnh>` lách mọi deny) ⇒ đã sửa (bae1d16). Phiếu mới: `LO-0015` (tsudisk: hook
+> `ghi-github-guard` timeout 25s gọi `kiem-tai-khoan-may.sh` quá giờ trên WSL2, chặn nhầm `git push`; đề xuất cache ĐẠT 10 phút + timeout 60s).
+> **Bước tiếp**: gộp PR #287 `13.38.0` + gắn thẻ `v13.38.0` + GitHub Release; rồi `HD-0022` (ưu tiên), `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+> Theo dõi sau: `quyen-guard.py` coi `tsu-kv chay ... --` là lớp bọc (bóc phần sau `--`) để deny áp được cả khi bộ phân loại cho qua.
+
+> **05/12/2026 (AD22 tiếp, ngữ cảnh 2)**: xong `duyet-moi-truong.py` (34 ca, cổng 6d, mẫu quyền allow + `autoMode.allow`), KN-0024 vào
+> `duyet-pr.py --gop` (từ chối base khác nhánh mặc định + kiểm commit gộp nằm trong `main`, 40/40), `AGENT_PROTOCOL` v2.29.0 4d/4e/4f,
+> `SECURITY_BASELINE` v3.16.0, ADR-0003/0020/0022, `lien-tuc-khoa/README.md`. [OWNER] `ap-mau-quyen.py` chưa ghi khối `autoMode` (tsudev-ui-flutter báo
+> 05/12: chủ dự án đã `--ghi` bản 2289ce8, chỉ thêm allow) - bộ phân loại chặn agent sửa công cụ này ⇒ chủ dự án tự thêm tay 8 dòng `autoMode.allow`
+> từ `templates/claude-permissions.json` hoặc cho phép agent sửa. Phiếu mới: `LO-0014` (tsudisk, ưu tiên thấp: `--tep-nhay-cam` bắt nhầm `License*.cs`).
+> **Bước tiếp**: /clear rồi "tiếp AD22" ⇒ phát hành `13.38.0` (CHANGELOG: mục 6.5 điểm 4a, ADR-0022, `duyet-moi-truong.py`, KN-0024, egress), phiếu con
+> cho repo có Environment, trả lời XD-0003/HD-0015/0016/0017/KN-0024/XD-0006; sau đó `HD-0022`, `HD-0019`, `KN-0023`, `LO-0014`.
+
 > **04/12/2026 (ADR-0021 + HD-0018, `13.37.0`, nhánh `feat/adr-0021-chi-tieng-viet`)**: chủ dự án chốt: sản phẩm chỉ tiếng Việt (bản vi/en gỡ EN
 > ở lần phát hành kế, fork giữ bản dịch upstream), một tệp chuỗi `vi`, tốc độ xây dựng là tiêu chí ưu tiên nhưng chỉ cắt lãng phí. 15 phiếu con
 > `HD-0018.<repo>` (chưa nhắn phiên nào - hook đầu phiên các repo sẽ thấy). 👤 Dán đoạn `HD-0018` mục 3 vào `~/.claude/CLAUDE.md`.

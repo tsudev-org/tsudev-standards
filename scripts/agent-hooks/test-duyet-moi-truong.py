@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""test-duyet-moi-truong.py - kiểm thử duyet-moi-truong.py bằng dữ liệu giả (không gọi GitHub, không đọc token).
+
+Chạy: python3 scripts/agent-hooks/test-duyet-moi-truong.py
+"""
+import base64
+import importlib.util
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("duyet_moi_truong", os.path.join(HERE, "duyet-moi-truong.py"))
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+m.NHAT_KY = os.path.join(tempfile.mkdtemp(), "duyet-moi-truong.log")
+
+SHA = "a" * 40
+REPO = "tsumind-org/x"
+WF = "name: deploy\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\njobs: {}\n"
+WF_INPUT = "on:\n  workflow_dispatch:\n    inputs:\n      sha256:\n        required: true\njobs: {}\n"
+VAI = {"tsumind-tsudev": "agent", "nguyentrangtinhsu": "nguoi-duyet", "la": "ngoai"}
+LY = "triển khai website sau PR đã gộp"
+RA = "đã rà workflow + diff đã gộp: không đổi bước ký, không bí mật mới, không action mới"
+
+
+def ca(ten, mong, *, may=0, run=None, ss="identical", prs=None, reviews=None, wf_cu=WF, wf_moi=None, cho=None, ly_do=LY,
+       ra_doc_lap="", input_da_chot="", post_rc=0, thu=False, them_ky=()):
+    r = {"status": "waiting", "event": "push", "head_branch": "main", "head_sha": SHA, "path": ".github/workflows/deploy.yml",
+         "actor": {"login": "tsumind-tsudev"}, "triggering_actor": {"login": "tsumind-tsudev"},
+         "head_repository": {"full_name": REPO}}
+    r.update(run or {})
+    prs = [{"number": 5, "merged_at": "2026-12-05T00:00:00Z", "base": {"ref": "main"}}] if prs is None else prs
+    reviews = [{"state": "APPROVED"}] if reviews is None else reviews
+    wf_moi = wf_cu if wf_moi is None else wf_moi
+    cho = [{"environment": {"id": 11, "name": "production"}, "current_user_can_approve": True}] if cho is None else cho
+    goi = []
+
+    def gia(cmd, token_user=None, nhap=None):
+        goi.append((cmd, token_user, nhap))
+        if cmd[:2] == ["bash", m.KIEM]:
+            if len(cmd) == 2:
+                return may, ""
+            if cmd[2] == "--vai-tro":
+                return 0, VAI.get(cmd[3], "ngoai") + "\n"
+        if cmd[:2] == ["gh", "api"] and "-X" not in cmd:
+            p = cmd[-1]
+            if p.endswith("/pending_deployments"):
+                return 0, json.dumps(cho)
+            if p.endswith("/actions/runs/9"):
+                return 0, json.dumps(r)
+            if p == f"repos/{REPO}":
+                return 0, json.dumps({"default_branch": "main"})
+            if "/compare/" in p:
+                return 0, json.dumps({"status": ss})
+            if p.endswith(f"/commits/{SHA}/pulls"):
+                return 0, json.dumps(prs)
+            if "/reviews" in p:
+                return 0, json.dumps(reviews)
+            if "/contents/" in p:
+                nd = wf_cu if p.endswith(f"ref={SHA}") else wf_moi
+                if nd is None:
+                    return 1, ""
+                return 0, json.dumps({"content": base64.b64encode(nd.encode()).decode()})
+        if cmd[:4] == ["gh", "api", "-X", "POST"]:
+            return post_rc, "{}"
+        raise AssertionError(f"lệnh lạ {cmd}")
+
+    goc = m.chay
+    m.chay = gia
+    try:
+        rc = m.main(["--repo", REPO, "--run", "9"] + (["--ly-do", ly_do] if ly_do else [])
+                    + (["--ra-doc-lap", ra_doc_lap] if ra_doc_lap else [])
+                    + (["--input-da-chot", input_da_chot] if input_da_chot else []) + (["--thu"] if thu else [])
+                    + [x for k in them_ky for x in ("--moi-truong-ky", k)])
+    finally:
+        m.chay = goc
+    post = [g for g in goi if g[0][:4] == ["gh", "api", "-X", "POST"]]
+    if rc == 0 and not thu:
+        assert post and post[0][1] == m.TAI_KHOAN_AGENT, "duyệt phải bằng tài khoản agent"
+        than = json.loads(post[0][2])
+        assert than["state"] == "approved" and than["environment_ids"] == [e["environment"]["id"] for e in cho]
+    elif not post_rc:
+        assert not post, "trượt (hoặc --thu) mà vẫn gọi duyệt"
+    return ten, rc == mong, rc, mong
+
+
+KY = [{"environment": {"id": 12, "name": "packages"}, "current_user_can_approve": True}]
+CAC_CA = [
+    ca("push trên main, PR đã Approve ⇒ duyệt", 0),
+    ca("--thu ⇒ đạt, không duyệt", 0, thu=True),
+    ca("thiếu --ly-do ⇒ trượt", 1, ly_do=""),
+    ca("máy sai tài khoản ⇒ trượt", 1, may=1),
+    ca("actor ngoài máy ⇒ 4", 4, run={"actor": {"login": "la"}}),
+    ca("triggering_actor ngoài máy ⇒ 4", 4, run={"triggering_actor": {"login": "la"}}),
+    ca("actor là người duyệt trên máy ⇒ duyệt", 0, run={"triggering_actor": {"login": "nguyentrangtinhsu"}}),
+    ca("không ở trạng thái chờ ⇒ trượt", 1, run={"status": "completed"}),
+    ca("sự kiện pull_request_target ⇒ trượt", 1, run={"event": "pull_request_target"}),
+    ca("sự kiện workflow_run ⇒ trượt", 1, run={"event": "workflow_run"}),
+    ca("nhánh khác main ⇒ trượt", 1, run={"head_branch": "feat/x"}),
+    ca("mã từ fork ⇒ trượt", 1, run={"head_repository": {"full_name": "la/x"}}),
+    ca("head_sha không nằm trong main ⇒ trượt", 1, ss="diverged"),
+    ca("head_sha không thuộc PR đã gộp ⇒ trượt", 1, prs=[]),
+    ca("PR gộp vào nhánh khác ⇒ trượt", 1, prs=[{"number": 5, "merged_at": "x", "base": {"ref": "dev"}}]),
+    ca("PR chưa có Approve ⇒ trượt", 1, reviews=[{"state": "COMMENTED"}]),
+    ca("workflow đổi sau head_sha ⇒ trượt", 1, wf_moi=WF + "# đổi\n"),
+    ca("workflow không đọc được ⇒ trượt", 1, wf_cu=None),
+    ca("đường dẫn workflow lạ ⇒ trượt", 1, run={"path": "../x.yml"}),
+    ca("dispatch có input thiếu --input-da-chot ⇒ trượt", 1, run={"event": "workflow_dispatch"}, wf_cu=WF_INPUT),
+    ca("dispatch có input + --input-da-chot ⇒ duyệt", 0, run={"event": "workflow_dispatch"}, wf_cu=WF_INPUT,
+       input_da_chot="sha256=abc theo phiếu XD-0003 mục 5"),
+    ca("dispatch không input ⇒ duyệt", 0, run={"event": "workflow_dispatch"}),
+    ca("không Environment nào chờ ⇒ trượt", 1, cho=[]),
+    ca("agent không có quyền duyệt ⇒ trượt", 1, cho=[{"environment": {"id": 11, "name": "production"}, "current_user_can_approve": False}]),
+    ca("Environment ký thiếu rà độc lập ⇒ trượt", 1, cho=KY),
+    ca("Environment ký rà độc lập quá ngắn ⇒ trượt", 1, cho=KY, ra_doc_lap="ok"),
+    ca("Environment ký có rà độc lập ⇒ duyệt", 0, cho=KY, ra_doc_lap=RA),
+    ca("hai Environment, một là ký, thiếu rà ⇒ trượt", 1,
+       cho=[{"environment": {"id": 11, "name": "production"}, "current_user_can_approve": True}] + KY),
+    ca("Environment `release-win` là ký ⇒ trượt khi thiếu rà", 1,
+       cho=[{"environment": {"id": 13, "name": "release-win"}, "current_user_can_approve": True}]),
+    ca("sự kiện release (head_branch là thẻ) ⇒ duyệt", 0, run={"event": "release", "head_branch": "v1.2.3"}),
+    ca("sự kiện release, sha ngoài main ⇒ trượt", 1, run={"event": "release", "head_branch": "v1.2.3"}, ss="diverged"),
+    ca("--moi-truong-ky `production` thiếu rà ⇒ trượt", 1, them_ky=("production",)),
+    ca("--moi-truong-ky `production` có rà ⇒ duyệt", 0, them_ky=("production",), ra_doc_lap=RA),
+    ca("GitHub từ chối duyệt ⇒ 2", 2, post_rc=1),
+]
+
+# Nhật ký không ghi được ⇒ không duyệt (fail-closed, ADR-0022 2.2.7): trỏ NHAT_KY vào thư mục con của một TỆP.
+_cu = m.NHAT_KY
+_tep = os.path.join(tempfile.mkdtemp(), "la-tep")
+open(_tep, "w").close()
+m.NHAT_KY = os.path.join(_tep, "khong-the", "log")
+CAC_CA.append(ca("nhật ký không ghi được ⇒ 2, không duyệt", 2))
+m.NHAT_KY = _cu
+
+dat = sum(1 for c in CAC_CA if c[1])
+for ten, ok, rc, mong in CAC_CA:
+    print(("  ok   " if ok else "  HỎNG ") + ten + ("" if ok else f" (mong {mong}, được {rc})"))
+print(f"{dat}/{len(CAC_CA)} dat")
+sys.exit(0 if dat == len(CAC_CA) else 1)

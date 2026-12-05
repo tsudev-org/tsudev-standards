@@ -33,8 +33,8 @@ Kiểm kê lại 04/12 (chỉ ngày tệp + tên khoá qua `noleak-inspect.py`, 
 | --- | --- | --- | --- |
 | `neon.env`, `resend.env` (`~/.config/tsudev`) | B/C | Tệp cũ đã mất, thay bằng `~/.config/tsumind/neon-tsumind.env` (03/12), `resend.env` (01/12, khoá chỉ gửi thư - đúng tối thiểu quyền, nên không liệt kê/thu hồi được khoá khác qua API) | 👤 xác nhận trên dashboard: Resend đã xoá khoá tạo trước 29/11; Neon đã đặt lại mật khẩu role sau 29/11 |
 | `keys/edge.env`, `keys/console.env` | A | Phiếu con `XK-0001` ở `tsudev/logs/handover/` (mã đã hỗ trợ `EDGE_SIGNING_KEY_PREV`); `console-access.env` chỉ là định danh Access, không cần xoay | Phiên `tsudev` |
-| `qulythuchi-rp.jwk` | A | Phiếu con `XK-0002` ở `qulythuchi` | Phiên `qulythuchi` |
-| `sounddb/rp-private.jwk` | A | Phiếu con `XK-0003` ở `sound-db` | Phiên `sound-db` |
+| `qulythuchi-rp.jwk` | A | ✅ `XK-0002` ĐÓNG 04/12/2026 (qulythuchi PR #117): khoá RP đã GỠ - bỏ máy chủ hoàn toàn theo ADR-0008 (ADR-0025 repo); còn phiếu `XD-0004` ở `tsudev` (NULL `rpPublicJwk` ở Neon) | Phiên `qulythuchi` |
+| `sounddb/rp-private.jwk` | A | ✅ `XK-0003` ĐÓNG 04/12/2026 (sound-db PR #89): khoá RP đã GỠ - mã kênh RP gỡ, secret Worker `RP_PRIVATE_JWK` đã xoá, tệp khoá huỷ bằng `shred`; còn phiếu `XD-0005` ở `tsudev` (`OAuthClient.rpPublicJwk` của client `sounddb`) | Phiên `sound-db` |
 | `resend-wedding.env` | C | Phiếu con `XK-0004` ở `wedding-sumy` (tài khoản khách) | 👤 tạo khoá + phiên `wedding-sumy` |
 | `winget.env` (`WINGET_TOKEN`, PAT cổ điển) | C | Dùng làm secret `WINGET_TOKEN` ở `tsucwico`, `tsuswico`, `tsufiles`, `tsuswico-pro3` | 👤 tạo PAT fine-grained (chỉ repo fork `winget-pkgs`, Contents + Pull requests: write, hạn <= 90 ngày), nạp bằng `tsu-nhan-bi-mat`; agent `gh secret set` cho 4 repo + sổ hạn; 👤 thu hồi PAT cũ |
 | `virustotal.env` (`VT_API_KEY`) | C | Dùng ở `app-la-ban/tools/build/kiem-virustotal.sh` + secret CI | 👤 lấy khoá mới ở trang API key của VirusTotal; agent cập nhật tệp + secret |

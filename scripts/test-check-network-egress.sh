@@ -198,5 +198,18 @@ expect 1 "Flutter webview_windows mà không khai" "$d"
 d=$(mk wry); printf '[dependencies]\nwry = "0.47"\n' > "$d/Cargo.toml"
 expect 1 "Rust wry mà không khai" "$d"
 
+# URL có nội suy ngay sau phần máy chủ (LES-20261204-2132-0ef3, qulythuchi)
+d=$(mk noi-suy-da-khai); echo 'const u = `https://gia.${ECOSYSTEM_DOMAIN}/tai`;' > "$d/src/a.ts"
+expect 0 "nội suy sau tiền tố của miền đã khai (\${...})" "$d"
+
+d=$(mk noi-suy-dart); echo "final u = 'https://gia.\$domain/tai';" > "$d/src/a.dart"
+expect 0 "nội suy Dart \$x sau tiền tố đã khai" "$d"
+
+d=$(mk noi-suy-la); echo 'const u = `https://track.${DOMAIN}/v1`;' > "$d/src/a.ts"
+expect 1 "nội suy sau tiền tố không khớp miền nào - vẫn chặn" "$d"
+
+d=$(mk noi-suy-tron); echo 'const u = `https://gia${SUFFIX}`;' > "$d/src/a.ts"
+expect 1 "nội suy dính liền nhãn (không có dấu chấm) - vẫn chặn" "$d"
+
 echo "Kết quả: $PASS đạt, $FAILN hỏng"
 [[ $FAILN == 0 ]]

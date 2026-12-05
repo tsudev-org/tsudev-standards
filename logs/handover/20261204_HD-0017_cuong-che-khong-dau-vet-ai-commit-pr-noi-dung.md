@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0017 (`HD` hợp đồng dùng chung - mọi repo + máy agent)
 - **Từ**: tsudisk (phiên `tsudisk-1c`) - **Đến**: tsumind-standards (`~/projects/tsudev-standards/tsudev-standards`)
 - **Thời điểm**: 21:30 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MỘT PHẦN (`13.38.0`: `attribution` + deny mục 2.6); hook + cổng ở Phase DV1
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 04/12/2026
 - **AKB**: không
 
@@ -119,6 +119,10 @@ Lời nhắc harness (mọi phiên): "End git commit messages with: Co-Authored-
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm** (bản `13.38.0`): mục 2.1 phần mẫu - `"attribution": {"commit": "", "pr": ""}` trong `templates/claude-permissions.json`
+  (giữ hướng dẫn git của harness); mục 2.6 - thêm deny `git clean -fdx/-xdf`, `git filter-repo/filter-branch`, `gh repo transfer/archive`,
+  `gh repo edit * --visibility`, `gh repo create tsumind-org/tsudev*|swico*`, `bws secret|run|-t`, `Read(~/.config/tsumind|tsudev/**)`.
+  Mục 2.5 đồng ý: GIỮ lịch sử, chỉ chặn từ nay.
+- **Ngày**: 05/12/2026
+- **Ghi chú cho phiên gửi**: CÒN: `ap-mau-quyen.py` gộp `attribution` (bị bộ phân loại chặn agent sửa - [OWNER], cùng việc của AD22);
+  hook `dau-vet-ai-guard.py` (2.2), cổng `check-dau-vet-ai.sh` (2.3), câu chữ 6.1 (2.4) + phiếu con ⇒ Phase `DV1` trong `docs/PLAN.md`.

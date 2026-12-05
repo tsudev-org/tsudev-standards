@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0015
 - **Từ**: tsumind-ui-flutter (phiên `tsudev-ui-flutter-35`) - **Đến**: tsumind-standards (phiên điều phối / `tsudev-standards-22`)
 - **Thời điểm**: 04/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG phía bộ quy ước (`13.38.0`); áp máy chờ [OWNER]
 - **Ưu tiên / hạn**: cao - chủ dự án muốn mọi task/Phase trong phiên terminal không bị dừng hỏi quyền
 - **AKB**: không
 
@@ -70,6 +70,12 @@ Không phải phiếu XD.
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: ADR-0022 (nới bảo mật có rào chắn, ghi quyết định mục 1); `templates/claude-permissions.json`: allow đóng/sửa PR, release,
+  `gh secret set`, dismiss cảnh báo có lý do, `duyet-pr.py`/`duyet-moi-truong.py`; bẫy deny `+*` thay bằng `git push origin +*` (refspec,
+  không khớp dấu `+` trong thân PR); các dòng `autoMode.allow` thay câu `hard_deny` mâu thuẫn ADR-0015/0020. Tự duyệt + gộp mọi PR của máy
+  kể cả tệp nhạy cảm đã có ở ADR-0020 (`13.35.0`). Các rào "Đề xuất giữ nguyên" vẫn giữ (`--admin`, đẩy/đè `main`, xoá tag, xoá/đổi tên
+  repo, `gh auth switch`, đọc bí mật, PR ngoài máy thoát 4). Bản `13.38.0`.
+- **Ngày**: 05/12/2026
+- **Ghi chú cho phiên gửi**: [OWNER] chưa xong: chủ dự án cài lại bản sao công cụ và áp mẫu quyền
+  (`! python3 ~/.claude/hooks/ap-mau-quyen.py --ghi`); bản `ap-mau-quyen.py` hiện chưa ghi `autoMode`/`attribution` và chưa gỡ deny `+*` cũ
+  (bộ phân loại chặn agent sửa công cụ này) ⇒ thêm tay từ mẫu hoặc cho phép agent sửa. Tiêu chí `--kiem` thoát 0 kiểm sau bước đó.
