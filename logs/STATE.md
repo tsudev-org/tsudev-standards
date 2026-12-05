@@ -987,6 +987,8 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 05/12/2026 - DP-0009 ĐÃ XỬ LÝ: không cần ADR/luật mới; bị chặn do ghép `cd`/pipe vào lệnh `duyet-pr.py --gop` (lệnh duyệt/gộp phải đứng riêng).
+  Hàng đợi: XD-0011 (hạn 18/12) ⇒ DP-0008.
 - 05/12/2026 - **`13.44.0`** (HD-0037): lớp `tmylink` đổi sang hồng phấn trầm H 7 C 0.06 (`#8A5D66` / `#CA98A1`) - chủ dự án chọn sau khi
   hồng san hô `#C9304F` trượt cổng (cách `danger` tối 13°). Phiếu ĐÃ XỬ LÝ; nhắn tsutmylink sau khi có thẻ. Còn nhận: XD-0011 (sigstore em-dash),
   DP-0008 (lịch Play Console sau 25/12).
