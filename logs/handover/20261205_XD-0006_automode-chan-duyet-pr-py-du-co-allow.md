@@ -1,6 +1,6 @@
-# PHIẾU XD-0004 - auto mode chặn `duyet-pr.py --gop` dù đã có quy tắc allow
+# PHIẾU XD-0006 - auto mode chặn `duyet-pr.py --gop` dù đã có quy tắc allow
 
-- **Mã phiếu**: XD-0004
+- **Mã phiếu**: XD-0006
 - **Trạng thái**: MỞ
 - **Loại**: XD · **Từ**: `tsudev-ui-flutter` (05/12/2026) · **Tới**: bộ quy ước (HD-0015, ADR-0015/ADR-0020, mẫu quyền máy)
 
