@@ -987,8 +987,8 @@ ngược về `tokens/products/` - có thì mở việc TS mới ở đây.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 05/12/2026 - **`13.44.1`** (XD-0011 từ tsumind): cổng gạch ngang miễn bó Sigstore `*.sigstore.json` (đúng đuôi + mediaType
-  `application/vnd.dev.sigstore.bundle`), AGENTS.md mục 7.1 ngoại lệ 4, test `test-sigstore-exempt.sh` (3 ca) vào CI. Sau gộp: thẻ +
+- 05/12/2026 - **`13.44.1`** (XD-0011 từ tsumind): cổng gạch ngang miễn bó Sigstore `*.sigstore.json` (đúng đuôi, JSON hợp lệ, mediaType
+  sigstore bundle, gạch dài chỉ trong `checkpoint.envelope`), AGENTS.md mục 7.1 ngoại lệ 4, test `test-sigstore-exempt.sh` (7 ca) vào CI. Sau gộp: thẻ +
   Release `v13.44.1`, nhắn tsumind sync để chạy lại #504. Hàng đợi: DP-0008.
 - 05/12/2026 - DP-0009 ĐÃ XỬ LÝ: không cần ADR/luật mới; bị chặn do ghép `cd`/pipe vào lệnh `duyet-pr.py --gop` (lệnh duyệt/gộp phải đứng riêng).
   Hàng đợi: XD-0011 (hạn 18/12) ⇒ DP-0008.

@@ -48,4 +48,21 @@ bundle > .well-known/a.json && git add -A
 expect "nội dung bó nhưng đuôi .json thường thì vẫn trượt" truot "a.json"
 git rm -q --cached .well-known/a.json && rm .well-known/a.json
 
+bundle > .well-known/a.json.sigstore.json && bundle > .well-known/b.json.sigstore.json && git add -A
+expect "hai bó được đếm đúng" dat "miễn 2 bó Sigstore"
+git rm -q --cached .well-known/*.sigstore.json && rm .well-known/*.sigstore.json
+
+printf '{"mediaType":"application/vnd.dev.sigstore.bundle.v0.3+json","ghi_chu":"lach %s o truong khac"}\n' "$EM" \
+  > .well-known/lach.json.sigstore.json && git add -A
+expect "bó giả có mediaType nhưng gạch dài ngoài checkpoint thì trượt" truot "lach.json.sigstore.json"
+git rm -q --cached .well-known/lach.json.sigstore.json && rm .well-known/lach.json.sigstore.json
+
+{ bundle | head -c -2; printf ',"x":"%s"}\n' "$EM"; } > .well-known/c.json.sigstore.json && git add -A
+expect "bó thật kèm gạch dài thêm ở trường khác thì trượt" truot "c.json.sigstore.json"
+git rm -q --cached .well-known/c.json.sigstore.json && rm .well-known/c.json.sigstore.json
+
+printf '{"mediaType":"application/vnd.dev.sigstore.bundle.v0.3+json" %s hong\n' "$EM" > .well-known/hong.json.sigstore.json && git add -A
+expect "bó JSON hỏng thì trượt" truot "hong.json.sigstore.json"
+git rm -q --cached .well-known/hong.json.sigstore.json && rm .well-known/hong.json.sigstore.json
+
 [[ $FAILED == 0 ]] && echo "KẾT QUẢ: mọi ca đúng." || { echo "KẾT QUẢ: có ca sai." >&2; exit 1; }

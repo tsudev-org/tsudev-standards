@@ -273,9 +273,9 @@ này.** Đây là quy tắc mức `MUST`, không phải khuyến nghị.
    do `cosign sign-blob --bundle` sinh (bắt buộc công bố theo
    [`docs/DISTRIBUTION_TRUST.md`](docs/DISTRIBUTION_TRUST.md) mục 2.1 điểm 5) chứa
    checkpoint Rekor dạng "signed note", dòng chữ ký bắt đầu bằng gạch dài và thuộc
-   dữ liệu đã ký - sửa là bó hỏng. Cổng kiểm chỉ miễn khi tệp vừa đúng đuôi
-   `.sigstore.json` vừa mang `mediaType` `application/vnd.dev.sigstore.bundle`, và
-   in **LƯU Ý** số bó được miễn. `MUST NOT` tự viết hay sửa tay tệp này.
+   dữ liệu đã ký - sửa là bó hỏng. Cổng kiểm chỉ miễn khi tệp đúng đuôi
+   `.sigstore.json`, là JSON hợp lệ có `mediaType` `application/vnd.dev.sigstore.bundle`,
+   và gạch dài chỉ nằm trong `checkpoint.envelope`; in **LƯU Ý** số bó được miễn. `MUST NOT` tự viết hay sửa tay tệp này.
    Kiểm thử: `scripts/test-sigstore-exempt.sh`.
 
 Ngoài bốn ca trên, không có ngoại lệ nào khác. Comment trong mã **không** là

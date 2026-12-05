@@ -14,10 +14,11 @@ PATCH (phiếu XD-0011 từ tsumind): **cổng gạch ngang miễn bó Sigstore*
 cạnh tuyên bố liên tục khoá, nhưng checkpoint Rekor trong bó là "signed note" có dòng chữ ký bắt đầu bằng gạch dài (dữ liệu đã ký, bất biến
 byte) ⇒ `check-standards.sh` mục 4 chặn PR tsumind-org/tsumind#504.
 
-- `scripts/check-standards.sh` mục 4: miễn tệp khi vừa đuôi `.sigstore.json` vừa chứa `mediaType` `application/vnd.dev.sigstore.bundle`
-  (đổi tên tệp thường không lách được); in LƯU Ý số bó được miễn.
+- `scripts/check-standards.sh` mục 4: miễn tệp đuôi `.sigstore.json` khi là JSON hợp lệ, `mediaType` bắt đầu bằng
+  `application/vnd.dev.sigstore.bundle` và gạch dài chỉ nằm trong `tlogEntries[*].inclusionProof.checkpoint.envelope` (kiểm bằng `python3 -I`;
+  thiếu python3 ⇒ không miễn). Đổi tên tệp hay nhét chuỗi mediaType không lách được; in LƯU Ý số bó được miễn.
 - `AGENTS.md` mục 7.1: thêm ngoại lệ 4.
-- Kiểm thử mới `scripts/test-sigstore-exempt.sh` (3 ca), chạy trong CI `standards.yml`.
+- Kiểm thử mới `scripts/test-sigstore-exempt.sh` (7 ca), chạy trong CI `standards.yml`.
 - `*.intoto.jsonl` không cần miễn: đuôi `.jsonl` không nằm trong phạm vi quét.
 
 ## 13.44.0 - 05/12/2026

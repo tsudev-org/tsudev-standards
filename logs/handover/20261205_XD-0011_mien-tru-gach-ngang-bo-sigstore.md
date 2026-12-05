@@ -41,10 +41,11 @@ Repo con không sửa được `check-standards.sh` (bản đồng bộ, `--chec
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**: `13.44.1` - `check-standards.sh` mục 4 miễn tệp vừa đuôi `.sigstore.json` vừa chứa `mediaType`
-  `application/vnd.dev.sigstore.bundle` (siết hơn đề xuất: chỉ theo đuôi thì đổi tên tệp thường là lách được); in LƯU Ý số bó được miễn.
-  AGENTS.md mục 7.1 ngoại lệ 4; `scripts/test-sigstore-exempt.sh` 3 ca (bó thật được miễn; tệp giả đuôi `.sigstore.json` trượt; bó đổi
-  đuôi `.json` trượt) chạy trong CI. `*.intoto.jsonl` không cần miễn - `.jsonl` không nằm trong phạm vi quét.
+- **Đã làm**: `13.44.1` - `check-standards.sh` mục 4 miễn tệp đuôi `.sigstore.json` khi là JSON hợp lệ, `mediaType`
+  bắt đầu bằng `application/vnd.dev.sigstore.bundle` và gạch dài chỉ nằm trong `tlogEntries[*].inclusionProof.checkpoint.envelope` (siết
+  hơn đề xuất: chỉ theo đuôi thì đổi tên tệp thường là lách được - rà opus góp ý); in LƯU Ý số bó được miễn.
+  AGENTS.md mục 7.1 ngoại lệ 4; `scripts/test-sigstore-exempt.sh` 7 ca (bó thật được miễn; tệp giả, bó giả có mediaType, bó kèm gạch dài
+  ngoài checkpoint, JSON hỏng, bó đổi đuôi `.json` đều trượt) chạy trong CI. `*.intoto.jsonl` không cần miễn - `.jsonl` không nằm trong phạm vi quét.
 - **Ngày**: 05/12/2026
 - **Ghi chú cho phiên gửi**: sau khi có thẻ `v13.44.1`, chạy `sync-standards.sh` nâng ghim lên `v13.44.1` trong #504 rồi chạy lại job
-  "Kiểm quy ước". Bó phải có `mediaType` (cosign v2+ luôn ghi) - bó cũ định dạng `--bundle` của cosign v1 (không có `mediaType`) sẽ không được miễn.
+  "Kiểm quy ước". Bó phải có `mediaType` (cosign v2+ luôn ghi); CI cần `python3` (runner ubuntu có sẵn).

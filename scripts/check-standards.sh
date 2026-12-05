@@ -246,8 +246,27 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   UP_SET=""
   UP_EXEMPT_FILE="$(mktemp)"
   SIG_EXEMPT_FILE="$(mktemp)"
+  # Bó hợp lệ = JSON đúng, .mediaType bắt đầu bằng application/vnd.dev.sigstore.bundle, và sau khi bỏ các chuỗi
+  # verificationMaterial.tlogEntries[*].inclusionProof.checkpoint.envelope thì không còn gạch dài nào. Thiếu python3
+  # ⇒ không miễn (đóng an toàn).
   is_sigstore_bundle() {
-    [[ "$1" == *.sigstore.json ]] && grep -qF '"application/vnd.dev.sigstore.bundle' "$1" 2>/dev/null
+    [[ "$1" == *.sigstore.json ]] || return 1
+    command -v python3 >/dev/null 2>&1 || return 1
+    python3 -I - "$1" <<'PYEOF' 2>/dev/null
+import json, sys
+try:
+    b = json.load(open(sys.argv[1], encoding="utf-8"))
+    if not str(b.get("mediaType", "")).startswith("application/vnd.dev.sigstore.bundle"):
+        sys.exit(1)
+    for e in b.get("verificationMaterial", {}).get("tlogEntries", []) or []:
+        cp = (e.get("inclusionProof") or {}).get("checkpoint")
+        if isinstance(cp, dict) and "envelope" in cp:
+            cp["envelope"] = ""
+    rest = json.dumps(b, ensure_ascii=False)
+    sys.exit(1 if ("\u2014" in rest or "\u2013" in rest) else 0)
+except Exception:
+    sys.exit(1)
+PYEOF
   }
   if [[ $IS_CENTRAL == 0 && -f .standards-upstream ]]; then
     up_repo="$(sed -n 's/^repo=\([A-Za-z0-9_.-]*\/[A-Za-z0-9_.-]*\)[[:space:]]*$/\1/p' .standards-upstream | head -1)"
