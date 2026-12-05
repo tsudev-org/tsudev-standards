@@ -8,6 +8,18 @@ Mới nhất trên cùng.
 
 ---
 
+## 13.40.0 - 05/12/2026
+
+MINOR (phiếu HD-0031 từ tsulink): **`LOCAL_SYNC.md` v1.2.0 - lời thay khoá đi trong chứng thư thứ hai, chứng thư đầu cuối luôn trơn**.
+
+- Lỗi v1.1.0: lời thay khoá nằm trong chứng thư đầu cuối, mỗi bước nhúng chứng thư cũ (đã chứa chuỗi) ⇒ gấp đôi mỗi lần thay, vượt 8 KiB
+  ở lần thứ 5 (mô phỏng P-256: 416 → 1 256 → 2 935 → 6 293 → 12 623 byte). Chưa bản nào phát hành phần này nên sửa không phá ai.
+- v1.2.0: `TsuLinkRotation` (OID, nội dung DER giữ nguyên) chỉ ở chứng thư thứ hai của thông điệp Certificate TLS 1.3, tự ký bằng khoá mới,
+  SPKI trùng chứng thư đầu cuối; mỗi bước nhúng chứng thư đầu cuối trơn cũ ⇒ dừng ở ~1,9 KB từ lần thay thứ 4 (mô phỏng 10 lần).
+- Bộ quy ước siết thêm: SPKI liên tục giữa các bước, chứng thư đầu cuối mang phần mở rộng ⇒ từ chối, vân tay đã ghim ⇒ không phân tích
+  chứng thư thứ hai, quá 2 chứng thư hoặc chứng thư thay khoá quá 10 KiB ⇒ từ chối trước phân tích, vân tay chứng thư thay khoá không bao
+  giờ được ghim, bộ kiểm không dựng đường PKI. Mục 10 thêm ca tương ứng.
+
 ## 13.39.1 - 05/12/2026
 
 PATCH (chủ dự án 05/12/2026: "mọi agent đọc được token đã Copy"): **`tsu-nhan-bi-mat` + `tsu-clip.ps1` đọc lịch sử Win+V**.
