@@ -62,6 +62,8 @@ LOAI_DUNG = ("ruleset", "CODEOWNERS", "khoá/chứng thư", "deploy/updater/ký"
 LOAI_DUNG_TRU_TAI_LIEU = ("deploy/updater/ký", "phát hành/ký/updater")
 WF_DUNG = re.compile(r"^\s*(permissions\s*:|environment\s*:)|secrets\.|pull_request_target|workflow_run")
 CHECK_BAN_QUYEN = "Bảo vệ bản quyền"
+WF_PHAT_HANH = re.compile(r"release|publish|deploy|sign|updater|phat-hanh|trien-khai", re.I)
+GOP_DUOC = {"clean", "has_hooks"}
 # Dấu hiệu bản quyền mặc định (bằng `templates/ban-quyen/ban-quyen.example.json`); hợp với cấu hình nhánh mặc định của repo.
 DAU_HIEU_MAC_DINH = ("Copyright", "©", "SPDX-License-Identifier", "Licensed under", "All rights reserved", "trademark")
 # Phần của chủ dự án (ADR-0023 mục 2.2) - từ ADR-0024 đi làn C (liệt kê để hậu kiểm), không còn thoát 3.
@@ -141,6 +143,10 @@ def kiem_dung(nhay: dict[str, str], dien: dict[str, tuple[list[str], list[str]]]
             if any(k in loai for k in LOAI_DUNG_TRU_TAI_LIEU) and p.lower().endswith((".md", ".txt")):
                 continue
             ly_do.append(f"{p}: {loai}")
+    for p in sorted(nhay):
+        # Workflow phát hành/ký/deploy (giữ secret ký): làn C kể cả khi chỉ nâng SHA action (rà độc lập 05/12/2026).
+        if la_workflow(p) and WF_PHAT_HANH.search(p.rsplit("/", 1)[-1]):
+            ly_do.append(f"{p}: workflow phát hành/ký/deploy")
     for p, (them, bo) in sorted(dien.items()):
         if not la_workflow(p):
             continue
@@ -273,17 +279,29 @@ def kiem_check(repo: str, sha: str, mien: set[str]) -> bool:
     return ban_quyen_do
 
 
-def la_major(tieu_de: str) -> bool:
-    """Dependabot `bump X from a.b.c to d.e.f`: MAJOR khi phần chính đổi, hoặc `0.x` đổi minor. Không đọc được (nhóm) ⇒ coi là MAJOR."""
-    m = PHIEN_BAN.search(tieu_de or "")
-    if not m:
+LOAI_CAP_NHAT = re.compile(r"update-type:\s*version-update:semver-(\w+)")
+PHIEN_BAN_PHU_THUOC = re.compile(r"dependency-version:\s*v?(\S+)")
+
+
+def la_major(tieu_de: str, thong_diep: list[str]) -> bool:
+    """MAJOR khi TIÊU ĐỀ hoặc METADATA commit của bot báo MAJOR (rà độc lập 05/12: tiêu đề sửa được nên không đủ một mình).
+    Tiêu đề: mọi cặp `from a.b to c.d`, không có cặp nào ⇒ MAJOR. Metadata (`updated-dependencies:` do Dependabot ghi trong commit):
+    `semver-major`, `semver-minor` với phiên bản `0.x`, hoặc commit thiếu `update-type` ⇒ MAJOR."""
+    cap = PHIEN_BAN.findall(tieu_de or "")
+    if not cap or any(int(a) != int(c) or (int(a) == 0 and int(b) != int(d)) for a, b, c, d in cap):
         return True
-    a, b, c, d = (int(x) for x in m.groups())
-    return a != c or (a == 0 and b != d)
+    for msg in thong_diep:
+        loai = LOAI_CAP_NHAT.findall(msg or "")
+        if not loai or any(x not in ("patch", "minor") for x in loai):
+            return True
+        if "minor" in loai and any(v.startswith("0.") for v in PHIEN_BAN_PHU_THUOC.findall(msg)):
+            return True
+    return False
 
 
-def kiem_dependabot(repo: str, pr: int) -> None:
-    """PR Dependabot chỉ được có commit của bot (committer bot/`web-flow`); có commit khác ⇒ coi như ngoài máy (4)."""
+def kiem_dependabot(repo: str, pr: int) -> list[dict]:
+    """PR Dependabot chỉ được có commit THẬT của bot: tác giả `dependabot[bot]`, committer `web-flow`, chữ ký GitHub hợp lệ
+    (`verification.verified` + `reason == valid` - login suy từ email nên giả được, chữ ký thì không). Sai ⇒ coi như ngoài máy (4)."""
     cs = gh_json(f"repos/{repo}/pulls/{pr}/commits?per_page=100")
     if not isinstance(cs, list) or not cs:
         raise TruotRaoChan("PR Dependabot không đọc được commit", 2)
@@ -292,8 +310,11 @@ def kiem_dependabot(repo: str, pr: int) -> None:
     for c in cs:
         ta = (c.get("author") or {}).get("login")
         cm = (c.get("committer") or {}).get("login")
-        if ta not in BOT_DEPENDABOT or cm not in BOT_DEPENDABOT | {"web-flow"}:
-            raise TruotRaoChan(f"PR Dependabot có commit {str(c.get('sha'))[:12]} của '{ta}'/'{cm}' - KHÔNG Approve, BÁO NGAY chủ dự án", 4)
+        ver = ((c.get("commit") or {}).get("verification") or {})
+        if ta not in BOT_DEPENDABOT or cm != "web-flow" or ver.get("verified") is not True or ver.get("reason") != "valid":
+            raise TruotRaoChan(f"PR Dependabot có commit {str(c.get('sha'))[:12]} không phải commit đã ký của bot ('{ta}'/'{cm}', "
+                               f"ký: {ver.get('reason')}) - KHÔNG Approve, BÁO NGAY chủ dự án", 4)
+    return cs
 
 
 def ngu(giay: float) -> None:
@@ -355,9 +376,14 @@ def duyet(repo: str, pr: int, da_ra: str, thu: bool, ra_doc_lap: str = "", gop: 
     if ma not in (0, 3):
         raise TruotRaoChan("PR của tài khoản ngoài máy (kiem-tai-khoan-may.sh --pr thoát khác 0) - KHÔNG Approve, BÁO NGAY chủ dự án "
                            "(AGENT_PROTOCOL 6.3.1 điểm 5)", 4)
-    if dependabot:
-        kiem_dependabot(repo, pr)
+    cs_bot = kiem_dependabot(repo, pr) if dependabot else []
     p = gh_json(f"repos/{repo}/pulls/{pr}")
+    if dependabot:
+        # Phòng thủ nhiều lớp, không chỉ tin mã thoát 3; commit đã kiểm phải đúng head đang duyệt (chống chen commit - TOCTOU).
+        if (p.get("user") or {}).get("login") not in BOT_DEPENDABOT or ((p.get("head") or {}).get("repo") or {}).get("full_name") != repo:
+            raise TruotRaoChan("PR gắn cờ Dependabot nhưng tác giả/nhánh nguồn không phải Dependabot cùng repo - BÁO NGAY chủ dự án", 4)
+        if cs_bot[-1].get("sha") != (p.get("head") or {}).get("sha"):
+            raise TruotRaoChan("head SHA khác commit cuối đã kiểm (có commit mới chen vào) - chạy lại công cụ")
     if p.get("state") != "open" or p.get("draft"):
         raise TruotRaoChan("PR không mở hoặc còn nháp")
     if (p.get("user") or {}).get("login") == NGUOI_DUYET:
@@ -380,13 +406,17 @@ def duyet(repo: str, pr: int, da_ra: str, thu: bool, ra_doc_lap: str = "", gop: 
     # đường dẫn git đặt trong ngoặc kép mà tach_diff bỏ sót) - rà độc lập lần 2, 05/12/2026.
     nhay = phan_loai_tep(sorted(set(dien) | {t for f in tep_api for t in (f.get("filename"), f.get("previous_filename")) if t}))
     dung = kiem_dung(nhay, dien)
+    # Phần của chủ dự án soi MỌI PR (không chỉ khi cổng đỏ): repo không có cổng thì dòng `©`/Copyright cũng đi làn C (ADR-0024 2.2).
+    cam = kiem_chu_du_an(tep_api, dau_hieu_ban_quyen(repo, [dich, mac_dinh]))
     if ban_quyen:
-        cam = kiem_chu_du_an(tep_api, dau_hieu_ban_quyen(repo, [dich, mac_dinh]))
-        dung = dung + [f"`{CHECK_BAN_QUYEN}` đỏ - làn bản quyền ADR-0023/0024"] + [f"phần của chủ dự án (ADR-0024): {x}" for x in cam]
+        dung = dung + [f"`{CHECK_BAN_QUYEN}` đỏ - làn bản quyền ADR-0023/0024"]
+    if not ban_quyen:  # tệp nhị phân chỉ đáng ngờ khi cổng bản quyền đỏ; không thì ảnh/tài nguyên thường không cần làn C
+        cam = [x for x in cam if "không có patch" not in x]
+    dung = dung + [f"phần của chủ dự án (ADR-0024): {x}" for x in cam]
     if dependabot:
         if len(da_ra.strip()) < 40:
             raise TruotRaoChan("PR Dependabot (ADR-0024) - cần --da-ra \"<đã rà ghi chú phát hành + diff, >= 40 ký tự>\"")
-        if la_major(p.get("title") or ""):
+        if la_major(p.get("title") or "", [(c.get("commit") or {}).get("message") or "" for c in cs_bot]):
             dung = dung + [f"Dependabot MAJOR `{(p.get('title') or '')[:80]}`"]
     if dung and (len(da_ra.strip()) < 40 or len(ra_doc_lap.strip()) < 40):
         raise TruotRaoChan(("làn bản quyền ADR-0023 + " if ban_quyen else "") + "làn C ADR-0020 - cần --da-ra VÀ --ra-doc-lap (kết luận subagent opus rà độc lập), mỗi cái >= 40 ký tự: "
@@ -414,6 +444,15 @@ def gop(repo: str, pr: int, sha: str) -> str:
     r = gh_json(f"repos/{repo}")
     cach = next((c for c, k in (("squash", "allow_squash_merge"), ("merge", "allow_merge_commit"), ("rebase", "allow_rebase_merge"))
                  if r.get(k, c != "rebase")), "merge")
+    # Chỉ gộp khi GitHub báo `clean`: tài khoản agent là admin org, nếu repo còn bypass/`enforce_admins=false` thì PUT merge qua được
+    # cả ở `blocked`/`behind` = vượt ruleset ngầm (rà độc lập 05/12/2026). Trạng thái tính chậm sau Approve ⇒ thử lại vài lần.
+    for lan in range(6):
+        tt = gh_json(f"repos/{repo}/pulls/{pr}").get("mergeable_state")
+        if tt in GOP_DUOC:
+            break
+        if lan == 5 or tt not in ("unknown", "blocked", None):
+            raise TruotRaoChan(f"đã Approve nhưng PR ở trạng thái `{tt}` (cần clean) - không gộp; `behind` ⇒ gh pr update-branch rồi chạy lại")
+        ngu(5)
     ma, out = chay(["gh", "api", "-X", "PUT", f"repos/{repo}/pulls/{pr}/merge", "-f", f"sha={sha}", "-f", f"merge_method={cach}"],
                    token_user=TAI_KHOAN_AGENT)
     if ma != 0:

@@ -3,6 +3,18 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (Phase BQ24 / BG-0004 ĐANG LÀM, `13.46.0`, PR #308, nhánh `feat/bg-0004-toan-quyen-agent`)**: ADR-0024 (toàn quyền, giữ 4 rào
+> chắn), `duyet-pr.py` bỏ thoát 3 + làn Dependabot (80/80), `scripts/ruleset-mau.py` (đo: 14 ruleset 0 người duyệt, trái ADR-0011), tài liệu.
+> Cổng kiểm đạt. Đang chờ rà độc lập opus #308. Bộ phân loại auto mode CHẶN: sửa `templates/claude-permissions.json` (Undermining Oversight),
+> `gh pr merge` trần và `duyet-pr.py --gop` tsufiles #222 (rà opus ĐẠT, chủ dự án đã Approve) ⇒ để chủ dự án quyết.
+> 👤 [OWNER]: (1) thay dòng `autoMode.allow` ADR-0023 bằng ADR-0024 mục 4 + thêm dòng cũ vào `BO_AUTOMODE` của `ap-mau-quyen.py`, rồi `--ghi` +
+> cài lại hook; (2) `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi`; (3) gộp tsufiles #222, linux-packages
+> #55 (cổng đã xanh, CLEAN); (4) sửa dòng ADR-0005 trong `~/.claude/CLAUDE.md`. linux-packages #44 XUNG ĐỘT (cần phiên linux-packages).
+> Phiếu nhận mới: `XD-0015` (tsudev-5d: Approve mất khi update-branch - đã trả lời: ADR-0024 cho agent tự Approve lại, không nới cổng), `DP-0008`
+> (qulythuchi: Play Console sau 25/12 + quy trình agent thao tác - hạn trước 25/12). Quyết định chủ dự án (qua qulythuchi): agent mọi repo tự
+> đổi dòng Copyright tsudev → TsuMIND ⇒ đưa vào phiếu HD toàn hệ. **Bước tiếp**: rà opus #308 ⇒ sửa ⇒ gộp + thẻ `v13.46.0`; phiếu HD mọi repo
+> (sync 13.46.0, gỡ "chờ chủ dự án", đổi Copyright, đổi tên check `Quy ước tsudev`); Kết quả XD-0013 + nhắn tsuscan; DP-0008; rồi hàng đợi cũ.
+
 > **05/12/2026 (BQ23 XONG phần bộ quy ước)**: #300 đã gộp, thẻ + Release `v13.43.1`; chủ dự án đã chạy `ap-mau-quyen.py --ghi` (dòng autoMode
 > ADR-0023 đã vào máy). XD-0009 HOÀN THÀNH; phiếu HD-0032 (gốc) + HD-0033 homebrew-tap, HD-0034 linux-packages (+#55), HD-0035 scoop-bucket,
 > HD-0036 tsumind (+#503). 👤 [OWNER]: cài bản hook mới - `ap-mau-quyen.py` KHÔNG chép tệp hook (`duyet-pr.py`, `ghi-github-guard.py`,

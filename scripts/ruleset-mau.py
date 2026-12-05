@@ -33,8 +33,10 @@ def gh(args: list[str], nhap: str | None = None) -> tuple[int, str]:
     return r.returncode, r.stdout
 
 
-def gh_json(path: str):
-    ma, out = gh([path])
+def gh_json(path: str, trang: bool = False):
+    ma, out = gh((["--paginate", "--slurp"] if trang else []) + [path])
+    if ma == 0 and trang:
+        return [x for p in json.loads(out or "[]") for x in p]
     if ma != 0:
         raise RuntimeError(f"gh api {path} lỗi (mã {ma}): {out[:160]}")
     return json.loads(out or "null")
@@ -101,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.tu_kiem:
         return tu_kiem()
     try:
-        repos = a.repo or [r["name"] for r in gh_json(f"orgs/{a.org}/repos?per_page=100&type=all") if not r.get("archived")]
+        repos = a.repo or [r["name"] for r in gh_json(f"orgs/{a.org}/repos?per_page=100&type=all", trang=True) if not r.get("archived")]
     except RuntimeError as e:
         print(f"LỖI: {e}", file=sys.stderr)
         return 2
@@ -117,17 +119,32 @@ def main(argv: list[str] | None = None) -> int:
             quyen = gh_json(f"repos/{repo}/collaborators/{NGUOI_DUYET}/permission").get("permission")
         except RuntimeError:
             quyen = None
+        bao_ve = False
         for tom in ds:
-            if tom.get("target") != "branch" or tom.get("source_type") not in (None, "Repository"):
+            if tom.get("target") != "branch":
                 continue
-            rs = gh_json(f"repos/{repo}/rulesets/{tom['id']}")
+            if tom.get("source_type") not in (None, "Repository"):
+                print(f"{repo} #{tom['id']} `{tom.get('name')}`: BỎ QUA - ruleset cấp {tom.get('source_type')} (sửa ở cấp đó)")
+                continue
+            try:
+                rs = gh_json(f"repos/{repo}/rulesets/{tom['id']}")
+            except RuntimeError as e:
+                print(f"{repo} #{tom['id']}: LỖI ĐỌC ({str(e)[:80]})")
+                loi += 1
+                continue
             moi, doi = bien_doi(rs)
+            co_pr = any(x.get("type") == "pull_request" for x in rs.get("rules", []))
+            if co_pr and rs.get("enforcement") != "active":
+                print(f"{repo} #{tom['id']} `{rs.get('name')}`: LỆCH - enforcement `{rs.get('enforcement')}` (cần active, sửa tay)")
+                lech += 1
+            bao_ve = bao_ve or (co_pr and rs.get("enforcement") == "active")
             if not doi:
                 print(f"{repo} #{tom['id']} `{rs.get('name')}`: khớp mẫu")
                 continue
             if quyen not in ("admin", "maintain", "write"):
                 print(f"{repo} #{tom['id']}: BỎ QUA - {NGUOI_DUYET} quyền `{quyen}` (cần write+, ADR-0011 2.4)")
                 lech += 1
+                loi += 1
                 continue
             print(f"{repo} #{tom['id']} `{rs.get('name')}`: " + "; ".join(doi))
             lech += 1
@@ -143,6 +160,9 @@ def main(argv: list[str] | None = None) -> int:
                 loi += 1
             else:
                 print(f"  ĐÃ GHI - bản cũ: {tep}")
+        if not bao_ve:
+            print(f"{repo}: LỆCH - không có ruleset nhánh `active` nào có luật pull_request (tạo theo ADR-0011 2.1, sửa tay)")
+            lech += 1
     if a.ghi:
         return 1 if loi else 0
     print(f"{lech} ruleset lệch mẫu" + (" - chủ dự án chạy lại với --ghi" if lech else ""))

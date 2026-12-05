@@ -18,7 +18,7 @@ MINOR (bàn giao BG-0004, phiếu XD-0013 từ tsuscan; chủ dự án chọn "G
 - `scripts/agent-hooks/duyet-pr.py`: bỏ thoát 3 (phần của chủ dự án liệt kê vào lý do làn C + nội dung Approve); giấy phép/bản quyền/kênh
   ủng hộ thành làn C cả ở repo không có cổng; làn Dependabot (`kiem-tai-khoan-may.sh --pr` thoát 3): mọi commit của `dependabot[bot]`,
   cần `--da-ra`, MAJOR (`0.x` đổi minor, PR nhóm) thêm `--ra-doc-lap`, commit lạ ⇒ thoát 4; `--pr` không đọc được ⇒ thoát 2 thay vì 4;
-  thiếu `kiem-tai-khoan-may.sh` cạnh công cụ ⇒ báo rõ (AKB LES-20261205-1832-9270). Test 80/80.
+  thiếu `kiem-tai-khoan-may.sh` cạnh công cụ ⇒ báo rõ (AKB LES-20261205-1832-9270). Test 91/91 (rà độc lập opus lần 1 CHẶN 2 lối lọt Dependabot - tiêu đề sửa được, commit giả email - đã sửa: metadata commit + chữ ký GitHub; thêm gộp chỉ khi `clean`, workflow phát hành vào làn C, soi dòng bản quyền mọi PR).
 - `scripts/ruleset-mau.py` (mới): đưa ruleset nhánh mặc định về mẫu ADR-0011 2.1, chỉ siết (1 người duyệt, bỏ duyệt cũ, duyệt sau push cuối,
   0 bypass), `--kiem` chỉ đọc cho agent, `--ghi` cho chủ dự án (sao lưu ruleset cũ). Đo 05/12/2026: 14 ruleset lệch mẫu (0 người duyệt).
 - `AGENT_PROTOCOL.md` v2.31.0 (6.3, 6.3.1 4d), `SECURITY_BASELINE.md` v3.19.0 (12.5), `templates/ban-quyen/` (B.1b, README), AGENTS.md.

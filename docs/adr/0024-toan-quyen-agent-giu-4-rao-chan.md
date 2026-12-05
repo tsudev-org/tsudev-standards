@@ -10,7 +10,7 @@
 - **Giữ nguyên**: ADR-0011 mục 2.1 + 2.3 (ruleset 1 người duyệt, 0 bypass, cấm `--admin`, cấm hạ số lượt duyệt); ADR-0015/0020 (chỉ
   Approve qua `duyet-pr.py`, làn B/C, rà độc lập opus); ADR-0022 (Environment qua `duyet-moi-truong.py`); thoát 4 với PR của tài khoản
   ngoài máy; ADR-0019 (khoá ký ngoài phạm vi).
-- **Liên quan**: `scripts/agent-hooks/duyet-pr.py` (+ `test-duyet-pr.py` 80 ca), `templates/claude-permissions.json` (`autoMode.allow`),
+- **Liên quan**: `scripts/agent-hooks/duyet-pr.py` (+ `test-duyet-pr.py` 91 ca), `templates/claude-permissions.json` (`autoMode.allow`),
   `templates/ban-quyen/AGENTS-B1b.md`, `AGENT_PROTOCOL.md` 6.3/6.3.1, `SECURITY_BASELINE.md` 12.5, phiếu `XD-0013`, `BG-0004`.
 
 ## 1. Bối cảnh
@@ -39,7 +39,8 @@ Phiên điều phối hỏi lại phạm vi; chủ dự án chọn **giữ cả 
 `duyet-pr.py` không còn thoát 3. PR chạm giấy phép (`LICENSE*`/`NOTICE*`/`COPYING*`/`TRADEMARKS*`/`AUTHORS*`), dòng có dấu hiệu bản
 quyền, chính cổng bản quyền và cấu hình (`nguoi_duyet`), kênh ủng hộ, workflow, cổng kiểm, `CODEOWNERS`, ruleset JSON trong repo, cấu
 hình ký/updater/deploy đi **làn C**: bắt buộc `--da-ra` + `--ra-doc-lap` (kết luận subagent `model: "opus"` rà độc lập toàn diff). Phần
-của chủ dự án được liệt kê vào nội dung Approve (`phần của chủ dự án (ADR-0024): ...`) và nhật ký `duyet-pr.log` để hậu kiểm. Cổng
+của chủ dự án được soi ở MỌI PR (không chỉ khi cổng đỏ: repo không có cổng thì dòng `©`/`Copyright` cũng đi làn C; tệp nhị phân chỉ
+tính khi cổng đỏ), workflow tên phát hành/ký/deploy đi làn C kể cả khi chỉ nâng SHA action, và được liệt kê vào nội dung Approve (`phần của chủ dự án (ADR-0024): ...`) và nhật ký `duyet-pr.log` để hậu kiểm. Cổng
 `Bảo vệ bản quyền` đỏ ⇒ công cụ Approve, tự chạy lại cổng, `--gop` chỉ gộp khi lượt mới xanh (như ADR-0023 mục 2.1).
 
 Nội dung giấy phép/ghi công vẫn phải ĐÚNG: agent chỉ đổi theo quy ước đã chốt (vd. NAMING 21.3 đổi tên thương hiệu), không đổi loại
@@ -50,9 +51,13 @@ giấy phép, không xoá ghi công upstream, không đổi `nguoi_duyet` sang t
 
 PR của `dependabot[bot]` (`kiem-tai-khoan-may.sh --pr` thoát 3) được duyệt + gộp trực tiếp qua `duyet-pr.py --gop`, kể cả MAJOR:
 
-- mọi commit của PR phải là của `dependabot[bot]` (committer bot hoặc `web-flow`); có commit khác ⇒ thoát 4, báo chủ dự án;
+- mọi commit của PR phải là commit THẬT của bot: tác giả `dependabot[bot]`, committer `web-flow`, chữ ký GitHub hợp lệ
+  (`verification.verified`, `reason = valid` - login suy từ email nên giả được, chữ ký thì không); tác giả PR là bot, nhánh nguồn cùng
+  repo, commit cuối đã kiểm trùng head SHA; sai ⇒ thoát 4, báo chủ dự án;
 - luôn cần `--da-ra` (đã đọc ghi chú phát hành/changelog + diff lockfile, không gói mới có script cài lạ);
-- MAJOR (phần chính đổi, `0.x` đổi minor, hoặc tiêu đề không đọc được phiên bản như PR nhóm) ⇒ làn C, thêm `--ra-doc-lap`;
+- MAJOR ⇒ làn C, thêm `--ra-doc-lap`. MAJOR khi tiêu đề HOẶC metadata `updated-dependencies` trong commit của bot báo MAJOR: một cặp
+  `from..to` bất kỳ đổi phần chính hoặc `0.x` đổi minor, tiêu đề không đọc được (PR nhóm), `semver-major`, `semver-minor` với `0.x`, hoặc
+  commit thiếu `update-type` (tiêu đề sửa được nên không tin một mình);
 - mọi check xanh như mọi PR; đóng PR Dependabot (thay bằng PR nâng cấp của máy khi cần sửa mã) vẫn được phép như ADR-0022.
 
 ### 2.4. Mẫu quyền máy
@@ -67,6 +72,12 @@ Dòng `autoMode.allow` ADR-0023 thay bằng dòng mục 4. Bộ phân loại aut
 ADR-0011 đã đặt 1 người duyệt bắt buộc + `dismiss_stale_reviews_on_push` + `require_last_push_approval` + 0 bypass. Không đổi. Repo
 nào lệch (Scorecard Branch-Protection/Code-Review báo thật như tsuscan #33/#36) ⇒ phiên điều phối sửa ruleset về mẫu ADR-0011 2.1;
 đổi tên check bắt buộc làm CÙNG lúc với workflow của repo (một PR + một lần sửa ruleset), không để khoảng hở không check.
+
+### 2.6. Gộp chỉ khi `clean`
+
+Tài khoản agent là admin org: repo còn bypass actor hoặc `enforce_admins=false` thì `PUT merge` qua được cả khi PR `blocked`/`behind` -
+vượt ruleset ngầm, trái rào chắn 3. `duyet-pr.py --gop` chỉ gộp khi `mergeable_state` là `clean`/`has_hooks` (thử lại khi GitHub còn
+tính), còn lại thoát 1.
 
 ## 3. Vì sao chấp nhận được, mất gì
 

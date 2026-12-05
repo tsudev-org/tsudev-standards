@@ -31,7 +31,7 @@ def diff_cua(tep: dict) -> str:
 
 def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=None, ghim=None, da_ra="", reviews_rc=0, ra_doc_lap="", gop=False, merge_rc=0, so_sanh="identical",
        cfg_bq=None, sau_chay_lai="success", rerun_rc=0, tep_api=None, cfg_loi=False, sha_doi=False, cong_trung=False, commits=None,
-       kiem=None, than_co=None):
+       kiem=None, than_co=None, approve_roi_truot=False):
     pr = pr or {"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "clean",
                 "head": {"sha": SHA}, "base": {"repo": {"default_branch": "main"}}}
     runs = [{"name": "build", "status": "completed", "conclusion": "success"}] if runs is None else runs
@@ -120,7 +120,7 @@ def ca(ten, mong, *, may=0, pr_may=0, pr=None, runs=None, statuses=None, tep=Non
         assert approve and approve[0][1] == m.NGUOI_DUYET and f"commit_id={SHA}" in approve[0][0], "Approve phải dùng nhãn người duyệt + đúng SHA"
         if than_co:
             assert any(than_co in x for x in approve[0][0]), f"nội dung Approve thiếu `{than_co}`"
-    elif not reviews_rc and not merge_rc and so_sanh == "identical" and sau_chay_lai == "success" and not rerun_rc:
+    elif not approve_roi_truot and not reviews_rc and not merge_rc and so_sanh == "identical" and sau_chay_lai == "success" and not rerun_rc:
         assert not approve, "trượt mà vẫn gọi Approve"
     if rc != 0 and (sau_chay_lai != "success" or rerun_rc):
         assert not gop_goi_truoc(goi), "cổng bản quyền chưa xanh lại mà vẫn gộp"
@@ -156,8 +156,13 @@ BQ_DO = [{"name": "build", "status": "completed", "conclusion": "success"},
 WF = {".github/workflows/ci.yml": (["      run: npm test"], ["      run: npm t"])}
 RA = "đã rà toàn diff: không nới quyền, không bí mật, không shell ghép chuỗi"
 PR_DEP = {"state": "open", "draft": False, "user": {"login": "dependabot[bot]"}, "mergeable_state": "clean",
-          "head": {"sha": SHA}, "base": {"repo": {"default_branch": "main"}}}
-CM_DEP = {"sha": "e" * 40, "author": {"login": "dependabot[bot]"}, "committer": {"login": "web-flow"}}
+          "head": {"sha": SHA, "repo": {"full_name": "tsumind-org/x"}}, "base": {"repo": {"default_branch": "main"}}}
+KY = {"verified": True, "reason": "valid"}
+MSG_VA = "Bump x\n---\nupdated-dependencies:\n- dependency-name: x\n  dependency-version: 1.2.4\n  update-type: version-update:semver-patch\n"
+MSG_MAJOR = MSG_VA.replace("semver-patch", "semver-major").replace("1.2.4", "2.0.0")
+CM_DEP = {"sha": SHA, "author": {"login": "dependabot[bot]"}, "committer": {"login": "web-flow"},
+          "commit": {"message": MSG_VA, "verification": KY}}
+CM_DEP_MAJOR = dict(CM_DEP, commit={"message": MSG_MAJOR, "verification": KY})
 CAC_CA = [
     ca("PR thường, check xanh ⇒ Approve", 0),
     ca("máy sai tài khoản ⇒ trượt", 1, may=1),
@@ -264,9 +269,32 @@ CAC_CA = [
     ca("Dependabot nhóm (không đọc được phiên bản) ⇒ coi là MAJOR", 1, pr_may=3, da_ra=RA,
        pr=dict(PR_DEP, title="Bump the npm group with 3 updates"), commits=[CM_DEP]),
     ca("Dependabot MAJOR đủ rà + gộp ⇒ gộp", 0, pr_may=3, gop=True, da_ra=RA, ra_doc_lap=RA,
-       pr=dict(PR_DEP, title="Bump x from 1.2.3 to 2.0.0"), commits=[CM_DEP], than_co="Dependabot MAJOR"),
+       pr=dict(PR_DEP, title="Bump x from 1.2.3 to 2.0.0"), commits=[dict(CM_DEP, commit={"message": MSG_MAJOR, "verification": KY})], than_co="Dependabot MAJOR"),
     ca("Dependabot có commit của người lạ ⇒ 4", 4, pr_may=3, da_ra=RA, ra_doc_lap=RA, pr=dict(PR_DEP, title="Bump x from 1.0.0 to 1.0.1"),
-       commits=[CM_DEP, {"sha": "d" * 40, "author": {"login": "evil"}, "committer": {"login": "web-flow"}}]),
+       commits=[{"sha": "d" * 40, "author": {"login": "evil"}, "committer": {"login": "web-flow"}, "commit": {"verification": KY}}, CM_DEP]),
+    # Ca do rà độc lập opus lần 1 (05/12/2026) tìm ra
+    ca("Dependabot tiêu đề báo vá nhưng metadata commit báo MAJOR ⇒ trượt khi thiếu rà độc lập", 1, pr_may=3, da_ra=RA,
+       pr=dict(PR_DEP, title="Bump x from 1.2.3 to 1.2.4"), commits=[CM_DEP_MAJOR]),
+    ca("Dependabot commit thiếu metadata update-type ⇒ coi là MAJOR", 1, pr_may=3, da_ra=RA,
+       pr=dict(PR_DEP, title="Bump x from 1.2.3 to 1.2.4"), commits=[dict(CM_DEP, commit={"message": "Bump x", "verification": KY})]),
+    ca("Dependabot tiêu đề hai cặp, cặp sau MAJOR ⇒ trượt khi thiếu rà độc lập", 1, pr_may=3, da_ra=RA,
+       pr=dict(PR_DEP, title="Bump a from 1.0.0 to 1.0.1 and b from 1.0.0 to 2.0.0"), commits=[CM_DEP]),
+    ca("Dependabot commit giả email (không chữ ký GitHub) ⇒ 4", 4, pr_may=3, da_ra=RA, ra_doc_lap=RA,
+       pr=dict(PR_DEP, title="Bump x from 1.2.3 to 1.2.4"),
+       commits=[dict(CM_DEP, commit={"message": MSG_VA, "verification": {"verified": False, "reason": "unsigned"}})]),
+    ca("Dependabot committer là bot thay vì web-flow ⇒ 4", 4, pr_may=3, da_ra=RA, ra_doc_lap=RA,
+       pr=dict(PR_DEP, title="Bump x from 1.2.3 to 1.2.4"), commits=[dict(CM_DEP, committer={"login": "dependabot[bot]"})]),
+    ca("cờ Dependabot nhưng tác giả PR khác ⇒ 4", 4, pr_may=3, da_ra=RA, commits=[CM_DEP]),
+    ca("Dependabot head khác commit cuối đã kiểm ⇒ trượt", 1, pr_may=3, da_ra=RA, pr=dict(PR_DEP, title="Bump x from 1.2.3 to 1.2.4"),
+       commits=[dict(CM_DEP, sha="f" * 40)]),
+    ca("gộp khi PR `behind` (admin vượt ruleset ngầm) ⇒ không gộp", 1, gop=True,
+       pr={"state": "open", "draft": False, "user": {"login": "tsumind-tsudev"}, "mergeable_state": "behind", "head": {"sha": SHA},
+           "base": {"repo": {"default_branch": "main"}}}, approve_roi_truot=True),
+    ca("workflow release chỉ nâng SHA action, chỉ --da-ra ⇒ trượt (làn C)", 1,
+       tep={".github/workflows/release.yml": (["      - uses: actions/checkout@1111"], ["      - uses: actions/checkout@0000"])}, da_ra=RA),
+    ca("dòng © ở repo không có cổng, chỉ --da-ra ⇒ trượt (làn C)", 1, tep={"web/index.html": (["<p>© TsuMIND</p>"], [])}, da_ra=RA),
+    ca("ảnh nhị phân ở repo không cổng ⇒ không bắt làn C", 0,
+       tep_api=[{"filename": "assets/logo.png", "status": "modified"}]),
     ca("kiem-tai-khoan-may.sh --pr lỗi đọc ⇒ 2 (không coi là ngoài máy)", 2, pr_may=2),
     ca("thiếu kiem-tai-khoan-may.sh cạnh công cụ ⇒ lỗi 2, báo rõ", 2, kiem="/khong/co/kiem-tai-khoan-may.sh"),
     ca("check đỏ + gộp ⇒ không gộp", 1, gop=True, runs=[{"name": "build", "status": "completed", "conclusion": "failure"}]),
