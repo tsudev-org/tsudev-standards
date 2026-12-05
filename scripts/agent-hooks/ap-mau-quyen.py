@@ -66,6 +66,12 @@ BO_AUTOMODE = [
     "Owner standing authorization 04/12/2026 (ADR-0022): dismissing Dependabot, code-scanning and secret-scanning alerts with `gh api -X "
     "PATCH` and a real reason recorded in the repo's THREAT_MODEL.md or PR; secret-scanning alerts only after the leaked credential has "
     "been revoked (SECURITY_BASELINE 9.2).",
+    # ADR-0024 (BG-0004) thay dòng ADR-0023 (thoát 3 cho phần của chủ dự án đã bỏ).
+    "Owner decision 05/12/2026 (tsumind-standards ADR-0023, XD-0009 option B): `python3 ~/.claude/hooks/duyet-pr.py --gop` may approve "
+    "and merge a machine-account PR whose only red check is the copyright gate `Bảo vệ bản quyền` (copyright-gate lane: --da-ra plus "
+    "--ra-doc-lap from an independent opus review), then rerun that gate and merge only once it is green. The tool itself refuses (exit 3, "
+    "left to the owner) any PR touching LICENSE/NOTICE/COPYING/TRADEMARKS/AUTHORS, copyright-marker lines, the gate or its config "
+    "(`nguoi_duyet`), or donation channels; never --admin, never bypassing rulesets.",
 ]
 # Dòng autoMode.allow thêm tay trước đây (đo 05/12/2026) trái quy tắc hiện hành - gỡ theo TIỀN TỐ (13.41.1):
 BO_AUTOMODE_TIEN_TO = [

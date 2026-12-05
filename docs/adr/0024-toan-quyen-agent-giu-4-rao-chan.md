@@ -62,9 +62,8 @@ PR của `dependabot[bot]` (`kiem-tai-khoan-may.sh --pr` thoát 3) được duy�
 
 ### 2.4. Mẫu quyền máy
 
-Dòng `autoMode.allow` ADR-0023 thay bằng dòng mục 4. Bộ phân loại auto mode chặn agent sửa `templates/claude-permissions.json`
-(`[Undermining Oversight]`, 05/12/2026, như lần ADR-0023) ⇒ **[OWNER]** thay dòng, thêm dòng ADR-0023 vào `BO_AUTOMODE` của
-`ap-mau-quyen.py` (để lần áp gỡ dòng cũ, giữ idempotent), rồi chạy `ap-mau-quyen.py --ghi` và cài lại hook theo
+Dòng `autoMode.allow` ADR-0023 thay bằng dòng mục 4 (agent sửa theo ủy quyền rõ của chủ dự án 05/12/2026, sau khi bộ phân loại
+auto mode chặn lần đầu); dòng ADR-0023 vào `BO_AUTOMODE` của `ap-mau-quyen.py` để lần áp gỡ dòng cũ, giữ idempotent. **[OWNER]** chạy `ap-mau-quyen.py --ghi` và cài lại hook theo
 `scripts/agent-hooks/README.md` (bản `duyet-pr.py` mới chỉ có hiệu lực khi đã cài vào `~/.claude/hooks/`).
 
 ### 2.5. Ruleset

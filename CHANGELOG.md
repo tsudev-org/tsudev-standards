@@ -22,8 +22,8 @@ MINOR (bàn giao BG-0004, phiếu XD-0013 từ tsuscan; chủ dự án chọn "G
 - `scripts/ruleset-mau.py` (mới): đưa ruleset nhánh mặc định về mẫu ADR-0011 2.1, chỉ siết (1 người duyệt, bỏ duyệt cũ, duyệt sau push cuối,
   0 bypass), `--kiem` chỉ đọc cho agent, `--ghi` cho chủ dự án (sao lưu ruleset cũ). Đo 05/12/2026: 14 ruleset lệch mẫu (0 người duyệt).
 - `AGENT_PROTOCOL.md` v2.31.0 (6.3, 6.3.1 4d), `SECURITY_BASELINE.md` v3.19.0 (12.5), `templates/ban-quyen/` (B.1b, README), AGENTS.md.
-- [OWNER] mẫu quyền: bộ phân loại auto mode chặn agent sửa `templates/claude-permissions.json` ⇒ chủ dự án thay dòng `autoMode.allow`
-  ADR-0023 bằng ADR-0024 mục 4 (+ thêm dòng cũ vào `BO_AUTOMODE` của `ap-mau-quyen.py`), rồi `ap-mau-quyen.py --ghi` + cài lại hook.
+- `templates/claude-permissions.json`: dòng `autoMode.allow` ADR-0023 thay bằng ADR-0024 mục 4 (chủ dự án ủy quyền agent sửa 05/12/2026);
+  `ap-mau-quyen.py` gỡ dòng cũ khi áp. [OWNER] chạy `ap-mau-quyen.py --ghi` + cài lại hook.
 
 ## 13.45.0 - 05/12/2026
 

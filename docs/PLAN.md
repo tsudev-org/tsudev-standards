@@ -940,8 +940,8 @@ Nghiệm thu: test `duyet-pr.py` đạt; `check-standards.sh` đạt; PR có rà
 - [x] ADR-0024; ADR-0023 ghi "Sửa bởi"; chỉ mục; AGENT_PROTOCOL v2.31.0, SECURITY_BASELINE v3.19.0 12.5, AGENTS.md, `templates/ban-quyen/`
 - [x] `duyet-pr.py`: bỏ thoát 3, làn Dependabot (MAJOR cần rà độc lập), báo rõ thiếu `kiem-tai-khoan-may.sh` + test 91/91
 - [x] `scripts/ruleset-mau.py` (`--kiem` chỉ đọc, `--ghi` chủ dự án, sao lưu); đo 05/12: 14 ruleset lệch mẫu ADR-0011
-- [ ] [OWNER] mẫu quyền: thay dòng `autoMode.allow` ADR-0023 bằng ADR-0024 mục 4 + dòng cũ vào `BO_AUTOMODE` (bộ phân loại chặn agent), rồi
-      `ap-mau-quyen.py --ghi` + cài lại hook (README) để `duyet-pr.py` mới có hiệu lực
+- [x] Mẫu quyền: dòng `autoMode.allow` ADR-0024 mục 4 + dòng cũ vào `BO_AUTOMODE` (chủ dự án ủy quyền agent sửa 05/12/2026)
+- [ ] [OWNER] `ap-mau-quyen.py --ghi` + cài lại hook (README) để `duyet-pr.py` mới có hiệu lực
 - [ ] [OWNER] `GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi` (hook chặn agent ghi ruleset)
 - [ ] Đổi tên check bắt buộc còn chữ `tsudev` (tsuscan, sound-db `Quy ước tsudev`) - qua phiếu HD, cùng lúc workflow + ruleset
 - [ ] [OWNER] `~/.claude/CLAUDE.md` dòng ADR-0005 "Tệp nhạy cảm ⇒ chờ chủ dự án" sửa theo ADR-0024 (agent không tự sửa)
