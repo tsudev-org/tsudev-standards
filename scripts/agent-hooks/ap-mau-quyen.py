@@ -12,8 +12,12 @@ Làm gì:
   2. Gỡ quy tắc `allow` RỘNG đã được mẫu thay thế (danh sách BO bên dưới).
   3. Gỡ khỏi `allow` mọi quy tắc trùng y hệt một quy tắc `deny`/`ask` của mẫu (tránh mâu thuẫn).
   4. Đăng ký hook `quyen-guard.py` CHỈ KHI tệp đã cài ở ~/.claude/hooks/ (đăng ký trước khi cài ⇒ mọi lệnh lỗi - bẫy 03/12/2026).
+  4b. Gộp `autoMode.allow` (bộ phân loại auto mode chỉ đọc khối này - XD-0006) và `attribution` của mẫu (HD-0017); dòng
+      `autoMode.allow` thêm tay ngoài mẫu được GIỮ và chỉ báo (chủ dự án tự xoá nếu trùng ý với dòng của mẫu).
   5. Kiểm khuôn bằng `scripts/kiem-quyen-claude.py` (HD-0002): mẫu có quy tắc lỗi ⇒ TỪ CHỐI (thoát 2, không ghi); cấu hình máy sau gộp
      được dọn SAI-KHUON/TRUNG/CHET/QUA-RONG (allow trọn công cụ như `Bash(*)`); MO-HO (cùng quy tắc ở allow + ask) chỉ báo.
+Gốc bộ quy ước (LO-0016): thư mục chứa tệp này nếu là `<repo>/scripts/agent-hooks/`; nếu không (bản sao ở `~/.claude/hooks/`) thì các
+đường dẫn repo đã biết dưới `~/projects`; không thấy ⇒ báo một dòng có lệnh đúng, thoát 2. Không đọc biến môi trường để chọn mẫu.
 Sao lưu: <tệp>.bak-<YYYYMMDD-HHMMSS> cạnh tệp gốc, quyền 600. Không đọc/in bí mật (tệp cấu hình quyền không chứa token).
 """
 import importlib.util
@@ -23,8 +27,46 @@ import shutil
 import sys
 import time
 
-GOC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LENH_DUNG = "python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py"
+GOC_DA_BIET = [  # đường đang dùng trước; đường sau đổi tên repo (TSUMIND_MIGRATION 0.6) xếp sau
+    "~/projects/tsudev-standards/tsudev-standards",
+    "~/projects/tsumind-standards/tsumind-standards",
+]
+
+
+def tin_duoc(p):
+    """Tệp/thư mục thuộc người chạy và không ai khác ghi được (chống mẫu giả do tiến trình khác đặt sẵn)."""
+    try:
+        st = os.stat(p)
+    except OSError:
+        return False
+    return st.st_uid == os.getuid() and not st.st_mode & 0o022
+
+
+def la_goc(g):
+    tep = [os.path.join(g, "templates", "claude-permissions.json"), os.path.join(g, "scripts", "kiem-quyen-claude.py")]
+    return all(os.path.isfile(t) and tin_duoc(t) for t in tep) and all(
+        tin_duoc(x) for x in (g, os.path.join(g, "templates"), os.path.join(g, "scripts")))
+
+
+def tim_goc():
+    """LO-0016: bản sao ở ~/.claude/hooks/ không suy được gốc từ __file__ ⇒ dò các đường dẫn repo đã biết."""
+    ung_vien = []
+    thu_muc = os.path.dirname(os.path.abspath(__file__))
+    if os.path.basename(thu_muc) == "agent-hooks" and os.path.basename(os.path.dirname(thu_muc)) == "scripts":
+        ung_vien.append(os.path.dirname(os.path.dirname(thu_muc)))
+    ung_vien += [os.path.expanduser(g) for g in GOC_DA_BIET]
+    return next((g for g in ung_vien if la_goc(g)), None)
+
+
+GOC = tim_goc() or ""
 MAU = os.path.join(GOC, "templates", "claude-permissions.json")
+# Dòng autoMode.allow mẫu cũ đã thay câu chữ - gỡ khi áp (như BO cho allow).
+BO_AUTOMODE = [
+    "Owner standing authorization 04/12/2026 (ADR-0022): dismissing Dependabot, code-scanning and secret-scanning alerts with `gh api -X "
+    "PATCH` and a real reason recorded in the repo's THREAT_MODEL.md or PR; secret-scanning alerts only after the leaked credential has "
+    "been revoked (SECURITY_BASELINE 9.2).",
+]
 CAU_HINH = os.path.expanduser(os.environ.get("CLAUDE_SETTINGS", "~/.claude/settings.json"))
 HOOK = os.path.expanduser("~/.claude/hooks/quyen-guard.py")
 BO = [
@@ -52,8 +94,13 @@ def main():
     if ghi and kiem:
         print("--ghi và --kiem loại trừ nhau")
         return 4
+    if not GOC:
+        print("LỖI: không tìm thấy bộ quy ước (templates/claude-permissions.json). Chạy bản trong repo, không chạy bản sao ở "
+              "~/.claude/hooks/:\n  ! %s --ghi" % LENH_DUNG)
+        return 2
     kq = nap_kiem()
-    mau = json.load(open(MAU, encoding="utf-8"))["permissions"]
+    mau_day = json.load(open(MAU, encoding="utf-8"))
+    mau = mau_day["permissions"]
     loi_mau = kq.kiem_perm(mau)
     if loi_mau:
         print("TỪ CHỐI: mẫu %s có quy tắc lỗi - sửa mẫu trước:" % MAU)
@@ -79,6 +126,30 @@ def main():
                 ds.append(r)
                 doi.append("+ %-6s %s" % (k, r))
         perm[k] = ds
+    sai_kieu = [k for k, kieu in (("autoMode", dict), ("attribution", dict)) if k in d and not isinstance(d[k], kieu)]
+    sai_kieu += ["autoMode." + k for k in (mau_day.get("autoMode") or {})
+                 if isinstance(d.get("autoMode"), dict) and k in d["autoMode"] and not isinstance(d["autoMode"][k], list)]
+    if sai_kieu:
+        print("TỪ CHỐI: %s trong %s sai kiểu - sửa tay (autoMode/attribution là object, autoMode.<khoá> là mảng) rồi chạy lại"
+              % (", ".join(sai_kieu), CAU_HINH))
+        return 2
+    for k, ds_mau in (mau_day.get("autoMode") or {}).items():
+        am = d.setdefault("autoMode", {})
+        ds = [r for r in am.get(k, []) if r not in BO_AUTOMODE]
+        doi += ["- autoMode.%s  %s" % (k, r[:107] + "...") for r in am.get(k, []) if r in BO_AUTOMODE]
+        for r in ds_mau:
+            if r not in ds:
+                ds.append(r)
+                doi.append("+ autoMode.%s  %s" % (k, r if len(r) <= 110 else r[:107] + "..."))
+        am[k] = ds
+        for r in ds:
+            if r not in ds_mau:
+                doi.append("! autoMode.%s ngoài mẫu (giữ; xoá tay nếu trùng ý dòng mẫu): %s" % (k, r[:90]))
+    for k, v in (mau_day.get("attribution") or {}).items():
+        at = d.setdefault("attribution", {})
+        if at.get(k) != v:
+            at[k] = v
+            doi.append("+ attribution.%s = %s" % (k, json.dumps(v)))
     pre = d.setdefault("hooks", {}).setdefault("PreToolUse", [])
     da_dk = any("quyen-guard.py" in h.get("command", "") for e in pre for h in e.get("hooks", []))
     if not da_dk:
@@ -104,7 +175,7 @@ def main():
     if kiem:
         if can_doi:
             print("\nLỆCH MẪU: %d thay đổi chờ áp. Chủ dự án chạy (một dòng):" % len(can_doi))
-            print("  ! python3 %s --ghi" % os.path.abspath(__file__))
+            print("  ! python3 %s --ghi" % os.path.join(GOC, "scripts", "agent-hooks", "ap-mau-quyen.py"))
             return 1
         return 0
     if not ghi:
