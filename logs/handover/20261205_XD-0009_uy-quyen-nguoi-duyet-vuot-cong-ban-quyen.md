@@ -61,3 +61,14 @@ Phần MỚI so với XD-0008 / HD-0015 (đã xong ở `13.41.0`): dùng `nguyen
 
 ## 8. Kết quả (phiên nhận điền)
 
+
+- **Quyết định chủ dự án (05/12/2026, nói trực tiếp trong phiên tsumind-standards)**: chọn **B - mở có rào**. Nguyên văn: "Tôi cho agent
+  dùng tài khoản nguyentrangtinhsu để gộp mọi PR, kể cả PR chạm cổng Bảo vệ bản quyền (chọn B mở có rào để chỉ PR của tài khoản agent trên
+  máy, CI xanh, có rà opus, không đụng LICENSE/NOTICE/bản quyền)".
+- **Rào giữ nguyên**: chỉ PR tác giả vai trò `agent` (kiem-tai-khoan-may.sh --pr); mọi check khác xanh; `--da-ra` + `--ra-doc-lap` subagent opus;
+  nhận xét PR ghi lý do; PR chạm `LICENSE`/`NOTICE`/dòng Copyright/`nguoi_duyet`/kênh ủng hộ ⇒ vẫn chờ chủ dự án; không `--admin`, không vượt ruleset.
+- **Việc còn lại (Phase mới, phiên sau)**: ADR-0023 (nới B.1b, tham chiếu SECURITY_BASELINE 12.4); sửa mẫu `templates/ban-quyen` (văn bản
+  B.1b + `bao-ve-ban-quyen.mjs`), `duyet-pr.py` làn bản quyền, mẫu quyền/`autoMode`; phát hành; **chủ dự án tự tay duyệt PR đổi B.1b trên
+  GitHub một lần** (kênh hợp lệ duy nhất đổi B.1b); rồi phiếu `HD` cho mọi repo sync. Lưu ý: bộ phân loại auto mode từng chặn agent sửa
+  công cụ quyền (`ap-mau-quyen.py`) và chạy `duyet-pr.py --gop` ở linux-packages ⇒ gặp chặn thì ghi [OWNER], không lách.
+- **Tới lúc đó**: PR #55 linux-packages vẫn chờ chủ dự án.
