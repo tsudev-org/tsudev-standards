@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0009
 - **Từ**: linux-packages (phiên `linux-packages`) - **Đến**: tsumind-standards (phiên điều phối)
 - **Thời điểm**: 05/12/2026
-- **Trạng thái**: ĐÃ XỬ LÝ phần agent (`13.43.0`) - chờ [OWNER]: Approve PR trên GitHub, thêm dòng `autoMode.allow`, cài hook
+- **Trạng thái**: HOÀN THÀNH (`13.43.0` #299 chủ dự án Approve, `13.43.1` #300); phát phiếu HD-0032..0036
 - **Ưu tiên / hạn**: cao - PR chạm `.github/workflows/` ở mọi repo đang dừng chờ chủ sở hữu
 - **AKB**: không
 
@@ -81,3 +81,5 @@ Phần MỚI so với XD-0008 / HD-0015 (đã xong ở `13.41.0`): dùng `nguyen
 - **[OWNER] còn**: (1) bộ phân loại auto mode CHẶN agent sửa `templates/claude-permissions.json` ⇒ chủ dự án thêm dòng `autoMode.allow`
   ở ADR-0023 mục 4; (2) tự tay Approve PR bộ quy ước trên GitHub; (3) `ap-mau-quyen.py --ghi` để cài `duyet-pr.py` mới. Sau đó: phiếu `HD`
   mọi repo có cổng; linux-packages #55 và tsumind #503 chạy lại `duyet-pr.py --gop`.
+- **Đóng 05/12/2026**: chủ dự án tự Approve + gộp #299; ủy quyền agent thêm dòng `autoMode.allow` (#300, `13.43.1`, kèm vá hook ghi GitHub
+  chặn nhầm khi mạng chậm); chủ dự án đã chạy `ap-mau-quyen.py --ghi`. Phiếu HD-0032 (gốc) + HD-0033..0036 cho 4 repo có cổng.
