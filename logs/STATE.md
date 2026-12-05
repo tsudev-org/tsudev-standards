@@ -3,6 +3,11 @@
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `docs/AGENT_PROTOCOL.md`.
 
+> **05/12/2026 (HD-0031 XONG, `13.40.0`, nhánh `docs/hd-0031-local-sync-chuoi-khong-long-nhau`)**: `LOCAL_SYNC.md` v1.2.0 - lời thay khoá ở chứng thư
+> thứ hai, chứng thư đầu cuối trơn (mô phỏng 10 lần: đứng ~1,9 KB), siết 6 điểm (Kết quả phiếu). XK3 hỏi đầu phiên: C1 VirusTotal chưa trả lời; C2 chủ dự án
+> chưa biết khoá Resend nào tạo trước 29/11 (đã hướng dẫn xem cột Created) - hỏi lại phiên sau.
+> **Bước tiếp**: /clear rồi "tiếp hàng đợi" ⇒ `XD-0007` (chặn DP-0005 hạn 18/12), `KN-0025`, `KN-0026`, `LO-0015`, `HD-0019`, `KN-0023`, `LO-0014`, `DV1`.
+
 > **05/12/2026 (XK3 nhóm C, `13.39.1`)**: `WINGET_TOKEN` xoay sang tài khoản riêng `nttslinux` (tsudisk `packages` + tsucontact), PAT cũ thu hồi;
 > OAuth `gh` của 4 tài khoản xoay xong, active `tsumind-tsudev`; `tsu-nhan-bi-mat` đọc lịch sử Win+V (v13.39.1). **Việc còn lại: CHECKLIST `XK3` mục 3.3 (C1-C4) - mọi phiên đầu phiên hỏi chủ dự án theo đó.** Còn: VirusTotal chờ hỗ trợ trả lời,
 > `resend-wedding.env`/`XK-0004`, Resend/Neon xác nhận dashboard, nhóm D (khoá ký - chủ dự án). Phiếu nhận chưa làm: `KN-0025`, `KN-0026`, `XD-0007` (tsumind khuyến nghị A).
