@@ -18,6 +18,12 @@ Rào chắn (thiếu một ⇒ KHÔNG Approve):
      ⇒ bắt buộc CẢ `--da-ra` lẫn `--ra-doc-lap "<kết luận của subagent model opus rà độc lập>"` (mỗi cái >= 40 ký tự).
   6. PR chạm tệp nhạy cảm còn lại (làn B) ⇒ bắt buộc `--da-ra "<kết luận rà sâu>"` (>= 40 ký tự), ghi vào nội dung Approve.
   7. PR không phải của máy (tác giả hoặc commit của tài khoản ngoài máy) ⇒ thoát 4: KHÔNG Approve, BÁO NGAY chủ dự án.
+  7b. Làn bản quyền (ADR-0023, phiếu XD-0009): check `Bảo vệ bản quyền` ĐỎ vì PR chạm nội dung bảo vệ (thường là workflow) ⇒ chỉ
+     Approve khi: (a) diff KHÔNG chạm phần của chủ dự án - `LICENSE*`/`NOTICE*`/`COPYING*`/`TRADEMARKS*`/`AUTHORS*`, chính cổng
+     (`scripts/bao-ve-ban-quyen*`, `config/ban-quyen.json`, workflow `bao-ve-ban-quyen*`), kênh ủng hộ, và mọi dòng thêm/bỏ chứa dấu
+     hiệu bản quyền (`dau_hieu_bao_ve` của `config/ban-quyen.json` đọc từ NHÁNH MẶC ĐỊNH, hợp với bộ mặc định); chạm ⇒ thoát 3, chờ chủ
+     dự án; (b) có CẢ `--da-ra` lẫn `--ra-doc-lap` như làn C. Approve xong công cụ tự chạy lại cổng (`pull_request_target` không tự chạy
+     lại) và, khi `--gop`, chờ cổng xanh rồi mới gộp. Tên `Bảo vệ bản quyền` trong `check-ghim-duyet.txt` KHÔNG miễn được rào này.
   8. --gop chỉ khi nhánh đích là nhánh mặc định (KN-0024: PR xếp chồng gộp nhầm vào nhánh gốc); gộp xong kiểm commit gộp là tổ tiên
      của nhánh mặc định.
 --gop: Approve xong thì gộp luôn bằng tài khoản `agent`, ghim đúng head SHA đã kiểm (`sha`), cách gộp theo cài đặt repo (squash, rồi
@@ -29,7 +35,7 @@ tiến trình con, không in.
 Chạy:  python3 ~/.claude/hooks/duyet-pr.py --repo <o/r> --pr <n> [--da-ra "<kết luận>"] [--ra-doc-lap "<kết luận>"] [--gop] [--thu]
        --thu: chỉ kiểm rào chắn, không Approve, không gộp.
 Mã thoát: 0 đã Approve (và đã gộp nếu --gop; hoặc --thu đạt), 1 trượt rào chắn / GitHub từ chối gộp, 2 lỗi dùng/mạng,
-          4 PR của tài khoản ngoài máy - báo ngay chủ dự án.
+          3 PR chạm phần của chủ dự án (giấy phép, dòng bản quyền, cổng bản quyền, kênh ủng hộ) - chờ chủ dự án duyệt tay, 4 PR của tài khoản ngoài máy - báo ngay chủ dự án.
 """
 from __future__ import annotations
 
@@ -41,6 +47,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 
 NGUOI_DUYET = "nguyentrangtinhsu"
 TAI_KHOAN_AGENT = "tsumind-tsudev"
@@ -52,6 +59,14 @@ LOAI_DUNG = ("ruleset", "CODEOWNERS", "khoá/chứng thư", "deploy/updater/ký"
              "hook bảo mật agent")
 LOAI_DUNG_TRU_TAI_LIEU = ("deploy/updater/ký", "phát hành/ký/updater")
 WF_DUNG = re.compile(r"^\s*(permissions\s*:|environment\s*:)|secrets\.|pull_request_target|workflow_run")
+CHECK_BAN_QUYEN = "Bảo vệ bản quyền"
+# Dấu hiệu bản quyền mặc định (bằng `templates/ban-quyen/ban-quyen.example.json`); hợp với cấu hình nhánh mặc định của repo.
+DAU_HIEU_MAC_DINH = ("Copyright", "©", "SPDX-License-Identifier", "Licensed under", "All rights reserved", "trademark")
+# Phần của chủ dự án - làn bản quyền KHÔNG bao giờ Approve (ADR-0023 mục 2.2).
+TEP_CHU_DU_AN = re.compile(r"(^|/)(LICENSE|NOTICE|COPYING|TRADEMARKS|AUTHORS)[^/]*$|(^|/)scripts/bao-ve-ban-quyen[^/]*$"
+                           r"|(^|/)config/ban-quyen\.json$|(^|/)\.github/workflows/bao-ve-ban-quyen[^/]*$", re.I)
+LOAI_CHU_DU_AN = ("bản quyền", "kênh ủng hộ")
+CHO_CONG_GIAY = 300
 USES = re.compile(r"^\s*-?\s*uses\s*:\s*['\"]?([^@'\"\s]+)@")
 
 
@@ -135,6 +150,82 @@ def kiem_dung(nhay: dict[str, str], dien: dict[str, tuple[list[str], list[str]]]
     return ly_do
 
 
+def doc_cau_hinh_ban_quyen(repo: str, nhanh: str) -> dict:
+    """`config/ban-quyen.json` ở nhánh `nhanh`. 404 ⇒ {} (repo không có cổng/cấu hình); lỗi khác ⇒ trượt (không đoán)."""
+    ma, out = chay(["gh", "api", "-H", "Accept: application/vnd.github+json",
+                    f"repos/{repo}/contents/config/ban-quyen.json?ref={urllib.parse.quote(nhanh)}"], token_user=TAI_KHOAN_AGENT)
+    if ma != 0:
+        if '"Not Found"' in (out or "") or '"status":"404"' in (out or "").replace(" ", ""):
+            return {}
+        raise TruotRaoChan(f"không đọc được config/ban-quyen.json ở `{nhanh}` (mã {ma}) - làn bản quyền không đoán, chạy lại sau", 2)
+    try:
+        d = json.loads(out or "null")
+        cfg = json.loads(base64.b64decode(d["content"]).decode("utf-8"))
+        return cfg if isinstance(cfg, dict) else {}
+    except (ValueError, KeyError, TypeError) as e:
+        raise TruotRaoChan(f"config/ban-quyen.json ở `{nhanh}` không đọc được ({type(e).__name__}) - để chủ dự án", 3)
+
+
+def dau_hieu_ban_quyen(repo: str, nhanh: list[str]) -> tuple[str, ...]:
+    """Bộ mặc định hợp `dau_hieu_bao_ve` ở nhánh đích của PR và nhánh mặc định (cổng đọc ở nhánh đích; PR không sửa được)."""
+    them: list[str] = []
+    for n in dict.fromkeys(nhanh):
+        them += [x for x in (doc_cau_hinh_ban_quyen(repo, n).get("dau_hieu_bao_ve") or []) if isinstance(x, str) and x.strip()]
+    return tuple(dict.fromkeys(list(DAU_HIEU_MAC_DINH) + them))
+
+
+def tep_cua_pr(repo: str, pr: int) -> list[dict]:
+    """`pulls/{n}/files` có phân trang - đúng nguồn cổng dùng (`filename`, `previous_filename`, `status`, `patch`)."""
+    tep: list[dict] = []
+    for trang in range(1, 31):
+        d = gh_json(f"repos/{repo}/pulls/{pr}/files?per_page=100&page={trang}")
+        if not isinstance(d, list):
+            raise TruotRaoChan("pulls/files trả dữ liệu lạ", 2)
+        tep += d
+        if len(d) < 100:
+            return tep
+    raise TruotRaoChan("PR quá 3000 tệp - API không trả hết, chủ dự án duyệt tay", 3)
+
+
+def dong_patch(patch: str) -> tuple[list[str], list[str]]:
+    """(thêm, bỏ) từ `patch` của API (bắt đầu bằng `@@`, không có tiêu đề `---`/`+++` ⇒ dòng `-- Copyright` không bị bỏ sót)."""
+    them, bo = [], []
+    for d in patch.split("\n"):
+        if d.startswith("@@"):
+            continue
+        if d.startswith("+"):
+            them.append(d[1:])
+        elif d.startswith("-"):
+            bo.append(d[1:])
+    return them, bo
+
+
+def kiem_chu_du_an(tep: list[dict], dau_hieu: tuple[str, ...]) -> list[str]:
+    """Lý do PR chạm phần của chủ dự án (làn bản quyền không Approve được). Xét cả tên cũ khi đổi tên/chép."""
+    ten = sorted({t for f in tep for t in (f.get("filename"), f.get("previous_filename")) if t})
+    nhay = phan_loai_tep(ten)
+    thap = [h.lower() for h in dau_hieu]
+    ly_do = []
+    for f in tep:
+        cac_ten = [t for t in (f.get("filename"), f.get("previous_filename")) if t]
+        cham = [f"{t}: {nhay.get(t) or 'tệp của chủ dự án'}" for t in cac_ten
+                if TEP_CHU_DU_AN.search(t) or any(k in nhay.get(t, "") for k in LOAI_CHU_DU_AN)]
+        if cham:
+            ly_do += cham
+            continue
+        patch = f.get("patch")
+        if not isinstance(patch, str):
+            ly_do.append(f"{f.get('filename')}: không có patch (nhị phân/quá lớn, trạng thái {f.get('status')}) - không kiểm được dấu hiệu")
+            continue
+        them, bo = dong_patch(patch)
+        for dau, ds in (("+", them), ("-", bo)):
+            hit = next((d for d in ds if any(h in d.lower() for h in thap)), None)
+            if hit is not None:
+                ly_do.append(f"{f.get('filename')}: dòng {dau} chứa dấu hiệu bản quyền `{hit.strip()[:60]}`")
+                break
+    return ly_do
+
+
 def check_ghim_duyet(repo: str, nhanh_mac_dinh: str) -> set[str]:
     try:
         d = gh_json(f"repos/{repo}/contents/.github/check-ghim-duyet.txt?ref={nhanh_mac_dinh}")
@@ -146,9 +237,15 @@ def check_ghim_duyet(repo: str, nhanh_mac_dinh: str) -> set[str]:
     return {s.strip() for s in txt.splitlines() if s.strip() and not s.lstrip().startswith("#")}
 
 
-def kiem_check(repo: str, sha: str, mien: set[str]) -> None:
+def kiem_check(repo: str, sha: str, mien: set[str]) -> bool:
+    """Trượt nếu check chưa xanh. Trả True khi DUY NHẤT `Bảo vệ bản quyền` đỏ (đã xong) - làn bản quyền xét tiếp.
+    Hơn một check tên `Bảo vệ bản quyền` (workflow khác trùng tên) ⇒ trượt: không biết lượt nào là cổng thật."""
+    mien = set(mien) - {CHECK_BAN_QUYEN}
+    ban_quyen_do = False
     d = gh_json(f"repos/{repo}/commits/{sha}/check-runs?per_page=100")
     runs = d.get("check_runs", [])
+    if sum(1 for r in runs if r.get("name") == CHECK_BAN_QUYEN) > 1:
+        raise TruotRaoChan(f"có hơn một check tên `{CHECK_BAN_QUYEN}` trên head SHA (trùng tên) - chủ dự án duyệt tay")
     if d.get("total_count", len(runs)) > len(runs):
         raise TruotRaoChan(f"hơn {len(runs)} check - công cụ không đọc hết, chủ dự án duyệt tay")
     stt = gh_json(f"repos/{repo}/commits/{sha}/status").get("statuses", [])
@@ -160,6 +257,8 @@ def kiem_check(repo: str, sha: str, mien: set[str]) -> None:
         if r.get("status") != "completed":
             if ten not in mien:
                 xau.append(f"{ten}: đang chạy")
+        elif r.get("conclusion") not in CHECK_DAT and ten == CHECK_BAN_QUYEN and r.get("conclusion") == "failure":
+            ban_quyen_do = True
         elif r.get("conclusion") not in CHECK_DAT and ten not in mien:
             xau.append(f"{ten}: {r.get('conclusion')}")
     for s in stt:
@@ -167,6 +266,43 @@ def kiem_check(repo: str, sha: str, mien: set[str]) -> None:
             xau.append(f"{s.get('context')}: {s.get('state')}")
     if xau:
         raise TruotRaoChan("check chưa xanh: " + "; ".join(xau[:8]))
+    return ban_quyen_do
+
+
+def ngu(giay: float) -> None:
+    time.sleep(giay)
+
+
+def lay_cong(repo: str, sha: str) -> list[dict]:
+    p = f"repos/{repo}/commits/{sha}/check-runs?check_name={urllib.parse.quote(CHECK_BAN_QUYEN)}&filter=latest&per_page=10"
+    return gh_json(p).get("check_runs", [])
+
+
+def chay_lai_cong(repo: str, sha: str, cho: bool) -> None:
+    """Chạy lại cổng bản quyền (pull_request_target không tự chạy lại sau Approve); cho=True ⇒ chờ LƯỢT MỚI xanh."""
+    runs = lay_cong(repo, sha)
+    if len(runs) != 1:
+        raise TruotRaoChan(f"đã Approve nhưng thấy {len(runs)} lượt cổng `{CHECK_BAN_QUYEN}` (cần đúng 1) - kiểm tay rồi gộp", 1)
+    id_cu = runs[0].get("id")
+    m = re.search(r"/actions/runs/(\d+)", runs[0].get("details_url") or "")
+    if not m:
+        raise TruotRaoChan("đã Approve nhưng không tìm thấy lượt chạy cổng bản quyền để chạy lại - `gh run rerun` tay rồi gộp", 1)
+    ma, _ = chay(["gh", "api", "-X", "POST", f"repos/{repo}/actions/runs/{m.group(1)}/rerun"], token_user=TAI_KHOAN_AGENT)
+    if ma != 0:
+        raise TruotRaoChan(f"đã Approve nhưng chạy lại cổng bản quyền (run {m.group(1)}) lỗi - `gh run rerun {m.group(1)}` rồi gộp", 1)
+    if not cho:
+        return
+    het = time.monotonic() + CHO_CONG_GIAY
+    while True:
+        ngu(10)
+        runs = lay_cong(repo, sha)
+        moi = [r for r in runs if r.get("id") != id_cu]
+        if len(runs) == 1 and moi and moi[0].get("status") == "completed":
+            if moi[0].get("conclusion") == "success":
+                return
+            raise TruotRaoChan(f"cổng bản quyền vẫn {moi[0].get('conclusion')} sau khi Approve + chạy lại - KHÔNG gộp, đọc log cổng", 1)
+        if time.monotonic() > het:
+            raise TruotRaoChan(f"cổng bản quyền chưa có lượt mới xanh sau {CHO_CONG_GIAY}s - chạy lại công cụ với --gop khi cổng xanh", 1)
 
 
 def ghi_nhat_ky(repo: str, pr: int, sha: str, kq: str, ly_do: str) -> None:
@@ -178,8 +314,8 @@ def ghi_nhat_ky(repo: str, pr: int, sha: str, kq: str, ly_do: str) -> None:
         pass
 
 
-def duyet(repo: str, pr: int, da_ra: str, thu: bool, ra_doc_lap: str = "", gop: bool = False) -> tuple[str, str]:
-    """Kiểm mọi rào chắn rồi Approve. Trả (sha, nội dung). Trượt ⇒ TruotRaoChan."""
+def duyet(repo: str, pr: int, da_ra: str, thu: bool, ra_doc_lap: str = "", gop: bool = False) -> tuple[str, str, bool]:
+    """Kiểm mọi rào chắn rồi Approve. Trả (sha, nội dung, làn bản quyền). Trượt ⇒ TruotRaoChan."""
     ma, _ = chay(["bash", KIEM])
     if ma != 0:
         raise TruotRaoChan("kiem-tai-khoan-may.sh không OK (tài khoản active sai / danh sách lệch)")
@@ -200,29 +336,40 @@ def duyet(repo: str, pr: int, da_ra: str, thu: bool, ra_doc_lap: str = "", gop: 
     if gop and dich != mac_dinh:
         raise TruotRaoChan(f"--gop từ chối: nhánh đích `{dich}` khác nhánh mặc định `{mac_dinh}` (PR xếp chồng - KN-0024). Gộp PR gốc, "
                            "chờ PR này đổi đích sang nhánh mặc định + CI chạy lại rồi mới gộp")
-    kiem_check(repo, sha, check_ghim_duyet(repo, mac_dinh))
+    ban_quyen = kiem_check(repo, sha, check_ghim_duyet(repo, mac_dinh))
     ma, diff = chay(["gh", "pr", "diff", str(pr), "--repo", repo], token_user=TAI_KHOAN_AGENT)
     if ma != 0:
         raise TruotRaoChan("không đọc được diff PR", 2)
     dien = tach_diff(diff)
-    nhay = phan_loai_tep(list(dien))
+    tep_api = tep_cua_pr(repo, pr)
+    # Mọi làn phân loại CẢ tên cũ lẫn tên mới từ API (đổi tên `.github/workflows/ci.yml` ⇒ `docs/ci.yml` không dòng +/- vẫn là nhạy cảm;
+    # đường dẫn git đặt trong ngoặc kép mà tach_diff bỏ sót) - rà độc lập lần 2, 05/12/2026.
+    nhay = phan_loai_tep(sorted(set(dien) | {t for f in tep_api for t in (f.get("filename"), f.get("previous_filename")) if t}))
     dung = kiem_dung(nhay, dien)
+    if ban_quyen:
+        cam = kiem_chu_du_an(tep_api, dau_hieu_ban_quyen(repo, [dich, mac_dinh]))
+        if cam:
+            raise TruotRaoChan("làn bản quyền ADR-0023: PR chạm phần của chủ dự án - KHÔNG Approve, ghi hàng đợi phê duyệt, chờ chủ dự án: "
+                               + "; ".join(cam[:8]), 3)
+        dung = dung + [f"`{CHECK_BAN_QUYEN}` đỏ - làn bản quyền ADR-0023"]
     if dung and (len(da_ra.strip()) < 40 or len(ra_doc_lap.strip()) < 40):
-        raise TruotRaoChan("làn C ADR-0020 - cần --da-ra VÀ --ra-doc-lap (kết luận subagent opus rà độc lập), mỗi cái >= 40 ký tự: "
+        raise TruotRaoChan(("làn bản quyền ADR-0023 + " if ban_quyen else "") + "làn C ADR-0020 - cần --da-ra VÀ --ra-doc-lap (kết luận subagent opus rà độc lập), mỗi cái >= 40 ký tự: "
                            + "; ".join(dung[:8]))
     if nhay and len(da_ra.strip()) < 40:
         raise TruotRaoChan(f"PR chạm {len(nhay)} tệp nhạy cảm (làn B) - cần --da-ra \"<kết luận rà sâu, >= 40 ký tự>\"")
-    noi_dung = (f"Approve qua duyet-pr.py (ADR-0015, ADR-0020) tại {sha[:12]}: PR của máy, check xanh"
+    noi_dung = (f"Approve qua duyet-pr.py (ADR-0015, ADR-0020{', ADR-0023 làn bản quyền' if ban_quyen else ''}) tại {sha[:12]}: PR của máy, check xanh"
                 + (f"; làn C ({'; '.join(dung[:4])}) - rà độc lập: {ra_doc_lap.strip()}" if dung else "")
                 + (f"; làn B {len(nhay)} tệp nhạy cảm - đã rà: {da_ra.strip()}" if nhay else "; không tệp nhạy cảm")
                 + (f". {da_ra.strip()}" if da_ra.strip() and not nhay else ""))
     if thu:
-        return sha, noi_dung
+        return sha, noi_dung, ban_quyen
+    if (gh_json(f"repos/{repo}/pulls/{pr}").get("head") or {}).get("sha") != sha:
+        raise TruotRaoChan("head SHA đổi trong lúc kiểm (có commit/force-push mới) - chạy lại công cụ")
     ma, _ = chay(["gh", "api", "-X", "POST", f"repos/{repo}/pulls/{pr}/reviews", "-f", "event=APPROVE", "-f", f"commit_id={sha}",
                   "-f", f"body={noi_dung}"], token_user=NGUOI_DUYET)
     if ma != 0:
         raise TruotRaoChan("GitHub từ chối lượt Approve (quyền người duyệt / PR đổi)", 2)
-    return sha, noi_dung
+    return sha, noi_dung, ban_quyen
 
 
 def gop(repo: str, pr: int, sha: str) -> str:
@@ -265,14 +412,23 @@ def main(argv: list[str] | None = None) -> int:
         print("LỖI: --repo phải dạng owner/repo", file=sys.stderr)
         return 2
     try:
-        sha, noi_dung = duyet(a.repo, a.pr, a.da_ra, a.thu, a.ra_doc_lap, a.gop)
+        sha, noi_dung, ban_quyen = duyet(a.repo, a.pr, a.da_ra, a.thu, a.ra_doc_lap, a.gop)
     except TruotRaoChan as e:
-        nhan = {1: "TRƯỢT", 2: "LỖI", 4: "NGOÀI-MÁY"}.get(e.ma, "TRƯỢT")
+        nhan = {1: "TRƯỢT", 2: "LỖI", 3: "CHỦ-DỰ-ÁN", 4: "NGOÀI-MÁY"}.get(e.ma, "TRƯỢT")
         print(f"{nhan}: {e}", file=sys.stderr)
         ghi_nhat_ky(a.repo, a.pr, "-", nhan, str(e))
         return e.ma
     ghi_nhat_ky(a.repo, a.pr, sha, "THU-DAT" if a.thu else "APPROVE", noi_dung)
     print(("ĐẠT (thử, chưa Approve): " if a.thu else "ĐÃ APPROVE: ") + f"{a.repo}#{a.pr} @ {sha[:12]}")
+    if ban_quyen and not a.thu:
+        try:
+            chay_lai_cong(a.repo, sha, a.gop)
+        except TruotRaoChan as e:
+            print(f"TRƯỢT CỔNG: {e}", file=sys.stderr)
+            ghi_nhat_ky(a.repo, a.pr, sha, "CONG-TRUOT", str(e))
+            return e.ma
+        ghi_nhat_ky(a.repo, a.pr, sha, "CONG-CHAY-LAI", CHECK_BAN_QUYEN)
+        print(f"ĐÃ CHẠY LẠI cổng `{CHECK_BAN_QUYEN}`" + (" - đã xanh" if a.gop else " - gộp sau khi cổng xanh"))
     if a.gop and not a.thu:
         try:
             cach = gop(a.repo, a.pr, sha)

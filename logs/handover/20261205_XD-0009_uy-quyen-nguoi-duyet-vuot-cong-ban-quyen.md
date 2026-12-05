@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0009
 - **Từ**: linux-packages (phiên `linux-packages`) - **Đến**: tsumind-standards (phiên điều phối)
 - **Thời điểm**: 05/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ phần agent (`13.43.0`) - chờ [OWNER]: Approve PR trên GitHub, thêm dòng `autoMode.allow`, cài hook
 - **Ưu tiên / hạn**: cao - PR chạm `.github/workflows/` ở mọi repo đang dừng chờ chủ sở hữu
 - **AKB**: không
 
@@ -72,3 +72,12 @@ Phần MỚI so với XD-0008 / HD-0015 (đã xong ở `13.41.0`): dùng `nguyen
   GitHub một lần** (kênh hợp lệ duy nhất đổi B.1b); rồi phiếu `HD` cho mọi repo sync. Lưu ý: bộ phân loại auto mode từng chặn agent sửa
   công cụ quyền (`ap-mau-quyen.py`) và chạy `duyet-pr.py --gop` ở linux-packages ⇒ gặp chặn thì ghi [OWNER], không lách.
 - **Tới lúc đó**: PR #55 linux-packages vẫn chờ chủ dự án.
+
+- **Thi hành (05/12/2026, Phase BQ23, nhánh `feat/xd-0009-lan-ban-quyen`, `13.43.0`)**: ADR-0023; `duyet-pr.py` làn bản quyền (cổng đỏ + mọi
+  check khác xanh + `--da-ra` + `--ra-doc-lap` ⇒ Approve, tự chạy lại cổng, `--gop` chờ lượt cổng mới xanh); thoát 3 khi chạm giấy phép,
+  dòng bản quyền, cổng/`config/ban-quyen.json`, kênh ủng hộ, tệp không có patch. Rà độc lập opus lần 1 CHẶN 3 lối lọt (đổi tên giấy phép,
+  dòng `-- Copyright`, đường dẫn trong ngoặc kép) ⇒ chuyển sang `pulls/{n}/files`; test 67/67, rà lần 2 ĐẠT. Mẫu `templates/ban-quyen/AGENTS-B1b.md` cho
+  đoạn B.1b mới.
+- **[OWNER] còn**: (1) bộ phân loại auto mode CHẶN agent sửa `templates/claude-permissions.json` ⇒ chủ dự án thêm dòng `autoMode.allow`
+  ở ADR-0023 mục 4; (2) tự tay Approve PR bộ quy ước trên GitHub; (3) `ap-mau-quyen.py --ghi` để cài `duyet-pr.py` mới. Sau đó: phiếu `HD`
+  mọi repo có cổng; linux-packages #55 và tsumind #503 chạy lại `duyet-pr.py --gop`.
