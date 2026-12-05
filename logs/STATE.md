@@ -8,7 +8,9 @@
 > Cổng kiểm đạt. Rà opus lần 1 CHẶN 2 lối lọt Dependabot (tiêu đề sửa được; commit giả email) + 5 điểm ⇒ đã sửa hết (`c8bac6a`, test 91/91).
 > Rà lần 2 BỊ CẮT do hết hạn mức Opus (mở lại 00:20) ⇒ CHƯA gộp. **Bước tiếp ngay**: rà opus lần 2 `git diff 21325a5..c8bac6a` + toàn PR #308, ĐẠT ⇒ gộp + thẻ. Bộ phân loại auto mode CHẶN: sửa `templates/claude-permissions.json` (Undermining Oversight),
 > `gh pr merge` trần và `duyet-pr.py --gop` tsufiles #222 (rà opus ĐẠT, chủ dự án đã Approve) ⇒ để chủ dự án quyết.
-> Mẫu quyền ADR-0024 ĐÃ SỬA (`ecbcdd8`, chủ dự án ủy quyền 05/12). 👤 [OWNER]: (1) sau khi #308 gộp: `ap-mau-quyen.py --ghi` + cài lại hook; (2) `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) python3 scripts/ruleset-mau.py --ghi`; (3) gộp tsufiles #222, linux-packages
+> Mẫu quyền ADR-0024 ĐÃ SỬA (`ecbcdd8`, chủ dự án ủy quyền 05/12). 👤 [OWNER]: (1) sau khi #308 gộp: `ap-mau-quyen.py --ghi` + cài lại hook; (2) XONG 05/12 20:49 - chủ dự án chạy `ruleset-mau.py --ghi`: 14 ruleset về mẫu ADR-0011 (sao lưu `~/.local/share/tsumind/ruleset-sao-luu/`),
+> `--kiem` chỉ còn `tsufiles-assets` (không có luật PR - tạo tay; sửa câu báo "chạy lại --ghi" sai cho ca này); mẫu quyền ADR-0024 đã áp lên máy,
+> còn cài hook sau khi #308 gộp; sổ hạn 5 token UBND (XD-0012) bị hook chặn agent ghi ⇒ chủ dự án tự chạy `so-han.py them`; (3) gộp tsufiles #222, linux-packages
 > #55 (cổng đã xanh, CLEAN); (4) sửa dòng ADR-0005 trong `~/.claude/CLAUDE.md`. linux-packages #44 XUNG ĐỘT (cần phiên linux-packages).
 > Phiếu nhận mới: `XD-0015` (tsudev-5d: Approve mất khi update-branch - đã trả lời: ADR-0024 cho agent tự Approve lại, không nới cổng), `DP-0008`
 > (qulythuchi: Play Console sau 25/12 + quy trình agent thao tác - hạn trước 25/12). Quyết định chủ dự án (qua qulythuchi): agent mọi repo tự
